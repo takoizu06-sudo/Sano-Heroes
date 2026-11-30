@@ -1,4 +1,11 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+.netp .netrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.netp #netcode{font-size:18px;letter-spacing:.2em;text-transform:uppercase;width:10em;padding:6px 8px}
+.netp .netcode{font-size:34px;font-weight:800;letter-spacing:.25em;margin:4px 0 8px}
+#netbar{position:fixed;left:8px;bottom:8px;z-index:60;display:flex;flex-wrap:wrap;gap:8px;align-items:center;max-width:calc(100vw - 16px);padding:6px 10px;border-radius:10px;background:var(--dp,#121a26);color:var(--dpfg,#eef3fa);font-size:12.5px;box-shadow:0 2px 10px rgba(0,0,0,.35)}
+#netbar button{font-size:12px;padding:3px 8px}
+#netbar .okc{color:#7ee2a0}#netbar .ngc{color:#ff8a8a}#netbar .mut{color:var(--dpmut,#93a4bb)}
+</style></head><body>
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8"><title>SANOヒーローズ シミュレーター</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -432,7 +439,7 @@ function newGame(){G=null;const seed=cfg.seed!=null?cfg.seed>>>0:(Math.random()*
 function beginTurn(){fx({k:"turn",pi:G.a});if(G.dz!=null&&G.dz===G.a&&!G.over){G.dz=null;G.ld=G.a;const l0=G.p[0].life.length,l1=G.p[1].life.length;if(l0!==l1)win(l0>l1?0:1,`山札切れ判定(ライフ${l0}対${l1})`);else win(G.a===0?1:0,"山札切れ判定(同数、山札が0枚になった側が敗北)");return}G.aiSkip=[];G.aiDone=[];G.aiN=0;const p=G.p[G.a];p.pw.forEach(x=>x.u=false);G.added=false;G.addN=0;G.sw=false;G.ph="standby";if(G.t===1&&G.nd1)log(`先攻1ターン目のためドローなし`);else draw(G.a);if(!hs(G.a).length){G.ph="main";log(`P${G.a+1}の場にヒーローがいないため、スタンバイ(スイッチ)を省略`)}else if(!G.tut&&G.ctl&&G.ctl[G.a]==="human"&&G.asb){G.ph="main";log(`P${G.a+1}のスタンバイを自動でスキップ`)}}
 function draw(pi){const p=G.p[pi];if(p.deck.length){p.hand.push(p.deck.shift());G.ld=pi;G.ldT=G.t;log(`P${pi+1}がドロー(山札残${p.deck.length})`)}else log(`P${pi+1}は山札が0枚でドローできない`)}
 const snap=()=>{if(SIM||BATCH)return;hist.push(JSON.stringify(G));if(hist.length>300)hist.shift()};
-function undo(){if(!hist.length||G.over)return;let s;do{s=JSON.parse(hist.pop())}while(hist.length&&aiCtl(s));G=s;sel=null;render()}
+function undo(){if(!hist.length||G.over||G.net)return;let s;do{s=JSON.parse(hist.pop())}while(hist.length&&aiCtl(s));G=s;sel=null;render()}
 const pjOn=pi=>!hs(1-pi).some(x=>x.h.c===3&&on(1-pi,x.s));
 const hpNull=pi=>hs(1-pi).some(x=>x.h.c===75&&on(1-pi,x.s));
 function pjHp(pi){const j=CB[G.p[pi].pj],ho=hs(pi);let b=allH().some(x=>x.h.c===46&&on(x.pi,x.s))?80:j.hp,ad=30*ho.filter(x=>x.h.c===13&&on(pi,x.s)).length;
@@ -471,8 +478,8 @@ const note=m=>{G.log.push(`[注意] ${m}`);render()};
 const LV={human:"人間",weak:"弱い",normal:"普通",strong:"強い",champ:"チャンピオン"};
 const owner=q=>q.k==="redir"?q.who:q.pi;
 const aiCtl=s=>{if(!s||s.over||s.replay)return false;const q=s.pend[0],pi=q?owner(q):s.a;return(s.ctl||[])[pi]&&s.ctl[pi]!=="human"};
-const isAI=pi=>G.ctl[pi]!=="human";
-const lab=pi=>G&&G.tut?(pi===0?"きみ":"相手"):`プレイヤー${pi+1}`+(isAI(pi)?`(AI・${LV[G.ctl[pi]]})`:"");
+const isAI=pi=>G.ctl[pi]!=="human"||!!(G.net&&pi!==G.net.me);
+const lab=pi=>G&&G.tut?(pi===0?"きみ":"相手"):`プレイヤー${pi+1}`+(G&&G.net?(pi===G.net.me?"(あなた)":"(フレンド)"):isAI(pi)?`(AI・${LV[G.ctl[pi]]})`:"");
 const m42ok=(pi,s)=>{const h=hh(pi,s);return!!(h&&h.c===42&&s==="f"&&h.at&&h.m42&&h.m42.length&&hs(1-pi).some(x=>!h.m42.includes(x.h.id)))},m42T=pi=>{const h=hh(pi,"f");return hs(1-pi).filter(x=>!h.m42.includes(x.h.id)).map(x=>x.s)},canAtk=(pi,s)=>{const h=hh(pi,s);return!!h&&h.c!==94&&(!h.at||(h.x65&&!h.x65u)||m42ok(pi,s))};
 const slotsFor=(pi,c)=>["f",0,1].filter(s=>!hh(pi,s)&&!(c===61&&s!=="f"));
 const pickR=a=>a[arnd(a.length)];
@@ -845,7 +852,7 @@ function u70(){snap();const p=G.p[G.a],h=hh(G.a,"f");const c=p.life.splice(rnd(p
 function s9(s){snap();Q({k:"tgt",pi:G.a,tz:"oppBack",then:"swap",s9:s,msg:"ガリガリビッグベリー:入れ替える相手の後衛を選択"});run();render()}
 function toMain(m){snap();G.ph="main";if(m)log(m);render()}
 function surrender(w){snap();win(w,"降参");render()}
-function setAsb(v){G.asb=!!v;if(v&&G.ph==="standby"&&!isAI(G.a)&&!G.pend.length){snap();G.ph="main";log("スタンバイを自動でスキップ")}render()}
+function setAsb(v){G.asb=!!v;if(v&&G.ph==="standby"&&G.ctl[G.a]==="human"&&!G.pend.length){snap();G.ph="main";log("スタンバイを自動でスキップ")}render()}
 function sw(k){snap();const p=G.p[G.a];[p.f,p.b[k]]=[p.b[k],p.f];G.sw=true;log(`P${G.a+1}がスイッチ(前衛と後衛${k+1})`);render()}
 function promptHTML(q){
  if(q.k==="ord")return ordHTML(q);
@@ -867,7 +874,7 @@ function render(){if(SIM||BATCH)return;const AP=$("#app");
   cl=s=>(act&&sel&&sel.k==="hero"&&sel.s===s&&!q?"sel":"")+((tg&&hh(pi,s)&&(!sec||s==="f"))||cs.includes(pi+","+s)?" tg":"");
   return matHTML(pi,pi!==vw,cl,tg&&!sec&&!noPj(G.a)&&(!G.p[pi].f||(sel.s==="f"&&hh(G.a,"f").c===64)))};
  let bar="";
- if(isAI(ctl))bar=`${lab(ctl)}が考えています…`;
+ if(G.net&&isAI(ctl))bar=`${lab(ctl)}の操作を待っています…`;else if(isAI(ctl))bar=`${lab(ctl)}が考えています…`;
  else if(q)bar=`<span class="tgl">効果の処理:</span> `+promptHTML(q);
  else if(G.ph==="standby")bar=`スタンバイ:`+(G.sw?"スイッチ済み":[...Array(R.back).keys()].map(k=>`<button data-sw="${k}">前衛⇔後衛${k+1}</button>`).join(""))+`<button class="p" id="tomain">メインフェイズへ</button>`;
  else{bar=`メイン:`;
@@ -882,7 +889,7 @@ function render(){if(SIM||BATCH)return;const AP=$("#app");
   return u?`<div class="card hc im ${sl}" ${hd} ${vw===G.a&&!G.tut?'draggable="true"':""} data-n="${c}" style="background-image:url('${u}')">${d.t==="HERO"&&cs!==d.cost?`<div class="ov2">コスト${cs}</div>`:""}</div>`:`<div class="card hc ${sl}" ${hd} ${vw===G.a&&!G.tut?'draggable="true"':""} data-n="${c}">${bdg(d.a)}<span class="nm">${d.name}</span><div>${d.t==="ITEM"?`アイテム コスト${d.cost}`:`コスト${cs} HP${d.hp} 攻${d.atk}`}</div></div>`}).join("")||'<span class="mut">手札はありません</span>';
  const lm=layMode();AP.className="lay-"+lm;
  AP.innerHTML=`<div class="game">${detAside()}<section class="boardc">${side(1-vw)}${side(vw)}</section><section class="sidec">${G.tut&&TUTS?tutHTML():`<img class="logos" src="img/d5819826053159af2efe1c308eebd539.jpg" alt="SANOヒーローズトレカ">`}<div class="tinfo"><b>ターン${G.t}</b><span class="mut">${G.ph==="standby"?"スタンバイ":"メイン"}フェイズ</span><button id="lay" title="画面レイアウトの切り替え">表示:${LAYN[UI.lay]}${UI.lay==="auto"?"("+LAYN[lm]+")":""}</button></div>
- ${G.tut?"":optsHTML()}<div class="sysb">${G.tut?"":`<button id="sur" ${isAI(0)&&isAI(1)?"disabled":""}>降参</button>`}<button data-ed="rules">ルール早見</button>${G.tut?"":`<button data-ed="repopen">不具合を報告</button>`}${!G.tut&&!G.replay&&ST.admin?`<button data-ed="open">盤面エディタ</button>`+(G.tr?`<button class="p" data-ed="x7trx">記録を終えてテストに保存(${G.tr.acts.length}手)</button><button data-ed="x7trc">記録をやめる</button>`:G.over?"":`<button data-ed="x7trs">テストを記録</button>`):""}<button id="rs">メニューに戻る</button></div></section>${viewHTML(vw)}<div class="bar actb">${bar}${G.tut?"":`<button id="undo" ${hist.length&&!(isAI(0)&&isAI(1))?"":"disabled"}>取り消し</button>`}</div><div class="handz ${vw===G.a?"on":""}"><div class="zl2">${lab(vw)}の手札</div><div class="row">${hand}</div></div></div>
+ ${G.tut?"":optsHTML()}<div class="sysb">${G.tut?"":`<button id="sur" ${isAI(0)&&isAI(1)?"disabled":""}>降参</button>`}<button data-ed="rules">ルール早見</button>${G.tut?"":`<button data-ed="repopen">不具合を報告</button>`}${!G.tut&&!G.replay&&ST.admin?`<button data-ed="open">盤面エディタ</button>`+(G.tr?`<button class="p" data-ed="x7trx">記録を終えてテストに保存(${G.tr.acts.length}手)</button><button data-ed="x7trc">記録をやめる</button>`:G.over?"":`<button data-ed="x7trs">テストを記録</button>`):""}<button id="rs">メニューに戻る</button></div></section>${viewHTML(vw)}<div class="bar actb">${bar}${G.tut?"":`<button id="undo" ${hist.length&&!(isAI(0)&&isAI(1))&&!G.net?"":"disabled"}>取り消し</button>`}</div><div class="handz ${vw===G.a?"on":""}"><div class="zl2">${lab(vw)}の手札</div><div class="row">${hand}</div></div></div>
  ${G.over&&!G.tut?`<div class="ov"><div>プレイヤー${G.over.w+1}の勝利<br><small>${G.over.why}</small><br><br><button class="p" id="rs2">メニューに戻る</button></div></div>`:""}${rpBarHTML()}${UI.edOpen&&ST.admin?edHTML():""}${UI.rep?repHTML():""}`;
  AP.onclick=e=>{const t=e.target.closest("[data-h],[data-s],[data-sw],[data-pw],[data-pl],[data-use],[data-s9],[data-pc],[data-y52],[data-at],[data-sl],[data-pp],[data-u70],[data-skip],[data-yes],[data-p22],[data-rd],[data-od],[data-view],[data-tnext],[data-texit],[data-tch],[data-tbuild],[data-tplay],#vclose,#tomain,#end,#undo,#sur,#rs,#rs2,#lay");if(!t)return;
   const d=t.dataset;if(t.id!=="end"&&UI.endArm){UI.endArm=false}if(tutClick(t,d))return;if(t.id==="vclose"){UI.view=null;render();return}if(d.view!==undefined){const[a,b]=d.view.split(",");UI.view=UI.view&&UI.view.pi===+a&&UI.view.z===b?null:{pi:+a,z:b};render();return}if(t.id==="lay"){UI.lay={auto:"pc",pc:"sp",sp:"auto"}[UI.lay];try{localStorage.setItem("sano_lay",UI.lay)}catch(e){}render();return}if(G.over&&t.id!=="rs2")return;
@@ -1070,11 +1077,11 @@ function zkNew(n,add){const c=CB[n];if(!c)return;
  UI.msg=`図鑑から新しいデッキを作りました(プロジェクト:${CB[pj].name})。保存すると自分のデッキに追加されます`}
 
 if(typeof document!=="undefined"&&document.addEventListener)document.addEventListener("keydown",e=>{if(G||UI.tab!=="zk"||!UI.zk.open)return;if(e.key==="Escape"){UI.zk.open=null;render();return}if(e.key==="ArrowLeft"||e.key==="ArrowRight"){const l=zkList(),i=l.findIndex(x=>x.n===UI.zk.open),j=i+(e.key==="ArrowRight"?1:-1);if(i>=0&&l[j]){UI.zk.open=l[j].n;UI._zkf=1;render();e.preventDefault()}}});
-const TABS=[["play","対戦の準備",'<path d="M14.5 17.5 3 6V3h3l11.5 11.5"/><path d="m13 19 6-6"/><path d="m16 16 4 4"/><path d="m19 21 2-2"/>'],["build","デッキ構築",'<rect x="3" y="6" width="13" height="15" rx="2"/><path d="M8 3h11a2 2 0 0 1 2 2v12"/>'],["tut","チュートリアル",'<path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/>'],["zk","カード図鑑",'<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/>'],["img","カード画像",'<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/>']];
+const TABS=[["play","対戦の準備",'<path d="M14.5 17.5 3 6V3h3l11.5 11.5"/><path d="m13 19 6-6"/><path d="m16 16 4 4"/><path d="m19 21 2-2"/>'],["build","デッキ構築",'<rect x="3" y="6" width="13" height="15" rx="2"/><path d="M8 3h11a2 2 0 0 1 2 2v12"/>'],["tut","チュートリアル",'<path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/>'],["zk","カード図鑑",'<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/>'],["net","フレンド対戦",'<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5"/><path d="M15 15.5c2.5 0 6 1.3 6 4.5"/>'],["img","カード画像",'<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/>']];
 function renderMenu(AP){AP.className="";const _sy=window.scrollY,_sk={};AP.querySelectorAll("[data-sk]").forEach(e=>_sk[e.dataset.sk]=e.scrollTop);UI.view=null;const ae=document.activeElement,fid=ae&&ae.id,ss=ae&&ae.selectionStart;
  const st={loading:"保存先を確認しています…",online:"デッキはオンラインに保存されます(claude.aiのアカウントごと)",ro:"このページを見る権限だけのため、デッキはこのブラウザに保存されます(公開デッキは見られます)",local:"デッキはこのブラウザに保存されます。デッキコードで書き出すと他の端末でも使えます"}[ST.mode];
  AP.innerHTML=`<div class="wrap ${UI.tab==="zk"?"zkw":""}">${detAside()}<div class="mainc"><header class="hero"><div class="hero-top"><h1 class="logoh"><img src="img/d5819826053159af2efe1c308eebd539.jpg" alt="SANOヒーローズトレカ"><span>シミュレーター</span></h1><div class="hero-opt"><label>対戦画面 ${sel_("lay",UI.lay,[["auto","自動"],["pc","PC(横長)"],["sp","スマホ(縦長)"]])}</label><label><input type="checkbox" id="simg" data-act="simg" ${UI.showImg?"checked":""}> 画像を表示</label></div></div><nav class="row tabs">${[...TABS,...(ST.admin?[["admin","管理",ADMIC]]:[])].map(([v,l,ic])=>`<button data-act="tab" data-v="${v}" class="${UI.tab===v?"on":""}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic}</svg>${l}</button>`).join("")}</nav></header>
- <p class="stline"><i class="${ST.mode}"></i><span>${st}${ST.msg?" / "+esc(ST.msg):""}</span>${verHTML()}</p>${UI.msg?`<div class="bar">${esc(UI.msg)}</div>`:""}${UI.tab==="admin"&&ST.admin?adminHTML():UI.tab==="play"?playHTML():UI.tab==="img"?imgHTML():UI.tab==="tut"?tutMenuHTML():UI.tab==="zk"?zukanHTML():buildHTML()}</div></div>`;
+ <p class="stline"><i class="${ST.mode}"></i><span>${st}${ST.msg?" / "+esc(ST.msg):""}</span>${verHTML()}</p>${UI.msg?`<div class="bar">${esc(UI.msg)}</div>`:""}${UI.tab==="admin"&&ST.admin?adminHTML():UI.tab==="play"?playHTML():UI.tab==="net"?netHTML():UI.tab==="img"?imgHTML():UI.tab==="tut"?tutMenuHTML():UI.tab==="zk"?zukanHTML():buildHTML()}</div></div>`;
  if(fid){const el=document.getElementById(fid);if(el){el.focus({preventScroll:true});try{el.setSelectionRange(ss,ss)}catch(e){}}}
  AP.querySelectorAll("[data-sk]").forEach(e=>{if(_sk[e.dataset.sk]!=null)e.scrollTop=_sk[e.dataset.sk]});if(!UI._top&&Math.abs(window.scrollY-_sy)>1)window.scrollTo(0,_sy);UI._top=0;
  document.body.style.overflow=UI.tab==="zk"&&UI.zk.open?"hidden":"";if(UI._zkf){UI._zkf=0;const bk=AP.querySelector(".zkbook");if(bk){bk.querySelectorAll(".zkpg").forEach(x=>x.scrollTop=0);const cl=bk.querySelector(".zkclose");if(cl)cl.focus({preventScroll:true})}}
@@ -1136,7 +1143,7 @@ async function handleFiles(fl){const items=[];UP.msg="";
 function imgHTML(){const have=C.filter(c=>IMG[c.n]).length;
  const up=ST.assets?`<p class="mut">画像ファイル、またはZIPファイルをまとめて選んでください。ファイル名の最後の数字でカードに割り当てます(例:card_hero_01_front.jpg → No.1)。同じ番号の画像は新しいもので置き換わります。表示用に横500pxへ縮めて保存します。</p>
  <input type="file" id="imgf" data-act="imgf" multiple accept="image/*,.zip" ${UP.busy?"disabled":""}>`:`<p class="mut">画像の登録は、このページの編集者(作成者)だけが行えます。</p>`;
- return`<div class="side"><b>カード画像(${have}/${C.length}枚 登録済み)</b>${up}
+ return`<div class="side"><b>カード画像(${have}/${C.length}枚 登録済み)</b>${up}${ST.admin?`<p><button data-zip="1" ${UP.busy?"disabled":""}>画像をまとめてダウンロード(外部版用)</button></p>`:""}
  ${UP.busy?`<div class="bar">登録中… ${UP.done}/${UP.total}</div>`:""}${UP.msg?`<div class="bar">${esc(UP.msg)}</div>`:""}
  <div class="igrid">${C.map(c=>`<div class="ig ${IMG[c.n]?"":"no"}" data-n="${c.n}">${IMG[c.n]?`<img src="img/${IMG[c.n]}.jpg" alt="" loading="lazy">`:`<span>未登録</span>`}<div>No.${c.n} ${esc(c.name)}</div></div>`).join("")}</div></div>`}
 
@@ -1183,6 +1190,22 @@ function matHTML(pi,opp,cl,pjTg){const p=G.p[pi],u=imgUrl(p.pj),pj=CB[p.pj],act=
  return`<div class="pside ${opp?"po":"pm"}"><div class="phead ${act?"on":""}"><div class="ph-n"><b>${lab(pi)}</b>${act?'<span class="turn">手番</span>':""}</div><div class="ph-st"><span><i>手札</i><b>${p.hand.length}</b></span><span><i>山札</i><b>${p.deck.length}</b></span><span><i>ライフ</i><b>${p.life.length}</b></span><span><i>捨て札</i><b>${p.disc.length}</b></span></div></div>
  <div class="matw"><div class="mat ${opp?"opp":"own"} ${act?"act":""}">${life}${heroHTML(pi,0,cl(0))}${heroHTML(pi,"f",cl("f"))}${pjH}${heroHTML(pi,1,cl(1))}${deck}${disc}${pw}</div></div></div>`}
 
+// ===== 管理者用: 画像をまとめてダウンロード =====
+const ZIPFIX=["5e68525c312fdcdd3b049fa9e81e6e93", "92b90f75f5aa09d99b0852032d0a9c20", "d5819826053159af2efe1c308eebd539"];
+async function imgZip(){if(UP.busy)return;if(!window.JSZip){UP.msg="ZIPを作れませんでした(JSZipを読み込めません)";render();return}
+ const ids=[...new Set([...Object.values(IMG),...ZIPFIX])];UP.busy=true;UP.done=0;UP.total=ids.length;UP.msg="";render();
+ const z=new JSZip(),fail=[];
+ for(const id of ids){try{const r=await fetch("img/"+id+".jpg");if(!r.ok)throw 0;z.file(id+".jpg",await r.blob())}catch(e){fail.push(id)}UP.done++;render()}
+ const m={};for(const k in IMG)m[k]=IMG[k];z.file("map.json",JSON.stringify({cards:m,fixed:ZIPFIX}));
+ const nOk=ids.length-fail.length,fm=fail.length?`(${fail.length}枚は取得失敗)`:"";
+ try{const b=await z.generateAsync({type:"blob"});let dl=null;try{if(window.claude&&window.claude.use)dl=await window.claude.use("downloads")}catch(e){}
+  if(dl){await dl.save({filename:"sano_images.zip",data:b});UP.msg=`${nOk}枚をZIPにまとめて保存しました`+fm}
+  else{const u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download="sano_images.zip";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);UP.msg=`${nOk}枚をZIPにまとめました`+fm}}
+ catch(e){UP.msg=e&&e.code==="declined"?"保存を取り消しました":"ZIPを保存できませんでした("+((e&&e.code)||"error")+")"}
+ UP.busy=false;render()}
+if(typeof document!=="undefined")document.addEventListener("click",e=>{const b=e.target&&e.target.closest&&e.target.closest("[data-zip]");if(b){e.preventDefault();e.stopPropagation();imgZip()}},true);
+
+{const _r=render;render=function(){const r=_r.apply(this,arguments);try{netBar()}catch(e){}return r}}
 // ===== チュートリアル =====
 const GUIDE="img/5e68525c312fdcdd3b049fa9e81e6e93.jpg";
 let TUTS=null;
@@ -1660,6 +1683,201 @@ const RECF=["addPower","play","useItem","attack","sw","endTurn","u70","pTgt","pP
 const ORIG={};let RD=0,REPLAYING=0;
 function recWrap(n,f){ORIG[n]=f;return function(...a){if(!RD&&G)G.evn=(G.evn|0)+1;if(RD||SIM||BATCH||REPLAYING||!G||G.tut){RD++;try{return f.apply(this,a)}finally{RD--}}
  const g=G,ok=!g.over;RD++;let r;try{r=f.apply(this,a)}finally{RD--}if(ok&&G===g&&g.acts&&!g.noRep)g.acts.push([RECF.indexOf(n),...a]);if(G===g&&g.tr){g.tr.acts.push([RECF.indexOf(n),...a]);render()}if(G===g&&g.over&&!g.saved)rpSaveGame(g);return r}}
+
+// ===== フレンド対戦(インターネットで2人対戦) =====
+// しくみ:部屋を作った人(ホスト)がプレイヤー1。試合の種(seed)と両方のデッキをホストが決めて送り、
+// あとは両方の画面で、記録対象の操作(RECF)を送り合って同じ順に実行する(リプレイと同じ考え方)。
+// 通信は公開MQTTサーバー(中継)を通す。URLの末尾に #netlocal を付けると同じブラウザの別タブ同士、#mqtt=ws://… で別の中継サーバーを使う(確認用)。
+const NET={st:"idle",role:null,code:"",inCode:"",peer:null,conn:null,msg:"",op:null,n:0,first:"rand",keepR:null,lib:null,want:false,opWant:false,hashNg:0};
+let NETIN=0;
+const NCH="sanoh-",NCODE="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+const NF=n=>({addPower,play,useItem,attack,sw,endTurn,u70,pTgt,pPick,pSkip,pYes,p22,pRedir,pAttr,pSlot,pPw,p52,s9,toMain,surrender,setAsb,pOrd})[n];
+function netEnsureSel(){try{if(UI.sel[2]==null){UI.sel[2]=UI.sel[0];UI.pc[2]=UI.pc[0]||""}}catch(e){}}
+// 自分が行ってよい操作か(相手の番の操作・相手の選択は送らない)
+function netMine(n,a){if(n==="setAsb")return false;if(n==="surrender")return a[0]===1-G.net.me;const q=G.pend[0];return(q?owner(q):G.a)===G.net.me}
+function netHash(){let h=2166136261>>>0;const s=JSON.stringify([G.t,G.a,G.ph,G.p.map(p=>[p.life.length,p.deck,p.hand,p.pw,p.f,p.b,p.disc,p.pd]),G.pend.length,G.over&&G.over.w]);
+ for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)>>>0}return h}
+function netSend(m){try{if(NET.conn)NET.conn.send(JSON.stringify(m))}catch(e){}}
+function netFlush(){if(!G||!G.net||!G.acts)return;const k=G.net.sent;if(G.acts.length>k){netSend({t:"acts",n:G.net.n,k,a:G.acts.slice(k),h:netHash()});G.net.sent=G.acts.length}}
+function netMsg(m){NET.msg=m;render()}
+
+// --- 通信路 ---
+// 無料の公開MQTTサーバーを中継に使う(どちらの端末も外向きにつなぐだけなので、回線の種類に左右されにくい)。
+// 作った人はつながる中継サーバーすべてで待ち、入る人は順に試す(どちらかの回線で使えないサーバーがあってもつながるように)。
+const MQB=["wss://mqtt.eclipseprojects.io:443/mqtt","wss://broker.emqx.io:8084/mqtt","wss://broker.hivemq.com:8884/mqtt"],MQT="sanoheroes/v1/";
+const netLocal=()=>location.hash.includes("netlocal");
+const mqList=()=>{const m=location.hash.match(/mqtt=([^&]+)/);return m?decodeURIComponent(m[1]).split("|"):MQB},mqUrl=bi=>mqList()[bi];
+function netLib(){if(netLocal()||window.mqtt)return Promise.resolve();if(NET.lib)return NET.lib;
+ NET.lib=new Promise((ok,ng)=>{const s=document.createElement("script");s.src="https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js";s.onload=ok;s.onerror=()=>{NET.lib=null;ng(Error("lib"))};document.head.appendChild(s)});return NET.lib}
+const rid8=()=>Math.random().toString(36).slice(2,10);
+// 中継(トピックごとの送受信)。#netlocal のときは同じブラウザのタブ同士(BroadcastChannel)
+function mkBus(bi,will,cb){return new Promise((ok,ng)=>{
+ if(netLocal()){const S={},P={},ch=t=>P[t]||(P[t]=new BroadcastChannel("sanomq:"+t));
+  const B={sub(t){if(S[t])return;const c=new BroadcastChannel("sanomq:"+t);c.onmessage=e=>cb(t,e.data);S[t]=c},pub(t,m){ch(t).postMessage(m)},
+   end(){if(will)B.pub(will.t,will.m);setTimeout(()=>{Object.values(S).forEach(c=>c.close());Object.values(P).forEach(c=>c.close())},100)}};
+  return setTimeout(()=>ok(B),0)}
+ let done=false;const subs=new Set();let cl;
+ try{cl=mqtt.connect(mqUrl(bi),{clientId:"sano_"+rid8(),clean:true,keepalive:20,connectTimeout:8000,reconnectPeriod:3000,
+  will:will?{topic:will.t,payload:JSON.stringify(will.m),qos:1,retain:false}:undefined})}catch(e){return ng(e)}
+ const B={sub(t){subs.add(t);cl.subscribe(t,{qos:1})},pub(t,m){cl.publish(t,JSON.stringify(m),{qos:1})},
+  end(){try{if(will)cl.publish(will.t,JSON.stringify(will.m),{qos:1})}catch(e){}setTimeout(()=>{try{cl.end()}catch(e){}},300)},cl};
+ cl.on("connect",()=>{subs.forEach(t=>cl.subscribe(t,{qos:1}));if(!done){done=true;ok(B)}});
+ cl.on("message",(t,p)=>{let m;try{m=JSON.parse(p.toString())}catch(e){return}cb(t,m)});
+ const fail=e=>{if(!done){done=true;try{cl.end(true)}catch(x){}ng(e)}};
+ cl.on("error",fail);cl.on("close",()=>fail(Error("close")));
+ setTimeout(()=>fail(Error("timeout")),7000)})}
+// 1対1の接続(on("open"/"data"/"close")、send、close を持つ)
+function mkConn(send,peer){const H={},c={open:false,peer,on:(k,f)=>{(H[k]=H[k]||[]).push(f)},_e:(k,...a)=>(H[k]||[]).forEach(f=>f(...a)),
+ send(d){if(c.open)send({k:"m",d})},close(){if(!c.open)return;c.open=false;send({k:"x"});c._e("close")}};return c}
+// 部屋を開く(作った人)。つながる中継サーバーすべてで待つ。on.conn(c):相手が入った
+const brokers=()=>netLocal()?[0]:mqList().map((_,i)=>i);
+function roomHost(code){const base=MQT+code,me="h";let cur=null;const R={on:{}},buses=[];
+ const onMsg=bus=>(t,m)=>{if(!m||!m.from)return;
+  if(m.k==="join"){const to=base+"/g/"+m.from;
+   if(cur&&cur.open){const old=cur;old.bus.pub(base+"/g/"+old.peer,{k:"x",from:me});old.open=false;old._e("close")}
+   const c=mkConn(x=>bus.pub(to,{...x,from:me}),m.from);c.bus=bus;cur=c;c.open=true;bus.pub(to,{k:"ok",from:me});R.on.conn&&R.on.conn(c);setTimeout(()=>c._e("open"),0)}
+  else if(cur&&m.from===cur.peer&&cur.bus===bus){if(m.k==="m")cur._e("data",m.d);else if(m.k==="x"&&cur.open){cur.open=false;cur._e("close")}}};
+ R.ready=new Promise((ok,ng)=>{let left=brokers().length,done=false;
+  brokers().forEach(bi=>{const box={};mkBus(bi,{t:base+"/x",m:{k:"x",from:me}},(t,m)=>box.f&&box.f(t,m)).then(b=>{box.f=onMsg(b);b.sub(base+"/h");buses.push(b);if(!done){done=true;ok(R)}},()=>{if(--left===0&&!done){done=true;ng(Error("nobroker"))}})})});
+ R.end=()=>{if(cur&&cur.open)cur.close();buses.forEach(b=>b.end())};return R}
+// 部屋に入る。中継サーバーを順に試す。見つからなければ "notfound"、どこにもつながらなければ "nobroker"
+async function roomJoin(code){const base=MQT+code,me=rid8();let any=false;
+ for(const bi of brokers()){const box={};let bus;
+  try{bus=await mkBus(bi,{t:base+"/h",m:{k:"x",from:me}},(t,m)=>box.f&&box.f(t,m))}catch(e){continue}
+  any=true;const c=mkConn(x=>bus.pub(base+"/h",{...x,from:me}),"h");
+  const r=await new Promise(res=>{let okd=false;
+   box.f=(t,m)=>{if(!m||m.from!=="h")return;if(m.k==="ok"&&!okd){okd=true;c.open=true;res("ok");setTimeout(()=>c._e("open"),0)}
+    else if(m.k==="m")c._e("data",m.d);else if(m.k==="x"&&c.open){c.open=false;c._e("close")}};
+   bus.sub(base+"/g/"+me);bus.sub(base+"/x");setTimeout(()=>bus.pub(base+"/h",{k:"join",from:me}),netLocal()?50:400);
+   setTimeout(()=>{if(!okd){okd=true;res("no")}},5000)});
+  if(r==="ok")return{conn:c,end:()=>{if(c.open)c.close();bus.end()}};
+  bus.end()}
+ throw Error(any?"notfound":"nobroker")}
+const mkCode=()=>Array.from({length:5},()=>NCODE[(Math.random()*NCODE.length)|0]).join("");
+
+function netAttach(c){NET.conn=c;NET.opLeft=false;
+ c.on("data",d=>{let m=d;if(typeof d==="string"){try{m=JSON.parse(d)}catch(e){return}}if(c===NET.conn)netRecv(m)});
+ c.on("close",()=>{if(c!==NET.conn)return;NET.conn=null;if(NET.st==="idle")return;
+  NET.st=NET.role==="host"?"wait":"lost";NET.op=NET.role==="host"?null:NET.op;
+  netMsg(NET.opLeft?(NET.role==="host"?"相手が部屋を出ました。この部屋コードで、また入ってもらえます":"相手が部屋を閉じました"):NET.role==="host"?"相手との接続が切れました。相手が同じ部屋コードで入り直すと、続きから再開できます":"相手との接続が切れました。「入り直す」で続きから再開できます")});
+ if(NET.role==="guest"){const r=resolveDeck(2);netSend({t:"hello",v:APP_VER,deck:r.err?null:{pj:r.pj,cards:r.cards},resume:G&&G.net?{n:G.net.n,k:G.acts.length}:null});NET.st="joined";NET.msg="";render()}}
+
+// --- 部屋を作る・入る・出る ---
+function netCreate(){netEnsureSel();const r=resolveDeck(2);if(r.err)return netMsg("使うデッキ:"+r.err);
+ netClose(true);NET.role="host";NET.st="opening";NET.msg="";NET.n=0;render();
+ const tok={};NET.peer=tok;const code=mkCode();
+ netLib().then(()=>{const room=roomHost(code);tok.end=room.end;
+  room.on.conn=c=>{if(NET.peer!==tok)return;c.on("open",()=>netAttach(c))};
+  return room.ready.then(()=>{if(NET.peer!==tok){room.end();return}NET.code=code;NET.st="wait";render()})})
+ .catch(e=>{if(NET.peer!==tok)return;NET.st="idle";NET.role=null;NET.peer=null;
+  netMsg(e&&e.message==="lib"?"通信の部品を読み込めませんでした。インターネットにつながっているか確認してください":NETNG)})}
+const NETNG="中継サーバーにつながりませんでした。学校や職場などのWi-Fiでは通信が制限されていることがあります。スマホのモバイル回線など、別の回線で試してください";
+function netJoin(code){netEnsureSel();code=String(code||"").toUpperCase().replace(/[^A-Z0-9]/g,"");if(code.length!==5)return netMsg("部屋コード(5文字)を確かめてください");
+ const r=resolveDeck(2);if(r.err)return netMsg("使うデッキ:"+r.err);
+ const keepGame=NET.st==="lost"&&G&&G.net;netClose(true,keepGame);NET.role="guest";NET.code=code;NET.st="connecting";NET.msg="";render();
+ const tok={};NET.peer=tok;
+ netLib().then(()=>roomJoin(code)).then(R=>{if(NET.peer!==tok){R.end();return}tok.end=R.end;netAttach(R.conn)},
+  e=>{if(NET.peer!==tok)return;NET.peer=null;NET.st=keepGame?"lost":"idle";if(!keepGame)NET.role=null;const m=e&&e.message;
+   netMsg(m==="notfound"?"その部屋コードの部屋が見つかりません。コードを確かめるか、部屋を作った人にページを開いたままにしてもらってください":m==="full"?"その部屋はすでに2人そろっています":m==="lib"?"通信の部品を読み込めませんでした。インターネットにつながっているか確認してください":NETNG)})}
+// 通信を閉じる(quiet:画面を更新しない / keepGame:試合を残す)
+function netClose(quiet,keepGame){const c=NET.conn,p=NET.peer;NET.conn=null;NET.peer=null;
+ if(c){try{c.send(JSON.stringify({t:"leave"}))}catch(e){}setTimeout(()=>{try{c.close()}catch(e){}try{p&&p.end&&p.end()}catch(e){}},300)}else{try{p&&p.end&&p.end()}catch(e){}}
+ NET.st="idle";NET.role=null;NET.op=null;NET.want=NET.opWant=false;
+ if(!keepGame&&G&&G.net){G=null;hist=[];sel=null}
+ if(!keepGame&&NET.keepR){Object.keys(R).forEach(x=>delete R[x]);Object.assign(R,NET.keepR);NET.keepR=null}
+ if(!quiet)render()}
+function netLeave(){NET.msg="";netClose(false)}
+
+// --- 試合の開始 ---
+function netStart(){if(NET.role!=="host"||!NET.op||!NET.conn)return;const r=resolveDeck(2);if(r.err)return netMsg("使うデッキ:"+r.err);
+ const first=NET.first==="me"?0:NET.first==="op"?1:(Math.random()<0.5?0:1);
+ const init={n:++NET.n,seed:(Math.random()*4294967296)>>>0,p0:r.pj,p1:NET.op.pj,d0:r.cards,d1:NET.op.cards,first,fdraw:UI.fdraw,R:{...R}};
+ netSend({t:"start",init});netBegin(init,0)}
+function netBegin(init,me){if(!NET.keepR)NET.keepR={...R};Object.keys(R).forEach(x=>delete R[x]);Object.assign(R,init.R||{});
+ cfg={p0:init.p0,p1:init.p1,d0:init.d0,d1:init.d1,first:init.first,fdraw:init.fdraw,seed:init.seed,ctl:["human","human"]};
+ const a=UI.autoSb;UI.autoSb=false;try{newGame()}finally{UI.autoSb=a}
+ G.net={me,n:init.n,sent:0};G.init.n=init.n;hist=[];sel=null;UI.view=null;UI.det=null;UI.rp=null;NET.st="play";NET.want=NET.opWant=false;NET.msg="";NET.hashNg=0;render()}
+// 途中から再開:開始時の条件と操作の記録から盤面を作り直す
+function netSync(init,acts){if(!NET.keepR)NET.keepR={...R};Object.keys(R).forEach(x=>delete R[x]);Object.assign(R,init.R||{});
+ let g;try{g=rpBuild({init,acts})}catch(e){return netMsg("続きの盤面を作れませんでした。部屋を作り直してください")}
+ g.replay=false;g.acts=acts.slice();g.net={me:NET.role==="host"?0:1,n:init.n,sent:acts.length};if(g.over)g.saved=true;
+ G=g;hist=[];sel=null;UI.view=null;UI.rp=null;NET.st="play";NET.msg="続きから再開しました";render()}
+
+// --- 受信 ---
+function netRecv(m){if(!m||typeof m!=="object")return;
+ switch(m.t){
+ case"hello":{if(NET.role!=="host")return;
+  if(m.v!==APP_VER){netSend({t:"err",m:`シミュレーターのバージョンが違います(部屋を作った人:${APP_VER}/あなた:${m.v})。ページを再読み込みしてから入り直してください`});NET.msg="バージョンの違う相手が入ろうとしました";setTimeout(()=>{try{NET.conn&&NET.conn.close()}catch(e){}},800);render();return}
+  if(!m.deck){netSend({t:"err",m:"使うデッキが選ばれていません"});return}
+  NET.op=m.deck;NET.st="ready";
+  if(G&&G.net&&m.resume&&m.resume.n===G.net.n){netSend({t:"sync",init:G.init,acts:G.acts});NET.st="play";NET.msg="相手が戻ってきました"}
+  else NET.msg="相手が入室しました。「対戦開始」を押してください";
+  render();return}
+ case"start":if(NET.role==="guest")netBegin(m.init,1);return;
+ case"sync":if(NET.role==="guest")netSync(m.init,m.acts);return;
+ case"need":if(NET.role==="host"&&G&&G.net)netSend({t:"sync",init:G.init,acts:G.acts});return;
+ case"acts":{if(!G||!G.net||m.n!==G.net.n)return;let k=m.k,a=m.a||[];
+  if(k>G.acts.length){netSend({t:"need"});return}
+  a=a.slice(G.acts.length-k);
+  for(const x of a){const[fi,...args]=x;const f=NF(RECF[fi]);if(!f)continue;NETIN++;try{f(...args)}catch(e){NET.msg="相手の操作を再現できませんでした"}finally{NETIN--}}
+  if(G&&G.net){G.net.sent=G.acts.length;
+   if(m.h!=null&&m.k+m.a.length===G.acts.length&&netHash()!==m.h){NET.hashNg++;if(NET.role==="guest")netSend({t:"need"});else netSend({t:"sync",init:G.init,acts:G.acts});NET.msg="画面のずれを直しました"}}
+  render();return}
+ case"ping":if(G&&G.net&&m.n===G.net.n&&m.k>G.acts.length)netSend({t:"resend",n:G.net.n,k:G.acts.length});return;
+ case"resend":if(G&&G.net&&m.n===G.net.n&&G.acts.length>m.k)netSend({t:"acts",n:G.net.n,k:m.k,a:G.acts.slice(m.k),h:netHash()});return;
+ case"again":NET.opWant=true;if(NET.role==="host"&&NET.want)netStart();else render();return;
+ case"leave":NET.opLeft=true;setTimeout(()=>{try{NET.conn&&NET.conn.close()}catch(e){}},50);return;
+ case"quit":NET.msg="相手が対戦画面を閉じました";if(G&&G.net&&!G.over){G.over={w:G.net.me,why:"相手が対戦を終了"};G.saved=true}render();return;
+ case"err":NET.msg=m.m||"エラー";render();return;
+ case"full":NET.msg="その部屋はすでに2人そろっています";NET.st="idle";NET.role=null;render();return}}
+
+// 届かなかった操作がないか、ときどき確かめる
+if(typeof setInterval!=="undefined"&&typeof document!=="undefined")setInterval(()=>{if(NET.conn&&G&&G.net)netSend({t:"ping",n:G.net.n,k:G.acts.length})},4000);
+function netAgain(){NET.want=true;netSend({t:"again"});if(NET.role==="host"&&NET.opWant)netStart();else render()}
+
+// --- 画面 ---
+function netHTML(){netEnsureSel();const S=NET.st,host=NET.role==="host";
+ const deck=`<label class="fld"><span>使うデッキ</span><select data-act="sel" data-i="2" ${S==="idle"?"":"disabled"}>${deckOptions(UI.sel[2])}</select></label>
+ ${UI.sel[2]==="code"&&S==="idle"?`<textarea id="pc2" data-act="pcode" data-i="2" rows="2" placeholder="SH1-…">${esc(UI.pc[2]||"")}</textarea>`:""}<div class="mut pc-sum">${deckSummary(2)}</div>`;
+ let body="";
+ if(S==="idle")body=`<div class="netrow"><button class="p" data-net="create">部屋を作る</button><span class="mut">部屋コードが出るので、友だちに伝えてください</span></div>
+  <div class="netrow"><input id="netcode" maxlength="7" placeholder="部屋コード(5文字)" value="${esc(NET.inCode)}" autocomplete="off"><button data-net="join">部屋に入る</button></div>`;
+ else if(S==="opening"||S==="connecting")body=`<p>${S==="opening"?"部屋を用意しています…":"部屋につないでいます…"}</p><button data-net="leave">やめる</button>`;
+ else if(host&&(S==="wait"||S==="ready"||S==="play"))body=`<p>部屋コード</p><div class="netcode">${esc(NET.code)}</div>
+  <p>${NET.op?"相手が入室しています":"相手が入るのを待っています…(このページを開いたままにしてください。スマホは画面を消さないでください)"}</p>
+  <div class="row ai"><label class="fld"><span>先攻</span><select data-netfirst="1">${[["rand","ランダム"],["me","自分"],["op","相手"]].map(([v,l])=>`<option value="${v}" ${NET.first===v?"selected":""}>${l}</option>`).join("")}</select></label>
+  <label class="fld"><span>先攻1ターン目のドロー</span>${sel_("fdraw",UI.fdraw,[[1,"あり(標準)"],[0,"なし"]])}</label></div>
+  <div class="netrow"><button class="p" data-net="start" ${NET.op&&NET.conn?"":"disabled"}>${NET.n?"もう一度対戦":"対戦開始"}</button><button data-net="leave">部屋を閉じる</button></div>`;
+ else if(!host&&(S==="joined"||S==="play"))body=`<p>部屋 <b>${esc(NET.code)}</b> に入りました。部屋を作った人が対戦を始めるのを待っています…</p>
+  <div class="netrow"><button data-net="leave">部屋を出る</button></div>`;
+ else if(S==="lost")body=`<p>接続が切れました(部屋 <b>${esc(NET.code)}</b>)</p><div class="netrow"><button class="p" data-net="rejoin">入り直す</button><button data-net="leave">やめる</button></div>`;
+ return`<div class="side netp"><b>フレンド対戦</b>
+ <p class="mut">友だちとインターネットで対戦します。どちらかが「部屋を作る」を押して部屋コードを出し、もう一人がそのコードで「部屋に入る」と始められます。部屋を作った人がプレイヤー1です。</p>
+ ${deck}${body}${NET.msg?`<div class="bar">${esc(NET.msg)}</div>`:""}
+ <p class="mut">通信は無料の中継サーバーを通ります。対戦中に「取り消し」は使えません。</p></div>`}
+function netBar(){if(typeof document==="undefined")return;let el=document.getElementById("netbar");
+ if(!G&&NET.st==="play"){NET.st=NET.role==="host"?"ready":"joined";NET.want=NET.opWant=false;netSend({t:"quit"})}
+ const on=G&&G.net&&!G.replay;if(!on){if(el)el.remove();return}
+ if(!el){el=document.createElement("div");el.id="netbar";document.body.appendChild(el)}
+ const me=G.net.me,cn=!!NET.conn,host=NET.role==="host";let b="";
+ if(!cn&&!host&&NET.st==="lost")b=`<button data-net="rejoin">入り直す</button>`;
+ else if(G.over&&cn)b=NET.want?`<span>相手を待っています…</span>`:`<button data-net="again">${NET.opWant?"相手が再戦を希望しています。もう一度対戦":"もう一度対戦"}</button>`;
+ el.className=cn?"":"off";
+ el.innerHTML=`<b>フレンド対戦</b><span>あなた:プレイヤー${me+1}</span><span class="${cn?"okc":"ngc"}">${cn?"接続中":"切断"}</span>${NET.msg?`<span class="mut">${esc(NET.msg)}</span>`:""}${b}<button data-net="leave">部屋を出る</button>`}
+
+// 操作の送信と、相手の番の操作を止める
+{const W=recWrap;recWrap=function(n,f){const w=W(n,f);return function(...a){
+ if(G&&G.net&&!NETIN&&!RD&&!REPLAYING&&!SIM&&!BATCH&&!G.replay&&!netMine(n,a))return;
+ const g=G,r=w.apply(this,a);if(G===g&&g&&g.net&&!NETIN&&!RD)netFlush();return r}}}
+if(typeof document!=="undefined"){
+ document.addEventListener("click",e=>{const b=e.target&&e.target.closest&&e.target.closest("[data-net]");if(!b||b.disabled)return;e.preventDefault();e.stopPropagation();const a=b.dataset.net;
+  if(a==="create")netCreate();else if(a==="join"){const i=document.getElementById("netcode");NET.inCode=i?i.value:NET.inCode;netJoin(NET.inCode)}
+  else if(a==="rejoin")netJoin(NET.code);else if(a==="leave")netLeave();else if(a==="start")netStart();else if(a==="again")netAgain();},true);
+ document.addEventListener("input",e=>{if(e.target&&e.target.id==="netcode")NET.inCode=e.target.value},true);
+ document.addEventListener("change",e=>{const t=e.target;if(t&&t.dataset&&t.dataset.netfirst){NET.first=t.value;e.stopPropagation()}},true);
+ window.addEventListener("beforeunload",()=>{try{NET.conn&&NET.conn.send(JSON.stringify({t:"leave"}))}catch(e){}});
+}
+
 addPower=recWrap("addPower",addPower);play=recWrap("play",play);useItem=recWrap("useItem",useItem);attack=recWrap("attack",attack);sw=recWrap("sw",sw);endTurn=recWrap("endTurn",endTurn);u70=recWrap("u70",u70);
 pTgt=recWrap("pTgt",pTgt);pPick=recWrap("pPick",pPick);pSkip=recWrap("pSkip",pSkip);pYes=recWrap("pYes",pYes);p22=recWrap("p22",p22);pRedir=recWrap("pRedir",pRedir);pAttr=recWrap("pAttr",pAttr);
 pSlot=recWrap("pSlot",pSlot);pPw=recWrap("pPw",pPw);p52=recWrap("p52",p52);s9=recWrap("s9",s9);toMain=recWrap("toMain",toMain);surrender=recWrap("surrender",surrender);setAsb=recWrap("setAsb",setAsb);
@@ -1944,8 +2162,9 @@ TUT.push({t:"便利な機能",d:"ルール早見・攻撃力の内訳・効果�
 
 
 // ===== 第3回の追加(2026-11-20):バージョン表示・効果の順番・ターン終了の確認・キー操作・ログ・管理機能 =====
-const APP_VER="2026.11.26";
+const APP_VER="2026.11.30";
 const CHG=[
+ {v:"2026.11.30",d:"2026-11-30",l:["「フレンド対戦」タブを追加。部屋コードを伝えると、友だちとインターネットで対戦できる(外部公開版で利用できます)","対戦中に接続が切れても、同じ部屋コードで入り直すと続きから再開できる"]},
  {v:"2026.11.26",d:"2026-11-26",l:["デッキ構築のカード一覧を並べ替えられるようにした(番号・コスト・攻撃力・HP・名前・属性・弾・種別・デッキに入れた枚数、小さい順/大きい順。選んだ並べ方はブラウザに保存)","AI「強い」「チャンピオン」:次の相手のターンに倒されるヒーローは、例外の場面を除いて出さずにためるようにした","AI「強い」「チャンピオン」:犬鳴ポークをパワーにそのまま置かず、アイテムとして使うようにした","AI「強い」「チャンピオン」:ヒーローの平均コストが1.8以下のデッキでは、相手のライフを削ることを最優先にするようにした","AI「強い」「チャンピオン」:ガリガリビッグベリーで相手の前衛と後衛を入れ替えるようにした"]},
  {v:"2026.11.20c",d:"2026-11-20",l:["自分の効果が同時に発動したとき、処理する順番を選べるようにした(ルールブック第17条)","行動が残っているのに「ターン終了」を押したとき、確認するようにした(設定でオフにできます)","キーボードで操作できるようにした(E:ターン終了、Z:取り消し、M:メインフェイズへ、1〜9:効果の選択肢、Esc:選択の解除。リプレイは←→・スペース)","ログを色分けし、「コピー」ボタンを付けた","デッキ構築から、そのデッキでAI同士の連続対戦を始められるようにした","この「更新情報」を追加"]},
  {v:"2026.11.20b",d:"2026-11-20",l:["No.61は登場したあと、スイッチやNo.9の入れ替えで動かせるようにした","No.42は、ヒーローを攻撃したら、まだ攻撃していない相手のヒーローに続けて攻撃できる(順番と対象は自由)","No.24がいるときは、No.43の効果による無料のアイテム使用もできない","リプレイ(直近5試合)","ルール早見をルールブックv8に合わせて更新","チュートリアル第11章「便利な機能」","スマホ表示の調整"]},
