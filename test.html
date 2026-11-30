@@ -627,9 +627,9 @@ const aggroDeck=L=>{const H=L.filter(c=>CB[c]&&CB[c].t==="HERO");return H.length
 const AGON=pi=>!!(G.p[pi]&&G.p[pi].ag)&&(AGP===-2||AGP===pi);
 function evalS(pi){if(G.over)return G.over.w===pi?1e6:-1e6;
  const eg=Math.min(G.p[0].deck.length,G.p[1].deck.length)<=(AW.egd||0)?(AW.egw||1):1;
- const ag=AGON(pi),side=x=>{const p=G.p[x],en=ag&&x!==pi;let v=p.life.length*AW.life*eg*(en?AGW.life:1)+p.pw.length*AW.pw+p.hand.length*AW.hand+Math.min(p.deck.length,6)*(AW.dk??4)+(AW.hc?AW.hc*p.hand.reduce((t,c)=>t+(CB[c].t==="HERO"?CB[c].cost+(CB[c].atk+CB[c].hp/2)/40:1+CB[c].cost),0):0);
-  hs(x).forEach(h=>{const hp=Math.max(0,hpOf(x,h.s)-h.h.d);v+=(AW.hero+atkOf(x,h.s)*AW.atk+hp*AW.hp+(h.s==="f"?AW.front:0))*(en&&h.s!=="f"?AGW.back:1)});if(!p.f)v-=AW.empty;return v};
- return side(pi)-side(1-pi)+G.p[1-pi].pd*0.5*(ag?AGW.pd:1)-G.p[pi].pd*0.5}
+ const ag=AW.ag!=null?!!AW.ag:AGON(pi),side=x=>{const p=G.p[x],en=ag&&x!==pi;let v=p.life.length*AW.life*eg*(en?(AW.agl??AGW.life):1)+p.pw.length*AW.pw+p.hand.length*AW.hand+Math.min(p.deck.length,6)*(AW.dk??4)+(AW.hc?AW.hc*p.hand.reduce((t,c)=>t+(CB[c].t==="HERO"?CB[c].cost+(CB[c].atk+CB[c].hp/2)/40:1+CB[c].cost),0):0);
+  hs(x).forEach(h=>{const hp=Math.max(0,hpOf(x,h.s)-h.h.d);v+=(AW.hero+atkOf(x,h.s)*AW.atk+hp*AW.hp+(h.s==="f"?AW.front:0))*(en&&h.s!=="f"?(AW.agb??AGW.back):1)});if(!p.f)v-=AW.empty;return v};
+ return side(pi)-side(1-pi)+G.p[1-pi].pd*0.5*(ag?(AW.agp??AGW.pd):1)-G.p[pi].pd*0.5}
 const scoreS=pi=>{if(G.over)return G.over.w===pi?1e6:-1e6;return evalS(pi)-(G.a===pi?threat(pi):0)};
 const AW={life:160,pw:24,hand:20,hero:45,atk:0.9,hp:0.4,front:15,empty:50,ply2:1,n:6,fix:1};
 function rolloutNested(){const lite=withAW({nest:0,ply2:0,n:1,top:0},AIL.strong.main);let n=0;
@@ -659,7 +659,7 @@ AIL.strong={
   if(!opts.length)return null;let base=0;for(let k=0;k<AW.n;k++)base+=simRun(()=>{G.ph="main";return deep(pi)},k);base/=AW.n;const b=bestOf(pi,opts,base);return b?()=>{const k=opts.indexOf(b);sw([0,1].filter(k=>(p.f||p.b[k]))[k])}:null},
  main(pi){const p=G.p[pi],op=1-pi,opF=G.p[op].f,o=[];let nAd=0;
   if(!G.added){const seen=new Set(),pk=porkOn(pi)&&p.hand.some(c=>c!==36);p.hand.forEach((c,i)=>{if(pk&&c===36)return;if(!seen.has(c)){seen.add(c);o.push(()=>addPower(i));nAd++}})}
-  const h0=o.length;{const seen=new Set();p.hand.forEach((c,i)=>{if(CB[c].t!=="HERO"||free(p)<costOf(pi,c)||seen.has(c))return;seen.add(c);slotsFor(pi,c).forEach(s=>{if(holdOn(pi)&&p.hand.length<HOARD&&holdKill(pi,i,s))return;o.push(()=>play(i,s))})})}const h1=o.length;
+  const h0=o.length;{const seen=new Set();p.hand.forEach((c,i)=>{if(CB[c].t!=="HERO"||free(p)<costOf(pi,c)||seen.has(c))return;seen.add(c);slotsFor(pi,c).forEach(s=>{if(holdOn(pi)&&(AW.hold??1)&&p.hand.length<HOARD&&holdKill(pi,i,s))return;o.push(()=>play(i,s))})})}const h1=o.length;
   if(!hs(op).some(x=>x.s==="f"&&x.h.c===24)){const seen=new Set();p.hand.forEach((c,i)=>{if(CB[c].t==="ITEM"&&!seen.has(c)&&free(p)>=CB[c].cost&&canUse(c)){seen.add(c);o.push(()=>useItem(i))}})}
   const F=hh(pi,"f");if(F&&F.c===70&&!F.u70&&p.life.length&&!F.at)o.push(()=>u70());
   // ガリガリビッグベリー(No.9):前衛で攻撃する前に、相手の前衛と後衛を入れ替える(ふるさと納税キングなどの硬い前衛を後衛に下げる、共生クロスロードを前衛に出す)
@@ -695,7 +695,10 @@ AIL.strong={
 const AWS={...AW},AWC={...AW,n:6,top:3,n2:24,...{"life":187.522,"pw":43.521,"hand":8.962,"hero":46.502,"atk":0.709,"hp":0.622,"front":4.564,"empty":32.658,"dk":10.807,"hc":1.994},peek:1,nest:1};
 const withAW=(w,f)=>function(...x){const o={...AW};Object.assign(AW,w);try{return f.apply(this,x)}finally{Object.assign(AW,o)}};
 // チャンピオン:「強い」と同じ先読みに、自己対戦で自動調整した評価の重み(相手の手札の中身も評価)を使う
-AIL.champ={standby:withAW(AWC,AIL.strong.standby),main:withAW(AWC,AIL.strong.main),pend:withAW(AWC,AIL.strong.pend)};
+// プロジェクトごとの戦い方:自己対戦で、プロジェクトごと(AWP)・対面ごと(AWM、"自分-相手")に評価の重みを調整した
+const AWP={"38": {"ag": 0, "life": 243.779, "hand": 17.924, "front": 11.41, "hp": 0.483, "hero": 35.941, "atk": 1.1, "empty": 44.009}, "90": {"ag": 0, "life": 243.779, "hand": 17.924, "front": 11.41, "hp": 0.809}, "92": {"ag": 0, "life": 310.801, "hand": 17.924, "front": 7.732, "hp": 0.809, "pw": 74.303, "atk": 0.453, "empty": 57.53}, "93": {"ag": 0, "life": 243.779, "hand": 17.924, "front": 6.924, "hp": 0.809, "hero": 29.757, "empty": 58.767, "hc": 2.462, "hold": 0}, "113": {"ag": 0, "life": 243.779, "hand": 17.924, "front": 11.676, "hp": 0.969, "dk": 13.426, "hc": 3.206}},AWM={};
+const awFor=pi=>{const a=G&&G.p&&G.p[pi]?G.p[pi].pj:0,b=G&&G.p&&G.p[1-pi]?G.p[1-pi].pj:0;return{...AWC,...(AWP[a]||{}),...(AWM[a+"-"+b]||{})}};
+AIL.champ={standby:pi=>withAW(awFor(pi),AIL.strong.standby)(pi),main:pi=>withAW(awFor(pi),AIL.strong.main)(pi),pend:(q,pi)=>withAW(awFor(pi),AIL.strong.pend)(q,pi)};
 function aiStep(){if(!G||G.over||!aiCtl(G))return;const q=G.pend[0];AISEED=(Math.random()*1e9)|0;AIPI=q?owner(q):G.a;
  if(q){const pi=owner(q);return AIL[G.ctl[pi]].pend(q,pi)}
  const lv=AIL[G.ctl[G.a]];
@@ -2172,8 +2175,9 @@ TUT.push({t:"便利な機能",d:"ルール早見・攻撃力の内訳・効果�
 
 
 // ===== 第3回の追加(2026-11-20):バージョン表示・効果の順番・ターン終了の確認・キー操作・ログ・管理機能 =====
-const APP_VER="2026.11.30f";
+const APP_VER="2026.11.30g";
 const CHG=[
+ {v:"2026.11.30g",d:"2026-11-30",l:["AI「チャンピオン」:プロジェクトごとに盤面の評価のしかたを調整した(ふるさと納税・たすけて イヌナキン!・神社仏閣めぐり・ルリビタキの保護・泉佐野郷土芸能の集いの5つ。自己対戦で勝率が約2〜8ポイント上がった)","AI「チャンピオン」:この5つのプロジェクトでは、低コストのデッキでも「速攻モード」を使わず、ライフと手札を重く見る戦い方にした"]},
  {v:"2026.11.30f",d:"2026-11-30",l:["デッキ構築とカード図鑑の検索欄で、日本語入力(変換)を使うと文字が重なって検索できなかった不具合を直した"]},
  {v:"2026.11.30e",d:"2026-11-30",l:["デッキ構築のデッキ一覧で、カード名が長くて切れるときも枚数(×2など)が必ず見えるようにした"]},
  {v:"2026.11.30d",d:"2026-11-30",l:["AI「強い」「チャンピオン」:手札が6枚以上たまったら、倒されそうでもヒーローを出すようにした(勝てない局面で手札を抱え込まない)","デッキ構築で21枚以上もデッキに入れられるようにした(20枚ちょうどでないと対戦には使えず、エラーを表示します)","カード図鑑の一覧で「使用済」「市長」の印をカード名の行に移し、カードのコストやHPに重ならないようにした"]},
