@@ -320,7 +320,7 @@ button.go:not(:disabled):hover{box-shadow:0 10px 26px rgba(226,113,26,.45);filte
 .dlist{max-height:430px;overflow:auto;margin:0 -4px;padding:0 4px}
 .dl{display:flex;align-items:center;gap:6px;padding:3px 4px;border-radius:8px;margin:2px 0}
 .dl:hover{background:color-mix(in srgb,var(--ac) 7%,transparent)}
-.dl img{width:24px;border-radius:3px;flex:none}.dl>.bd{flex:none}.dl>span:not(.bd){flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dl img{width:24px;border-radius:3px;flex:none}.dl>.bd{flex:none}.dl>span:not(.bd){flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dl>.dlc{flex:none;font-variant-numeric:tabular-nums}
 .dl button{padding:1px 9px}
 @media (max-width:820px){.dpane{position:static}}
 /* tutorial */
@@ -1021,7 +1021,7 @@ function buildHTML(){const E=UI.ed;
  <div class="dpane"><div class="dp-h"><b>デッキ</b><span class="${E.cards.length>R.deck?"badtx":""}">${E.cards.length}<small> / ${R.deck}枚</small></span></div><div class="dp-bar ${E.cards.length===R.deck?"full":E.cards.length>R.deck?"over":""}"><i style="width:${Math.min(100,E.cards.length/R.deck*100).toFixed(0)}%"></i></div>${E.cards.length>R.deck?`<div class="badtx">${E.cards.length-R.deck}枚多いです。${R.deck}枚ちょうどにすると対戦に使えます</div>`:""}<div class="mut">ヒーロー${hn}・アイテム${E.cards.length-hn}</div>
   ${(()=>{const cv=[0,1,2,3,4,5,6].map(k=>E.cards.filter(n=>CB[n].cost===k).length),mx=Math.max(1,...cv);return`<div class="curve">${cv.map((v,k)=>`<div><b>${v||""}</b><i style="height:${(v/mx*70).toFixed(0)}%"></i>${k}</div>`).join("")}</div><div class="curve-l">コストごとの枚数</div>`})()}
   <div class="dp-btn"><button data-ed="td" ${E.cards.length?"":"disabled"}>試し引き</button><button data-act="fill" ${E.cards.length>=R.deck?"disabled":""}>残りをランダムで埋める</button><button data-act="clr" class="${UI.clrArm?"danger":""}" ${E.cards.length?"":"disabled"}>${UI.clrArm?"もう一度押すと空にします":"デッキを空にする"}</button></div>
-  <div class="dlist" data-sk="dl">${list.map(n=>{const u=imgUrl(n);return`<div class="row ai dl" data-n="${n}">${u?`<img src="${u}" alt="" loading="lazy">`:""}${bdg(CB[n].a)}<span>No.${n} ${esc(CB[n].name)} ×${E.cards.filter(x=>x===n).length}</span><button data-act="rem" data-n="${n}">−</button></div>`}).join("")||'<div class="mut">左の一覧の「+」でカードを入れましょう</div>'}</div></div></div></div>`;
+  <div class="dlist" data-sk="dl">${list.map(n=>{const u=imgUrl(n);return`<div class="row ai dl" data-n="${n}">${u?`<img src="${u}" alt="" loading="lazy">`:""}${bdg(CB[n].a)}<span>No.${n} ${esc(CB[n].name)}</span><b class="dlc">×${E.cards.filter(x=>x===n).length}</b><button data-act="rem" data-n="${n}">−</button></div>`}).join("")||'<div class="mut">左の一覧の「+」でカードを入れましょう</div>'}</div></div></div></div>`;
  return h}
 const RUL={2:["効果の対象がいないときは、何も起きません(不発)。"],3:["前衛・後衛のどちらにいても効果があります。"],5:["効果は登場したときだけです。"],9:["入れ替えは、攻撃する相手を選ぶ前に行います。"],10:["パワーにするときは縦向きで置きます。"],11:["使うかどうかを選べる効果(任意効果)です。"],18:["効果は登場したときだけです。"],22:["相手の前衛が退場したあと、ライフを失う前に発動します。"],23:["自分の後衛に絆属性のヒーローがいるとき、受けるダメージは0です(効果によるダメージも0)。","「退場させる」効果は防げません。"],25:["「他の守属性」は、自分・相手を問わず場にいる守属性のヒーローが対象です。"],33:["登場したときに属性を一つ宣言し、その属性の自分のヒーロー全員の攻撃力を+30します。","「市長」のカード(No.33・83・112)は、合わせてデッキに1枚までです。"],34:["全体を指定する効果です。"],35:["全体を指定する効果です。"],37:["効果の対象がいないときは不発になります。","自分の前衛がいなくても使えます。"],40:["属性ごとに別々に判定します。","全属性のヒーローは、どの属性としても数えます。"],42:["相手の前衛がいないときは、通常どおりプロジェクトを攻撃できます。"],55:["攻撃力が上がるのはそのターンだけです。"],58:["登場したターンは、そのあとに出した自分のヒーローにも元々の攻撃力の変更を適用します。","トシちゃんが退場したあとも、そのターン中は適用が続きます。"],61:["捨てるパワーは自分で選びます。縦向き・横向きのどちらでも選べます。"],65:["2回目の攻撃ができるのは、1回目で相手の前衛が退場しなかったときか、攻撃対象が変更されたときです(前衛のみ)。"],67:["自分自身も含めて判定します。"],70:["ライフが0のときは使えません。","効果はそのターンだけです。"],71:["属性の変更は、そのあともずっと続きます。"],83:["登場したとき、相手の後衛を2体まで選んで退場させられます(使うかどうかは選べます)。","「市長」のカード(No.33・83・112)は、合わせてデッキに1枚までです。"],84:["属性の変更は、そのあともずっと続きます。"],85:["属性を指定する(全体の)効果なので、あとから登場したヒーローにも適用されます。"],87:["ヒーローを1体ずつ指定する効果なので、あとから登場したヒーローには適用されません。"],92:["緑属性と絆属性のヒーローが、別々にそれぞれ1体以上必要です。","全属性のヒーローは、どちらか一方の1体分として数えます。"],94:["このヒーローは攻撃できません。","味方の攻撃力+40は、このヒーローが後衛にいるときだけです。"],100:["自分自身は数えません。同じ名前の別のカードは数えます。"],102:["元々の攻撃力を2倍してから、ほかの増減を足します。"],105:["No.101・111の効果で登場したときにも発動します。"],108:["増える値は、そのターン中に捨て札のヒーローの数が変わるとそれに合わせて変わります。"],110:["元々の攻撃力を2倍してから、ほかの増減を足します。"],111:["登場させたヒーローは、ターン終了時に捨て札になります(退場の扱いではありません)。"],112:["このカードは「市長」として扱います。「市長」のカード(No.33・83・112)は、合わせてデッキに1枚までです。","自分の場の空いている場所があり、捨て札にコスト5以下のヒーローがいるときに使えます。"]};
 const RUL_PJ=["同じターンの攻撃の合計がプロジェクトのHP以上になると、ライフが1枚減ります(1回ごとにHP以上でなくてもかまいません)。","HPを超えた分のダメージは、次の攻撃に持ち越しません。"];
@@ -2170,8 +2170,9 @@ TUT.push({t:"便利な機能",d:"ルール早見・攻撃力の内訳・効果�
 
 
 // ===== 第3回の追加(2026-11-20):バージョン表示・効果の順番・ターン終了の確認・キー操作・ログ・管理機能 =====
-const APP_VER="2026.11.30d";
+const APP_VER="2026.11.30e";
 const CHG=[
+ {v:"2026.11.30e",d:"2026-11-30",l:["デッキ構築のデッキ一覧で、カード名が長くて切れるときも枚数(×2など)が必ず見えるようにした"]},
  {v:"2026.11.30d",d:"2026-11-30",l:["AI「強い」「チャンピオン」:手札が6枚以上たまったら、倒されそうでもヒーローを出すようにした(勝てない局面で手札を抱え込まない)","デッキ構築で21枚以上もデッキに入れられるようにした(20枚ちょうどでないと対戦には使えず、エラーを表示します)","カード図鑑の一覧で「使用済」「市長」の印をカード名の行に移し、カードのコストやHPに重ならないようにした"]},
  {v:"2026.11.30c",d:"2026-11-30",l:["チュートリアル第9章(山札切れの判定)で「ターン終了」を押しても勝敗が決まらず、先に進めなくなる不具合を直した"]},
  {v:"2026.11.30b",d:"2026-11-30",l:["カード図鑑の詳細で、説明が長いときに右側が途中で切れていたのを直し、スクロールして読めるようにした","カード図鑑の詳細で、左側のカード画像を画面の高さに合わせて縮め、スクロールしなくても全体が見えるようにした"]},
