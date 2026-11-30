@@ -1703,10 +1703,10 @@ function netMsg(m){NET.msg=m;render()}
 
 // --- 通信路 ---
 // 無料の公開MQTTサーバーを中継に使う(どちらの端末も外向きにつなぐだけなので、回線の種類に左右されにくい)。
-// 部屋コードの1文字目で、どの中継サーバーを使うかを決める(作った人と入る人で必ず同じになる)。
-const MQB=["wss://broker.emqx.io:8084/mqtt","wss://broker.hivemq.com:8884/mqtt"],MQT="sanoheroes/v1/";
+// 作った人はつながる中継サーバーすべてで待ち、入る人は順に試す(どちらかの回線で使えないサーバーがあってもつながるように)。
+const MQB=["wss://mqtt.eclipseprojects.io:443/mqtt","wss://broker.emqx.io:8084/mqtt","wss://broker.hivemq.com:8884/mqtt"],MQT="sanoheroes/v1/";
 const netLocal=()=>location.hash.includes("netlocal");
-const mqUrl=bi=>{const m=location.hash.match(/mqtt=([^&]+)/);return m?decodeURIComponent(m[1]):MQB[bi]};
+const mqList=()=>{const m=location.hash.match(/mqtt=([^&]+)/);return m?decodeURIComponent(m[1]).split("|"):MQB},mqUrl=bi=>mqList()[bi];
 function netLib(){if(netLocal()||window.mqtt)return Promise.resolve();if(NET.lib)return NET.lib;
  NET.lib=new Promise((ok,ng)=>{const s=document.createElement("script");s.src="https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js";s.onload=ok;s.onerror=()=>{NET.lib=null;ng(Error("lib"))};document.head.appendChild(s)});return NET.lib}
 const rid8=()=>Math.random().toString(36).slice(2,10);
@@ -1723,31 +1723,37 @@ function mkBus(bi,will,cb){return new Promise((ok,ng)=>{
   end(){try{if(will)cl.publish(will.t,JSON.stringify(will.m),{qos:1})}catch(e){}setTimeout(()=>{try{cl.end()}catch(e){}},300)},cl};
  cl.on("connect",()=>{subs.forEach(t=>cl.subscribe(t,{qos:1}));if(!done){done=true;ok(B)}});
  cl.on("message",(t,p)=>{let m;try{m=JSON.parse(p.toString())}catch(e){return}cb(t,m)});
- cl.on("error",e=>{if(!done){done=true;try{cl.end(true)}catch(x){}ng(e)}});
- setTimeout(()=>{if(!done){done=true;try{cl.end(true)}catch(x){}ng(Error("timeout"))}},10000)})}
+ const fail=e=>{if(!done){done=true;try{cl.end(true)}catch(x){}ng(e)}};
+ cl.on("error",fail);cl.on("close",()=>fail(Error("close")));
+ setTimeout(()=>fail(Error("timeout")),7000)})}
 // 1対1の接続(on("open"/"data"/"close")、send、close を持つ)
 function mkConn(send,peer){const H={},c={open:false,peer,on:(k,f)=>{(H[k]=H[k]||[]).push(f)},_e:(k,...a)=>(H[k]||[]).forEach(f=>f(...a)),
  send(d){if(c.open)send({k:"m",d})},close(){if(!c.open)return;c.open=false;send({k:"x"});c._e("close")}};return c}
-// 部屋を開く(作った人)。on.conn(c):相手が入った
-function roomHost(code,bi){const base=MQT+code,me="h";let bus=null,cur=null;const R={on:{}};
- const onMsg=(t,m)=>{if(!m||!m.from)return;
-  if(m.k==="join"){const to=MQT+code+"/g/"+m.from;if(cur&&cur.open){const old=cur;bus.pub(MQT+code+"/g/"+old.peer,{k:"x",from:me});old.open=false;old._e("close")}
-   const c=mkConn(x=>bus.pub(to,{...x,from:me}),m.from);cur=c;c.open=true;bus.pub(to,{k:"ok",from:me});R.on.conn&&R.on.conn(c);setTimeout(()=>c._e("open"),0)}
-  else if(cur&&m.from===cur.peer){if(m.k==="m")cur._e("data",m.d);else if(m.k==="x"&&cur.open){cur.open=false;cur._e("close")}}};
- R.ready=mkBus(bi,{t:base+"/x",m:{k:"x",from:me}},onMsg).then(b=>{bus=b;b.sub(base+"/h");return R});
- R.end=()=>{if(cur&&cur.open)cur.close();if(bus)bus.end()};return R}
-// 部屋に入る。見つからなければ "notfound" で失敗
-function roomJoin(code,bi){const base=MQT+code,me=rid8();let bus=null,c=null,okd=false;const R={};
- return new Promise((ok,ng)=>{
-  const onMsg=(t,m)=>{if(!m||m.from!=="h")return;
-   if(m.k==="ok"&&!okd){okd=true;c.open=true;ok(R);setTimeout(()=>c._e("open"),0)}
-   else if(m.k==="full"&&!okd){okd=true;ng(Error("full"))}
-   else if(m.k==="m"&&c)c._e("data",m.d);else if(m.k==="x"&&c&&c.open){c.open=false;c._e("close")}};
-  mkBus(bi,{t:base+"/h",m:{k:"x",from:me}},onMsg).then(b=>{bus=b;c=mkConn(x=>bus.pub(base+"/h",{...x,from:me}),"h");R.conn=c;R.end=()=>{if(c.open)c.close();bus.end()};
-   b.sub(base+"/g/"+me);b.sub(base+"/x");setTimeout(()=>b.pub(base+"/h",{k:"join",from:me}),netLocal()?50:400);
-   setTimeout(()=>{if(!okd){okd=true;bus.end();ng(Error("notfound"))}},9000)},ng)})}
-const codeBi=code=>NCODE.indexOf(code[0])%2;
-function mkCode(bi){let c;do{c=Array.from({length:5},()=>NCODE[(Math.random()*NCODE.length)|0]).join("")}while(codeBi(c)!==bi);return c}
+// 部屋を開く(作った人)。つながる中継サーバーすべてで待つ。on.conn(c):相手が入った
+const brokers=()=>netLocal()?[0]:mqList().map((_,i)=>i);
+function roomHost(code){const base=MQT+code,me="h";let cur=null;const R={on:{}},buses=[];
+ const onMsg=bus=>(t,m)=>{if(!m||!m.from)return;
+  if(m.k==="join"){const to=base+"/g/"+m.from;
+   if(cur&&cur.open){const old=cur;old.bus.pub(base+"/g/"+old.peer,{k:"x",from:me});old.open=false;old._e("close")}
+   const c=mkConn(x=>bus.pub(to,{...x,from:me}),m.from);c.bus=bus;cur=c;c.open=true;bus.pub(to,{k:"ok",from:me});R.on.conn&&R.on.conn(c);setTimeout(()=>c._e("open"),0)}
+  else if(cur&&m.from===cur.peer&&cur.bus===bus){if(m.k==="m")cur._e("data",m.d);else if(m.k==="x"&&cur.open){cur.open=false;cur._e("close")}}};
+ R.ready=new Promise((ok,ng)=>{let left=brokers().length,done=false;
+  brokers().forEach(bi=>{const box={};mkBus(bi,{t:base+"/x",m:{k:"x",from:me}},(t,m)=>box.f&&box.f(t,m)).then(b=>{box.f=onMsg(b);b.sub(base+"/h");buses.push(b);if(!done){done=true;ok(R)}},()=>{if(--left===0&&!done){done=true;ng(Error("nobroker"))}})})});
+ R.end=()=>{if(cur&&cur.open)cur.close();buses.forEach(b=>b.end())};return R}
+// 部屋に入る。中継サーバーを順に試す。見つからなければ "notfound"、どこにもつながらなければ "nobroker"
+async function roomJoin(code){const base=MQT+code,me=rid8();let any=false;
+ for(const bi of brokers()){const box={};let bus;
+  try{bus=await mkBus(bi,{t:base+"/h",m:{k:"x",from:me}},(t,m)=>box.f&&box.f(t,m))}catch(e){continue}
+  any=true;const c=mkConn(x=>bus.pub(base+"/h",{...x,from:me}),"h");
+  const r=await new Promise(res=>{let okd=false;
+   box.f=(t,m)=>{if(!m||m.from!=="h")return;if(m.k==="ok"&&!okd){okd=true;c.open=true;res("ok");setTimeout(()=>c._e("open"),0)}
+    else if(m.k==="m")c._e("data",m.d);else if(m.k==="x"&&c.open){c.open=false;c._e("close")}};
+   bus.sub(base+"/g/"+me);bus.sub(base+"/x");setTimeout(()=>bus.pub(base+"/h",{k:"join",from:me}),netLocal()?50:400);
+   setTimeout(()=>{if(!okd){okd=true;res("no")}},5000)});
+  if(r==="ok")return{conn:c,end:()=>{if(c.open)c.close();bus.end()}};
+  bus.end()}
+ throw Error(any?"notfound":"nobroker")}
+const mkCode=()=>Array.from({length:5},()=>NCODE[(Math.random()*NCODE.length)|0]).join("");
 
 function netAttach(c){NET.conn=c;NET.opLeft=false;
  c.on("data",d=>{let m=d;if(typeof d==="string"){try{m=JSON.parse(d)}catch(e){return}}if(c===NET.conn)netRecv(m)});
@@ -1759,19 +1765,20 @@ function netAttach(c){NET.conn=c;NET.opLeft=false;
 // --- 部屋を作る・入る・出る ---
 function netCreate(){netEnsureSel();const r=resolveDeck(2);if(r.err)return netMsg("使うデッキ:"+r.err);
  netClose(true);NET.role="host";NET.st="opening";NET.msg="";NET.n=0;render();
- const tok={};NET.peer=tok;
- const tryOpen=bi=>{const code=mkCode(bi),room=roomHost(code,bi);
+ const tok={};NET.peer=tok;const code=mkCode();
+ netLib().then(()=>{const room=roomHost(code);tok.end=room.end;
   room.on.conn=c=>{if(NET.peer!==tok)return;c.on("open",()=>netAttach(c))};
-  room.ready.then(()=>{if(NET.peer!==tok){room.end();return}tok.end=room.end;NET.code=code;NET.st="wait";render()},
-   ()=>{if(NET.peer!==tok)return;if(bi+1<MQB.length)return tryOpen(bi+1);NET.st="idle";NET.role=null;NET.peer=null;netMsg("中継サーバーにつながりませんでした。インターネットの接続を確かめて、もう一度押してください")})};
- netLib().then(()=>tryOpen(0)).catch(()=>{NET.st="idle";NET.role=null;NET.peer=null;netMsg("通信の部品を読み込めませんでした。インターネットにつながっているか確認してください")})}
-function netJoin(code){netEnsureSel();code=String(code||"").toUpperCase().replace(/[^A-Z0-9]/g,"");if(code.length!==5||[...code].some(ch=>!NCODE.includes(ch)))return netMsg("部屋コード(5文字)を確かめてください");
+  return room.ready.then(()=>{if(NET.peer!==tok){room.end();return}NET.code=code;NET.st="wait";render()})})
+ .catch(e=>{if(NET.peer!==tok)return;NET.st="idle";NET.role=null;NET.peer=null;
+  netMsg(e&&e.message==="lib"?"通信の部品を読み込めませんでした。インターネットにつながっているか確認してください":NETNG)})}
+const NETNG="中継サーバーにつながりませんでした。学校や職場などのWi-Fiでは通信が制限されていることがあります。スマホのモバイル回線など、別の回線で試してください";
+function netJoin(code){netEnsureSel();code=String(code||"").toUpperCase().replace(/[^A-Z0-9]/g,"");if(code.length!==5)return netMsg("部屋コード(5文字)を確かめてください");
  const r=resolveDeck(2);if(r.err)return netMsg("使うデッキ:"+r.err);
  const keepGame=NET.st==="lost"&&G&&G.net;netClose(true,keepGame);NET.role="guest";NET.code=code;NET.st="connecting";NET.msg="";render();
  const tok={};NET.peer=tok;
- netLib().then(()=>roomJoin(code,codeBi(code))).then(R=>{if(NET.peer!==tok){R.end();return}tok.end=R.end;netAttach(R.conn)},
+ netLib().then(()=>roomJoin(code)).then(R=>{if(NET.peer!==tok){R.end();return}tok.end=R.end;netAttach(R.conn)},
   e=>{if(NET.peer!==tok)return;NET.peer=null;NET.st=keepGame?"lost":"idle";if(!keepGame)NET.role=null;const m=e&&e.message;
-   netMsg(m==="notfound"?"その部屋コードの部屋が見つかりません。コードを確かめるか、部屋を作った人にページを開いたままにしてもらってください":m==="full"?"その部屋はすでに2人そろっています":m==="lib"?"通信の部品を読み込めませんでした。インターネットにつながっているか確認してください":"中継サーバーにつながりませんでした。インターネットの接続を確かめて、もう一度押してください")})}
+   netMsg(m==="notfound"?"その部屋コードの部屋が見つかりません。コードを確かめるか、部屋を作った人にページを開いたままにしてもらってください":m==="full"?"その部屋はすでに2人そろっています":m==="lib"?"通信の部品を読み込めませんでした。インターネットにつながっているか確認してください":NETNG)})}
 // 通信を閉じる(quiet:画面を更新しない / keepGame:試合を残す)
 function netClose(quiet,keepGame){const c=NET.conn,p=NET.peer;NET.conn=null;NET.peer=null;
  if(c){try{c.send(JSON.stringify({t:"leave"}))}catch(e){}setTimeout(()=>{try{c.close()}catch(e){}try{p&&p.end&&p.end()}catch(e){}},300)}else{try{p&&p.end&&p.end()}catch(e){}}
@@ -1816,12 +1823,16 @@ function netRecv(m){if(!m||typeof m!=="object")return;
   if(G&&G.net){G.net.sent=G.acts.length;
    if(m.h!=null&&m.k+m.a.length===G.acts.length&&netHash()!==m.h){NET.hashNg++;if(NET.role==="guest")netSend({t:"need"});else netSend({t:"sync",init:G.init,acts:G.acts});NET.msg="画面のずれを直しました"}}
   render();return}
+ case"ping":if(G&&G.net&&m.n===G.net.n&&m.k>G.acts.length)netSend({t:"resend",n:G.net.n,k:G.acts.length});return;
+ case"resend":if(G&&G.net&&m.n===G.net.n&&G.acts.length>m.k)netSend({t:"acts",n:G.net.n,k:m.k,a:G.acts.slice(m.k),h:netHash()});return;
  case"again":NET.opWant=true;if(NET.role==="host"&&NET.want)netStart();else render();return;
  case"leave":NET.opLeft=true;setTimeout(()=>{try{NET.conn&&NET.conn.close()}catch(e){}},50);return;
  case"quit":NET.msg="相手が対戦画面を閉じました";if(G&&G.net&&!G.over){G.over={w:G.net.me,why:"相手が対戦を終了"};G.saved=true}render();return;
  case"err":NET.msg=m.m||"エラー";render();return;
  case"full":NET.msg="その部屋はすでに2人そろっています";NET.st="idle";NET.role=null;render();return}}
 
+// 届かなかった操作がないか、ときどき確かめる
+if(typeof setInterval!=="undefined"&&typeof document!=="undefined")setInterval(()=>{if(NET.conn&&G&&G.net)netSend({t:"ping",n:G.net.n,k:G.acts.length})},4000);
 function netAgain(){NET.want=true;netSend({t:"again"});if(NET.role==="host"&&NET.opWant)netStart();else render()}
 
 // --- 画面 ---
