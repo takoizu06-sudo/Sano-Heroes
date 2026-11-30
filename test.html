@@ -1094,7 +1094,9 @@ function renderMenu(AP){AP.className="";const _sy=window.scrollY,_sk={};AP.query
  AP.querySelectorAll("[data-sk]").forEach(e=>{if(_sk[e.dataset.sk]!=null)e.scrollTop=_sk[e.dataset.sk]});if(!UI._top&&Math.abs(window.scrollY-_sy)>1)window.scrollTo(0,_sy);UI._top=0;
  document.body.style.overflow=UI.tab==="zk"&&UI.zk.open?"hidden":"";if(UI._zkf){UI._zkf=0;const bk=AP.querySelector(".zkbook");if(bk){bk.querySelectorAll(".zkpg").forEach(x=>x.scrollTop=0);const cl=bk.querySelector(".zkclose");if(cl)cl.focus({preventScroll:true})}}
  AP.oninput=e=>{if(G)return;const t=e.target,a=t.dataset.act;if(!a)return;
-  if(a==="name"&&UI.ed)UI.ed.name=t.value;else if(a==="icode")UI.code=t.value;else if(a==="pcode"){UI.pc[+t.dataset.i]=t.value;render()}else if(a==="f-q"){UI.f.q=t.value;render()}else if(a==="z-q"){UI.zk.q=t.value;render()}};
+  if(a==="name"&&UI.ed)UI.ed.name=t.value;else if(a==="icode")UI.code=t.value;else if(a==="pcode"){UI.pc[+t.dataset.i]=t.value;if(!e.isComposing)render()}else if(a==="f-q"){UI.f.q=t.value;if(!e.isComposing)render()}else if(a==="z-q"){UI.zk.q=t.value;if(!e.isComposing)render()}};
+ // 日本語入力の変換中は描き直さず、確定したときに描き直す(変換中に描き直すと入力が壊れるため)
+ if(!AP._ce){AP._ce=1;AP.addEventListener("compositionend",e=>{if(G)return;const t=e.target,a=t.dataset&&t.dataset.act;if(a==="f-q"){UI.f.q=t.value;render()}else if(a==="z-q"){UI.zk.q=t.value;render()}else if(a==="pcode"){UI.pc[+t.dataset.i]=t.value;render()}})}
  AP.onchange=e=>{if(G)return;const t=e.target,a=t.dataset.act;if(!a)return;const E=UI.ed;
   if(a==="imgf"){if(t.files&&t.files.length)handleFiles([...t.files]);return}if(a==="lay"){UI.lay=t.value;try{localStorage.setItem("sano_lay",UI.lay)}catch(e){}}else if(a==="simg"){UI.showImg=t.checked;try{localStorage.setItem("sano_showimg",t.checked?"1":"0")}catch(e){}}else if(a==="sel")UI.sel[+t.dataset.i]=t.value;else if(a==="ctl")UI.ctl[+t.dataset.i]=t.value;else if(a==="spd")UI.spd=+t.value;else if(a==="first")UI.first=+t.value;else if(a==="fdraw"){UI.fdraw=+t.value;UI.fdrawSet=true}else if(a==="pj"&&E)E.pj=+t.value;else if(a==="pub"&&E)E.pub=t.checked;
   else if(a==="f-ok")UI.f.ok=t.checked;else if(a.startsWith("f-")&&a!=="f-q")UI.f[a.slice(2)]=t.value;else if(a.startsWith("z-")&&a!=="z-q")UI.zk[a.slice(2)]=t.value;else return;render()};
@@ -2170,8 +2172,9 @@ TUT.push({t:"便利な機能",d:"ルール早見・攻撃力の内訳・効果�
 
 
 // ===== 第3回の追加(2026-11-20):バージョン表示・効果の順番・ターン終了の確認・キー操作・ログ・管理機能 =====
-const APP_VER="2026.11.30e";
+const APP_VER="2026.11.30f";
 const CHG=[
+ {v:"2026.11.30f",d:"2026-11-30",l:["デッキ構築とカード図鑑の検索欄で、日本語入力(変換)を使うと文字が重なって検索できなかった不具合を直した"]},
  {v:"2026.11.30e",d:"2026-11-30",l:["デッキ構築のデッキ一覧で、カード名が長くて切れるときも枚数(×2など)が必ず見えるようにした"]},
  {v:"2026.11.30d",d:"2026-11-30",l:["AI「強い」「チャンピオン」:手札が6枚以上たまったら、倒されそうでもヒーローを出すようにした(勝てない局面で手札を抱え込まない)","デッキ構築で21枚以上もデッキに入れられるようにした(20枚ちょうどでないと対戦には使えず、エラーを表示します)","カード図鑑の一覧で「使用済」「市長」の印をカード名の行に移し、カードのコストやHPに重ならないようにした"]},
  {v:"2026.11.30c",d:"2026-11-30",l:["チュートリアル第9章(山札切れの判定)で「ターン終了」を押しても勝敗が決まらず、先に進めなくなる不具合を直した"]},
