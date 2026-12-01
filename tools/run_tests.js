@@ -1,4 +1,4 @@
-// ページ内の自動テスト(runTests、ルールとカード効果など 130件)をブラウザで実行する
+// ページ内の自動テスト(runTests、ルールとカード効果など 131件)をブラウザで実行する
 // 使い方: node tools/run_tests.js test.html
 const {chromium}=require('playwright'),path=require('path');
 (async()=>{const f=path.resolve(process.argv[2]||'test.html');const b=await chromium.launch();const p=await b.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
