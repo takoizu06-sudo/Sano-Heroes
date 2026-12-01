@@ -1,0 +1,61 @@
+# カードバランスの自動分析(docs/balance-plan.md)
+# 毎晩 2:00(日本時間)に AI「強い」同士の対戦を約2時間回し、結果を非公開リポジトリ sano-heroes-balance に積み増す。
+# 結果はこの公開リポジトリには置かない。push には Secret の BALANCE_TOKEN(sano-heroes-balance にだけ書き込める鍵)を使う。
+name: カードバランスの自動分析
+
+on:
+  schedule:
+    - cron: '0 17 * * *'   # UTC 17:00 = 日本時間 2:00
+  workflow_dispatch:
+    inputs:
+      minutes:
+        description: '対戦を回す時間(分)'
+        default: '120'
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: balance
+  cancel-in-progress: false
+
+jobs:
+  balance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      # ブラウザは使わない(ページのゲーム処理を node の vm で読み込む)ので、npm install は不要
+      - name: 対戦を回す
+        run: node tools/balance_run.js test.html --minutes "${{ github.event.inputs.minutes || '120' }}" --out "$RUNNER_TEMP/balance-out"
+
+      - name: 結果のリポジトリを取ってくる
+        env:
+          BALANCE_TOKEN: ${{ secrets.BALANCE_TOKEN }}
+        run: |
+          if [ -z "$BALANCE_TOKEN" ]; then echo "::error::Secret BALANCE_TOKEN がありません(docs/balance-plan.md の準備を参照)"; exit 1; fi
+          git clone "https://x-access-token:${BALANCE_TOKEN}@github.com/takoizu06-sudo/sano-heroes-balance.git" "$RUNNER_TEMP/balance-repo"
+
+      - name: 集計して報告を作る
+        run: node tools/balance_report.js --run "$RUNNER_TEMP/balance-out" --repo "$RUNNER_TEMP/balance-repo"
+
+      - name: 結果を push する
+        working-directory: ${{ runner.temp }}/balance-repo
+        run: |
+          git config user.name "sano-heroes-balance-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "変更なし"; exit 0; fi
+          N=$(node -e "const m=require(process.argv[1]);console.log(m.night+' ver '+m.ver+' '+m.games+'試合')" "$RUNNER_TEMP/balance-out/meta.json")
+          git commit -q -m "バランス分析 $N"
+          for i in 1 2 3 4; do
+            git push && exit 0
+            sleep $((i*10)); git pull --rebase
+          done
+          echo "::error::結果の push に失敗しました"; exit 1
