@@ -511,6 +511,13 @@ body:has(.lay-sp) #cutin .ci{gap:12px;padding:12px 16px 12px 12px}
 .mat.pinch{box-shadow:0 0 0 3px #ff3b30,0 0 22px 6px rgba(255,59,48,.55);animation:pinch 1.4s ease-in-out infinite}
 @keyframes pinch{0%,100%{box-shadow:0 0 0 2px #ff3b30,0 0 12px 2px rgba(255,59,48,.4)}50%{box-shadow:0 0 0 4px #ff3b30,0 0 26px 8px rgba(255,59,48,.7)}}
 @media (prefers-reduced-motion:reduce){.rsbig,.rsst,.rsbt{animation:none}.mat.pinch{animation:none}}
+/* ===== 状態のアイコンと数値の色(ver 2026.12.02f) ===== */
+.vup{color:#5ee08a;font-weight:900}.vdn{color:#ff7a6e;font-weight:900}
+.sti{position:absolute;left:2px;top:22%;z-index:3;display:flex;flex-direction:column;gap:2px;align-items:flex-start}
+.sti i{font-style:normal;font:800 10.5px/16px system-ui,sans-serif;padding:0 4px;border-radius:8px;background:rgba(10,16,28,.86);color:#fff;border:1px solid rgba(255,255,255,.35);cursor:help;white-space:nowrap;box-shadow:0 1px 4px rgba(0,0,0,.4)}
+.sti i.up{color:#7ef0a2}.sti i.dn{color:#ff9a90}.sti i.tm{color:#ffd76a}.sti i.ng{color:#ff9a90}.sti i.gd{color:#8ec5ff}
+.sttip{position:fixed;z-index:95;pointer-events:none;max-width:280px;padding:7px 11px;border-radius:9px;background:rgba(12,20,36,.96);color:#eef3fa;font-size:12.5px;line-height:1.55;box-shadow:0 8px 24px rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.18)}
+.lay-sp .sti i{font-size:9.5px;line-height:14px;padding:0 3px}
 </style></head><body><div id="app"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script>
@@ -2538,8 +2545,9 @@ TUT.push({t:"便利な機能",d:"ルール早見・攻撃力の内訳・効果�
 
 
 // ===== 第3回の追加(2026-11-20):バージョン表示・効果の順番・ターン終了の確認・キー操作・ログ・管理機能 =====
-const APP_VER="2026.12.02e";
+const APP_VER="2026.12.02f";
 const CHG=[
+ {v:"2026.12.02f",d:"2026-12-02",l:["盤面のカードに、かかっている効果を小さなアイコンで出すようにした:攻撃力・HPの増減(攻+20 など)、このターンだけの効果(今だけ)、攻撃できない、特性が無効、ダメージを受けない条件(守)。PCはマウスを乗せる、スマホは押すと「〇〇の効果で攻撃力+20」のように理由が出ます(カード詳細の「攻撃力・HPの内訳」と同じ計算)","元の値より上がった攻撃力・HPは緑、下がったものは赤で表示するようにした"]},
  {v:"2026.12.02e",d:"2026-12-02",l:["試合の結果画面を追加:決着したら「WIN」「LOSE」を大きく表示し(自分から見た勝敗。観戦・AI同士・1台で2人のときは勝ったプレイヤーの「WIN」)、そのあと与えたダメージ・退場させたヒーロー・削ったライフ・ターン数と、いちばん活躍したカードを出します","結果画面のボタン:「再戦(同じ設定でもう一度)」「リプレイを見る」「デッキを直す」「盤面を見る」「メニューに戻る」。フレンド対戦では「もう一度対戦」(今までどおり、部屋を作った人が始めます)","ライフが残り1枚になったら、盤面のふちを赤く光らせるようにした(演出の速さが「なし」のときは出しません)"]},
  {v:"2026.12.02d",d:"2026-12-02",l:["結果の予告:攻撃するヒーローを選ぶと、攻撃できる相手に「倒せる」「-40」「ライフ-1」などの小さな札が付くようにした。PCでは相手にマウスを乗せると「ダメージ40(残りHP 20)」「相手のライフ -1」などを詳しく表示します","効果で盤面のヒーローを選ぶときも、候補に「退場」「手札へ」「-20」などの予告を出すようにした","予告は、盤面を複製して同じ処理をためしに行った結果なので、実際の結果と同じです(相手が攻撃対象を変更できるときは、その注意も出します)"]},
  {v:"2026.12.02c",d:"2026-12-02",l:["効果が発動したとき、そのカードの絵と効果名を画面の中央に一瞬大きく出すようにした(相手やAIの効果、アイテムの使用、「カード名:〜」と記録される効果)。自分で選ぶ効果は、選択パネルや帯にカードが出るので省きます","効果で対象を選んだときと攻撃したとき、元のカードから対象へ光の線を引くようにした","対戦画面の設定に「演出の速さ:ふつう/速い/なし」を追加(ブラウザに保存)。AIの速さが「はやい」のときは、ふつうでも短めに出します。リプレイの作成中は出しません"]},
@@ -2945,6 +2953,32 @@ if(typeof document!=="undefined")document.addEventListener("click",e=>{const b=e
  else if(a==="deck"){UI.rsHide=false;G=null;UI.tab="build";render()}},true);
 // ライフが残り1枚:盤面のふちを赤く光らせる(演出の速さが「なし」のときは出さない)
 {const R6=render;render=function(){const r=R6.apply(this,arguments);try{if(G&&!G.over&&UI.fxs!=="0")document.querySelectorAll("#app .mat").forEach(m=>{const pj=m.querySelector(".slot.pj[data-pi]");if(pj&&G.p[+pj.dataset.pi].life.length===1)m.classList.add("pinch")});if(G&&!G.over)UI.rsHide=false}catch(e){}return r}}
+
+// 6. 状態のアイコンと数値の色:カードにかかっている効果を小さなアイコンで出す。理由は「攻撃力・HPの内訳」(brk)と同じ計算から
+function stIcons(pi,s){const h=hh(pi,s);if(!h)return"";const c=CB[h.c],r=brk(pi,s);if(!r)return"";const T=G.T[pi],I=[];
+ const sg=v=>(v>0?"+":"")+v,rows=(L)=>L.slice(1).filter(x=>!x[3]).map(x=>`${x[0]}:${x[2]==="="?"":sg(x[1])}`);
+ const ba=c.atk,bh=c.hp;
+ if(r.at!==ba)I.push(["攻"+sg(r.at-ba),r.at>ba?"up":"dn",`攻撃力 ${ba}→${r.at}\n`+rows(r.A).join("\n")]);
+ if(r.hp!==bh)I.push(["HP"+sg(r.hp-bh),r.hp>bh?"up":"dn",`HP ${bh}→${r.hp}\n`+rows(r.P).join("\n")]);
+ const tm=[];if(h.ab)tm.push(`攻撃力${sg(h.ab)}(アイテム・特性)`);if(h.dbl)tm.push("元々の攻撃力が2倍(よなよなビアライズ)");if(h.e108)tm.push("捨て札のヒーロー数×10(泉州車海老)");if(h.hb)tm.push(`HP${sg(h.hb)}`);if(h.sh)tm.push(`HPが${h.sh}(健推サポーター)`);
+ if(s==="f"?T.f:T.b)tm.push((s==="f"?"前衛":"後衛")+"へのアイテム効果 "+sg(s==="f"?T.f:T.b));for(const k in T.at)if(am(ao(h),k))tm.push(`${k}属性 ${sg(T.at[k])}(泉州海鮮セット)`);if(h.t111)tm.push("エンドフェイズに捨て札へ(泉州だんじり祭り)");
+ if(tm.length)I.push(["今だけ","tm","このターンだけの効果\n"+tm.join("\n")]);
+ if(h.c===94)I.push(["攻撃×","ng","このヒーローは攻撃できない"]);
+ if(!on(pi,s))I.push(["特性×","ng","相手の効果で、後衛の特性が無効になっている"]);
+ const gd=[];if(h.c===106&&s!=="f"&&on(pi,s))gd.push("コスト2以下のヒーローからの攻撃のダメージを受けない");if(h.c===19)gd.push("元々の攻撃力80以上のヒーローからのダメージを受けない");
+ if(s==="f"&&h.c===23&&hs(pi).some(x=>x.s!=="f"&&am(ao(x.h),"絆")))gd.push("ダメージを受けない(後衛に絆属性のヒーローがいる)");if(h.c===63&&s!=="f"&&on(pi,s))gd.push("同じ属性のヒーローからの攻撃のダメージを受けない");
+ if(gd.length)I.push(["守","gd",gd.join("\n")]);
+ if(r.note&&r.note.length)I.push(["注","",r.note.join("\n")]);
+ return I.length?`<div class="sti">${I.map(x=>`<i class="${x[1]}" data-tip="${esc(nm(h.c)+"\n"+x[2])}">${esc(x[0])}</i>`).join("")}</div>`:""}
+{const H0=heroHTML;heroHTML=function(pi,s,cls){let out=H0.apply(this,arguments);try{const h=hh(pi,s);if(!h)return out;const c=CB[h.c],mx=hpOf(pi,s),at=atkOf(pi,s);
+ const cl=(v,b)=>v>b?"vup":v<b?"vdn":"";out=out.replace(`HP ${mx-h.d}/${mx}・攻${at}`,`HP ${mx-h.d}/<span class="${cl(mx,c.hp)}">${mx}</span>・攻<span class="${cl(at,c.atk)}">${at}</span>`);
+ const ic=stIcons(pi,s);if(ic)out=out.replace(/<\/div>$/,ic+"</div>")}catch(e){}return out}}
+// アイコンの理由:PCはマウスを乗せる、スマホは押す(押してもヒーローは選ばない)
+if(typeof document!=="undefined"){let tip=null,tt=null;const hide=()=>{clearTimeout(tt);if(tip){tip.remove();tip=null}};
+ const show=el=>{hide();tip=document.createElement("div");tip.className="sttip";tip.innerHTML=esc(el.dataset.tip).replace(/\n/g,"<br>");document.body.appendChild(tip);
+  const r=el.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight;tip.style.left=Math.max(8,Math.min(innerWidth-w-8,r.left))+"px";tip.style.top=(r.top-h-6<8?r.bottom+6:r.top-h-6)+"px"};
+ document.addEventListener("mouseover",e=>{const el=e.target&&e.target.closest&&e.target.closest(".sti i[data-tip]");if(el)show(el);else if(tip&&!tt)hide()});
+ document.addEventListener("click",e=>{const el=e.target&&e.target.closest&&e.target.closest(".sti i[data-tip]");if(!el)return;e.stopPropagation();e.preventDefault();show(el);tt=setTimeout(()=>{tt=null;hide()},3500)},true)}
 
 render();
 </script></body></html>
