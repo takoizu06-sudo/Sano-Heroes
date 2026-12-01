@@ -476,6 +476,19 @@ body:has(#app[class^="lay-"])::after{-webkit-mask:none;mask:none;opacity:.7}
 @keyframes tgpulse{0%,100%{box-shadow:0 0 0 0 rgba(255,90,74,.0),0 0 10px 2px rgba(255,90,74,.55)}50%{box-shadow:0 0 0 4px rgba(255,90,74,.35),0 0 22px 8px rgba(255,90,74,.75)}}
 .tgno{position:absolute;right:-6px;top:-8px;z-index:3;min-width:22px;height:22px;border-radius:11px;background:var(--tgc,#ff5a4a);color:#fff;font:800 13px/22px system-ui,sans-serif;text-align:center;font-style:normal;box-shadow:0 2px 6px rgba(0,0,0,.4);pointer-events:none}
 @media (prefers-reduced-motion:reduce){.tgmode .mat .tg{animation:none;box-shadow:0 0 14px 4px rgba(255,90,74,.7)}.tgband{animation:none}}
+/* ===== 効果の発動の演出(ver 2026.12.02c) ===== */
+#cutin{position:fixed;inset:0;z-index:85;pointer-events:none;display:flex;align-items:center;justify-content:center}
+#cutin .ci{display:flex;align-items:center;gap:18px;padding:16px 28px 16px 16px;border-radius:18px;background:linear-gradient(100deg,rgba(10,18,34,.92),rgba(20,40,80,.88));border:2px solid var(--cic,#4f8cff);box-shadow:0 0 0 6px color-mix(in srgb,var(--cic,#4f8cff) 25%,transparent),0 20px 60px rgba(0,0,0,.5);color:#fff;max-width:min(620px,calc(100vw - 24px));animation:ciin var(--cid,900ms) ease-out forwards}
+#cutin .ci.p1{--cic:#4f8cff}#cutin .ci.p2{--cic:var(--p2c,#d9642a)}
+#cutin .ci-i{flex:none;width:clamp(84px,14vw,130px);aspect-ratio:63/88;border-radius:10px;background:#26344a center/cover no-repeat;box-shadow:0 6px 18px rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center}
+#cutin .ci-t{display:flex;flex-direction:column;gap:4px;min-width:0}#cutin .ci-t small{font-size:13px;font-weight:700;color:#b9c7dd}#cutin .ci-t b{font-size:clamp(19px,2.6vw,26px);line-height:1.25;text-shadow:0 2px 0 rgba(0,0,0,.5)}#cutin .ci-t span{font-size:14px;line-height:1.45;color:#e3ebf7}
+@keyframes ciin{0%{opacity:0;transform:translateX(-60px) scale(.92)}14%{opacity:1;transform:none}82%{opacity:1;transform:none}100%{opacity:0;transform:translateX(40px)}}
+#fxline{position:fixed;inset:0;z-index:84;pointer-events:none;width:100vw;height:100vh;overflow:visible}
+#fxline line{stroke-linecap:round;stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:fxdraw var(--lid,800ms) ease-out forwards}
+@keyframes fxdraw{0%{stroke-dashoffset:var(--len);opacity:1}45%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+.lay-sp #cutin .ci{gap:12px;padding:12px 16px 12px 12px}.lay-sp #cutin .ci-t span{font-size:13px}
+body:has(.lay-sp) #cutin .ci{gap:12px;padding:12px 16px 12px 12px}
+@media (prefers-reduced-motion:reduce){#cutin .ci{animation:fxfade var(--cid,900ms) forwards}#fxline line{animation:fxfade var(--lid,800ms) forwards;stroke-dashoffset:0}}
 </style></head><body><div id="app"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script>
@@ -2503,8 +2516,9 @@ TUT.push({t:"便利な機能",d:"ルール早見・攻撃力の内訳・効果�
 
 
 // ===== 第3回の追加(2026-11-20):バージョン表示・効果の順番・ターン終了の確認・キー操作・ログ・管理機能 =====
-const APP_VER="2026.12.02b";
+const APP_VER="2026.12.02c";
 const CHG=[
+ {v:"2026.12.02c",d:"2026-12-02",l:["効果が発動したとき、そのカードの絵と効果名を画面の中央に一瞬大きく出すようにした(相手やAIの効果、アイテムの使用、「カード名:〜」と記録される効果)。自分で選ぶ効果は、選択パネルや帯にカードが出るので省きます","効果で対象を選んだときと攻撃したとき、元のカードから対象へ光の線を引くようにした","対戦画面の設定に「演出の速さ:ふつう/速い/なし」を追加(ブラウザに保存)。AIの速さが「はやい」のときは、ふつうでも短めに出します。リプレイの作成中は出しません"]},
  {v:"2026.12.02b",d:"2026-12-02",l:["効果で盤面のヒーローを選ぶとき(にゅーさつ執行人のダメージ、泉州タオルの属性変更など)は、盤面のすぐ上に、どのカードの効果か(絵と名前)と説明、「使わない」「取り消し」を大きく出すようにした","選べるヒーローを光らせ、選べないヒーローは少し暗くして、候補が分かりやすいようにした。PCでは候補に番号が付き、数字キーでも選べます"]},
  {v:"2026.12.02",d:"2026-12-02",l:["効果でカードを選ぶとき(捨て札・手札・山札から選ぶ、属性を選ぶ、効果の順番、登場させる場所、攻撃対象の変更など)は、盤面の上に出る選択パネルで選ぶようにした(PCは画面の中央、スマホは画面の下から出ます)。どのカードの効果かを絵と名前で大きく表示し、候補のカードは絵・コスト・攻撃力・HP・効果の要点つきで並びます","選択パネル:PCはカードにマウスを乗せると左に詳細、スマホは長押しで詳細。「盤面を見る」でパネルをたたんで盤面を確認でき、下の帯の「選ぶパネルを開く」で戻せます。数字キー1〜9でも選べます","登場させる場所は、盤面の光っている場所を押しても選べるようにした","相手やAIが効果を選んでいる間は「〇〇が選んでいます(「カード名」の効果)」と表示するようにした(候補のカードは見せません)"]},
  {v:"2026.12.01j",d:"2026-12-01",l:["自動テストを1件追加(131件):フレンド対戦で、相手の番に発動する効果の選択(のりザエモンなどの攻撃の変更、地域通貨の番人 いまに～の登場、にっしゃんの退場時の効果)を相手から正しく受け取れること"]},
@@ -2780,6 +2794,47 @@ function tgBand(q){if(!tgOn(q))return"";const n=srcOf(q),d=n!=null?CB[n]:null,u=
 // 候補のヒーロー(見た目の上から下、左から右の順)。PCでは数字キーの番号を付ける
 const tgList=()=>[...document.querySelectorAll(".boardc .mat .slot.tg")].map(e=>[e,e.getBoundingClientRect()]).sort((a,b)=>Math.round(a[1].top/20)-Math.round(b[1].top/20)||a[1].left-b[1].left).map(x=>x[0]);
 {const R3=render;render=function(){const r=R3.apply(this,arguments);try{const AP=$("#app");if(AP&&AP.classList.contains("lay-pc")&&AP.querySelector(".tgband"))tgList().forEach((el,i)=>{if(i<9)el.insertAdjacentHTML("beforeend",`<i class="tgno">${i+1}</i>`)})}catch(e){}return r}}
+
+// 3. 効果の発動を見せる演出:カードの絵と効果名を画面中央に一瞬出す(カットイン)。元のカードから対象へ光の線を引く
+//    設定「演出の速さ:ふつう/速い/なし」(ブラウザに保存)。AIの速さが「はやい」のときは、ふつうでも短くする
+//    SIM・BATCH・REPLAYING 中は出さない(fx と同じ条件)
+UI.fxs="n";try{const v=localStorage.getItem("sano_fxs");if(v==="n"||v==="f"||v==="0")UI.fxs=v}catch(e){}
+const fxDur=base=>UI.fxs==="0"?0:Math.round(base*(UI.fxs==="f"||(G&&G.ctl&&G.ctl.some(c=>c!=="human")&&(cfg.spd||700)<=300)?.55:1));
+// カード名・特性・ワザの名前と完全に同じときだけ、カード番号を返す(ログの行から効果を見つける用)
+const SRCX={};function srcExact(s){s=String(s||"").trim();if(s in SRCX)return SRCX[s];const L=Object.values(CB);const c=L.find(c=>c.name===s)||L.find(c=>c.k===s||c.w===s);return SRCX[s]=c?c.n:null}
+let CIQ=[],CIT=null;
+function cutIn(o){if(SIM||BATCH||REPLAYING||typeof document==="undefined"||!G||!fxDur(1)||o.c==null||!CB[o.c])return;
+ if(CIQ.some(x=>x.c===o.c&&x.t===o.t))return;CIQ.push(o);if(CIQ.length>3)CIQ.splice(1,CIQ.length-3);if(!CIT)ciNext()}
+function ciNext(){const o=CIQ.shift();let w=document.getElementById("cutin");if(!o){CIT=null;if(w)w.innerHTML="";return}
+ if(!w){w=document.createElement("div");w.id="cutin";document.body.appendChild(w)}const d=CB[o.c],u=imgUrl(o.c),D=fxDur(CIQ.length?650:900);
+ w.innerHTML=`<div class="ci ${o.pi===1?"p2":o.pi===0?"p1":""}" style="--cid:${D}ms"><span class="ci-i" ${u?`style="background-image:url('${u}')"`:""}>${u?"":bdg(d.a)}</span><div class="ci-t"><small>${o.pi!=null?esc(lab(o.pi))+"・":""}${esc(o.t||"効果の発動")}</small><b>${esc(d.name)}</b>${o.x?`<span>${esc(o.x)}</span>`:""}</div></div>`;
+ CIT=setTimeout(ciNext,D)}
+// 線:from・to は {pi,s}。盤面の要素の真ん中どうしを結ぶ
+function fxLine(o){const a=fxEl({pi:o.from.pi,s:o.from.s}),b=fxEl({pi:o.to.pi,s:o.to.s}),D=fxDur(o.atk?650:850);if(!a||!b||!D||a===b)return;
+ const r1=a.getBoundingClientRect(),r2=b.getBoundingClientRect(),x1=r1.left+r1.width/2,y1=r1.top+r1.height/2,x2=r2.left+r2.width/2,y2=r2.top+r2.height/2,len=Math.ceil(Math.hypot(x2-x1,y2-y1));
+ const col=o.atk?"#ff6a4a":"#ffd24a",id="fxa"+Date.now()%100000+Math.floor(Math.random()*1000);
+ const sv=document.createElementNS("http://www.w3.org/2000/svg","svg");sv.id="fxline";sv.setAttribute("aria-hidden","true");
+ sv.innerHTML=`<defs><marker id="${id}" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0L10,5L0,10z" fill="${col}"/></marker></defs><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${col}" stroke-width="7" opacity=".35" style="--len:${len};--lid:${D}ms;filter:blur(3px)"/><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${col}" stroke-width="4" marker-end="url(#${id})" style="--len:${len};--lid:${D}ms"/>`;
+ document.body.appendChild(sv);setTimeout(()=>sv.remove(),D+60)}
+{const F=fxFlush;fxFlush=function(){const mine=FXQ.filter(o=>o.k==="line"||o.k==="cut");FXQ=FXQ.filter(o=>o.k!=="line"&&o.k!=="cut");
+ const it=FXQ.filter(o=>o.k==="item");if(fxDur(1))FXQ=FXQ.filter(o=>o.k!=="item");
+ F.apply(this,arguments);try{it.forEach(o=>{if(fxDur(1)){seFor(o);cutIn({c:o.c,pi:o.pi,t:"アイテムを使用",x:CB[o.c]&&CB[o.c].x})}});mine.forEach(o=>o.k==="line"?fxLine(o):cutIn(o))}catch(e){}}}
+// 効果で対象を選んだとき・攻撃したとき:元のカードから対象へ線
+{const F=pTgt;pTgt=function(pi,s){const q=G&&G.pend[0];try{if(q&&!SIM&&!BATCH&&!REPLAYING){const c=srcOf(q),f=c!=null?hs(q.pi).find(x=>x.h.c===c):null;if(f)fx({k:"line",from:{pi:q.pi,s:f.s},to:{pi,s}})}}catch(e){}return F.apply(this,arguments)}}
+{const F=attack;attack=function(pi,s,tg){try{if(!SIM&&!BATCH&&!REPLAYING&&G)fx({k:"line",atk:1,from:{pi,s},to:{pi:1-pi,s:tg}})}catch(e){}return F.apply(this,arguments)}}
+// 新しく出た効果の処理(選択待ち)と、「カード名:〜」のログの行から、カットインを出す
+let CIG=null,CIL=0;const CISEEN=new WeakSet();
+{const R4=render;render=function(){const r=R4.apply(this,arguments);try{ciScan()}catch(e){}return r}}
+function ciScan(){if(!G||SIM||BATCH||REPLAYING||!G.log)return;if(CIG!==G){CIG=G;CIL=G.log.length;G.pend.forEach(q=>CISEEN.add(q));return}
+ const nl=G.log.slice(CIL);CIL=G.log.length;
+ G.pend.forEach(q=>{if(CISEEN.has(q))return;CISEEN.add(q);if(!q.msg&&q.k!=="play22"&&q.k!=="y52")return;const c=srcOf(q);if(c==null||q.k==="slot"||q.k==="ord")return;
+  // 自分で選ぶ効果は、パネル・帯に元のカードが出るので、相手・AIの効果だけ
+  if(!panOn(q)&&!tgOn(q))cutIn({c,pi:owner(q),t:CB[c].k||"効果の発動",x:msgBody(q)})});
+ nl.forEach(l=>{const m=String(l).replace(/<[^>]+>/g,"").match(/^\[T\d+\] ([^:：「」()（）]{2,24})[:：](.*)$/);if(!m)return;const c=srcExact(m[1]);if(c==null)return;
+  const on=[0,1].find(i=>hs(i).some(x=>x.h.c===c));cutIn({c,pi:on,t:CB[c].k||"効果の発動",x:m[2].trim()})})}
+// 設定:演出の速さ
+{const O=optsHTML;optsHTML=function(){const h=O.apply(this,arguments);return h.replace(/<\/div>\s*$/,"")+`<label class="fxsl">演出の速さ <select data-opt="fxs">${[["n","ふつう"],["f","速い"],["0","なし"]].map(([v,l])=>`<option value="${v}" ${UI.fxs===v?"selected":""}>${l}</option>`).join("")}</select><small>(効果のカットイン・線)</small></label></div>`}}
+{const O=gameOpt;gameOpt=function(e){const t=e&&e.target;if(t&&t.dataset&&t.dataset.opt==="fxs"){UI.fxs=t.value;try{localStorage.setItem("sano_fxs",UI.fxs)}catch(x){}return}return O.apply(this,arguments)}}
 
 render();
 </script></body></html>
