@@ -431,6 +431,39 @@ body:has(#app[class^="lay-"])::after{-webkit-mask:none;mask:none;opacity:.7}
 .cir7.num{background:color-mix(in srgb,var(--hi) 55%,var(--card))}.cik{color:var(--mut)}.cifr{text-decoration:line-through;color:var(--mut);white-space:pre-wrap}.cito{white-space:pre-wrap;font-weight:600}.ciar{color:var(--mut)}
 @media (max-width:640px){.cir7{grid-template-columns:auto 1fr}.cir7 .cik,.cir7 .ciar{display:none}.cir7 .cifr,.cir7 .cito{grid-column:2}.trow.ct7{grid-template-columns:1fr}.ver7{font-size:10px}}
 .srt7{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;color:var(--mut)}
+/* ===== 効果を選ぶパネル(ver 2026.12.02) ===== */
+.cpan{position:fixed;z-index:30;left:50%;top:50%;transform:translate(-50%,-50%);width:min(820px,calc(100vw - 32px));max-height:min(80vh,680px);display:flex;flex-direction:column;background:color-mix(in srgb,var(--panel) 93%,transparent);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);border:2px solid color-mix(in srgb,var(--gold) 75%,transparent);border-radius:16px;box-shadow:0 18px 50px rgba(0,0,0,.38);color:var(--fg);animation:cpin .18s ease-out}
+.cpan.min{display:none}
+.cpan.top{top:12px;transform:translate(-50%,0)}
+.lay-sp .cpan.top{top:auto;transform:none}
+@keyframes cpin{from{opacity:0;margin-top:14px}to{opacity:1;margin-top:0}}
+.cph{display:flex;gap:12px;align-items:center;padding:12px 14px;border-bottom:1px solid var(--pbd);background:color-mix(in srgb,var(--gold) 16%,transparent);border-radius:14px 14px 0 0}
+.cph-i{flex:none;width:54px;aspect-ratio:63/88;border-radius:6px;background:#26344a center/cover no-repeat;box-shadow:0 2px 8px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center}
+.cph-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}.cph-t small{font-size:12.5px;color:var(--mut);font-weight:700}.cph-t b{font-size:17px;line-height:1.4}
+.cph-m{flex:none;font-size:12.5px}
+.cpb{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-content:flex-start;padding:12px;overflow:auto;min-height:0;flex:1}
+.cpf{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:10px 14px;border-top:1px solid var(--pbd)}.cph-k{margin-left:auto;font-size:11.5px;color:var(--mut)}
+.cpf button{min-height:40px;padding:6px 16px;font-weight:700}
+.cpc{width:122px;flex:none;display:flex;flex-direction:column;gap:4px;padding:6px;border-radius:12px;border:2px solid var(--pbd);background:var(--card);text-align:left;cursor:pointer;color:var(--fg);font:inherit;transition:transform .12s,border-color .12s,box-shadow .12s;-webkit-touch-callout:none;user-select:none}
+.cpc:hover,.cpc:focus-visible{border-color:var(--ac);transform:translateY(-3px);box-shadow:0 6px 16px rgba(0,0,0,.22)}
+.cpi{display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:63/88;border-radius:8px;background:#26344a center/cover no-repeat}.cpi.bk{background-image:var(--back)}
+.cpc b{font-size:12.5px;line-height:1.3}
+.cps{display:flex;gap:3px;flex-wrap:wrap;font-size:11px}.cps span{background:color-mix(in srgb,var(--ac) 13%,transparent);border-radius:6px;padding:0 5px;font-weight:700}
+.cpn{font-style:normal;font-size:11px;font-weight:700;color:var(--ac)}
+.cpx{font-style:normal;font-size:11px;color:var(--mut);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;line-height:1.4}
+.cpbig{min-width:130px;min-height:52px;font-size:16px;font-weight:700;border-radius:12px;padding:8px 18px}
+.cpat{width:72px;height:72px;border-radius:50%;background:var(--ac2);color:#fff;font-size:26px;font-weight:900;border:3px solid rgba(255,255,255,.7);box-shadow:0 3px 10px rgba(0,0,0,.25)}
+.cpat:hover,.cpat:focus-visible{transform:scale(1.08)}
+.cpdet{position:absolute;inset:0;z-index:2;background:var(--panel);border-radius:14px;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:8px}.cpdet-x{align-self:center;min-height:40px;padding:6px 24px}
+.lay-sp .cpan{left:0;right:0;top:auto;bottom:0;transform:none;width:auto;max-height:72vh;border-radius:16px 16px 0 0;border-bottom:0;padding-bottom:env(safe-area-inset-bottom,0px);animation:cpup .2s ease-out}
+@keyframes cpup{from{transform:translateY(40%);opacity:.3}to{transform:none;opacity:1}}
+.lay-sp .cph{padding:10px 12px}.lay-sp .cph-i{width:42px}.lay-sp .cph-t b{font-size:15px}
+.lay-sp .cpb{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;overflow-y:hidden;padding:10px 12px;-webkit-overflow-scrolling:touch}
+.lay-sp .cpan.wide .cpb{flex-wrap:wrap;justify-content:center;overflow-y:auto}
+.lay-sp .cpc{width:112px}
+.lay-sp .cpf{padding:8px 12px}
+@media (max-height:700px){.lay-sp .cpc{width:100px}.lay-sp .cpx{-webkit-line-clamp:2}}
+@media (prefers-reduced-motion:reduce){.cpan{animation:none}}
 </style></head><body><div id="app"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script>
@@ -903,13 +936,13 @@ function render(){if(SIM||BATCH)return;const AP=$("#app");
  if(!G)return renderMenu(AP);
  AP.oninput=null;AP.onchange=gameOpt;dndInit(AP);
  const vw=G.tut?0:G.net&&G.net.spec?(UI.spv|0):isAI(0)&&isAI(1)?0:isAI(1)?0:isAI(0)?1:G.a,me=G.p[G.a],q=G.pend[0],ctl=q?owner(q):G.a,main=G.ph==="main"&&!q,selH=sel&&sel.k==="hand"?me.hand[sel.i]:null;
- const cs=q&&q.k==="tgt"?cands(q).map(x=>x.join()):[];
+ const cs=q&&q.k==="tgt"?cands(q).map(x=>x.join()):qSlots(q);
  const side=pi=>{const act=pi===G.a,tg=sel&&sel.k==="hero"&&!act&&main,sec=tg&&hh(G.a,sel.s).at,
   cl=s=>(act&&sel&&sel.k==="hero"&&sel.s===s&&!q?"sel":"")+((tg&&hh(pi,s)&&(!sec||s==="f"))||cs.includes(pi+","+s)?" tg":"");
   return matHTML(pi,pi!==vw,cl,tg&&!sec&&!noPj(G.a)&&(!G.p[pi].f||(sel.s==="f"&&hh(G.a,"f").c===64)))};
  let bar="";
- if(G.net&&G.net.spec)bar=G.over?"観戦中:試合が終わりました":`観戦中:${lab(ctl)}が操作しています…`;else if(G.net&&isAI(ctl))bar=`${lab(ctl)}の操作を待っています…`;else if(isAI(ctl))bar=`${lab(ctl)}が考えています…`;
- else if(q)bar=`<span class="tgl">効果の処理:</span> `+promptHTML(q);
+ if(G.net&&G.net.spec)bar=G.over?"観戦中:試合が終わりました":`観戦中:${lab(ctl)}が${q?"選んでいます"+qWait(q):"操作しています"}…`;else if(G.net&&isAI(ctl))bar=q?`${lab(ctl)}が選んでいます${qWait(q)}…`:`${lab(ctl)}の操作を待っています…`;else if(isAI(ctl))bar=q?`${lab(ctl)}が選んでいます${qWait(q)}…`:`${lab(ctl)}が考えています…`;
+ else if(q)bar=qBar(q);
  else if(G.ph==="standby")bar=`スタンバイ:`+(G.sw?"スイッチ済み":[...Array(R.back).keys()].map(k=>`<button data-sw="${k}">前衛⇔後衛${k+1}</button>`).join(""))+`<button class="p" id="tomain">メインフェイズへ</button>`;
  else{bar=`メイン:`;
   if(selH){const c=CB[selH];
@@ -924,18 +957,19 @@ function render(){if(SIM||BATCH)return;const AP=$("#app");
  const lm=layMode();AP.className="lay-"+lm;
  AP.innerHTML=`<div class="game">${detAside()}<section class="boardc">${side(1-vw)}${side(vw)}</section><section class="sidec">${G.tut&&TUTS?tutHTML():`<img class="logos" src="img/d5819826053159af2efe1c308eebd539.jpg" alt="SANOヒーローズトレカ">`}<div class="tinfo"><b>ターン${G.t}</b><span class="mut">${G.ph==="standby"?"スタンバイ":"メイン"}フェイズ</span><button id="lay" title="画面レイアウトの切り替え">表示:${LAYN[UI.lay]}${UI.lay==="auto"?"("+LAYN[lm]+")":""}</button></div>
  ${G.tut?"":optsHTML()}<div class="sysb">${G.tut?"":`<button id="sur" ${isAI(0)&&isAI(1)?"disabled":""}>降参</button>`}<button data-ed="rules">ルール早見</button>${G.tut?"":`<button data-ed="repopen">不具合を報告</button>`}${!G.tut&&!G.replay&&ST.admin?`<button data-ed="open">盤面エディタ</button>`+(G.tr?`<button class="p" data-ed="x7trx">記録を終えてテストに保存(${G.tr.acts.length}手)</button><button data-ed="x7trc">記録をやめる</button>`:G.over?"":`<button data-ed="x7trs">テストを記録</button>`):""}<button id="rs">メニューに戻る</button></div></section>${viewHTML(vw)}<div class="bar actb">${bar}${G.tut?"":`<button id="undo" ${hist.length&&!(isAI(0)&&isAI(1))&&!G.net?"":"disabled"}>取り消し</button>`}</div><div class="handz ${vw===G.a?"on":""}"><div class="zl2">${lab(vw)}の手札</div><div class="row">${hand}</div></div></div>
- ${G.over&&!G.tut?`<div class="ov"><div>プレイヤー${G.over.w+1}の勝利<br><small>${G.over.why}</small><br><br><button class="p" id="rs2">メニューに戻る</button></div></div>`:""}${rpBarHTML()}${UI.edOpen&&ST.admin?edHTML():""}${UI.rep?repHTML():""}`;
- AP.onclick=e=>{const t=e.target.closest("[data-h],[data-s],[data-sw],[data-pw],[data-pl],[data-use],[data-s9],[data-pc],[data-y52],[data-at],[data-sl],[data-pp],[data-u70],[data-skip],[data-yes],[data-p22],[data-rd],[data-od],[data-view],[data-tnext],[data-texit],[data-tch],[data-tbuild],[data-tplay],#vclose,#tomain,#end,#undo,#sur,#rs,#rs2,#lay");if(!t)return;
-  const d=t.dataset;if(t.id!=="end"&&UI.endArm){UI.endArm=false}if(tutClick(t,d))return;if(t.id==="vclose"){UI.view=null;render();return}if(d.view!==undefined){const[a,b]=d.view.split(",");UI.view=UI.view&&UI.view.pi===+a&&UI.view.z===b?null:{pi:+a,z:b};render();return}if(t.id==="lay"){UI.lay={auto:"pc",pc:"sp",sp:"auto"}[UI.lay];try{localStorage.setItem("sano_lay",UI.lay)}catch(e){}render();return}if(G.over&&t.id!=="rs2")return;
+ ${G.over&&!G.tut?`<div class="ov"><div>プレイヤー${G.over.w+1}の勝利<br><small>${G.over.why}</small><br><br><button class="p" id="rs2">メニューに戻る</button></div></div>`:""}${qPanel(q)}${rpBarHTML()}${UI.edOpen&&ST.admin?edHTML():""}${UI.rep?repHTML():""}`;
+ AP.onclick=e=>{const t=e.target.closest("[data-h],[data-s],[data-sw],[data-pw],[data-pl],[data-use],[data-s9],[data-pc],[data-y52],[data-at],[data-sl],[data-pp],[data-u70],[data-skip],[data-yes],[data-p22],[data-rd],[data-od],[data-view],[data-tnext],[data-texit],[data-tch],[data-tbuild],[data-tplay],[data-pan],[data-undo],#vclose,#tomain,#end,#undo,#sur,#rs,#rs2,#lay");if(!t)return;
+  const d=t.dataset;if(t.id!=="end"&&UI.endArm){UI.endArm=false}if(tutClick(t,d))return;if(t.id==="vclose"){UI.view=null;render();return}if(d.view!==undefined){const[a,b]=d.view.split(",");UI.view=UI.view&&UI.view.pi===+a&&UI.view.z===b?null:{pi:+a,z:b};render();return}if(t.id==="lay"){UI.lay={auto:"pc",pc:"sp",sp:"auto"}[UI.lay];try{localStorage.setItem("sano_lay",UI.lay)}catch(e){}render();return}if(d.pan!==undefined){UI.panMin=!UI.panMin;render();return}if(G.over&&t.id!=="rs2")return;
   if(t.id==="rs"||t.id==="rs2"){if(t.id==="rs2"||G.armRs){G=null;render()}else{G.armRs=true;t.textContent="もう一度押すと終了"}return}
   if(G.replay)return;
-  if(t.id==="undo")return undo();
+  if(t.id==="undo"||d.undo!==undefined)return undo();
   const vw=G.tut?0:isAI(0)&&isAI(1)?0:isAI(1)?0:isAI(0)?1:G.a;
   if(t.id==="sur"){if(G.armSur){G.armSur=false;surrender(1-(isAI(0)||isAI(1)?vw:G.a))}else{G.armSur=true;t.textContent="もう一度押すと降参"}return}
   const q=G.pend[0];
   if(isAI(q?owner(q):G.a))return;
   if(q){if(d.pc!==undefined)return pPick(+d.pc);if(d.y52!==undefined)return p52(d.y52==="1");if(d.skip!==undefined)return pSkip();if(d.at!==undefined)return pAttr(d.at);if(d.sl!==undefined)return pSlot(d.sl==="f"?"f":+d.sl);if(d.pp!==undefined)return pPw(+d.pp);if(d.yes!==undefined)return pYes();
    if(d.p22!==undefined)return p22(d.p22==="f"?"f":+d.p22);if(d.rd!==undefined)return pRedir(+d.rd);if(d.od!==undefined)return pOrd(+d.od);
+   if((q.k==="slot"||q.k==="play22")&&d.s!==undefined&&d.s!=="p"&&+d.pi===q.pi){const s=d.s==="f"?"f":+d.s;if(q.k==="slot")return pSlot(s);if(!hh(q.pi,s))return p22(s);return}
    if(q.k==="tgt"&&d.s!==undefined){const pi=+d.pi,s=d.s==="f"?"f":+d.s;if(cands(q).some(x=>x[0]===pi&&x[1]===s))pTgt(pi,s)}return}
   if(t.id==="tomain")return toMain();
   if(t.id==="end"){if(UI.cfe&&!G.tut&&!UI.endArm&&!q&&anyAct(G.a)){UI.endArm=true;render();return}UI.endArm=false;return endTurn()}
@@ -2457,8 +2491,9 @@ TUT.push({t:"便利な機能",d:"ルール早見・攻撃力の内訳・効果�
 
 
 // ===== 第3回の追加(2026-11-20):バージョン表示・効果の順番・ターン終了の確認・キー操作・ログ・管理機能 =====
-const APP_VER="2026.12.01j";
+const APP_VER="2026.12.02";
 const CHG=[
+ {v:"2026.12.02",d:"2026-12-02",l:["効果でカードを選ぶとき(捨て札・手札・山札から選ぶ、属性を選ぶ、効果の順番、登場させる場所、攻撃対象の変更など)は、盤面の上に出る選択パネルで選ぶようにした(PCは画面の中央、スマホは画面の下から出ます)。どのカードの効果かを絵と名前で大きく表示し、候補のカードは絵・コスト・攻撃力・HP・効果の要点つきで並びます","選択パネル:PCはカードにマウスを乗せると左に詳細、スマホは長押しで詳細。「盤面を見る」でパネルをたたんで盤面を確認でき、下の帯の「選ぶパネルを開く」で戻せます。数字キー1〜9でも選べます","登場させる場所は、盤面の光っている場所を押しても選べるようにした","相手やAIが効果を選んでいる間は「〇〇が選んでいます(「カード名」の効果)」と表示するようにした(候補のカードは見せません)"]},
  {v:"2026.12.01j",d:"2026-12-01",l:["自動テストを1件追加(131件):フレンド対戦で、相手の番に発動する効果の選択(のりザエモンなどの攻撃の変更、地域通貨の番人 いまに～の登場、にっしゃんの退場時の効果)を相手から正しく受け取れること"]},
  {v:"2026.12.01i",d:"2026-12-01",l:["フレンド対戦の守りを強くした:相手から、こちらの番の操作(ターン終了など)が届いても実行せず、盤面を合わせ直すようにした。相手のデッキがデッキのルールに合っていないときは対戦を始めないようにした","フレンド対戦で受け取る操作の一覧を、記録用の一覧から作るようにした(片方だけ直して、ある操作だけ相手に伝わらなくなることを防ぐ)。自動テストを2件追加(130件)"]},
  {v:"2026.12.01h",d:"2026-12-01",l:["超・徴税吏員はっしー(No.61)は、泉州だんじり祭り(No.111)やチヨマックスの采配(No.112)の効果で登場させるときも、前衛にしか登場させられないようにした(後衛には置けない。ルールブック第14条3の改定案どおり)"]},
@@ -2520,7 +2555,7 @@ if(typeof document!=="undefined"&&document.addEventListener)document.addEventLis
  const clk=sel=>{const b=document.querySelector(sel);if(b&&!b.disabled){e.preventDefault();b.click();return true}return false};const k=e.key.toLowerCase();
  if(k==="e")return clk("#end");if(k==="z")return clk("#undo");if(k==="m")return clk("#tomain");
  if(e.key==="Escape"){if(sel||UI.view){sel=null;UI.view=null;UI.endArm=false;render()}return}
- if(/^[1-9]$/.test(e.key)&&q){const bs=[...document.querySelectorAll(".actb button")].filter(b=>b.id!=="undo"&&b.id!=="end"&&!b.disabled);const b=bs[+e.key-1];if(b){e.preventDefault();b.click()}}});
+ if(/^[1-9]$/.test(e.key)&&q){const pn=document.querySelector(".cpan:not(.min)"),bs=[...document.querySelectorAll(pn?".cpan .cpk":".actb button")].filter(b=>b.id!=="undo"&&b.id!=="end"&&!b.disabled);const b=bs[+e.key-1];if(b){e.preventDefault();b.click()}}});
 
 // --- 更新情報・ログのコピー・デッキ構築→連続対戦などの操作(data-ed="x7…") ---
 function x7Act(a,t){const d=t.dataset;
@@ -2660,6 +2695,69 @@ function poolCmp(F,E){const k=F.sort||"n",dsc=F.dir==="d"?-1:1;try{localStorage.
  const num=(c,f)=>{const v=c[f];return typeof v==="number"&&isFinite(v)?v:null};
  const key=c=>k==="cost"?num(c,"cost"):k==="atk"?(c.t==="HERO"?num(c,"atk"):null):k==="hp"?(c.t==="HERO"?num(c,"hp"):null):k==="attr"?(c.t==="HERO"?ATTRORD[c.a]??9:null):k==="set"?num(c,"s"):k==="type"?(c.t==="HERO"?0:1):k==="deck"?(E?E.cards.filter(n=>n===c.n).length:0):k==="name"?c.name:c.n;
  return(a,b)=>{const x=key(a),y=key(b);if(x===null&&y!==null)return 1;if(y===null&&x!==null)return-1;let r=0;if(x!==null&&y!==null)r=k==="name"?String(x).localeCompare(String(y),"ja"):x-y;return r?r*dsc:a.n-b.n}}
+
+// ===== 対戦画面の改善(ver 2026.12.02〜。計画は docs/ui-plan.md) =====
+// 見た目と操作だけを変える。選んだときは、今までのバーのボタンと同じ data-*(data-pc など)を AP.onclick に渡し、
+// 記録される操作(pPick・pAttr など)を呼ぶ。新しい操作は RECF に足さない。
+// 1. カードを選ぶパネル:pick・pickpw・attr・ord・yn・y52・play22・slot・redir は、盤面の上に重ねるパネルで選ぶ
+//    (PCは盤面の中央、スマホは画面の下から出るシート)。選ぶ人(owner(q))の画面だけに出し、相手・観戦者・AIの番では「選んでいます」とだけ出す
+const PANK=new Set(["pick","pickpw","attr","ord","yn","y52","play22","slot","redir"]);
+const SRCN={};
+// カード名(または特性・ワザの名前)からカード番号を引く
+function srcByName(s){s=String(s||"").trim();if(!s)return null;if(s in SRCN)return SRCN[s];const L=Object.values(CB);
+ const c=L.find(c=>c.name===s)||L.find(c=>c.w===s||c.k===s)||L.find(c=>c.name.includes(s)||s.includes(c.name));return SRCN[s]=c?c.n:null}
+// 選択待ち q が、どのカードの効果か(説明の「〇〇:」から引く。分からなければ null)
+function srcOf(q){if(!q)return null;if(q.k==="play22")return 22;if(q.k==="y52")return 52;if(q.k==="yn")return q.att?q.att.c:null;
+ if(q.k==="redir"){const o=q.opts&&q.opts[0];return o?srcByName(o.why):null}
+ const m=String(q.msg||"");if(/[:：]/.test(m)){const n=srcByName(m.split(/[:：]/)[0]);if(n!=null)return n}
+ if(q.k==="slot")return q.c??null;if(q.k==="attr"&&q.t){const h=hh(q.t.pi,q.t.s);return h?h.c:null}return null}
+const srcNm=q=>{const n=srcOf(q);return n!=null&&CB[n]?CB[n].name:null};
+// 説明から「〇〇:」を除く(パネルの上に元のカードの名前を別に出すため)
+function msgBody(q,m){const s=String(m??q.msg??""),i=s.search(/[:：]/);if(i<0)return s;const n=srcOf(q);return n!=null&&srcByName(s.slice(0,i))===n?s.slice(i+1):s}
+// 相手・観戦者・AIの番に出す文(候補は見せない)
+const qWait=q=>{if(!q)return"";const n=srcNm(q);return n?`(「${esc(n)}」の効果)`:"(効果の処理)"};
+// 候補のカード1枚(押すと選ぶ。PCはマウスを乗せると左に詳細、スマホは長押しで詳細)
+function cpCard(c,at,note,face){const d=CB[c];if(face===false||!d)return`<button class="cpc cpk" ${at}><span class="cpi bk"></span><b>${note||"カード"}</b></button>`;
+ const u=imgUrl(c),st=d.t==="HERO"?`<span>コスト${d.cost}</span><span>攻${d.atk}</span><span>HP${[17,49].includes(d.n)?"10+":d.hp}</span>`:d.t==="ITEM"?`<span>アイテム</span><span>コスト${d.cost}</span>`:`<span>プロジェクト</span>`;
+ const tx=(d.k?d.k+":":"")+(d.x||"");
+ return`<button class="cpc cpk" ${at} data-n="${c}" title="${esc(d.name)}"><span class="cpi" ${u?`style="background-image:url('${u}')"`:""}>${u?"":bdg(d.a)}</span><b>${esc(d.name)}</b><small class="cps">${st}</small>${note?`<i class="cpn">${note}</i>`:""}<em class="cpx">${esc(tx)}</em></button>`}
+const slotNm=s=>s==="f"?"前衛":"後衛"+(s+1);
+function panHTML(q){const n=srcOf(q),d=n!=null?CB[n]:null,u=d&&imgUrl(n);let body="",ft="",msg=q.msg||"",cls="";
+ const skipB=l=>`<button class="cpk" data-skip>${l}</button>`;
+ if(q.k==="pick"){body=plist(q).map(([c,i])=>cpCard(c,`data-pc="${i}"`)).join("");if(q.opt)ft=skipB("使わない")}
+ else if(q.k==="pickpw"){const mine=q.ow===q.pi;body=G.p[q.ow].pw.map((x,i)=>cpCard(x.c,`data-pp="${i}"`,`パワー${i+1}(${x.u?"横":"縦"})`,mine)).join("");if(q.opt)ft=skipB("使わない")}
+ else if(q.k==="attr"){cls="wide";body=["活","光","絆","緑","守"].map(a=>`<button class="cpk cpat" data-at="${a}" style="--ac2:${AC[a]||"#666"}">${a}</button>`).join("");if(q.opt)ft=skipB("変更しない")}
+ else if(q.k==="ord"){msg="自分の効果が同時に発動しました。先に処理する効果を選んでください";body=ordSrcs(ordGrp(q)).map((x,i)=>{const c=srcByName(x);return c!=null?cpCard(c,`data-od="${i}"`,"この効果を先に"):`<button class="cpk cpbig" data-od="${i}">${esc(x)}</button>`}).join("")}
+ else if(q.k==="yn"){cls="wide";msg=`${q.msg||"効果"}:パワー1を支払い、攻撃力+30しますか?`;body=`<button class="cpk cpbig p" data-yes>はい(パワー1を支払う)</button><button class="cpk cpbig" data-skip>いいえ</button>`}
+ else if(q.k==="y52"){cls="wide";msg="ライフを失います。道路守護神ヒロを捨てて、失うライフを1枚減らしますか?";body=`<button class="cpk cpbig p" data-y52="1">捨てる(ライフを1枚守る)</button><button class="cpk cpbig" data-y52="0">捨てない</button>`}
+ else if(q.k==="play22"){cls="wide top";msg="いまに~を手札からコストなしで登場させますか?(盤面の光っている場所を押しても選べます)";body=["f",0,1].filter(s=>!hh(q.pi,s)).map(s=>`<button class="cpk cpbig" data-p22="${s}">${slotNm(s)}に登場</button>`).join("");ft=skipB("出さない")}
+ else if(q.k==="slot"){cls="wide top";msg=(q.msg||"登場させる場所")+"(盤面の光っている場所を押しても選べます)";body=fs(q.pi,q.only,q.c).map(s=>`<button class="cpk cpbig" data-sl="${s}">${slotNm(s)}</button>`).join("")}
+ else if(q.k==="redir"){msg="攻撃対象を変更できます(変更先のヒーローを選んでください)";body=q.opts.map((o,k)=>{const h=hh(q.who,o.s);return h?cpCard(h.c,`data-rd="${k}"`,`${slotNm(o.s)}に変更(${esc(o.why)})`):""}).join("");ft=`<button class="cpk" data-rd="-1">変更しない</button>`}
+ const und=!G.tut&&!G.net&&hist.length&&!(isAI(0)&&isAI(1))?`<button data-undo>取り消し</button>`:"",sp=layMode()==="sp";
+ return`<div class="cpan ${cls} ${UI.panMin?"min":""}" role="dialog" aria-label="効果の選択"><div class="cph">${d?`<span class="cph-i" data-n="${n}" ${u?`style="background-image:url('${u}')"`:""}>${u?"":bdg(d.a)}</span>`:""}<div class="cph-t"><small>${esc(lab(owner(q)))}・${d?`「${esc(d.name)}」の効果`:"効果の処理"}</small><b>${esc(msgBody(q,msg))}</b></div><button class="cph-m" data-pan title="パネルをたたんで盤面を見る">盤面を見る</button></div>
+ <div class="cpb">${body}</div><div class="cpf">${ft}${und}<span class="cph-k">${sp?"カードを長押しすると詳細":"数字キー1〜9でも選べます。カードにマウスを乗せると左に詳細"}</span></div></div>`}
+// パネルを出すか(選ぶ人がこの画面の人で、リプレイ・観戦・AIの番ではない)
+const panOn=q=>!!(G&&q&&PANK.has(q.k)&&!G.over&&!G.replay&&!(G.net&&G.net.spec)&&!isAI(owner(q)));
+// バーに出す文(効果の処理)
+function qBar(q){if(UI.panQ!==q){UI.panQ=q;UI.panMin=false}
+ if(G.replay)return`${lab(owner(q))}が選んでいます${qWait(q)}`;
+ if(panOn(q))return`<span class="tgl">効果の処理:</span> <b>${lab(owner(q))}</b> ${srcNm(q)?`「${esc(srcNm(q))}」の効果を選んでください`:"効果を選んでください"} <button class="${UI.panMin?"p":""}" data-pan>${UI.panMin?"選ぶパネルを開く":"パネルをたたむ"}</button>`;
+ return`<span class="tgl">効果の処理:</span> `+promptHTML(q)}
+const qPanel=q=>panOn(q)?panHTML(q):"";
+// 盤面を押して選べる場所(slot・play22。tgt は cands)
+const qSlots=q=>!q||G.replay||isAI(owner(q))||(G.net&&G.net.spec)?[]:q.k==="slot"?fs(q.pi,q.only,q.c).map(s=>q.pi+","+s):q.k==="play22"?["f",0,1].filter(s=>!hh(q.pi,s)).map(s=>q.pi+","+s):[];
+// PCでは、パネルを盤面の列の真ん中に置く(左のカード詳細を隠さない)
+{const R2=render;render=function(){const r=R2.apply(this,arguments);try{const AP=$("#app"),p=AP&&AP.querySelector(".cpan");if(p&&AP.classList.contains("lay-pc")){const b=AP.querySelector(".boardc");if(b){const R=b.getBoundingClientRect(),w=Math.min(820,Math.max(360,R.width-8));p.style.width=w+"px";p.style.left=Math.max(w/2+8,Math.min(innerWidth-w/2-8,R.left+R.width/2))+"px"}}}catch(e){}return r}}
+// スマホ:候補のカードを長押しすると詳細(カード詳細と同じ内容)をパネルの中に出す。押したまま指を離しても選ばない
+if(typeof document!=="undefined"){let lt=null,lx=0,ly=0,fired=false;
+ const cpDet=n=>{const p=document.querySelector(".cpan");if(!p||!CB[n])return;UI.det={n,pi:null,s:null};let w=p.querySelector(".cpdet");if(!w){w=document.createElement("div");w.className="cpdet";p.appendChild(w)}
+  w.innerHTML=`<div>${detBody()}</div><button class="cpdet-x">閉じる</button>`};
+ document.addEventListener("pointerdown",e=>{const c=e.target&&e.target.closest&&e.target.closest(".cpan [data-n]");clearTimeout(lt);if(!c)return;fired=false;lx=e.clientX;ly=e.clientY;lt=setTimeout(()=>{fired=true;cpDet(+c.dataset.n)},450)},true);
+ const cancel=()=>clearTimeout(lt);document.addEventListener("pointerup",cancel,true);document.addEventListener("pointercancel",cancel,true);
+ document.addEventListener("pointermove",e=>{if(Math.hypot(e.clientX-lx,e.clientY-ly)>10)cancel()},true);
+ document.addEventListener("click",e=>{const t=e.target;if(!t||!t.closest)return;const dw=t.closest(".cpdet");if(dw){e.stopPropagation();e.preventDefault();dw.remove();fired=false;return}
+  if(fired&&t.closest(".cpan")){fired=false;e.stopPropagation();e.preventDefault()}},true);
+ document.addEventListener("contextmenu",e=>{if(e.target&&e.target.closest&&e.target.closest(".cpan [data-n]"))e.preventDefault()},true)}
 
 render();
 </script></body></html>
