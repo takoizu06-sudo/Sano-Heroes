@@ -490,8 +490,18 @@ body:has(#app[class^="lay-"])::after{-webkit-mask:none;mask:none;opacity:.7}
 body:has(.lay-sp) #cutin .ci{gap:12px;padding:12px 16px 12px 12px}
 @media (prefers-reduced-motion:reduce){#cutin .ci{animation:fxfade var(--cid,900ms) forwards}#fxline line{animation:fxfade var(--lid,800ms) forwards;stroke-dashoffset:0}}
 /* ===== 結果の予告(ver 2026.12.02d) ===== */
-.pvb{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);z-index:4;white-space:nowrap;padding:2px 10px;border-radius:10px;border:2px solid rgba(255,255,255,.85);font:900 14px/20px system-ui,sans-serif;color:#fff;background:#3a4558;box-shadow:0 2px 6px rgba(0,0,0,.45);pointer-events:none;font-style:normal}
-.pvb.out,.pvb.win{background:#d23a2a}.pvb.dmg{background:#b86a12}.pvb.bounce,.pvb.move{background:#2f6fd0}.pvb.life{background:#c2410c}.pvb.none{background:#5b6472}
+/* 2026.12.02n:札(四角い枠)をやめ、ゲームらしい大きな文字に。倒せる相手には赤い照準 */
+.pvb{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%) skewX(-8deg);z-index:4;white-space:nowrap;pointer-events:none;font:italic 900 26px/1 system-ui,sans-serif;letter-spacing:.04em;color:#fff;
+ text-shadow:-2px -2px 0 #12182a,2px -2px 0 #12182a,-2px 2px 0 #12182a,2px 2px 0 #12182a,0 4px 0 #12182a,0 0 14px rgba(0,0,0,.55);animation:pvin .28s cubic-bezier(.2,1.5,.4,1) both}
+.pvb.dmg{color:#ffe38a}.pvb.out{color:#ff5b4a;font-size:30px;letter-spacing:.08em}.pvb.win{color:#ffd24a;font-size:30px;text-shadow:-2px -2px 0 #5a3a00,2px -2px 0 #5a3a00,-2px 2px 0 #5a3a00,2px 2px 0 #5a3a00,0 4px 0 #5a3a00,0 0 18px rgba(255,200,60,.8)}
+.pvb.life{color:#ff9a3c;font-size:22px}.pvb.bounce,.pvb.move{color:#8cc4ff;font-size:20px}.pvb.none{color:#c3ccd8;font-size:22px;opacity:.85}
+.tg.pvko::before{content:"";position:absolute;inset:-4px;z-index:3;pointer-events:none;border-radius:10px;
+ background:radial-gradient(circle at 50% 40%,transparent 0 22%,rgba(255,70,50,.9) 23% 25%,transparent 26%),linear-gradient(#ff4632,#ff4632) 50% 6%/2px 16% no-repeat,linear-gradient(#ff4632,#ff4632) 50% 82%/2px 16% no-repeat,linear-gradient(#ff4632,#ff4632) 4% 40%/16% 2px no-repeat,linear-gradient(#ff4632,#ff4632) 96% 40%/16% 2px no-repeat;
+ box-shadow:0 0 0 2px rgba(255,70,50,.85),0 0 16px rgba(255,70,50,.65);animation:pvko 1.1s ease-in-out infinite alternate}
+.lay-sp .pvb{font-size:20px}.lay-sp .pvb.out,.lay-sp .pvb.win{font-size:22px}.lay-sp .pvb.life,.lay-sp .pvb.none{font-size:17px}.lay-sp .pvb.bounce,.lay-sp .pvb.move{font-size:15px}
+@keyframes pvin{from{opacity:0;transform:translate(-50%,-50%) skewX(-8deg) scale(1.7)}to{opacity:1;transform:translate(-50%,-50%) skewX(-8deg)}}
+@keyframes pvko{from{opacity:.65}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.pvb,.tg.pvko::before{animation:none}}
 .pvtip{position:fixed;z-index:90;pointer-events:none;max-width:300px;padding:8px 12px;border-radius:10px;background:rgba(12,20,36,.95);color:#eef3fa;font-size:13px;line-height:1.55;box-shadow:0 8px 24px rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.18)}
 .pvtip b{display:block;font-size:12px;color:#ffd76a;margin-bottom:2px}.pvtip .w{color:#ffb4a8}.pvtip .k{color:#ff8a7a;font-weight:800}
 /* ===== 試合の結果画面(ver 2026.12.02e) ===== */
@@ -1560,9 +1570,9 @@ function tutMenuHTML(){const done=tutDone();let h="";
 try{if(localStorage.getItem("sano_tb"))UI.tb=true}catch(e){}
 // ===== クリック削減:自動スキップ・自動選択・ドラッグ&ドロップ・ターン終了の強調 =====
 try{UI.autoSb=localStorage.getItem("sano_autosb")==="1";UI.auto1=localStorage.getItem("sano_auto1")!=="0"}catch(e){UI.autoSb=false;UI.auto1=true}
-function optsHTML(){return`<div class="opts"><label><input type="checkbox" data-opt="autoSb" ${UI.autoSb?"checked":""}> スタンバイを自動スキップ<small>(スイッチは使えなくなります)</small></label><label><input type="checkbox" data-opt="auto1" ${UI.auto1?"checked":""}> 選択肢が1つなら自動で選ぶ</label><label><input type="checkbox" data-opt="cfe" ${UI.cfe?"checked":""}> ターン終了を確認<small>(行動が残っているとき)</small></label><span class="kbh7" title="キーボード操作">キー操作:E ターン終了・Z 取り消し・M メインへ・1〜9 効果の選択・Esc 選択解除</span>${seHTML()}</div>`}
+function optsHTML(){return`<div class="opts"><label><input type="checkbox" data-opt="autoSb" ${UI.autoSb?"checked":""}> スタンバイを自動スキップ<small>(スイッチは使えなくなります)</small></label><label><input type="checkbox" data-opt="auto1" ${UI.auto1?"checked":""}> 選択肢が1つなら自動で選ぶ</label><label><input type="checkbox" data-opt="cfe" ${UI.cfe?"checked":""}> ターン終了を確認<small>(行動が残っているとき)</small></label><label><input type="checkbox" data-opt="pv" ${UI.pv?"checked":""}> 攻撃の結果を予告<small>(KO・-40 などの印)</small></label><span class="kbh7" title="キーボード操作">キー操作:E ターン終了・Z 取り消し・M メインへ・1〜9 効果の選択・Esc 選択解除</span>${seHTML()}</div>`}
 function gameOpt(e){const t=e.target;if(!t||!t.dataset||!t.dataset.opt)return;const k=t.dataset.opt;UI[k]=t.checked;
- try{localStorage.setItem(k==="autoSb"?"sano_autosb":k==="cfe"?"sano_cfe":"sano_auto1",t.checked?"1":"0")}catch(x){}
+ try{localStorage.setItem(k==="autoSb"?"sano_autosb":k==="cfe"?"sano_cfe":k==="pv"?"sano_pv":"sano_auto1",t.checked?"1":"0")}catch(x){}if(k==="pv"&&G)render();
  if(k==="autoSb"&&G&&!G.tut&&!G.over&&!G.replay)setAsb(t.checked)
  render()}
 function humanAuto(){if(!G||G.over||G.tut||G.replay||!UI.auto1||SIM)return;const q=G.pend[0];if(!q||isAI(owner(q))||humanAuto.t)return;let f=null;
@@ -2607,8 +2617,9 @@ TUT.push({t:"便利な機能",d:"ルール早見・攻撃力の内訳・効果�
 
 
 // ===== 第3回の追加(2026-11-20):バージョン表示・効果の順番・ターン終了の確認・キー操作・ログ・管理機能 =====
-const APP_VER="2026.12.02m";
+const APP_VER="2026.12.02n";
 const CHG=[
+ {v:"2026.12.02n",d:"2026-12-02",l:["結果の予告の見た目を変えた:四角い札(「倒せる」「ライフ-1」など)をやめ、ゲームらしい大きな文字で表示する(倒せる相手は「KO」と赤い照準、ダメージは「-40」、ライフを削れるときは「BREAK」、勝てるときは「WIN」)。効果の対象を選ぶときに変化がない相手には何も出さない。PCでマウスを乗せたときに出ていた「この攻撃の結果(予告)」の説明はやめた。対戦画面の設定「攻撃の結果を予告」で印も消せる","おすすめデッキなどで遊んだあと、結果画面の「デッキを直す」を押すと、デッキ構築が開くだけで何も直せなかったのを直した(使ったデッキを編集の画面で開く。自分のデッキ以外はコピーして開き、保存すると自分のデッキに追加)","詰めトレカで、スマホの画面でヒーローを選ぶと、上の問題の枠が攻撃先の数だけ重なって出ていたのを直した"]},
  {v:"2026.12.02m",d:"2026-12-02",l:["メニューに「詰めトレカ」を追加:決まった盤面から自分のターンが始まり、このターンのうちに勝てば正解の問題集(初級30問・中級30問・上級29問)。AI同士の対戦から自動で作り、運に左右されない・攻撃するだけでは勝てない問題を選んでいます","「ヒント」で最初の一手が光り、「答えを見る」で正解の手順を1手ずつ見られます。解いた問題には印が付き(ヒント・答えを使ったかも表示)、進み具合はブラウザに保存されます(Claude版はログインしていればオンラインにも)"]},
  {v:"2026.12.02l",d:"2026-12-02",l:["スマホで場のヒーローの攻撃力・HPが見えにくかったのを直した:カードの下の数字を「HP」「攻」の2行で大きく表示し、効果の印に隠れないようにした(ダメージを受けているときは「残り/最大」をオレンジで表示。攻撃力・HPの増減は数字の緑・赤で分かるので、スマホでは「攻+20」などの印を出さない)"]},
  {v:"2026.12.02k",d:"2026-12-02",l:["デッキ構築のグラフを見やすくした:コストごとの枚数を、ヒーローとアイテムに分けた積み上げの棒で表示し、ヒーローの属性の割合(帯と枚数・%)も出すようにした。カードを入れたり抜いたりするたびに更新されます"]},
@@ -2961,12 +2972,12 @@ function pvLines(r,th){const L=[];if(!r)return L;
  if(r.more==="redir")L.push({k:"warn",t:"相手は攻撃対象を変更できます(のりザエモンなどの効果)"});else if(r.more)L.push({k:"warn",t:"このあと、さらに選択があります"});
  return L}
 // 候補1つの短い札
-function pvBadge(L,pi,s,atk){const me=L.filter(x=>x.pi===pi&&String(x.s)===String(s));const w=L.find(x=>x.k==="win");if(w)return{k:"win",t:"勝利!"};
+function pvBadge(L,pi,s,atk){const me=L.filter(x=>x.pi===pi&&String(x.s)===String(s));const w=L.find(x=>x.k==="win");if(w)return{k:"win",t:"WIN"};
  const o=me.find(x=>x.k==="out"),bo=me.find(x=>x.k==="bounce"),dm=me.find(x=>x.k==="dmg"),li=me.find(x=>x.k==="life"),mv=me.find(x=>x.k==="move");
- if(o)return{k:"out",t:atk?"倒せる":"退場"};if(bo)return{k:"bounce",t:"手札へ"};if(li)return{k:"life",t:"ライフ-1"};if(dm)return{k:"dmg",t:"-"+dm.v};if(mv)return{k:"move",t:"移動"};
- const any=L.filter(x=>x.k!=="warn");return any.length?{k:"none",t:"効果あり"}:{k:"none",t:atk?"0ダメージ":"変化なし"}}
-const PVL={};
-function pvCalc(){Object.keys(PVL).forEach(k=>delete PVL[k]);if(!G||G.over||G.replay||G.tut||(G.net&&G.net.spec)||typeof document==="undefined")return;
+ if(o)return{k:"out",t:"KO"};if(bo)return{k:"bounce",t:"RETURN"};if(li)return{k:"life",t:"BREAK"};if(dm)return{k:"dmg",t:"-"+dm.v};if(mv)return{k:"move",t:"MOVE"};
+ return atk?{k:"none",t:"0"}:null}
+const PVL={};UI.pv=true;try{if(localStorage.getItem("sano_pv")==="0")UI.pv=false}catch(e){}
+function pvCalc(){Object.keys(PVL).forEach(k=>delete PVL[k]);if(!UI.pv||!G||G.over||G.replay||G.tut||(G.net&&G.net.spec)||typeof document==="undefined")return;
  const q=G.pend[0];let mk=null,atk=false,th=null;
  if(q&&tgOn(q)){th=q.then;mk=(pi,s)=>pvRun(()=>pTgt(pi,s))}
  else if(!q&&G.ph==="main"&&sel&&sel.k==="hero"&&!isAI(G.a)){const H=hh(G.a,sel.s),op=1-G.a;if(!H)return;atk=true;
@@ -2974,15 +2985,9 @@ function pvCalc(){Object.keys(PVL).forEach(k=>delete PVL[k]);if(!G||G.over||G.re
    if(s==="p"){if(noPj(G.a)||(G.p[op].f&&!(sel.s==="f"&&H.c===64)))return null}else if(!hh(op,s))return null;const a=sel.s;return pvRun(()=>attack(G.a,a,s))}}
  if(!mk)return;
  document.querySelectorAll(".boardc .mat .tg[data-s]").forEach(el=>{const pi=+el.dataset.pi,s=el.dataset.s==="f"||el.dataset.s==="p"?el.dataset.s:+el.dataset.s;let r=null;try{r=mk(pi,s)}catch(e){r=null}if(!r)return;
-  const L=pvLines(r,th);if(!L.length&&!atk)return;PVL[pi+","+s]=L;const b=pvBadge(L,pi,s,atk);el.insertAdjacentHTML("beforeend",`<i class="pvb ${b.k}">${esc(b.t)}</i>`)})}
+  const L=pvLines(r,th);if(!L.length&&!atk)return;PVL[pi+","+s]=L;const b=pvBadge(L,pi,s,atk);if(!b)return;if(b.k==="out"||b.k==="win")el.classList.add("pvko");el.insertAdjacentHTML("beforeend",`<i class="pvb ${b.k}">${esc(b.t)}</i>`)})}
 {const R5=render;render=function(){const r=R5.apply(this,arguments);try{pvCalc()}catch(e){}return r}}
-// PC:候補にマウスを乗せると、くわしい予告
-if(typeof document!=="undefined"){let tip=null;const hide=()=>{if(tip){tip.remove();tip=null}};
- document.addEventListener("mouseover",e=>{const el=e.target&&e.target.closest&&e.target.closest(".boardc .mat .tg[data-s]");if(!el){hide();return}const L=PVL[el.dataset.pi+","+el.dataset.s];if(!L){hide();return}
-  if(!tip){tip=document.createElement("div");tip.className="pvtip";document.body.appendChild(tip)}
-  tip.innerHTML=`<b>${sel&&!G.pend.length?"この攻撃の結果(予告)":"この効果の結果(予告)"}</b>`+(L.length?L.map(x=>`<div class="${x.k==="warn"?"w":x.k==="out"||x.k==="win"?"k":""}">${esc(x.t)}</div>`).join(""):"<div>ダメージを与えられません</div>");
-  const r=el.getBoundingClientRect(),tw=tip.offsetWidth,th=tip.offsetHeight;let x=r.right+10,y=r.top+r.height/2-th/2;if(x+tw>innerWidth-8)x=r.left-tw-10;tip.style.left=Math.max(8,x)+"px";tip.style.top=Math.max(8,Math.min(innerHeight-th-8,y))+"px"});
- document.addEventListener("pointerdown",hide,true)}
+// PC:マウスを乗せたときのくわしい予告は、うるさいという声があり 2026.12.02n でやめた(印だけ出す)
 
 // 5. 試合の結果画面:決着したら WIN / LOSE(見ている人から見た勝敗)と、試合の数字・活躍したカードを出す
 //    数字は試合中に G.st に数える(fx の呼び出しを見るだけで、ルールの処理は変えない。先読み・連続対戦・リプレイ作成中は数えない)
@@ -3019,7 +3024,21 @@ if(typeof document!=="undefined")document.addEventListener("click",e=>{const b=e
  if(a==="hide"){UI.rsHide=true;render()}else if(a==="show"){UI.rsHide=false;render()}
  else if(a==="again"){UI.rsHide=false;hist=[];sel=null;UI.view=null;newGame();render()}
  else if(a==="rp"){const i=RPS.findIndex(r=>r.init===G.init);if(i<0)return;UI.rsHide=false;rpStart(i)}
- else if(a==="deck"){UI.rsHide=false;G=null;UI.tab="build";render()}},true);
+ else if(a==="deck"){UI.rsHide=false;const i=Math.max(0,(G.ctl||[]).indexOf("human")),used=rsUsed(i);G=null;UI.tab="build";rsEditDeck(i,used);UI._top=1;try{window.scrollTo(0,0)}catch(x){}render()}},true);
+// 「デッキを直す」:使ったデッキを編集の画面で開く。自分のデッキはそのまま、おすすめ・公開・コード・自動作成のデッキはコピーして開く(保存すると自分のデッキに追加)
+// 試合で使ったカード(自動作成のデッキ用。場・手札・山札・捨て札・パワー・ライフのすべて)
+function rsUsed(i){try{const P=G.p[i],n=x=>typeof x==="number"?x:x&&typeof x==="object"?(x.c??null):null;
+ const L=[...P.hand,...P.deck,...P.disc,...P.pw,...P.life,P.f,...P.b].map(n).filter(c=>c!=null&&CB[c]&&CB[c].t!=="PROJECT");return L.length===R.deck?L:null}catch(e){return null}}
+function rsEditDeck(i,used){const v=String(UI.sel[i]||"");UI.codeOut="";
+ if(v.startsWith("mine:")){const d=ST.mine.find(x=>x.id===v.slice(5));if(d){UI.ed={...d,cards:[...d.cards]};UI.msg="";return}}
+ let name="使ったデッキ",d=null;
+ if(v.startsWith("rec:")){const r=RECD[+v.slice(4)];if(r){d=fromCode(r.code);name=r.name}}
+ else if(v.startsWith("auto:")){const pj=+v.slice(5),c=CB[pj];d={pj,cards:used||[]};name=c?c.name+"のデッキ":name}
+ else{const r=resolveDeck(i);if(r&&!r.err)d={pj:r.pj,cards:r.cards}}
+ if(!d){UI.msg="";return}
+ if(ST.mine.length>=MAXD){UI.ed=null;UI.msg=`自分のデッキが${MAXD}個あるため、コピーして開けませんでした。不要なデッキを削除してから、もう一度お試しください`;return}
+ UI.ed={id:rid(),name:String(name).slice(0,30),pj:d.pj,cards:[...(d.cards||[])],pub:false,isNew:true};
+ UI.msg=v.startsWith("auto:")&&!used?"同じプロジェクトの空のデッキを開きました。カードを選んで保存してください":`「${name}」をコピーして開きました。直して保存すると自分のデッキに追加されます`}
 // ライフが残り1枚:盤面のふちを赤く光らせる(演出の速さが「なし」のときは出さない)
 {const R6=render;render=function(){const r=R6.apply(this,arguments);try{if(G&&!G.over&&UI.fxs!=="0")document.querySelectorAll("#app .mat").forEach(m=>{const pj=m.querySelector(".slot.pj[data-pi]");if(pj&&G.p[+pj.dataset.pi].life.length===1)m.classList.add("pinch")});if(G&&!G.over)UI.rsHide=false}catch(e){}return r}}
 
@@ -3210,9 +3229,11 @@ function pzHintSel(a){const[fi,...x]=a,n=RECF[fi];if(n==="addPower"||n==="play"|
 {const RH=resHTML;resHTML=function(){if(!G||!G.pz||!UI.pz)return RH.apply(this,arguments);if(G.pzAns)return"";const ok=G.over.w===0;
  return`<div class="pzov"><div><div class="big ${ok?"ok":"ng"}">${ok?"正解!":"不正解"}</div><div>${ok?"このターンで勝ちました。":esc(G.over.why||"")}</div><div class="bt">${ok?`<button class="p" data-pz="next">次の問題</button>`:`<button class="p" data-pz="retry">やり直す</button><button data-pz="ans">答えを見る</button>`}<button data-pz="retry">${ok?"もう一度":""}</button><button data-pz="list">問題の一覧へ</button></div></div></div>`.replace('<button data-pz="retry"></button>',"")}}
 {const R8=render;render=function(){if(UI.pzB)return;if(G&&G.pz&&G.over&&G.over.w===0&&UI.pz&&!G.pzAns&&!G.pzDone){G.pzDone=true;const P=PUZ[UI.pz.i];if(P){const s=UI.pzs[P.id]||(UI.pzs[P.id]={});s.s=true;pzSave()}}
- const r=R8.apply(this,arguments);try{if(G&&G.pz&&UI.pz&&typeof document!=="undefined"){const P=PUZ[UI.pz.i],AP=$("#app"),A=UI.pz.ans;
+ const r=R8.apply(this,arguments);try{if(G&&G.pz&&UI.pz&&!SIM&&typeof document!=="undefined"){const P=PUZ[UI.pz.i],AP=$("#app"),A=UI.pz.ans;
   const box=`<div class="pzbox"><div class="pzt">詰めトレカ ${PZLV[P.lv]} 第${pzNo(UI.pz.i)}問</div><div class="pzq">${esc(P.q)}</div><div class="pzu">使えるもの:手札${G.p[0].hand.length}枚・パワー${G.p[0].pw.length}枚(最少${P.n}手)</div><div class="pzbt"><button data-pz="hint">ヒント</button><button data-pz="ans">答えを見る</button><button data-pz="retry">やり直す</button><button data-pz="list">一覧へ</button></div></div>`;
-  if(AP.classList.contains("lay-pc")){const lg=AP.querySelector(".sidec .logos");if(lg)lg.outerHTML=box}else{const bc=AP.querySelector(".boardc");if(bc)bc.insertAdjacentHTML("afterbegin",box)}
+  // 描画しなおしで盤面の一部が残ったときに、問題の枠が重ならないよう、前の枠を消してから入れる
+  const olds=[...AP.querySelectorAll(".pzbox")],old=olds.shift();olds.forEach(e=>e.remove());
+  if(AP.classList.contains("lay-pc")){const lg=AP.querySelector(".sidec .logos");if(lg){if(old)old.remove();lg.outerHTML=box}else if(old)old.outerHTML=box}else{if(old)old.remove();const bc=AP.querySelector(".boardc");if(bc)bc.insertAdjacentHTML("afterbegin",box)}
   if(UI.pz.hint&&!A&&!G.over&&P.sol[0]){const s=pzHintSel(P.sol[0]);if(s)AP.querySelectorAll(s).forEach(e=>e.classList.add("pzhl"))}
   if(UI.pz.fail&&!G.over)AP.insertAdjacentHTML("beforeend",`<div class="pzov"><div><div class="big ng">このターンでは勝てませんでした</div><div class="bt"><button class="p" data-pz="retry">やり直す</button><button data-pz="hint">ヒント</button><button data-pz="ans">答えを見る</button><button data-pz="list">問題の一覧へ</button></div></div></div>`);
   if(A){const g0=pzBuild(P.sp,P.sol,Math.max(0,A.k-1));AP.insertAdjacentHTML("beforeend",`<div class="pzans"><span>答え ${A.k} / ${P.sol.length}手:${A.k?esc(pzActTxt(P.sol[A.k-1],g0)):"最初の盤面"}</span><button data-pz="a0">最初</button><button data-pz="ab">前へ</button><button class="p" data-pz="af">次へ</button><button data-pz="ax">閉じる</button></div>`)}}}catch(e){}return r}}
