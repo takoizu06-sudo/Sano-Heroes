@@ -1827,9 +1827,12 @@ function roomHost(code){const base=MQT+code,me="h";let cur=null;const R={on:{}},
  const onMsg=bus=>(t,m)=>{if(!m||!m.from)return;
   if(m.k==="watch"||m.k==="wbye"){R.on.spec&&R.on.spec(m,bus);return}
   if(m.k==="join"){const to=base+"/g/"+m.from;
+   if(m.v&&m.v!==APP_VER){bus.pub(to,{k:"ng",why:"ver",v:APP_VER,from:me});R.on.ver&&R.on.ver(m.v);return}
    if(cur&&cur.open){const old=cur;old.bus.pub(base+"/g/"+old.peer,{k:"x",from:me});old.open=false;old._e("close")}
    const c=mkConn(x=>bus.pub(to,{...x,from:me}),m.from);c.bus=bus;cur=c;c.open=true;bus.pub(to,{k:"ok",from:me});R.on.conn&&R.on.conn(c);setTimeout(()=>c._e("open"),0)}
-  else if(cur&&m.from===cur.peer&&cur.bus===bus){if(m.k==="m")cur._e("data",m.d);else if(m.k==="x"&&cur.open){cur.open=false;cur._e("close")}}};
+  else if(cur&&cur.open&&m.from===cur.peer&&cur.bus===bus){if(m.k==="m")cur._e("data",m.d);else if(m.k==="x"){cur.open=false;cur._e("close")}}
+  // もう切れている相手(こちらが切れたと判断した・別の人に替わった)からのデータには「切れています」と返す(相手がつながったつもりのまま止まらないように)
+  else if(m.k==="m")bus.pub(base+"/g/"+m.from,{k:"x",from:me})};
  R.ready=new Promise((ok,ng)=>{let left=brokers().length,done=false;
   brokers().forEach(bi=>{const box={};mkBus(bi,{t:base+"/x",m:{k:"x",from:me}},(t,m)=>box.f&&box.f(t,m)).then(b=>{box.f=onMsg(b);b.sub(base+"/h");buses.push(b);if(!done){done=true;ok(R)}},()=>{if(--left===0&&!done){done=true;ng(Error("nobroker"))}})})});
  R.end=()=>{if(cur&&cur.open)cur.close();buses.forEach(b=>b.end())};return R}
@@ -1840,37 +1843,42 @@ async function roomJoin(code){const base=MQT+code,me=rid8();let any=false;
   any=true;const c=mkConn(x=>bus.pub(base+"/h",{...x,from:me}),"h");
   const r=await new Promise(res=>{let okd=false;
    box.f=(t,m)=>{if(!m||m.from!=="h")return;if(m.k==="ok"&&!okd){okd=true;c.open=true;res("ok");setTimeout(()=>c._e("open"),0)}
+    else if(m.k==="ng"&&!okd){okd=true;res("ver:"+(m.v||""))}
     else if(m.k==="m")c._e("data",m.d);else if(m.k==="x"&&c.open){c.open=false;c._e("close")}};
-   bus.sub(base+"/g/"+me);bus.sub(base+"/x");setTimeout(()=>bus.pub(base+"/h",{k:"join",from:me}),netLocal()?50:400);
+   bus.sub(base+"/g/"+me);bus.sub(base+"/x");setTimeout(()=>bus.pub(base+"/h",{k:"join",from:me,v:APP_VER}),netLocal()?50:400);
    setTimeout(()=>{if(!okd){okd=true;res("no")}},5000)});
   if(r==="ok")return{conn:c,end:()=>{if(c.open)c.close();bus.end()}};
-  bus.end()}
+  bus.end();if(r.startsWith("ver:")){const e=Error("ver");e.hv=r.slice(4);throw e}}
  throw Error(any?"notfound":"nobroker")}
 const mkCode=()=>Array.from({length:5},()=>NCODE[(Math.random()*NCODE.length)|0]).join("");
 
-function netAttach(c){NET.conn=c;NET.opLeft=false;
- c.on("data",d=>{let m=d;if(typeof d==="string"){try{m=JSON.parse(d)}catch(e){return}}if(c===NET.conn)netRecv(m)});
+function netAttach(c){NET.conn=c;NET.opLeft=false;NET.pingAt=0;NET.auto=null;NET.verNg=null;
+ c.on("data",d=>{let m=d;if(typeof d==="string"){try{m=JSON.parse(d)}catch(e){return}}if(c===NET.conn){NET.pingAt=0;netRecv(m)}});
  c.on("close",()=>{if(c!==NET.conn)return;NET.conn=null;if(NET.st==="idle")return;
+  if(NET.role==="guest"&&!NET.opLeft&&!NET.verNg){NET.st="lost";netAutoRejoin();return}
   NET.st=NET.role==="host"?"wait":"lost";NET.op=NET.role==="host"?null:NET.op;
   netMsg(NET.opLeft?(NET.role==="host"?"相手が部屋を出ました。この部屋コードで、また入ってもらえます":"相手が部屋を閉じました"):NET.role==="host"?"相手との接続が切れました。相手が同じ部屋コードで入り直すと、続きから再開できます":"相手との接続が切れました。「入り直す」で続きから再開できます")});
  if(NET.role==="guest"){const r=resolveDeck(2);netSend({t:"hello",v:APP_VER,deck:r.err?null:{pj:r.pj,cards:r.cards},resume:G&&G.net?{n:G.net.n,k:G.acts.length}:null});NET.st="joined";NET.msg="";render()}}
 
 // --- 部屋を作る・入る・出る ---
-function netCreate(){netEnsureSel();const r=resolveDeck(2);if(r.err)return netMsg("使うデッキ:"+r.err);
- netClose(true);NET.role="host";NET.st="opening";NET.msg="";NET.n=0;render();
- const tok={};NET.peer=tok;const code=mkCode();
- netLib().then(()=>{const room=roomHost(code);tok.end=room.end;NET.room=room;room.on.spec=(m,b)=>{if(NET.peer===tok)specHostMsg(m,b,MQT+code)};
+function netCreate(again){netEnsureSel();const r=resolveDeck(2);if(r.err)return netMsg("使うデッキ:"+r.err);
+ netClose(true);NET.role="host";NET.st="opening";NET.msg="";NET.n=0;NET.verNg=null;render();
+ const tok={};NET.peer=tok;const code=again&&again.code||mkCode();
+ netLib().then(()=>{const room=roomHost(code);tok.end=room.end;NET.room=room;room.on.spec=(m,b)=>{if(NET.peer===tok)specHostMsg(m,b,MQT+code)};room.on.ver=v=>{if(NET.peer===tok)netVerHost(v)};
   room.on.conn=c=>{if(NET.peer!==tok)return;c.on("open",()=>netAttach(c))};
-  return room.ready.then(()=>{if(NET.peer!==tok){room.end();return}NET.code=code;NET.st="wait";render()})})
+  return room.ready.then(()=>{if(NET.peer!==tok){room.end();return}NET.code=code;NET.st="wait";if(again)netReopenGame(again);render()})})
  .catch(e=>{if(NET.peer!==tok)return;NET.st="idle";NET.role=null;NET.peer=null;
   netMsg(e&&e.message==="lib"?"通信の部品を読み込めませんでした。インターネットにつながっているか確認してください":NETNG)})}
 const NETNG="中継サーバーにつながりませんでした。学校や職場などのWi-Fiでは通信が制限されていることがあります。スマホのモバイル回線など、別の回線で試してください";
-function netJoin(code){netEnsureSel();code=String(code||"").toUpperCase().replace(/[^A-Z0-9]/g,"");if(code.length!==5)return netMsg("部屋コード(5文字)を確かめてください");
+function netJoin(code,auto){netEnsureSel();code=String(code||"").toUpperCase().replace(/[^A-Z0-9]/g,"");if(code.length!==5)return netMsg("部屋コード(5文字)を確かめてください");
  const r=resolveDeck(2);if(r.err)return netMsg("使うデッキ:"+r.err);
- const keepGame=NET.st==="lost"&&G&&G.net;netClose(true,keepGame);NET.role="guest";NET.code=code;NET.st="connecting";NET.msg="";render();
+ const keepGame=NET.st==="lost"&&G&&G.net,A=NET.auto,M=NET.msg;netClose(true,keepGame);NET.role="guest";NET.code=code;NET.st="connecting";NET.msg=auto?M:"";NET.auto=auto?A:null;NET.verNg=null;render();
  const tok={};NET.peer=tok;
  netLib().then(()=>roomJoin(code)).then(R=>{if(NET.peer!==tok){R.end();return}tok.end=R.end;netAttach(R.conn)},
-  e=>{if(NET.peer!==tok)return;NET.peer=null;NET.st=keepGame?"lost":"idle";if(!keepGame)NET.role=null;const m=e&&e.message;
+  e=>{if(NET.peer!==tok)return;NET.peer=null;const m=e&&e.message;
+   if(auto&&m!=="ver"&&NET.auto===A){NET.st="lost";netAutoRejoin(true);return}
+   NET.st=keepGame?"lost":"idle";if(!keepGame)NET.role=null;
+   if(m==="ver"){NET.st="idle";NET.role=null;NET.verNg={hv:e.hv};return netMsg(netVerMsg(e.hv))}
    netMsg(m==="notfound"?"その部屋コードの部屋が見つかりません。コードを確かめるか、部屋を作った人にページを開いたままにしてもらってください":m==="full"?"その部屋はすでに2人そろっています":m==="lib"?"通信の部品を読み込めませんでした。インターネットにつながっているか確認してください":NETNG)})}
 // 通信を閉じる(quiet:画面を更新しない / keepGame:試合を残す)
 function netClose(quiet,keepGame){const c=NET.conn,p=NET.peer;NET.conn=null;NET.peer=null;
@@ -1893,17 +1901,17 @@ function netBegin(init,me){if(!NET.keepR)NET.keepR={...R};Object.keys(R).forEach
 // 途中から再開:開始時の条件と操作の記録から盤面を作り直す
 function netSync(init,acts){if(!NET.keepR)NET.keepR={...R};Object.keys(R).forEach(x=>delete R[x]);Object.assign(R,init.R||{});
  let g;try{g=rpBuild({init,acts})}catch(e){return netMsg("続きの盤面を作れませんでした。部屋を作り直してください")}
- g.replay=false;g.acts=acts.slice();g.net={me:NET.role==="host"?0:1,n:init.n,sent:acts.length};if(g.over)g.saved=true;
+ g.replay=false;g.acts=acts.slice();g.net={me:NET.role==="host"?0:1,n:init.n,sent:acts.length};g.init.n=init.n;if(g.over)g.saved=true;
  G=g;hist=[];sel=null;UI.view=null;UI.rp=null;NET.st="play";NET.msg="続きから再開しました";render()}
 
 // --- 受信 ---
 function netRecv(m){if(!m||typeof m!=="object")return;
  switch(m.t){
  case"hello":{if(NET.role!=="host")return;
-  if(m.v!==APP_VER){netSend({t:"err",m:`シミュレーターのバージョンが違います(部屋を作った人:${APP_VER}/あなた:${m.v})。ページを再読み込みしてから入り直してください`});NET.msg="バージョンの違う相手が入ろうとしました";setTimeout(()=>{try{NET.conn&&NET.conn.close()}catch(e){}},800);render();return}
+  if(m.v!==APP_VER){netSend({t:"err",code:"ver",v:APP_VER,m:`シミュレーターのバージョンが違います(部屋を作った人:${APP_VER}/あなた:${m.v})。ページを再読み込みしてから入り直してください`});NET.msg="バージョンの違う相手が入ろうとしました";setTimeout(()=>{try{NET.conn&&NET.conn.close()}catch(e){}},800);render();return}
   if(!m.deck){netSend({t:"err",m:"使うデッキが選ばれていません"});return}
   NET.op=m.deck;NET.st="ready";
-  if(G&&G.net&&m.resume&&m.resume.n===G.net.n){netSend({t:"sync",init:G.init,acts:G.acts});NET.st="play";NET.msg="相手が戻ってきました"}
+  if(G&&G.net&&!G.net.spec&&(!G.over||(m.resume&&m.resume.n===G.net.n))){netSend({t:"sync",init:G.init,acts:G.acts});NET.st="play";NET.msg="相手が戻ってきました"}
   else NET.msg="相手が入室しました。「対戦開始」を押してください";
   render();return}
  case"deck":if(NET.role!=="host"||(G&&G.net&&!G.over))return;NET.op=m.deck||null;NET.msg=m.deck?"相手がデッキを変更しました":"相手のデッキが未完成です(相手が直すまで対戦を始められません)";render();return;
@@ -1917,16 +1925,17 @@ function netRecv(m){if(!m||typeof m!=="object")return;
   if(G&&G.net){G.net.sent=G.acts.length;
    if(m.h!=null&&m.k+m.a.length===G.acts.length&&netHash()!==m.h){NET.hashNg++;if(NET.role==="guest")netSend({t:"need"});else netSend({t:"sync",init:G.init,acts:G.acts});NET.msg="画面のずれを直しました"}}
   render();return}
- case"ping":if(G&&G.net&&m.n===G.net.n&&m.k>G.acts.length)netSend({t:"resend",n:G.net.n,k:G.acts.length});return;
+ case"ping":netSend({t:"pong"});if(G&&G.net&&m.n===G.net.n&&m.k>G.acts.length)netSend({t:"resend",n:G.net.n,k:G.acts.length});return;
+ case"pong":return;
  case"resend":if(G&&G.net&&m.n===G.net.n&&G.acts.length>m.k)netSend({t:"acts",n:G.net.n,k:m.k,a:G.acts.slice(m.k),h:netHash()});return;
  case"again":NET.opWant=true;if(NET.role==="host"&&NET.want)netStart();else render();return;
- case"leave":NET.opLeft=true;setTimeout(()=>{try{NET.conn&&NET.conn.close()}catch(e){}},50);return;
+ case"leave":if(!m.u)NET.opLeft=true;setTimeout(()=>{try{NET.conn&&NET.conn.close()}catch(e){}},50);return;
  case"quit":NET.msg="相手が対戦画面を閉じました";if(G&&G.net&&!G.over){G.over={w:G.net.me,why:"相手が対戦を終了"};G.saved=true}render();return;
- case"err":NET.msg=m.m||"エラー";render();return;
+ case"err":if(m.code==="ver"&&NET.role==="guest"){NET.verNg={hv:m.v||""};netClose(true);return netMsg(netVerMsg(m.v||""))}NET.msg=m.m||"エラー";render();return;
  case"full":NET.msg="その部屋はすでに2人そろっています";NET.st="idle";NET.role=null;render();return}}
 
 // 届かなかった操作がないか、ときどき確かめる
-if(typeof setInterval!=="undefined"&&typeof document!=="undefined")setInterval(()=>{if(NET.conn&&G&&G.net)netSend({t:"ping",n:G.net.n,k:G.acts.length})},4000);
+if(typeof setInterval!=="undefined"&&typeof document!=="undefined")setInterval(()=>netBeat(),4000);
 function netAgain(){NET.want=true;netSend({t:"again"});if(NET.role==="host"&&NET.opWant)netStart();else render()}
 
 // --- 画面 ---
@@ -1973,7 +1982,7 @@ if(typeof document!=="undefined"){
  document.addEventListener("change",e=>{const t=e.target;if(t&&t.dataset&&t.dataset.act==="sel"&&t.dataset.i==="2")setTimeout(netDeckChanged,0)});
  {let tm=null;document.addEventListener("input",e=>{const t=e.target;if(t&&t.dataset&&t.dataset.act==="pcode"&&t.dataset.i==="2"){clearTimeout(tm);tm=setTimeout(netDeckChanged,700)}})}
  document.addEventListener("change",e=>{const t=e.target;if(t&&t.dataset&&t.dataset.netfirst){NET.first=t.value;e.stopPropagation()}},true);
- window.addEventListener("beforeunload",()=>{try{NET.conn&&NET.conn.send(JSON.stringify({t:"leave"}))}catch(e){}});
+ window.addEventListener("beforeunload",()=>{try{NET.conn&&NET.conn.send(JSON.stringify({t:"leave",u:1}))}catch(e){}});
 }
 
 // ===== 観戦モード =====
@@ -1987,7 +1996,7 @@ function specCount(){const now=Date.now();NET.specs.forEach((x,id)=>{if(now-x.t>
 function specHostMsg(m,bus,base){const id=String(m.from||"").slice(0,24);if(!id)return;NET.specBase=base;
  if(m.k==="wbye"){NET.specs.delete(id);specCount();return}
  const send=x=>{try{bus.pub(base+"/s",{...x,to:id})}catch(e){}};
- if(m.v!==APP_VER){send({t:"err",m:`シミュレーターのバージョンが違います(部屋を作った人:${APP_VER}/あなた:${m.v})。ページを再読み込みしてから観戦してください`});return}
+ if(m.v!==APP_VER){send({t:"err",code:"ver",v:APP_VER,m:`シミュレーターのバージョンが違います(部屋を作った人:${APP_VER}/あなた:${m.v})。ページを再読み込みしてから観戦してください`});return}
  const isNew=!NET.specs.has(id);NET.specs.set(id,{bus,t:Date.now()});if(isNew)send({t:"hi"});
  if(G&&G.net&&!G.replay&&!G.net.spec){if(m.n!==G.net.n||m.need||m.len>G.acts.length)send({t:"sync",init:G.init,acts:G.acts});else if(m.len<G.acts.length)send({t:"acts",n:G.net.n,k:m.len,a:G.acts.slice(m.len),h:netHash()})}
  specCount()}
@@ -2002,7 +2011,7 @@ function specWatch(code){code=String(code||"").toUpperCase().replace(/[^A-Z0-9]/
    try{bus=await mkBus(bi,{t:base+"/h",m:{k:"wbye",from:me}},(t,m)=>box.f&&box.f(t,m))}catch(e){continue}
    any=true;SPEC.bus=bus;
    const r=await new Promise(res=>{let done=false;
-    box.f=(t,m)=>{if(!m||NET.peer!==tok)return;if(t===base+"/x"){if(m.from==="h")specRecv({t:"closed"});return}
+    box.f=(t,m)=>{if(!m||NET.peer!==tok)return;if(t===base+"/x"){if(m.from==="h")specRecv({t:"gone"});return}
      if(m.to&&m.to!==me)return;if(!done&&(m.t==="hi"||m.t==="err")){done=true;res("ok")}specRecv(m)};
     bus.sub(base+"/s");bus.sub(base+"/x");setTimeout(()=>specPing(),netLocal()?50:400);setTimeout(()=>{if(!done){done=true;res("no")}},5000)});
    if(NET.peer!==tok){bus.end();return}
@@ -2052,6 +2061,78 @@ if(typeof document!=="undefined")document.addEventListener("click",e=>{const b=e
  else if(a==="wleave"){NET.msg="";netClose(false)}
  else if(a==="wview"){NET.msg=G?"":"盤面を取り寄せています…(対戦が始まっていないときは、始まると表示されます)";specPing(true);if(!G)render()}
  else if(a==="spv"){UI.spv=1-(UI.spv|0);render()}},true);
+
+// ===== フレンド対戦の接続の安定化(2026-12-01 ver 2026.12.01e) =====
+// ・生存確認:つながっている間は4秒ごとに ping を送り、相手は pong を返す。返事がないまま20秒たったら切れたとみなす(片方だけ「接続中」のまま止まるのを防ぐ)
+// ・入った人は、切れたら自動で入り直す(最大5分。画面に戻ったとき・回線が戻ったときはすぐ試す)
+// ・部屋を作った人がページを読み込み直したり、スマホでページが閉じられたりしても、同じタブで30分以内なら同じ部屋コードで開き直して続きから再開できる(sessionStorage)
+// ・入った人がページを読み込み直しても、同じ部屋コードで入り直せば試合の続きを受け取る
+// ・バージョンが違うときは入る前に断り、どちらのページが古いかと「ページを再読み込み」を出す
+// ・観戦者は、部屋を作った人の接続が切れても5分は待つ(「部屋を閉じる」を押したときはすぐ終わる)
+const NET_TO=20000,NET_AUTO_MS=300000,NET_SPEC_WAIT=300000,NSK="sano_netroom";
+function netBeat(){
+ if(NET.role==="spec"&&NET.hostGone&&Date.now()-NET.hostGone>NET_SPEC_WAIT){NET.hostGone=0;specRecv({t:"closed"})}
+ const c=NET.conn;if(!c)return;const now=Date.now();
+ if(NET.pingAt&&now-NET.pingAt>NET_TO){NET.pingAt=0;try{c.close()}catch(e){}return}
+ if(!NET.pingAt)NET.pingAt=now;
+ netSend(G&&G.net&&!G.net.spec?{t:"ping",n:G.net.n,k:G.acts.length}:{t:"ping"})}
+// 入った人:自動で入り直す(fail:直前の試みが失敗した)
+function netAutoRejoin(fail){if(NET.role!=="guest"||NET.st!=="lost"||!NET.code)return;
+ const now=Date.now();let A=NET.auto;if(!A||!fail)A=NET.auto={i:0,until:now+NET_AUTO_MS};
+ if(now>A.until){NET.auto=null;return netMsg("相手とつながらないまま5分たちました。部屋を作った人がページを開いたら「入り直す」を押してください")}
+ const d=[1500,3000,5000,8000,12000][Math.min(A.i,4)];A.i++;
+ NET.msg=A.i<=1?"相手との接続が切れました。自動で入り直しています…":`相手とつながるのを待っています。自動で入り直しています…(${A.i}回目)`;
+ clearTimeout(A.tm);A.tm=setTimeout(()=>{if(NET.auto===A&&NET.role==="guest"&&NET.st==="lost")netJoin(NET.code,true)},d);render()}
+// バージョンの違い
+function netVerMsg(hv){const meOld=!!hv&&hv>APP_VER;
+ return`部屋を作った人とシミュレーターのバージョンが違うため、入れません(部屋を作った人:ver ${hv||"不明"}/あなた:ver ${APP_VER})。`+
+  (meOld?"あなたのページが古いので、「ページを再読み込み」で最新にしてから入り直してください。":"部屋を作った人のページが古いようです。部屋を作った人にページを再読み込みして、部屋を作り直してもらってください。")+
+  "(お試し版と本番のあいだでは対戦できません)"}
+function netVerHost(v){const meOld=!!v&&v>APP_VER;NET.verNg=meOld?{hv:v}:null;
+ netMsg(`バージョンの違う相手(ver ${v})が入ろうとしたため、入れませんでした。`+(meOld?"あなたのページが古いので、「ページを再読み込み」で最新にしてから部屋を作り直してください":"相手にページを再読み込みしてから入り直してもらってください"))}
+// 部屋の状態を同じタブに残す(ページを読み込み直しても開き直せるように)
+let NSK0="";
+function netSaveTick(){try{if(typeof sessionStorage==="undefined")return;const r=NET.role;
+ if((r!=="host"&&r!=="guest")||!NET.code||NET.st==="idle"||NET.st==="opening")return;
+ const gn=G&&G.net&&!G.net.spec&&!G.replay?G.net:null,live=!!(gn&&!G.over);
+ const key=[r,NET.code,NET.st,live?gn.n+":"+G.acts.length:"",Math.floor(Date.now()/60000)].join("|");if(key===NSK0)return;NSK0=key;
+ const o={role:r,code:NET.code,t:Date.now(),n:NET.n,first:NET.first,inGame:live};if(r==="host"&&live){o.init=G.init;o.acts=G.acts}
+ sessionStorage.setItem(NSK,JSON.stringify(o))}catch(e){}}
+function netSaveRead(){try{const o=JSON.parse(sessionStorage.getItem(NSK)||"null");if(o&&o.code&&Date.now()-o.t<1800000)return o}catch(e){}return null}
+function netSaveClear(){NSK0="";try{sessionStorage.removeItem(NSK)}catch(e){}}
+// 開き直した部屋に、前の試合の盤面を戻す(部屋を作った人)
+function netReopenGame(s){NET.n=s.n|0;if(s.first)NET.first=s.first;if(!s.init)return;
+ if(!NET.keepR)NET.keepR={...R};Object.keys(R).forEach(x=>delete R[x]);Object.assign(R,s.init.R||{});
+ const acts=s.acts||[];let g;try{g=rpBuild({init:s.init,acts})}catch(e){NET.msg="前の対戦の盤面を作れませんでした";return}
+ g.replay=false;g.acts=acts.slice();g.net={me:0,n:s.init.n,sent:acts.length};g.init.n=s.init.n;if(g.over)g.saved=true;
+ G=g;hist=[];sel=null;UI.view=null;UI.rp=null;UI.det=null;NET.specK=acts.length;NET.msg="部屋を開き直しました。相手が入り直すと、続きから再開します"}
+function netReopen(){const s=NET.saved;NET.saved=null;if(!s)return render();
+ if(s.role==="host")netCreate({code:s.code,n:s.n,first:s.first,init:s.init,acts:s.acts});else{NET.inCode=s.code;netJoin(s.code)}}
+NET.saved=(typeof sessionStorage!=="undefined")?netSaveRead():null;
+if(NET.saved&&NET.saved.inGame)UI.tab="net";
+// 既存の処理に足す
+{const NB=netBar;netBar=function(){const r=NB.apply(this,arguments);netSaveTick();return r}}
+{const L=netLeave;netLeave=function(){netSaveClear();NET.saved=null;NET.auto=null;NET.hostGone=0;if(NET.role==="host")specPub({t:"closed"});return L.apply(this,arguments)}}
+{const SR=specRecv;specRecv=function(m){if(NET.role==="spec"&&m){
+  if(m.t==="gone"){if(NET.st!=="watch")return;if(!NET.hostGone)NET.hostGone=Date.now();NET.msg="部屋を作った人の接続が切れました。戻ってくるのを待っています…";render();return}
+  if(m.t==="closed")NET.hostGone=0;else if(NET.hostGone){NET.hostGone=0;NET.msg=m.t==="hi"?"部屋を作った人とつながり直しました":""}
+  if(m.t==="err"&&m.code==="ver")NET.verNg=m.v>APP_VER?{hv:m.v}:null}
+ return SR.apply(this,arguments)}}
+{const SW=specWatch;specWatch=function(){NET.verNg=null;NET.hostGone=0;return SW.apply(this,arguments)}}
+{const H=netHTML;netHTML=function(){let h=H.apply(this,arguments);
+ if(NET.verNg&&NET.verNg.hv>APP_VER&&NET.msg)h=h.replace(/<\/div>$/,`<div class="netrow"><button class="p" data-net="reload">ページを再読み込み</button></div></div>`);
+ const s=NET.saved;if(s&&NET.st==="idle"&&!NET.role){const host=s.role==="host";
+  h=h.replace('<div class="netrow"><button class="p" data-net="create">',`<div class="bar">さっきまで${host?"開いていた":"入っていた"}部屋 <b>${esc(s.code)}</b>${s.inGame?"(対戦の途中)":""}があります。${host?"開き直すと、相手は同じ部屋コードで入り直せます":"入り直すと、続きから再開できます"}<div class="netrow"><button class="p" data-net="reopen">${host?"部屋を開き直す":"部屋に入り直す"}</button><button data-net="forget">しない</button></div></div><div class="netrow"><button class="p" data-net="create">`)}
+ return h}}
+if(typeof document!=="undefined"){
+ document.addEventListener("click",e=>{const b=e.target&&e.target.closest&&e.target.closest("[data-net]");if(!b||b.disabled)return;const a=b.dataset.net;
+  if(a==="reload"){try{location.reload()}catch(x){}}
+  else if(a==="reopen")netReopen();
+  else if(a==="forget"){NET.saved=null;netSaveClear();render()}},true);
+ const wake=()=>{if(document.visibilityState&&document.visibilityState!=="visible")return;netBeat();
+  if(NET.role==="guest"&&NET.st==="lost"){if(NET.auto)clearTimeout(NET.auto.tm);NET.auto=null;netAutoRejoin()}};
+ document.addEventListener("visibilitychange",wake);window.addEventListener("online",wake);
+}
 
 addPower=recWrap("addPower",addPower);play=recWrap("play",play);useItem=recWrap("useItem",useItem);attack=recWrap("attack",attack);sw=recWrap("sw",sw);endTurn=recWrap("endTurn",endTurn);u70=recWrap("u70",u70);
 pTgt=recWrap("pTgt",pTgt);pPick=recWrap("pPick",pPick);pSkip=recWrap("pSkip",pSkip);pYes=recWrap("pYes",pYes);p22=recWrap("p22",p22);pRedir=recWrap("pRedir",pRedir);pAttr=recWrap("pAttr",pAttr);
@@ -2343,9 +2424,10 @@ TUT.push({t:"便利な機能",d:"ルール早見・攻撃力の内訳・効果�
 
 
 // ===== 第3回の追加(2026-11-20):バージョン表示・効果の順番・ターン終了の確認・キー操作・ログ・管理機能 =====
-const APP_VER="2026.12.01e";
+const APP_VER="2026.12.01f";
 const CHG=[
- {v:"2026.12.01e",d:"2026-12-01",l:["超・徴税吏員はっしー(No.61)は、泉州だんじり祭り(No.111)やチヨマックスの采配(No.112)の効果で登場させるときも、前衛にしか登場させられないようにした(後衛には置けない。ルールブック第14条3の改定案どおり)"]},
+ {v:"2026.12.01f",d:"2026-12-01",l:["超・徴税吏員はっしー(No.61)は、泉州だんじり祭り(No.111)やチヨマックスの采配(No.112)の効果で登場させるときも、前衛にしか登場させられないようにした(後衛には置けない。ルールブック第14条3の改定案どおり)"]},
+ {v:"2026.12.01e",d:"2026-12-01",l:["フレンド対戦の接続を安定させた:つながっているかを4秒ごとに確かめ、返事が20秒ないときは切れたと判断する(片方だけ「接続中」のまま止まらないように)。部屋に入った人は、切れると自動で入り直す(最大5分。画面に戻ったときはすぐ)","フレンド対戦:部屋を作った人がページを読み込み直したり、スマホでページが閉じられたりしても、同じタブで30分以内なら「部屋を開き直す」で同じ部屋コードのまま続きから再開できるようにした。入った人がページを読み込み直したときも、同じ部屋コードで入り直せば続きから再開できる","フレンド対戦:バージョンが違う相手のときは、入る前にお断りし、どちらのページが古いかと「ページを再読み込み」ボタンを出すようにした(これまではメッセージがすぐ「接続が切れました」に上書きされていた)","観戦:部屋を作った人の接続が切れても、すぐには終わらず5分まで戻ってくるのを待つようにした(「部屋を閉じる」を押したときはすぐ終わる)"]},
  {v:"2026.12.01d",d:"2026-12-01",l:["ジェネラル☆マナビ(No.105)のカード詳細の補足を直した(チヨマックスの采配で登場したときも発動すること、くらし見守りの灯がいるときの扱いを追記)。自動テストに、クラブ・コマンダー・チヨマックスの采配から登場する場合などを追加(効果の動きは変更なし)","フレンド対戦:部屋に入った直後、まれに部屋を作った側に入室が伝わらず「対戦開始」が押せないままになることがあったのを直した(届いたあいさつを、受け取る準備ができるまで取っておく)"]},
  {v:"2026.12.01c",d:"2026-12-01",l:["AI「チャンピオン」:プロジェクトごとの戦い方の調整を見直した。1組200戦(全81組)で確かめ直したところ、はっきり勝率が上がったのは「ふるさと納税」(+3ポイント)だけだったので、ほかの4つ(たすけて イヌナキン!・神社仏閣めぐり・ルリビタキの保護・泉佐野郷土芸能の集い)は調整前の戦い方に戻した"]},
  {v:"2026.12.01b",d:"2026-12-01",l:["おすすめデッキ(初めての方へ)を追加。プロジェクトごとに1つ、そのまま対戦に使えるデッキを、デッキ構築の上と、対戦の準備・フレンド対戦のデッキ選びから選べる(コピーして編集も可)","デッキの共有:デッキ構築の「デッキを共有」で、デッキコード・カード一覧つきの文をコピー(外部版は共有リンクも)。受け取った文やリンクをそのまま貼り付けても読み込め、読み込む前に内容を確認できる","フレンド対戦に観戦モードを追加。部屋コードで「観戦する」と、その部屋の対戦を見るだけで参加できる(操作不可・手札は非表示。途中からでも見られる)","チュートリアル:「便利な機能」を第10章、「デッキの組み方」を最後の第11章に入れ替えた(クリア済みの記録も合わせて入れ替え)。第10章にデッキの共有とフレンド対戦(観戦)、第11章におすすめデッキの紹介を追加"]},
