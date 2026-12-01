@@ -553,6 +553,15 @@ html[data-fs="l"] .cpan,html[data-fs="l"] .pvtip,html[data-fs="l"] .sttip,html[d
 .dgr-l{display:flex;gap:10px;justify-content:center;font-size:10.5px;color:var(--mut)}.dgr-l i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:3px;vertical-align:-1px}
 .dgr-a{display:flex;height:12px;border-radius:6px;overflow:hidden;background:color-mix(in srgb,var(--mut) 18%,transparent)}.dgr-a i{display:block;height:100%}
 .dgr-al{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:10.5px;color:var(--mut);justify-content:center}.dgr-al span b{color:var(--fg)}
+/* スマホ:カードの下の攻撃力・HPを2行で大きく(折り返して絵や印に隠れないように)。攻撃力・HPの増減の印は数字の色で分かるので出さない */
+.lay-sp .slot .ov2{font:800 10px/1.25 system-ui,sans-serif;padding:2px 3px;letter-spacing:-.2px;text-align:center}
+.lay-sp .ov2 .sh,.lay-sp .ov2 .sa{display:block;white-space:nowrap}
+.lay-sp .ov2 .sep,.lay-sp .ov2 .s0,.lay-sp .ov2 .hc.nd{display:none}
+.lay-sp .ov2 .hc.dmg{color:#ffb070}
+.lay-sp .ov2 .sh.dm .hl{display:none}
+.lay-sp .sti{top:auto;bottom:31px;left:2px;flex-direction:row;flex-wrap:wrap;gap:1px}
+.lay-sp .sti i.up,.lay-sp .sti i.dn{display:none}
+.lay-sp .sti i{font-size:8.5px;line-height:12px;padding:0 2px}
 </style></head><body><div id="app"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script>
@@ -2580,8 +2589,9 @@ TUT.push({t:"便利な機能",d:"ルール早見・攻撃力の内訳・効果�
 
 
 // ===== 第3回の追加(2026-11-20):バージョン表示・効果の順番・ターン終了の確認・キー操作・ログ・管理機能 =====
-const APP_VER="2026.12.02k";
+const APP_VER="2026.12.02l";
 const CHG=[
+ {v:"2026.12.02l",d:"2026-12-02",l:["スマホで場のヒーローの攻撃力・HPが見えにくかったのを直した:カードの下の数字を「HP」「攻」の2行で大きく表示し、効果の印に隠れないようにした(ダメージを受けているときは「残り/最大」をオレンジで表示。攻撃力・HPの増減は数字の緑・赤で分かるので、スマホでは「攻+20」などの印を出さない)"]},
  {v:"2026.12.02k",d:"2026-12-02",l:["デッキ構築のグラフを見やすくした:コストごとの枚数を、ヒーローとアイテムに分けた積み上げの棒で表示し、ヒーローの属性の割合(帯と枚数・%)も出すようにした。カードを入れたり抜いたりするたびに更新されます"]},
  {v:"2026.12.02j",d:"2026-12-02",l:["見やすさの設定を追加(対戦画面の設定、演出の速さの近く):「文字の大きさ:標準/大きめ」と「属性を記号でも表示」(▲活 ★光 ♥絆 ♣緑 ■守 ◆全。色の見分けがつきにくい方向け)。ブラウザに保存されます"]},
  {v:"2026.12.02i",d:"2026-12-02",l:["フレンド対戦にスタンプを追加:下の帯の「スタンプ」から「よろしく!」「ナイス!」「ちょっと待って」「ありがとう!」「GG」などを送れます(決まった言葉だけ。続けて送るには3秒あけます)。相手の画面に吹き出しで数秒出て、観戦している人にも見えます","対戦画面の設定に「相手のスタンプを表示しない」を追加(フレンド対戦・観戦のとき)"]},
@@ -3011,7 +3021,7 @@ function stIcons(pi,s){const h=hh(pi,s);if(!h)return"";const c=CB[h.c],r=brk(pi,
  if(r.note&&r.note.length)I.push(["注","",r.note.join("\n")]);
  return I.length?`<div class="sti">${I.map(x=>`<i class="${x[1]}" data-tip="${esc(nm(h.c)+"\n"+x[2])}">${esc(x[0])}</i>`).join("")}</div>`:""}
 {const H0=heroHTML;heroHTML=function(pi,s,cls){let out=H0.apply(this,arguments);try{const h=hh(pi,s);if(!h)return out;const c=CB[h.c],mx=hpOf(pi,s),at=atkOf(pi,s);
- const cl=(v,b)=>v>b?"vup":v<b?"vdn":"";out=out.replace(`HP ${mx-h.d}/${mx}・攻${at}`,`HP ${mx-h.d}/<span class="${cl(mx,c.hp)}">${mx}</span>・攻<span class="${cl(at,c.atk)}">${at}</span>`);
+ const cl=(v,b)=>v>b?"vup":v<b?"vdn":"";out=out.replace(`HP ${mx-h.d}/${mx}・攻${at}`,`<span class="sh ${h.d?"dm":""}"><span class="hl">HP</span><span class="s0"> </span><span class="hc ${h.d?"dmg":"nd"}">${mx-h.d}/</span><span class="${cl(mx,c.hp)}">${mx}</span></span><span class="sep">・</span><span class="sa">攻<span class="${cl(at,c.atk)}">${at}</span></span>`);
  const ic=stIcons(pi,s);if(ic)out=out.replace(/<\/div>$/,ic+"</div>")}catch(e){}return out}}
 // アイコンの理由:PCはマウスを乗せる、スマホは押す(押してもヒーローは選ばない)
 if(typeof document!=="undefined"){let tip=null,tt=null;const hide=()=>{clearTimeout(tt);if(tip){tip.remove();tip=null}};
