@@ -489,6 +489,11 @@ body:has(#app[class^="lay-"])::after{-webkit-mask:none;mask:none;opacity:.7}
 .lay-sp #cutin .ci{gap:12px;padding:12px 16px 12px 12px}.lay-sp #cutin .ci-t span{font-size:13px}
 body:has(.lay-sp) #cutin .ci{gap:12px;padding:12px 16px 12px 12px}
 @media (prefers-reduced-motion:reduce){#cutin .ci{animation:fxfade var(--cid,900ms) forwards}#fxline line{animation:fxfade var(--lid,800ms) forwards;stroke-dashoffset:0}}
+/* ===== 結果の予告(ver 2026.12.02d) ===== */
+.pvb{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);z-index:4;white-space:nowrap;padding:2px 10px;border-radius:10px;border:2px solid rgba(255,255,255,.85);font:900 14px/20px system-ui,sans-serif;color:#fff;background:#3a4558;box-shadow:0 2px 6px rgba(0,0,0,.45);pointer-events:none;font-style:normal}
+.pvb.out,.pvb.win{background:#d23a2a}.pvb.dmg{background:#b86a12}.pvb.bounce,.pvb.move{background:#2f6fd0}.pvb.life{background:#c2410c}.pvb.none{background:#5b6472}
+.pvtip{position:fixed;z-index:90;pointer-events:none;max-width:300px;padding:8px 12px;border-radius:10px;background:rgba(12,20,36,.95);color:#eef3fa;font-size:13px;line-height:1.55;box-shadow:0 8px 24px rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.18)}
+.pvtip b{display:block;font-size:12px;color:#ffd76a;margin-bottom:2px}.pvtip .w{color:#ffb4a8}.pvtip .k{color:#ff8a7a;font-weight:800}
 </style></head><body><div id="app"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script>
@@ -2516,8 +2521,9 @@ TUT.push({t:"便利な機能",d:"ルール早見・攻撃力の内訳・効果�
 
 
 // ===== 第3回の追加(2026-11-20):バージョン表示・効果の順番・ターン終了の確認・キー操作・ログ・管理機能 =====
-const APP_VER="2026.12.02c";
+const APP_VER="2026.12.02d";
 const CHG=[
+ {v:"2026.12.02d",d:"2026-12-02",l:["結果の予告:攻撃するヒーローを選ぶと、攻撃できる相手に「倒せる」「-40」「ライフ-1」などの小さな札が付くようにした。PCでは相手にマウスを乗せると「ダメージ40(残りHP 20)」「相手のライフ -1」などを詳しく表示します","効果で盤面のヒーローを選ぶときも、候補に「退場」「手札へ」「-20」などの予告を出すようにした","予告は、盤面を複製して同じ処理をためしに行った結果なので、実際の結果と同じです(相手が攻撃対象を変更できるときは、その注意も出します)"]},
  {v:"2026.12.02c",d:"2026-12-02",l:["効果が発動したとき、そのカードの絵と効果名を画面の中央に一瞬大きく出すようにした(相手やAIの効果、アイテムの使用、「カード名:〜」と記録される効果)。自分で選ぶ効果は、選択パネルや帯にカードが出るので省きます","効果で対象を選んだときと攻撃したとき、元のカードから対象へ光の線を引くようにした","対戦画面の設定に「演出の速さ:ふつう/速い/なし」を追加(ブラウザに保存)。AIの速さが「はやい」のときは、ふつうでも短めに出します。リプレイの作成中は出しません"]},
  {v:"2026.12.02b",d:"2026-12-02",l:["効果で盤面のヒーローを選ぶとき(にゅーさつ執行人のダメージ、泉州タオルの属性変更など)は、盤面のすぐ上に、どのカードの効果か(絵と名前)と説明、「使わない」「取り消し」を大きく出すようにした","選べるヒーローを光らせ、選べないヒーローは少し暗くして、候補が分かりやすいようにした。PCでは候補に番号が付き、数字キーでも選べます"]},
  {v:"2026.12.02",d:"2026-12-02",l:["効果でカードを選ぶとき(捨て札・手札・山札から選ぶ、属性を選ぶ、効果の順番、登場させる場所、攻撃対象の変更など)は、盤面の上に出る選択パネルで選ぶようにした(PCは画面の中央、スマホは画面の下から出ます)。どのカードの効果かを絵と名前で大きく表示し、候補のカードは絵・コスト・攻撃力・HP・効果の要点つきで並びます","選択パネル:PCはカードにマウスを乗せると左に詳細、スマホは長押しで詳細。「盤面を見る」でパネルをたたんで盤面を確認でき、下の帯の「選ぶパネルを開く」で戻せます。数字キー1〜9でも選べます","登場させる場所は、盤面の光っている場所を押しても選べるようにした","相手やAIが効果を選んでいる間は「〇〇が選んでいます(「カード名」の効果)」と表示するようにした(候補のカードは見せません)"]},
@@ -2835,6 +2841,53 @@ function ciScan(){if(!G||SIM||BATCH||REPLAYING||!G.log)return;if(CIG!==G){CIG=G;
 // 設定:演出の速さ
 {const O=optsHTML;optsHTML=function(){const h=O.apply(this,arguments);return h.replace(/<\/div>\s*$/,"")+`<label class="fxsl">演出の速さ <select data-opt="fxs">${[["n","ふつう"],["f","速い"],["0","なし"]].map(([v,l])=>`<option value="${v}" ${UI.fxs===v?"selected":""}>${l}</option>`).join("")}</select><small>(効果のカットイン・線)</small></label></div>`}}
 {const O=gameOpt;gameOpt=function(e){const t=e&&e.target;if(t&&t.dataset&&t.dataset.opt==="fxs"){UI.fxs=t.value;try{localStorage.setItem("sano_fxs",UI.fxs)}catch(x){}return}return O.apply(this,arguments)}}
+
+// 4. 結果の予告:攻撃する対象・効果の対象を選ぶとき、押す前に結果を出す(候補に小さな札、PCはマウスを乗せると詳しく)
+//    本物の G は変えない:G を複製し、SIM の中で同じ操作を行って、前後の盤面を比べる(乱数の状態も複製するので、実際の結果と同じになる)
+function pvSnap(){return G.p.map((p,pi)=>({life:p.life.length,pd:p.pd,pjhp:pjHp(pi),hand:p.hand.slice(),disc:p.disc.slice(),h:hs(pi).map(x=>({id:x.h.id,c:x.h.c,s:x.s,d:x.h.d,hp:hpOf(pi,x.s)}))}))}
+function pvRun(f){if(!G||SIM||BATCH||REPLAYING)return null;const saved=G,h=hist,rs=RS0,mr=Math.random,sel0=sel;let out=null;SIM++;
+ try{const b=pvSnap();G=JSON.parse(JSON.stringify({...saved,log:[],acts:null,tr:null,net:null}));f();let more=null,g=0;
+  // 攻撃対象の変更(相手の選択)は「変更しない」、ホスピタリティウェーブは「使わない」として進める。ほかの選択が残ったら、そこまでの結果
+  while(G.pend.length&&!G.over&&g++<20){const q=G.pend[0];if(q.k==="redir"){more="redir";pRedir(-1);continue}if(q.k==="yn"){pSkip();continue}more=more||q.k;break}
+  out={b,a:pvSnap(),over:G.over?{w:G.over.w}:null,more}}
+ catch(e){out=null}finally{G=saved;hist=h;RS0=rs;Math.random=mr;sel=sel0;SIM--}return out}
+// 前後の盤面の違いを、遊ぶ人の言葉にする。th は効果の種類(d55・d88 は「捨てる(退場ではない)」)
+function pvLines(r,th){const L=[];if(!r)return L;
+ [0,1].forEach(pi=>{const B=r.b[pi],A=r.a[pi];
+  B.h.forEach(x=>{const y=A.h.find(z=>z.id===x.id),n=nm(x.c);
+   if(!y){const toHand=A.hand.filter(c=>c===x.c).length>B.hand.filter(c=>c===x.c).length;
+    L.push(toHand?{pi,s:x.s,k:"bounce",t:`${n}:手札に戻ります`}:th==="d55"||th==="d88"?{pi,s:x.s,k:"out",t:`${n}:捨て札に置きます(退場ではありません)`}:{pi,s:x.s,k:"out",t:`${n}:退場します`+(x.s!=="f"?"(後衛なのでライフは減りません)":"")});return}
+   if(y.d>x.d)L.push({pi,s:x.s,k:"dmg",v:y.d-x.d,t:`${n}に${y.d-x.d}ダメージ(残りHP ${Math.max(0,y.hp-y.d)})`});
+   if(y.s!==x.s)L.push({pi,s:x.s,k:"move",t:`${n}:${slotNm(y.s)}に移動します`})});
+  A.h.forEach(y=>{if(!B.h.some(x=>x.id===y.id))L.push({pi,s:y.s,k:"in",t:`${nm(y.c)}が${slotNm(y.s)}に登場します`})});
+  if(A.pd>B.pd)L.push({pi,s:"p",k:"dmg",v:A.pd-B.pd,t:`プロジェクトに${A.pd-B.pd}ダメージ(${A.pd}/${A.pjhp})`});
+  if(A.life<B.life)L.push({pi,s:"p",k:"life",t:`${lab(pi)}のライフ -${B.life-A.life}`})});
+ if(r.over)L.unshift({k:"win",t:r.over.w===G.a?`${lab(r.over.w)}の勝利になります`:`${lab(r.over.w)}の勝利になります(注意)`});
+ if(r.more==="redir")L.push({k:"warn",t:"相手は攻撃対象を変更できます(のりザエモンなどの効果)"});else if(r.more)L.push({k:"warn",t:"このあと、さらに選択があります"});
+ return L}
+// 候補1つの短い札
+function pvBadge(L,pi,s,atk){const me=L.filter(x=>x.pi===pi&&String(x.s)===String(s));const w=L.find(x=>x.k==="win");if(w)return{k:"win",t:"勝利!"};
+ const o=me.find(x=>x.k==="out"),bo=me.find(x=>x.k==="bounce"),dm=me.find(x=>x.k==="dmg"),li=me.find(x=>x.k==="life"),mv=me.find(x=>x.k==="move");
+ if(o)return{k:"out",t:atk?"倒せる":"退場"};if(bo)return{k:"bounce",t:"手札へ"};if(li)return{k:"life",t:"ライフ-1"};if(dm)return{k:"dmg",t:"-"+dm.v};if(mv)return{k:"move",t:"移動"};
+ const any=L.filter(x=>x.k!=="warn");return any.length?{k:"none",t:"効果あり"}:{k:"none",t:atk?"0ダメージ":"変化なし"}}
+const PVL={};
+function pvCalc(){Object.keys(PVL).forEach(k=>delete PVL[k]);if(!G||G.over||G.replay||G.tut||(G.net&&G.net.spec)||typeof document==="undefined")return;
+ const q=G.pend[0];let mk=null,atk=false,th=null;
+ if(q&&tgOn(q)){th=q.then;mk=(pi,s)=>pvRun(()=>pTgt(pi,s))}
+ else if(!q&&G.ph==="main"&&sel&&sel.k==="hero"&&!isAI(G.a)){const H=hh(G.a,sel.s),op=1-G.a;if(!H)return;atk=true;
+  mk=(pi,s)=>{if(pi!==op)return null;if(m42ok(G.a,sel.s)){if(s==="p"||!hh(op,s)||(H.m42||[]).includes(hh(op,s).id))return null}else if(H.at&&s!=="f")return null;
+   if(s==="p"){if(noPj(G.a)||(G.p[op].f&&!(sel.s==="f"&&H.c===64)))return null}else if(!hh(op,s))return null;const a=sel.s;return pvRun(()=>attack(G.a,a,s))}}
+ if(!mk)return;
+ document.querySelectorAll(".boardc .mat .tg[data-s]").forEach(el=>{const pi=+el.dataset.pi,s=el.dataset.s==="f"||el.dataset.s==="p"?el.dataset.s:+el.dataset.s;let r=null;try{r=mk(pi,s)}catch(e){r=null}if(!r)return;
+  const L=pvLines(r,th);if(!L.length&&!atk)return;PVL[pi+","+s]=L;const b=pvBadge(L,pi,s,atk);el.insertAdjacentHTML("beforeend",`<i class="pvb ${b.k}">${esc(b.t)}</i>`)})}
+{const R5=render;render=function(){const r=R5.apply(this,arguments);try{pvCalc()}catch(e){}return r}}
+// PC:候補にマウスを乗せると、くわしい予告
+if(typeof document!=="undefined"){let tip=null;const hide=()=>{if(tip){tip.remove();tip=null}};
+ document.addEventListener("mouseover",e=>{const el=e.target&&e.target.closest&&e.target.closest(".boardc .mat .tg[data-s]");if(!el){hide();return}const L=PVL[el.dataset.pi+","+el.dataset.s];if(!L){hide();return}
+  if(!tip){tip=document.createElement("div");tip.className="pvtip";document.body.appendChild(tip)}
+  tip.innerHTML=`<b>${sel&&!G.pend.length?"この攻撃の結果(予告)":"この効果の結果(予告)"}</b>`+(L.length?L.map(x=>`<div class="${x.k==="warn"?"w":x.k==="out"||x.k==="win"?"k":""}">${esc(x.t)}</div>`).join(""):"<div>ダメージを与えられません</div>");
+  const r=el.getBoundingClientRect(),tw=tip.offsetWidth,th=tip.offsetHeight;let x=r.right+10,y=r.top+r.height/2-th/2;if(x+tw>innerWidth-8)x=r.left-tw-10;tip.style.left=Math.max(8,x)+"px";tip.style.top=Math.max(8,Math.min(innerHeight-th-8,y))+"px"});
+ document.addEventListener("pointerdown",hide,true)}
 
 render();
 </script></body></html>
