@@ -829,13 +829,20 @@ function bestOf(pi,opts,base){if(!AW.top){let best=null,bs=base??-Infinity;for(c
  sc.forEach(x=>x.s=avgSim(pi,x.o,AW.n2));sc.sort((a,b)=>b.s-a.s);return sc[0].o}
 
 // 「強い」「チャンピオン」:出したヒーローが次の相手のターンに倒されるなら、出さずにためる
-// 倒される=相手の場のヒーローの攻撃力の合計が、出したあとのそのヒーローの残りHP以上。例外:登場時の効果があるヒーロー/ライフが1枚以下で前衛が空いていて相手の攻撃でプロジェクトのHPに届くとき
+// 倒される=相手の場のヒーローの攻撃力の合計が、出したあとのそのヒーローの残りHP以上。例外:登場時の効果があるヒーロー/出すことで味方と合わせて相手を倒せるようになるとき(teamKO)/ライフが1枚以下で前衛が空いていて相手の攻撃でプロジェクトのHPに届くとき
 var HOLDP=-2,HOLDV=1,PORKP=-2;const HOARD=6;const porkOn=pi=>PORKP===-2||PORKP===pi;const holdOn=pi=>HOLDP===-2||HOLDP===pi;
+// まだ攻撃していない自分のヒーロー全員で、相手のヒーローそれぞれ(と最後にプロジェクト)を倒せるか
+function teamKO(pi){const op=1-pi,me=hs(pi).filter(y=>y.h.c!==94&&!y.h.at);
+ const r=hs(op).map(x=>me.reduce((t,y)=>t+atkOf(pi,y.s,x.h,false),0)>=hpOf(op,x.s)-x.h.d);
+ r.push(!G.p[op].f&&!noPj(pi)&&me.length>0&&me.reduce((t,y)=>t+atkOf(pi,y.s),0)+G.p[op].pd>=pjHp(op));return r}
 function holdKill(pi,i,s){const c=G.p[pi].hand[i],op=1-pi;if(/登場したとき/.test(CB[c].x||""))return false;
+ const pre=simRun(()=>teamKO(pi),0);
  const at=hs(op).filter(x=>x.h.c!==94);if(!at.length)return false;
  if(!G.p[pi].f&&G.p[pi].life.length<=1&&!noPj(op)&&at.reduce((t,x)=>t+atkOf(op,x.s,null,true),0)>=pjHp(pi))return false;
  return simRun(()=>{play(i,s);let n=0;while(G.pend.length&&n++<20){const q=G.pend[0];AIL.normal.pend(q,owner(q))}const h=hh(pi,s);if(!h)return 1;
-  {const A=atkOf(pi,s);const canK=hs(op).some(x=>atkOf(pi,s,x.h,false)>=hpOf(op,x.s)-x.h.d);const canP=!G.p[op].f&&!noPj(pi)&&A+G.p[op].pd>=pjHp(op);if(canK||canP)return 0}let hp=hpOf(pi,s)-h.d;if(h.c===73)hp+=CB[73].atk;const sum=hs(op).filter(x=>x.h.c!==94).reduce((t,x)=>t+atkOf(op,x.s,h,false),0);return sum>=hp?1:0},0)>0}
+  {const A=atkOf(pi,s);const canK=hs(op).some(x=>atkOf(pi,s,x.h,false)>=hpOf(op,x.s)-x.h.d);const canP=!G.p[op].f&&!noPj(pi)&&A+G.p[op].pd>=pjHp(op);if(canK||canP)return 0}
+  // 出したことで、まだ攻撃していない味方と合わせて相手を倒せる(またはプロジェクトに届く)ようになるなら出す(属性がそろって全員の攻撃力が上がる、など。ルリビタキの保護+グロービー)
+  if(teamKO(pi).some((v,k)=>v&&!pre[k]))return 0;let hp=hpOf(pi,s)-h.d;if(h.c===73)hp+=CB[73].atk;const sum=hs(op).filter(x=>x.h.c!==94).reduce((t,x)=>t+atkOf(op,x.s,h,false),0);return sum>=hp?1:0},0)>0}
 AIL.strong={
  standby(pi){const p=G.p[pi];if(G.sw)return null;const opts=[0,1].filter(k=>(p.f||p.b[k])).map(k=>()=>{sw(k);G.ph="main"});
   if(!opts.length)return null;let base=0;for(let k=0;k<AW.n;k++)base+=simRun(()=>{G.ph="main";return deep(pi)},k);base/=AW.n;const b=bestOf(pi,opts,base);return b?()=>{const k=opts.indexOf(b);sw([0,1].filter(k=>(p.f||p.b[k]))[k])}:null},
@@ -2479,6 +2486,12 @@ tc("S3",[7,22,31],"フレンド対戦:相手の番に発動する効果の選択
   TS({p0:{f:31},p1:{f:21,b:[41]}});net(1,"guest");G.p[0].f.d=140;A("f","f",1);PQ("tgt");rcv("pTgt",1,0);eq(slot_(1,0),null,"No.31の退場時の効果を受け取れない");
   eq(sent.length,0,"正しい操作なのに合わせ直しを求めた")}
  finally{netSend=kS;Object.keys(NET).forEach(x=>delete NET[x]);Object.assign(NET,kN)}});
+tc("A1",[47,5,29,92,93],"AI「強い」:倒されそうなヒーローでも、出すと属性がそろって味方と合わせて相手を倒せるなら出す(ルリビタキの保護・グロービー)",()=>{
+ const B=pj=>{TS({p0:{pj,f:5,hand:[47],pw:1},p1:{pj:93,f:29}});G.ph="main";G.added=true;G.aiDone=[];G.aiN=0};
+ B(92);eq(hpOf(1,"f"),140,"ふるさと納税キングのHP(120+20)");ok(!holdKill(0,0,0),"ルリビタキの保護:グロービーを出すと70+90=160で倒せるので、候補から外さない");
+ B(89);ok(holdKill(0,0,0),"属性のボーナスがなければ30+50=80で倒せず、グロービーは倒されるので出さずにためる");
+ for(const lv of["strong","champ"]){B(92);G.ctl=[lv,"human"];let n=0;while(!G.over&&G.a===0&&n++<10){const a=AIL[lv].main(0);if(!a)break;a();while(G.pend.length){const q=G.pend[0];AIL[lv].pend(q,owner(q))}}
+  ok(!G.p[1].f,lv+":グロービーを出してふるさと納税キングを倒す")}});
 tc("S2",[],"フレンド対戦:こちらの番の操作が相手から届いても実行しない/ルールに合わないデッキでは始めない",()=>{const kS=netSend,kN={...NET},sent=[];netSend=m=>sent.push(m);
  try{TS({p0:{f:21},p1:{f:16}});G.net={me:0,n:1,sent:0};G.acts=G.acts||[];NET.role="host";const t0=G.t,a0=G.a,ne=G.acts.length;
   netRecv({t:"acts",n:1,k:ne,a:[[RECF.indexOf("endTurn")]]});eq(G.a,a0,"手番が変わった");eq(G.t,t0,"ターンが進んだ");ok(sent.some(m=>m.t==="sync"),"合わせ直し(sync)を送っていない");
@@ -2612,8 +2625,9 @@ TUT.push({t:"便利な機能",d:"ルール早見・攻撃力の内訳・効果�
 
 
 // ===== 第3回の追加(2026-11-20):バージョン表示・効果の順番・ターン終了の確認・キー操作・ログ・管理機能 =====
-const APP_VER="2026.12.02q";
+const APP_VER="2026.12.02r";
 const CHG=[
+ {v:"2026.12.02r",d:"2026-12-02",l:["AI「強い」「チャンピオン」:次の相手のターンに倒されそうなヒーローでも、出すことで属性がそろうなどして、まだ攻撃していない味方と合わせて相手のヒーローを倒せる(またはプロジェクトに届く)ようになるなら、出す候補から外さないようにした(例:ルリビタキの保護で、前衛の牛丼つゆだくオジサンにグロービーを足して、強化込みHP140のふるさと納税キングを70+90=160で倒す)"]},
  {v:"2026.12.02q",d:"2026-12-02",l:["詰めトレカを難しくした:問題を89問から30問(初級・中級・上級 各10問)に絞って作り直した。最少4手以上かかり、登場・アイテムなど攻撃以外の手を2つ以上使わないと勝てず、勝ちにつながる最初の一手が2つまでの問題だけを選んでいる(最少の手数は初級4〜5手、中級5〜6手、上級6〜9手)"]},
  {v:"2026.12.02p",d:"2026-12-02",l:["アドミニオンマン(No.14)が登場したとき、相手の手札をすべて画面で確認できるようにした(これまではログに名前が出るだけだった)。捨てるアイテムを選ぶパネルに相手の手札を全部並べ、アイテム以外は押せない形で見せる。アイテムがないときも、手札を見せるパネルを出す(閉じるで消える)"]},
  {v:"2026.12.02o",d:"2026-12-02",l:["おすすめデッキを第1弾のプロジェクトの3つ(イヌナキンの粘り・犬鳴山の番人・恋人の聖地の守り)だけにした"]},
