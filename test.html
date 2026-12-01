@@ -652,7 +652,7 @@ function aura(pi,s,h){let a=0,hp=0;const me=G.p[pi],op=G.p[1-pi],f=s==="f",at=ao
  return{a,hp}}
 let AR=null;
 function atkOf(pi,s,vs,isP){const h=hh(pi,s);if(!h)return 0;const T=G.T[pi];let b=h.fa??CB[h.c].atk;
- if(h.fa==null&&(h.dbl||(h.c===102&&on(pi,s)&&hs(pi).length<hs(1-pi).length)))b*=2;
+ if(h.dbl||(h.c===102&&on(pi,s)&&hs(pi).length<hs(1-pi).length))b*=2;
  let a=b+h.ab+aura(pi,s,h).a+(s==="f"?T.f:T.b);
  for(const k in T.at)if(am(ao(h),k))a+=T.at[k];
  if(h.e108)a+=h.e108*G.p[pi].disc.filter(c=>CB[c].t==="HERO").length*10;
@@ -937,7 +937,7 @@ function enter(pi,s,h,eff){const f=s==="f",op=1-pi,n=h.c;
  if(n===48&&f&&G.p[pi].life.length<G.p[op].life.length)Q({k:"life",pi:op});
  if(n===54)Q({k:"pick",pi,ow:pi,z:"disc",filt:"any",then:"pow",opt:1,msg:"がっきー:捨て札1枚を縦向きでパワーに"});
  if(n===55)Q({k:"tgt",pi,tz:"own活",ex:s,self:s,then:"d55",opt:1,msg:"ピンチヒッター:自分の活ヒーロー1体を捨てて攻撃力を得る"});
- if(n===56){const p=G.p[pi];p.tmp=p.deck.splice(0,3);log(`P${pi+1}が山札の上${p.tmp.length}枚を公開:${p.tmp.map(nm).join("、")}`);Q({k:"pick",pi,ow:pi,z:"tmp",filt:"item",then:"hand",opt:0,msg:"カステラおじさん:アイテム1枚を手札へ"});Q({k:"tmpend",pi})}
+ if(n===56){const p=G.p[pi];p.tmp=p.deck.splice(0,3);log(`P${pi+1}が山札の上${p.tmp.length}枚を公開:${p.tmp.map(nm).join("、")}`);if(p.tmp.length&&!p.tmp.some(c=>CB[c].t==="ITEM")&&typeof csPeek==="function")csPeek(pi,p.tmp);Q({k:"pick",pi,ow:pi,z:"tmp",filt:"item",then:"hand",opt:0,msg:"カステラおじさん:アイテム1枚を手札へ"});Q({k:"tmpend",pi})}
  if(n===58){const b=h.fa??CB[58].atk;h.f58=b;G.T[pi].f58=b;hs(pi).forEach(x=>x.h.fa=b);log(`自分のヒーロー全員の元々の攻撃力が${b}に固定された`)}
  if(n===61&&G.p[op].pw.length)Q({k:"pickpw",pi,ow:op,then:"disc",opt:0,msg:"はっしー:相手のパワー1つを捨てる"});
  if(n===62){const p=G.p[pi];p.tmp=p.deck.splice(0,3);log(`P${pi+1}が山札の上${p.tmp.length}枚を見た`);if(p.tmp.length){Q({k:"pick",pi,ow:pi,z:"tmp",filt:"any",then:"hand",opt:0,msg:"ミスター日本遺産:手札に加える1枚"});for(let i=1;i<p.tmp.length;i++)Q({k:"pick",pi,ow:pi,z:"tmp",filt:"any",then:"bottom",opt:0,msg:"山札の下に戻す順に選ぶ"})}}
@@ -1586,7 +1586,7 @@ function gameOpt(e){const t=e.target;if(!t||!t.dataset||!t.dataset.opt)return;co
 function humanAuto(){if(!G||G.over||G.tut||G.replay||!UI.auto1||SIM)return;const q=G.pend[0];if(!q||isAI(owner(q))||humanAuto.t)return;let f=null;
  if(q.k==="tgt"&&!q.opt){const c=cands(q);if(c.length===1)f=()=>pTgt(...c[0])}
  else if(q.k==="slot"){const l=fs(q.pi,q.only,q.c);if(l.length===1)f=()=>pSlot(l[0])}
- else if(q.k==="pick"&&!q.opt&&q.then!=="bottom"&&q.then!=="discOpp"){const l=plist(q);if(l.length===1)f=()=>pPick(l[0][1])}
+ else if(q.k==="pick"&&!q.opt&&q.then!=="bottom"&&q.then!=="discOpp"&&!(q.z==="tmp"&&q.filt==="item")){const l=plist(q);if(l.length===1)f=()=>pPick(l[0][1])}
  if(f)humanAuto.t=setTimeout(()=>{humanAuto.t=null;if(G&&G.pend[0]===q){log("選択肢が1つのため自動で選択");f()}},400)}
 function anyAct(pi){const p=G.p[pi],op=1-pi;if(!G.added&&p.hand.length)return true;
  const blk=hs(op).some(x=>x.s==="f"&&x.h.c===24);
@@ -2463,6 +2463,7 @@ tc("N108",[108],"このターン1体の攻撃力を捨て札のヒーロー数×
 tc("N109",[109],"相手の前衛を相手の手札に戻す",()=>{TS({p0:{hand:[109],pw:1},p1:{f:21}});U(109);ok(G.p[1].hand.includes(21)&&!G.p[1].f,"手札に戻っていない")});
 tc("N88b",[88,33],"ゆるナキン人形:コスト6(市長)のヒーローは登場させられない",()=>{TS({p0:{f:25,hand:[88,33],pw:2}});ok(!canUse(88),"コスト6しかないのに使える");TS({p0:{f:25,hand:[88,33,31],pw:2}});U(88);T(0,"f");PQ("pick");ok(!plist(G.pend[0]).some(([c])=>c===33),"コスト6が候補にある");K(31)});
 tc("N43b",[43,110],"がんちゃん:よなよなビアライズは、ライフが相手より少ないときだけコストなしで使える",()=>{TS({p0:{hand:[43,110],pw:1}});P(43,0);ok(G.p[0].hand.includes(110),"ライフが同じなのに使えた");TS({p0:{f:21,hand:[43,110],pw:1,life:2}});P(43,0);K(110);T(0,"f");eq(at_(0,"f"),160,"攻撃力")});
+tc("N58c",[58,110,102],"トシちゃんが出たターンも、よなよなビアライズ・ホスピタリティの人の2倍が効く",()=>{TS({p0:{f:21,hand:[58,110],pw:4,life:2}});P(58,0);const b=at_(0,"f");U(110);T(0,"f");eq(at_(0,"f"),b*2,"よなよなの2倍");TS({p0:{f:102,hand:[58],pw:3},p1:{f:16,b:[25,1]}});P(58,0);eq(at_(0,"f"),CB[58].atk*2,"ホスピタリティの人の2倍")});
 tc("N110",[110],"ライフが少ないときだけ使え、1体の元々の攻撃力を2倍(Q29)",()=>{TS({p0:{f:21,hand:[110],pw:1,life:2}});ok(canUse(110),"使えない");U(110);T(0,"f");eq(at_(0,"f"),160,"攻撃力");TS({p0:{f:21,hand:[110],pw:1}});ok(!canUse(110),"ライフが同じなのに使える")});
 tc("N111",[111],"手札のコスト4以下を後衛に登場し、ターン終了時に捨て札(退場ではない・Q32)",()=>{TS({p0:{hand:[111,21],pw:2}});U(111);K(21);PQ("slot");pSlot(0);eq(slot_(0,0),21,"後衛1");endTurn();eq(slot_(0,0),null,"ターン終了後");ok(G.p[0].disc.includes(21),"捨て札にない");eq(life_(0),5,"ライフ")});
 tc("N112",[112],"捨て札のコスト5以下を登場(登場時効果も発動・Q33)",()=>{TS({p0:{hand:[112],pw:2,disc:[21],deck:[25,25]}});ok(canUse(112),"使えない");U(112);K(21);pSlot("f");eq(slot_(0,"f"),21,"前衛");eq(G.p[0].hand.length,1,"登場時効果で引いた手札");TS({p0:{hand:[112],pw:2}});ok(!canUse(112),"捨て札にヒーローがいないのに使える")});
@@ -2629,7 +2630,7 @@ TUT.push({t:"便利な機能",d:"ルール早見・攻撃力の内訳・効果�
 // ===== 第3回の追加(2026-11-20):バージョン表示・効果の順番・ターン終了の確認・キー操作・ログ・管理機能 =====
 const APP_VER="2026.12.02s";
 const CHG=[
- {v:"2026.12.02s",d:"2026-12-02",l:["ゆるナキン人形(No.88):登場させられるのを、文言どおりコスト4か5のヒーローだけにした(これまではコスト6の市長のヒーローも出せた)","人工無能がんちゃん(No.43):コストなしで使えるアイテムに、よなよなビアライズ(No.110)は、自分のライフが相手より少ないときだけ含めるようにした(これまでは条件を無視して使えた)"]},
+ {v:"2026.12.02s",d:"2026-12-02",l:["よなよなビアライズ(No.110)・ホスピタリティの人(No.102)の「元々の攻撃力の2倍」が、財務管理監トシちゃん(No.58)が出たターンにも効くようにした(トシちゃんで変わった元々の攻撃力を2倍にする。これまでは2倍が消えていた)","カステラおじさん(No.56)が公開した山札の上の3枚を、画面で確認できるようにした(これまではログに名前が出るだけだった)。手札に加えるアイテムを選ぶパネルに3枚を全部並べ、アイテム以外は押せない形で見せる。アイテムが1枚だけでも自動では選ばない。アイテムがないときも、公開した札を見せるパネルを出す(閉じるで消える)","ゆるナキン人形(No.88):登場させられるのを、文言どおりコスト4か5のヒーローだけにした(これまではコスト6の市長のヒーローも出せた)","人工無能がんちゃん(No.43):コストなしで使えるアイテムに、よなよなビアライズ(No.110)は、自分のライフが相手より少ないときだけ含めるようにした(これまでは条件を無視して使えた)"]},
  {v:"2026.12.02r",d:"2026-12-02",l:["AI「強い」「チャンピオン」:次の相手のターンに倒されそうなヒーローでも、出すことで属性がそろうなどして、まだ攻撃していない味方と合わせて相手のヒーローを倒せる(またはプロジェクトに届く)ようになるなら、出す候補から外さないようにした(例:ルリビタキの保護で、前衛の牛丼つゆだくオジサンにグロービーを足して、強化込みHP140のふるさと納税キングを70+90=160で倒す)"]},
  {v:"2026.12.02q",d:"2026-12-02",l:["詰めトレカを難しくした:問題を89問から30問(初級・中級・上級 各10問)に絞って作り直した。最少4手以上かかり、登場・アイテムなど攻撃以外の手を2つ以上使わないと勝てず、勝ちにつながる最初の一手が2つまでの問題だけを選んでいる(最少の手数は初級4〜5手、中級5〜6手、上級6〜9手)"]},
  {v:"2026.12.02p",d:"2026-12-02",l:["アドミニオンマン(No.14)が登場したとき、相手の手札をすべて画面で確認できるようにした(これまではログに名前が出るだけだった)。捨てるアイテムを選ぶパネルに相手の手札を全部並べ、アイテム以外は押せない形で見せる。アイテムがないときも、手札を見せるパネルを出す(閉じるで消える)"]},
@@ -2880,6 +2881,8 @@ function panHTML(q){const n=srcOf(q),d=n!=null?CB[n]:null,u=d&&imgUrl(n);let bod
  const skipB=l=>`<button class="cpk" data-skip>${l}</button>`;
  if(q.k==="pick"&&q.then==="discOpp"){const ok=new Map(plist(q).map(([c,i])=>[i,c])),H=G.p[q.ow].hand;msg=`相手の手札(${H.length}枚)を確認しました。捨てるアイテムを1枚選んでください`;
   body=H.map((c,i)=>ok.has(i)?cpCard(c,`data-pc="${i}"`,"捨てる"):cpCard(c,"disabled").replace('class="cpc cpk"','class="cpc cpv"')).join("")}
+ else if(q.k==="pick"&&q.z==="tmp"&&q.filt==="item"){const ok=new Map(plist(q).map(([c,i])=>[i,c])),H=G.p[q.ow].tmp;msg=`山札の上から公開した${H.length}枚です。手札に加えるアイテムを1枚選んでください`;
+  body=H.map((c,i)=>ok.has(i)?cpCard(c,`data-pc="${i}"`,"手札に加える"):cpCard(c,"disabled").replace('class="cpc cpk"','class="cpc cpv"')).join("")}
  else if(q.k==="pick"){body=plist(q).map(([c,i])=>cpCard(c,`data-pc="${i}"`)).join("");if(q.opt)ft=skipB("使わない")}
  else if(q.k==="pickpw"){const mine=q.ow===q.pi;body=G.p[q.ow].pw.map((x,i)=>cpCard(x.c,`data-pp="${i}"`,`パワー${i+1}(${x.u?"横":"縦"})`,mine)).join("");if(q.opt)ft=skipB("使わない")}
  else if(q.k==="attr"){cls="wide";body=["活","光","絆","緑","守"].map(a=>`<button class="cpk cpat" data-at="${a}" style="--ac2:${AC[a]||"#666"}">${a}</button>`).join("");if(q.opt)ft=skipB("変更しない")}
@@ -2894,8 +2897,10 @@ function panHTML(q){const n=srcOf(q),d=n!=null?CB[n]:null,u=d&&imgUrl(n);let bod
  <div class="cpb">${body}</div><div class="cpf">${ft}${und}<span class="cph-k">${sp?"カードを長押しすると詳細":"数字キー1〜9でも選べます。カードにマウスを乗せると左に詳細"}</span></div></div>`}
 // アドミニオンマン:相手の手札にアイテムがないときは、選ぶパネルが出ないので、手札を見せるだけのパネルを出す(閉じるだけ。操作の記録には入らない)
 function pkPeek(pi,op){if(SIM||BATCH||REPLAYING||!G||G.replay||(G.net&&G.net.spec)||isAI(pi))return;const H=G.p[op].hand;if(H.some(c=>CB[c]&&CB[c].t==="ITEM"))return;UI.peek={pi,cards:H.slice(),g:G}}
-function peekHTML(){const P=UI.peek;if(!P||!G)return"";const d=CB[14],u=imgUrl(14);
- return`<div class="cpan wide" role="dialog" aria-label="相手の手札"><div class="cph"><span class="cph-i" data-n="14" ${u?`style="background-image:url('${u}')"`:""}>${u?"":bdg(d.a)}</span><div class="cph-t"><small>${esc(lab(P.pi))}・「${esc(d.name)}」の効果</small><b>相手の手札(${P.cards.length}枚)を確認しました。アイテムがないので捨てるカードはありません</b></div></div>
+// カステラおじさん:公開した札にアイテムがないときは、選ぶパネルが出ないので、公開した札を見せるだけのパネルを出す(閉じるだけ。操作の記録には入らない)
+function csPeek(pi,cards){if(SIM||BATCH||REPLAYING||!G||G.replay||(G.net&&G.net.spec)||isAI(pi))return;UI.peek={pi,cards:cards.slice(),g:G,src:56,t:`山札の上から公開した${cards.length}枚です。アイテムがないので、すべて山札に戻してシャッフルします`,lb:"公開した札"}}
+function peekHTML(){const P=UI.peek;if(!P||!G)return"";const sn=P.src||14,d=CB[sn],u=imgUrl(sn);
+ return`<div class="cpan wide" role="dialog" aria-label="${esc(P.lb||"相手の手札")}"><div class="cph"><span class="cph-i" data-n="${sn}" ${u?`style="background-image:url('${u}')"`:""}>${u?"":bdg(d.a)}</span><div class="cph-t"><small>${esc(lab(P.pi))}・「${esc(d.name)}」の効果</small><b>${P.t?esc(P.t):`相手の手札(${P.cards.length}枚)を確認しました。アイテムがないので捨てるカードはありません`}</b></div></div>
  <div class="cpb">${P.cards.length?P.cards.map(c=>cpCard(c,"disabled").replace('class="cpc cpk"','class="cpc cpv"')).join(""):`<p class="mut">相手の手札はありません</p>`}</div><div class="cpf"><button class="cpk p" data-peekx>閉じる</button></div></div>`}
 if(typeof document!=="undefined")document.addEventListener("click",e=>{const b=e.target&&e.target.closest&&e.target.closest("[data-peekx]");if(!b)return;e.preventDefault();e.stopPropagation();UI.peek=null;render()},true);
 {const R9=render;render=function(){const r=R9.apply(this,arguments);try{if(UI.peek&&(!G||G.over||UI.peek.g!==G))UI.peek=null;if(UI.peek&&G&&!G.pend.length&&typeof document!=="undefined"){const AP=$("#app");if(AP&&!AP.querySelector("[data-peekx]"))AP.insertAdjacentHTML("beforeend",peekHTML())}}catch(e){}return r}}
