@@ -30,7 +30,7 @@ npm install            # 初回だけ(playwright)
 npx playwright install chromium
 sh tools/check_all.sh test.html
 ```
-- `tools/run_tests.js`:ページ内の自動テスト runTests(127件、全カードの効果とルール)
+- `tools/run_tests.js`:ページ内の自動テスト runTests(128件、全カードの効果とルール)
 - `tools/ai_games.js`:AI「普通」同士200戦でエラー・打ち切り0
 - `tools/tutorial_check.js`:チュートリアル全11章を PC・スマホの画面サイズで最後まで進める
 - `tools/net_test.js`:フレンド対戦(タブ同士、`#netlocal`)と観戦2人で、全員の盤面が一致するか
