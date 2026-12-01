@@ -431,6 +431,166 @@ body:has(#app[class^="lay-"])::after{-webkit-mask:none;mask:none;opacity:.7}
 .cir7.num{background:color-mix(in srgb,var(--hi) 55%,var(--card))}.cik{color:var(--mut)}.cifr{text-decoration:line-through;color:var(--mut);white-space:pre-wrap}.cito{white-space:pre-wrap;font-weight:600}.ciar{color:var(--mut)}
 @media (max-width:640px){.cir7{grid-template-columns:auto 1fr}.cir7 .cik,.cir7 .ciar{display:none}.cir7 .cifr,.cir7 .cito{grid-column:2}.trow.ct7{grid-template-columns:1fr}.ver7{font-size:10px}}
 .srt7{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;color:var(--mut)}
+/* ===== 効果を選ぶパネル(ver 2026.12.02) ===== */
+.cpan{position:fixed;z-index:30;left:50%;top:50%;transform:translate(-50%,-50%);width:min(820px,calc(100vw - 32px));max-height:min(80vh,680px);display:flex;flex-direction:column;background:color-mix(in srgb,var(--panel) 93%,transparent);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);border:2px solid color-mix(in srgb,var(--gold) 75%,transparent);border-radius:16px;box-shadow:0 18px 50px rgba(0,0,0,.38);color:var(--fg);animation:cpin .18s ease-out}
+.cpan.min{display:none}
+.cpan.top{top:12px;transform:translate(-50%,0)}
+.lay-sp .cpan.top{top:auto;transform:none}
+@keyframes cpin{from{opacity:0;margin-top:14px}to{opacity:1;margin-top:0}}
+.cph{display:flex;gap:12px;align-items:center;padding:12px 14px;border-bottom:1px solid var(--pbd);background:color-mix(in srgb,var(--gold) 16%,transparent);border-radius:14px 14px 0 0}
+.cph-i{flex:none;width:54px;aspect-ratio:63/88;border-radius:6px;background:#26344a center/cover no-repeat;box-shadow:0 2px 8px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center}
+.cph-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}.cph-t small{font-size:12.5px;color:var(--mut);font-weight:700}.cph-t b{font-size:17px;line-height:1.4}
+.cph-m{flex:none;font-size:12.5px}
+.cpb{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-content:flex-start;padding:12px;overflow:auto;min-height:0;flex:1}
+.cpf{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:10px 14px;border-top:1px solid var(--pbd)}.cph-k{margin-left:auto;font-size:11.5px;color:var(--mut)}
+.cpf button{min-height:40px;padding:6px 16px;font-weight:700}
+.cpc{width:122px;flex:none;display:flex;flex-direction:column;gap:4px;padding:6px;border-radius:12px;border:2px solid var(--pbd);background:var(--card);text-align:left;cursor:pointer;color:var(--fg);font:inherit;transition:transform .12s,border-color .12s,box-shadow .12s;-webkit-touch-callout:none;user-select:none}
+.cpc.cpv{cursor:default;opacity:.55}.cpc.cpv:hover{transform:none;box-shadow:none;border-color:var(--pbd)}
+.cpc:hover,.cpc:focus-visible{border-color:var(--ac);transform:translateY(-3px);box-shadow:0 6px 16px rgba(0,0,0,.22)}
+.cpi{display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:63/88;border-radius:8px;background:#26344a center/cover no-repeat}.cpi.bk{background-image:var(--back)}
+.cpc b{font-size:12.5px;line-height:1.3}
+.cps{display:flex;gap:3px;flex-wrap:wrap;font-size:11px}.cps span{background:color-mix(in srgb,var(--ac) 13%,transparent);border-radius:6px;padding:0 5px;font-weight:700}
+.cpn{font-style:normal;font-size:11px;font-weight:700;color:var(--ac)}
+.cpx{font-style:normal;font-size:11px;color:var(--mut);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;line-height:1.4}
+.cpbig{min-width:130px;min-height:52px;font-size:16px;font-weight:700;border-radius:12px;padding:8px 18px}
+.cpat{width:72px;height:72px;border-radius:50%;background:var(--ac2);color:#fff;font-size:26px;font-weight:900;border:3px solid rgba(255,255,255,.7);box-shadow:0 3px 10px rgba(0,0,0,.25)}
+.cpat:hover,.cpat:focus-visible{transform:scale(1.08)}
+.cpdet{position:absolute;inset:0;z-index:2;background:var(--panel);border-radius:14px;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:8px}.cpdet-x{align-self:center;min-height:40px;padding:6px 24px}
+.lay-sp .cpan{left:0;right:0;top:auto;bottom:0;transform:none;width:auto;max-height:72vh;border-radius:16px 16px 0 0;border-bottom:0;padding-bottom:env(safe-area-inset-bottom,0px);animation:cpup .2s ease-out}
+@keyframes cpup{from{transform:translateY(40%);opacity:.3}to{transform:none;opacity:1}}
+.lay-sp .cph{padding:10px 12px}.lay-sp .cph-i{width:42px}.lay-sp .cph-t b{font-size:15px}
+.lay-sp .cpb{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;overflow-y:hidden;padding:10px 12px;-webkit-overflow-scrolling:touch}
+.lay-sp .cpan.wide .cpb{flex-wrap:wrap;justify-content:center;overflow-y:auto}
+.lay-sp .cpc{width:112px}
+.lay-sp .cpf{padding:8px 12px}
+@media (max-height:700px){.lay-sp .cpc{width:100px}.lay-sp .cpx{-webkit-line-clamp:2}}
+@media (prefers-reduced-motion:reduce){.cpan{animation:none}}
+/* ===== 盤面の対象を選ぶ効果(ver 2026.12.02b) ===== */
+.tgband{position:sticky;top:0;z-index:6;display:flex;gap:10px;align-items:center;margin:0 auto 6px;width:min(100%,720px);padding:8px 12px;border-radius:14px;background:color-mix(in srgb,var(--panel) 92%,transparent);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);border:2px solid var(--tgc,#ff5a4a);box-shadow:0 8px 24px rgba(0,0,0,.3);color:var(--fg);pointer-events:none;animation:cpin .18s ease-out}
+.tgband button{pointer-events:auto;min-height:38px;padding:4px 14px;font-weight:700;flex:none}
+.tgb-i{flex:none;width:38px;aspect-ratio:63/88;border-radius:5px;background:#26344a center/cover no-repeat;box-shadow:0 2px 6px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center}
+.tgb-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}.tgb-t small{font-size:12px;color:var(--mut);font-weight:700}.tgb-t b{font-size:15.5px;line-height:1.35}.tgb-t span{font-size:12px;color:var(--bad);font-weight:700}
+.lay-pc .tgband{margin-bottom:-70px}
+.lay-sp .tgband{width:auto;margin:0 0 6px;top:env(safe-area-inset-top,0px)}.lay-sp .tgb-t b{font-size:14px}
+.tgmode .mat .slot[data-n]:not(.tg):not(.pj){filter:brightness(.45) saturate(.6);transition:filter .2s}
+.tgmode .mat .tg{animation:tgpulse 1.1s ease-in-out infinite;position:relative;z-index:1}
+@keyframes tgpulse{0%,100%{box-shadow:0 0 0 0 rgba(255,90,74,.0),0 0 10px 2px rgba(255,90,74,.55)}50%{box-shadow:0 0 0 4px rgba(255,90,74,.35),0 0 22px 8px rgba(255,90,74,.75)}}
+.tgno{position:absolute;right:-6px;top:-8px;z-index:3;min-width:22px;height:22px;border-radius:11px;background:var(--tgc,#ff5a4a);color:#fff;font:800 13px/22px system-ui,sans-serif;text-align:center;font-style:normal;box-shadow:0 2px 6px rgba(0,0,0,.4);pointer-events:none}
+@media (prefers-reduced-motion:reduce){.tgmode .mat .tg{animation:none;box-shadow:0 0 14px 4px rgba(255,90,74,.7)}.tgband{animation:none}}
+/* ===== 効果の発動の演出(ver 2026.12.02c) ===== */
+#cutin{position:fixed;inset:0;z-index:85;pointer-events:none;display:flex;align-items:center;justify-content:center}
+#cutin .ci{display:flex;align-items:center;gap:18px;padding:16px 28px 16px 16px;border-radius:18px;background:linear-gradient(100deg,rgba(10,18,34,.92),rgba(20,40,80,.88));border:2px solid var(--cic,#4f8cff);box-shadow:0 0 0 6px color-mix(in srgb,var(--cic,#4f8cff) 25%,transparent),0 20px 60px rgba(0,0,0,.5);color:#fff;max-width:min(620px,calc(100vw - 24px));animation:ciin var(--cid,900ms) ease-out forwards}
+#cutin .ci.p1{--cic:#4f8cff}#cutin .ci.p2{--cic:var(--p2c,#d9642a)}
+#cutin .ci-i{flex:none;width:clamp(84px,14vw,130px);aspect-ratio:63/88;border-radius:10px;background:#26344a center/cover no-repeat;box-shadow:0 6px 18px rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center}
+#cutin .ci-t{display:flex;flex-direction:column;gap:4px;min-width:0}#cutin .ci-t small{font-size:13px;font-weight:700;color:#b9c7dd}#cutin .ci-t b{font-size:clamp(19px,2.6vw,26px);line-height:1.25;text-shadow:0 2px 0 rgba(0,0,0,.5)}#cutin .ci-t span{font-size:14px;line-height:1.45;color:#e3ebf7}
+@keyframes ciin{0%{opacity:0;transform:translateX(-60px) scale(.92)}14%{opacity:1;transform:none}82%{opacity:1;transform:none}100%{opacity:0;transform:translateX(40px)}}
+#fxline{position:fixed;inset:0;z-index:84;pointer-events:none;width:100vw;height:100vh;overflow:visible}
+#fxline line{stroke-linecap:round;stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:fxdraw var(--lid,800ms) ease-out forwards}
+@keyframes fxdraw{0%{stroke-dashoffset:var(--len);opacity:1}45%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+.lay-sp #cutin .ci{gap:12px;padding:12px 16px 12px 12px}.lay-sp #cutin .ci-t span{font-size:13px}
+body:has(.lay-sp) #cutin .ci{gap:12px;padding:12px 16px 12px 12px}
+@media (prefers-reduced-motion:reduce){#cutin .ci{animation:fxfade var(--cid,900ms) forwards}#fxline line{animation:fxfade var(--lid,800ms) forwards;stroke-dashoffset:0}}
+/* ===== 結果の予告(ver 2026.12.02d) ===== */
+/* 2026.12.02n:札(四角い枠)をやめ、ゲームらしい大きな文字に。倒せる相手には赤い照準 */
+.pvb{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%) skewX(-8deg);z-index:4;white-space:nowrap;pointer-events:none;font:italic 900 26px/1 system-ui,sans-serif;letter-spacing:.04em;color:#fff;
+ text-shadow:-2px -2px 0 #12182a,2px -2px 0 #12182a,-2px 2px 0 #12182a,2px 2px 0 #12182a,0 4px 0 #12182a,0 0 14px rgba(0,0,0,.55);animation:pvin .28s cubic-bezier(.2,1.5,.4,1) both}
+.pvb.dmg{color:#ffe38a}.pvb.out{color:#ff5b4a;font-size:30px;letter-spacing:.08em}.pvb.win{color:#ffd24a;font-size:30px;text-shadow:-2px -2px 0 #5a3a00,2px -2px 0 #5a3a00,-2px 2px 0 #5a3a00,2px 2px 0 #5a3a00,0 4px 0 #5a3a00,0 0 18px rgba(255,200,60,.8)}
+.pvb.life{color:#ff9a3c;font-size:22px}.pvb.bounce,.pvb.move{color:#8cc4ff;font-size:20px}.pvb.none{color:#c3ccd8;font-size:22px;opacity:.85}
+.tg.pvko::before{content:"";position:absolute;inset:-4px;z-index:3;pointer-events:none;border-radius:10px;
+ background:radial-gradient(circle at 50% 40%,transparent 0 22%,rgba(255,70,50,.9) 23% 25%,transparent 26%),linear-gradient(#ff4632,#ff4632) 50% 6%/2px 16% no-repeat,linear-gradient(#ff4632,#ff4632) 50% 82%/2px 16% no-repeat,linear-gradient(#ff4632,#ff4632) 4% 40%/16% 2px no-repeat,linear-gradient(#ff4632,#ff4632) 96% 40%/16% 2px no-repeat;
+ box-shadow:0 0 0 2px rgba(255,70,50,.85),0 0 16px rgba(255,70,50,.65);animation:pvko 1.1s ease-in-out infinite alternate}
+.lay-sp .pvb{font-size:20px}.lay-sp .pvb.out,.lay-sp .pvb.win{font-size:22px}.lay-sp .pvb.life,.lay-sp .pvb.none{font-size:17px}.lay-sp .pvb.bounce,.lay-sp .pvb.move{font-size:15px}
+@keyframes pvin{from{opacity:0;transform:translate(-50%,-50%) skewX(-8deg) scale(1.7)}to{opacity:1;transform:translate(-50%,-50%) skewX(-8deg)}}
+@keyframes pvko{from{opacity:.65}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.pvb,.tg.pvko::before{animation:none}}
+.pvtip{position:fixed;z-index:90;pointer-events:none;max-width:300px;padding:8px 12px;border-radius:10px;background:rgba(12,20,36,.95);color:#eef3fa;font-size:13px;line-height:1.55;box-shadow:0 8px 24px rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.18)}
+.pvtip b{display:block;font-size:12px;color:#ffd76a;margin-bottom:2px}.pvtip .w{color:#ffb4a8}.pvtip .k{color:#ff8a7a;font-weight:800}
+/* ===== 試合の結果画面(ver 2026.12.02e) ===== */
+.rsov{position:fixed;inset:0;z-index:9;display:flex;background:rgba(4,10,22,.74);overflow:auto;padding:16px;align-items:flex-start;justify-content:center;-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+.rsbox{margin:auto;width:min(560px,100%);display:flex;flex-direction:column;align-items:center;gap:12px;color:#eef3fa;text-align:center}
+.rsbig{font:900 clamp(64px,16vw,120px)/1 system-ui,sans-serif;letter-spacing:.06em;animation:rsin .6s cubic-bezier(.2,1.4,.4,1) both}
+.rsbig.win{color:#ffd24a;text-shadow:0 0 24px rgba(255,200,60,.7),0 4px 0 #8a5a00}.rsbig.lose{color:#9fb4d6;text-shadow:0 0 18px rgba(120,150,200,.5),0 4px 0 #2a3a58}.rsbig.nt{color:#ffd24a;text-shadow:0 0 24px rgba(255,200,60,.6),0 4px 0 #8a5a00}
+.rswho{font-size:18px;font-weight:800;margin-top:-4px}.rswhy{font-size:13px;color:#b9c7dd}
+@keyframes rsin{from{opacity:0;transform:scale(1.8)}to{opacity:1;transform:none}}
+.rsst{width:100%;background:rgba(20,30,50,.92);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:10px;animation:rsup .4s ease-out .7s both}
+@keyframes rsup{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.rstb{display:grid;grid-template-columns:1fr auto auto;gap:4px 14px;font-size:14px;text-align:left;align-items:center}.rstb b{text-align:right;font-variant-numeric:tabular-nums;font-size:16px}.rstb .h{font-size:12px;color:#93a4bb;text-align:right;font-weight:700}
+.rsmvp{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.rsmc{display:flex;gap:8px;align-items:center;background:rgba(255,255,255,.06);border-radius:10px;padding:6px 10px 6px 6px;text-align:left;max-width:250px}
+.rsmc i{flex:none;width:40px;aspect-ratio:63/88;border-radius:5px;background:#26344a center/cover no-repeat}.rsmc small{display:block;font-size:11px;color:#ffd76a;font-weight:700}.rsmc b{font-size:13px}.rsmc span{display:block;font-size:12px;color:#b9c7dd}
+.rsbt{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;animation:rsup .4s ease-out .9s both}.rsbt button{min-height:42px;padding:6px 16px;font-weight:700}
+.rsmini{position:fixed;right:12px;bottom:12px;z-index:31}
+.mat.pinch{box-shadow:0 0 0 3px #ff3b30,0 0 22px 6px rgba(255,59,48,.55);animation:pinch 1.4s ease-in-out infinite}
+@keyframes pinch{0%,100%{box-shadow:0 0 0 2px #ff3b30,0 0 12px 2px rgba(255,59,48,.4)}50%{box-shadow:0 0 0 4px #ff3b30,0 0 26px 8px rgba(255,59,48,.7)}}
+@media (prefers-reduced-motion:reduce){.rsbig,.rsst,.rsbt{animation:none}.mat.pinch{animation:none}}
+/* ===== 状態のアイコンと数値の色(ver 2026.12.02f) ===== */
+.vup{color:#5ee08a;font-weight:900}.vdn{color:#ff7a6e;font-weight:900}
+.sti{position:absolute;left:2px;top:22%;z-index:3;display:flex;flex-direction:column;gap:2px;align-items:flex-start}
+.sti i{font-style:normal;font:800 10.5px/16px system-ui,sans-serif;padding:0 4px;border-radius:8px;background:rgba(10,16,28,.86);color:#fff;border:1px solid rgba(255,255,255,.35);cursor:help;white-space:nowrap;box-shadow:0 1px 4px rgba(0,0,0,.4)}
+.sti i.up{color:#7ef0a2}.sti i.dn{color:#ff9a90}.sti i.tm{color:#ffd76a}.sti i.ng{color:#ff9a90}.sti i.gd{color:#8ec5ff}
+.sttip{position:fixed;z-index:95;pointer-events:none;max-width:280px;padding:7px 11px;border-radius:9px;background:rgba(12,20,36,.96);color:#eef3fa;font-size:12.5px;line-height:1.55;box-shadow:0 8px 24px rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.18)}
+.lay-sp .sti i{font-size:9.5px;line-height:14px;padding:0 3px}
+/* ===== 用語の説明(ver 2026.12.02g) ===== */
+.term{text-decoration:underline dotted 1.5px;text-underline-offset:3px;text-decoration-color:color-mix(in srgb,var(--ac) 70%,transparent);cursor:help}
+.term:hover{background:color-mix(in srgb,var(--ac) 14%,transparent);border-radius:3px}
+.rlterm dt{font-weight:800;margin-top:6px}.rlterm dd{margin:0 0 2px 0;font-size:13px;line-height:1.6}
+/* ===== カードの動きとターンの区切り(ver 2026.12.02h) ===== */
+.fxghost{position:fixed;z-index:83;pointer-events:none;border-radius:8px;background:#26344a center/cover no-repeat;box-shadow:0 8px 22px rgba(0,0,0,.45)}
+.fxghost.bk{background-image:var(--back)}
+#tbanner{position:fixed;left:0;right:0;top:38%;z-index:86;pointer-events:none;display:flex;justify-content:center}
+#tbanner div{padding:12px 48px;font:900 clamp(22px,4vw,34px)/1.2 system-ui,sans-serif;letter-spacing:.08em;color:#fff;background:linear-gradient(90deg,transparent,rgba(31,95,191,.92) 18%,rgba(31,95,191,.92) 82%,transparent);text-shadow:0 2px 0 rgba(0,0,0,.4);animation:tbin var(--tbd,900ms) ease-out forwards}
+#tbanner div.op{background:linear-gradient(90deg,transparent,rgba(196,82,32,.92) 18%,rgba(196,82,32,.92) 82%,transparent)}
+@keyframes tbin{0%{opacity:0;transform:scaleX(.3)}15%{opacity:1;transform:none}80%{opacity:1}100%{opacity:0;transform:translateY(-10px)}}
+@media (prefers-reduced-motion:reduce){#tbanner div{animation:fxfade var(--tbd,900ms) forwards}}
+/* ===== フレンド対戦のスタンプ(ver 2026.12.02i) ===== */
+.stpw{display:inline-flex;gap:4px;flex-wrap:wrap;align-items:center}
+#netbar .stpw button{font-size:12px;padding:3px 8px}
+.stbub{position:fixed;z-index:88;pointer-events:none;padding:8px 14px;border-radius:16px;background:#fff;color:#1c1e22;font:800 16px/1.3 system-ui,sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.35);border:2px solid #4f8cff;animation:stbin 3s ease-out forwards;white-space:nowrap}
+.stbub.op{border-color:var(--p2c,#d9642a)}.stbub small{display:block;font-size:11px;color:#6b7280;font-weight:700}
+@keyframes stbin{0%{opacity:0;transform:translateY(8px) scale(.8)}8%{opacity:1;transform:none}85%{opacity:1}100%{opacity:0}}
+/* ===== 見やすさの設定(ver 2026.12.02j) ===== */
+html[data-fs="l"] #app.lay-sp{zoom:1.12}
+html[data-fs="l"] .lay-pc .detp,html[data-fs="l"] .lay-pc .sidec,html[data-fs="l"] .lay-pc .actb,html[data-fs="l"] .lay-pc .phead,html[data-fs="l"] .lay-pc .handz .zl2{zoom:1.12}
+html[data-fs="l"] .lay-pc .mat .ov2{font-size:12.5px}
+html[data-fs="l"] .cpan,html[data-fs="l"] .pvtip,html[data-fs="l"] .sttip,html[data-fs="l"] #cutin .ci,html[data-fs="l"] .stbub{zoom:1.13}
+.cbm{position:absolute;right:2px;top:2px;z-index:3;font:900 11px/16px system-ui,sans-serif;font-style:normal;color:#fff;padding:0 5px;border-radius:8px;border:1.5px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.45);pointer-events:none;white-space:nowrap}
+.handz .card{position:relative}
+/* ===== デッキ構築のグラフ(ver 2026.12.02k) ===== */
+.dgr{margin:10px 0 8px;display:flex;flex-direction:column;gap:8px}
+.dgr-c{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;align-items:end;height:70px}
+.dgr-c>div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:10px;color:var(--mut);gap:2px}
+.dgr-c .stk{display:flex;flex-direction:column-reverse;width:100%;border-radius:4px 4px 0 0;overflow:hidden;min-height:2px;background:color-mix(in srgb,var(--mut) 18%,transparent)}
+.dgr-c .stk i{display:block;width:100%}.dgr-c .stk .h{background:color-mix(in srgb,var(--ac) 70%,transparent)}.dgr-c .stk .t{background:color-mix(in srgb,#e5a50a 80%,transparent)}
+.dgr-c b{font-size:10px;color:var(--fg);font-weight:700;line-height:1}
+.dgr-l{display:flex;gap:10px;justify-content:center;font-size:10.5px;color:var(--mut)}.dgr-l i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:3px;vertical-align:-1px}
+.dgr-a{display:flex;height:12px;border-radius:6px;overflow:hidden;background:color-mix(in srgb,var(--mut) 18%,transparent)}.dgr-a i{display:block;height:100%}
+.dgr-al{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:10.5px;color:var(--mut);justify-content:center}.dgr-al span b{color:var(--fg)}
+/* スマホ:カードの下の攻撃力・HPを2行で大きく(折り返して絵や印に隠れないように)。攻撃力・HPの増減の印は数字の色で分かるので出さない */
+.lay-sp .slot .ov2{font:800 10px/1.25 system-ui,sans-serif;padding:2px 3px;letter-spacing:-.2px;text-align:center}
+.lay-sp .ov2 .sh,.lay-sp .ov2 .sa{display:block;white-space:nowrap}
+.lay-sp .ov2 .sep,.lay-sp .ov2 .s0,.lay-sp .ov2 .hc.nd{display:none}
+.lay-sp .ov2 .hc.dmg{color:#ffb070}
+.lay-sp .ov2 .sh.dm .hl{display:none}
+.lay-sp .sti{top:auto;bottom:31px;left:2px;flex-direction:row;flex-wrap:wrap;gap:1px}
+.lay-sp .sti i.up,.lay-sp .sti i.dn{display:none}
+.lay-sp .sti i{font-size:8.5px;line-height:12px;padding:0 2px}
+/* ===== 詰めトレカ(ver 2026.12.02l) ===== */
+.pzlv{margin:12px 0}.pzlv h3{margin:0 0 8px;font-size:16px;display:flex;gap:10px;align-items:baseline}.pzlv h3 small{font-size:12px;color:var(--mut);font-weight:600}
+.pzg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.pzb{display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:8px 10px;border-radius:12px;border:1px solid var(--pbd);background:var(--panel);text-align:left;cursor:pointer;min-height:64px}
+.pzb b{font-size:14px}.pzb small{font-size:11px;color:var(--mut);line-height:1.4}.pzb .pzm{font-size:11px;font-weight:800;color:#1f9d55}.pzb .pzm.h{color:#b7791f}.pzb .pzm.a{color:#6b7280}
+.pzb.ok{border-color:color-mix(in srgb,#1f9d55 55%,transparent);background:color-mix(in srgb,#1f9d55 8%,var(--panel))}
+.pzbox{background:var(--panel);border:2px solid color-mix(in srgb,var(--gold) 70%,transparent);border-radius:14px;padding:10px 12px;box-shadow:var(--shd);display:flex;flex-direction:column;gap:6px;color:var(--fg)}
+.pzbox .pzt{font-size:12px;font-weight:800;color:var(--mut)}.pzbox .pzq{font-size:15px;font-weight:800;line-height:1.5}.pzbox .pzu{font-size:12px;color:var(--mut)}
+.pzbox .pzbt{display:flex;gap:6px;flex-wrap:wrap}.pzbox .pzbt button{font-size:12.5px;padding:4px 10px}
+.lay-sp .pzbox{margin-bottom:6px}
+.pzhl{outline:4px solid #ffd24a !important;outline-offset:2px;animation:pzhl 1s ease-in-out infinite}
+@keyframes pzhl{50%{outline-color:#ff8a00;box-shadow:0 0 18px 6px rgba(255,190,40,.6)}}
+.pzov{position:fixed;inset:0;z-index:9;display:flex;align-items:center;justify-content:center;background:rgba(4,10,22,.6);padding:16px}
+.pzov>div{background:var(--panel);color:var(--fg);border-radius:16px;padding:20px 24px;text-align:center;max-width:420px;box-shadow:0 18px 50px rgba(0,0,0,.4);display:flex;flex-direction:column;gap:10px;align-items:center}
+.pzov .big{font:900 34px/1.2 system-ui,sans-serif}.pzov .big.ok{color:#e5a50a}.pzov .big.ng{color:#c0392b}
+.pzov .bt{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}.pzov .bt button{min-height:40px;padding:6px 16px;font-weight:700}
+.pzans{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:32;display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:center;max-width:calc(100vw - 16px);padding:8px 12px;border-radius:14px;background:rgba(12,20,36,.94);color:#eef3fa;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.pzans span{font-size:13px;max-width:420px}.pzans button{font-size:12.5px;padding:4px 10px}
 </style></head><body><div id="app"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script>
@@ -760,7 +920,7 @@ function enter(pi,s,h,eff){const f=s==="f",op=1-pi,n=h.c;
  if(n===5)Q({k:"pick",pi,ow:pi,z:"hand",filt:"any",then:"pow",opt:1,msg:"牛丼:手札1枚を縦向きでパワーに"});
  if(n===11&&G.p[pi].b.includes(null))Q({k:"pick",pi,ow:pi,z:"hand",filt:"c1",then:"back",opt:1,msg:"ケン:手札のコスト1ヒーローを後衛に登場"});
  if(n===12&&hs(op).length)Q({k:"tgt",pi,tz:"oppAll",then:"dmg",amt:hs(pi).length*20,msg:`ふーしゅん:相手ヒーロー1体に${hs(pi).length*20}ダメージ`});
- if(n===14){log(`P${op+1}の手札:${G.p[op].hand.map(nm).join("、")||"なし"}`);Q({k:"pick",pi,ow:op,z:"hand",filt:"item",then:"discOpp",opt:0,msg:"アドミニオンマン:相手のアイテム1枚を捨てる"})}
+ if(n===14){log(`P${op+1}の手札:${G.p[op].hand.map(nm).join("、")||"なし"}`);if(typeof pkPeek==="function")pkPeek(pi,op);Q({k:"pick",pi,ow:op,z:"hand",filt:"item",then:"discOpp",opt:0,msg:"アドミニオンマン:相手のアイテム1枚を捨てる"})}
  if(n===15)Q({k:"topdisc",pi:op});
  if(n===18)Q({k:"pick",pi,ow:pi,z:"disc",filt:"item",then:"hand",opt:1,msg:"フクチャン:捨て札のアイテム1枚を手札へ"});
  if(n===20)Q({k:"pick",pi,ow:pi,z:"hand",filt:"any",then:"life",opt:1,msg:"アジャスター:手札1枚をライフに追加"});
@@ -903,13 +1063,13 @@ function render(){if(SIM||BATCH)return;const AP=$("#app");
  if(!G)return renderMenu(AP);
  AP.oninput=null;AP.onchange=gameOpt;dndInit(AP);
  const vw=G.tut?0:G.net&&G.net.spec?(UI.spv|0):isAI(0)&&isAI(1)?0:isAI(1)?0:isAI(0)?1:G.a,me=G.p[G.a],q=G.pend[0],ctl=q?owner(q):G.a,main=G.ph==="main"&&!q,selH=sel&&sel.k==="hand"?me.hand[sel.i]:null;
- const cs=q&&q.k==="tgt"?cands(q).map(x=>x.join()):[];
+ const cs=q&&q.k==="tgt"?cands(q).map(x=>x.join()):qSlots(q);
  const side=pi=>{const act=pi===G.a,tg=sel&&sel.k==="hero"&&!act&&main,sec=tg&&hh(G.a,sel.s).at,
   cl=s=>(act&&sel&&sel.k==="hero"&&sel.s===s&&!q?"sel":"")+((tg&&hh(pi,s)&&(!sec||s==="f"))||cs.includes(pi+","+s)?" tg":"");
   return matHTML(pi,pi!==vw,cl,tg&&!sec&&!noPj(G.a)&&(!G.p[pi].f||(sel.s==="f"&&hh(G.a,"f").c===64)))};
  let bar="";
- if(G.net&&G.net.spec)bar=G.over?"観戦中:試合が終わりました":`観戦中:${lab(ctl)}が操作しています…`;else if(G.net&&isAI(ctl))bar=`${lab(ctl)}の操作を待っています…`;else if(isAI(ctl))bar=`${lab(ctl)}が考えています…`;
- else if(q)bar=`<span class="tgl">効果の処理:</span> `+promptHTML(q);
+ if(G.net&&G.net.spec)bar=G.over?"観戦中:試合が終わりました":`観戦中:${lab(ctl)}が${q?"選んでいます"+qWait(q):"操作しています"}…`;else if(G.net&&isAI(ctl))bar=q?`${lab(ctl)}が選んでいます${qWait(q)}…`:`${lab(ctl)}の操作を待っています…`;else if(isAI(ctl))bar=q?`${lab(ctl)}が選んでいます${qWait(q)}…`:`${lab(ctl)}が考えています…`;
+ else if(q)bar=qBar(q);
  else if(G.ph==="standby")bar=`スタンバイ:`+(G.sw?"スイッチ済み":[...Array(R.back).keys()].map(k=>`<button data-sw="${k}">前衛⇔後衛${k+1}</button>`).join(""))+`<button class="p" id="tomain">メインフェイズへ</button>`;
  else{bar=`メイン:`;
   if(selH){const c=CB[selH];
@@ -922,20 +1082,21 @@ function render(){if(SIM||BATCH)return;const AP=$("#app");
  const hand=G.net&&G.net.spec?`<span class="mut">観戦中は手札は見えません(${G.p[vw].hand.length}枚)</span>`:G.p[vw].hand.map((c,i)=>{const d=CB[c],u=imgUrl(c),cs=costOf(vw,c),sl=vw===G.a&&sel&&sel.k==="hand"&&sel.i===i?"sel":"",hd=vw===G.a?`data-h="${i}"`:"";
   return u?`<div class="card hc im ${sl}" ${hd} ${vw===G.a&&!G.tut?'draggable="true"':""} data-n="${c}" style="background-image:url('${u}')">${d.t==="HERO"&&cs!==d.cost?`<div class="ov2">コスト${cs}</div>`:""}</div>`:`<div class="card hc ${sl}" ${hd} ${vw===G.a&&!G.tut?'draggable="true"':""} data-n="${c}">${bdg(d.a)}<span class="nm">${d.name}</span><div>${d.t==="ITEM"?`アイテム コスト${d.cost}`:`コスト${cs} HP${d.hp} 攻${d.atk}`}</div></div>`}).join("")||'<span class="mut">手札はありません</span>';
  const lm=layMode();AP.className="lay-"+lm;
- AP.innerHTML=`<div class="game">${detAside()}<section class="boardc">${side(1-vw)}${side(vw)}</section><section class="sidec">${G.tut&&TUTS?tutHTML():`<img class="logos" src="img/d5819826053159af2efe1c308eebd539.jpg" alt="SANOヒーローズトレカ">`}<div class="tinfo"><b>ターン${G.t}</b><span class="mut">${G.ph==="standby"?"スタンバイ":"メイン"}フェイズ</span><button id="lay" title="画面レイアウトの切り替え">表示:${LAYN[UI.lay]}${UI.lay==="auto"?"("+LAYN[lm]+")":""}</button></div>
+ AP.innerHTML=`<div class="game">${detAside()}<section class="boardc ${tgOn(q)?"tgmode":""}">${tgBand(q)}${side(1-vw)}${side(vw)}</section><section class="sidec">${G.tut&&TUTS?tutHTML():`<img class="logos" src="img/d5819826053159af2efe1c308eebd539.jpg" alt="SANOヒーローズトレカ">`}<div class="tinfo"><b>ターン${G.t}</b><span class="mut">${G.ph==="standby"?"スタンバイ":"メイン"}フェイズ</span><button id="lay" title="画面レイアウトの切り替え">表示:${LAYN[UI.lay]}${UI.lay==="auto"?"("+LAYN[lm]+")":""}</button></div>
  ${G.tut?"":optsHTML()}<div class="sysb">${G.tut?"":`<button id="sur" ${isAI(0)&&isAI(1)?"disabled":""}>降参</button>`}<button data-ed="rules">ルール早見</button>${G.tut?"":`<button data-ed="repopen">不具合を報告</button>`}${!G.tut&&!G.replay&&ST.admin?`<button data-ed="open">盤面エディタ</button>`+(G.tr?`<button class="p" data-ed="x7trx">記録を終えてテストに保存(${G.tr.acts.length}手)</button><button data-ed="x7trc">記録をやめる</button>`:G.over?"":`<button data-ed="x7trs">テストを記録</button>`):""}<button id="rs">メニューに戻る</button></div></section>${viewHTML(vw)}<div class="bar actb">${bar}${G.tut?"":`<button id="undo" ${hist.length&&!(isAI(0)&&isAI(1))&&!G.net?"":"disabled"}>取り消し</button>`}</div><div class="handz ${vw===G.a?"on":""}"><div class="zl2">${lab(vw)}の手札</div><div class="row">${hand}</div></div></div>
- ${G.over&&!G.tut?`<div class="ov"><div>プレイヤー${G.over.w+1}の勝利<br><small>${G.over.why}</small><br><br><button class="p" id="rs2">メニューに戻る</button></div></div>`:""}${rpBarHTML()}${UI.edOpen&&ST.admin?edHTML():""}${UI.rep?repHTML():""}`;
- AP.onclick=e=>{const t=e.target.closest("[data-h],[data-s],[data-sw],[data-pw],[data-pl],[data-use],[data-s9],[data-pc],[data-y52],[data-at],[data-sl],[data-pp],[data-u70],[data-skip],[data-yes],[data-p22],[data-rd],[data-od],[data-view],[data-tnext],[data-texit],[data-tch],[data-tbuild],[data-tplay],#vclose,#tomain,#end,#undo,#sur,#rs,#rs2,#lay");if(!t)return;
-  const d=t.dataset;if(t.id!=="end"&&UI.endArm){UI.endArm=false}if(tutClick(t,d))return;if(t.id==="vclose"){UI.view=null;render();return}if(d.view!==undefined){const[a,b]=d.view.split(",");UI.view=UI.view&&UI.view.pi===+a&&UI.view.z===b?null:{pi:+a,z:b};render();return}if(t.id==="lay"){UI.lay={auto:"pc",pc:"sp",sp:"auto"}[UI.lay];try{localStorage.setItem("sano_lay",UI.lay)}catch(e){}render();return}if(G.over&&t.id!=="rs2")return;
+ ${G.over&&!G.tut?resHTML():""}${qPanel(q)}${rpBarHTML()}${UI.edOpen&&ST.admin?edHTML():""}${UI.rep?repHTML():""}`;
+ AP.onclick=e=>{const t=e.target.closest("[data-h],[data-s],[data-sw],[data-pw],[data-pl],[data-use],[data-s9],[data-pc],[data-y52],[data-at],[data-sl],[data-pp],[data-u70],[data-skip],[data-yes],[data-p22],[data-rd],[data-od],[data-view],[data-tnext],[data-texit],[data-tch],[data-tbuild],[data-tplay],[data-pan],[data-undo],#vclose,#tomain,#end,#undo,#sur,#rs,#rs2,#lay");if(!t)return;
+  const d=t.dataset;if(t.id!=="end"&&UI.endArm){UI.endArm=false}if(tutClick(t,d))return;if(t.id==="vclose"){UI.view=null;render();return}if(d.view!==undefined){const[a,b]=d.view.split(",");UI.view=UI.view&&UI.view.pi===+a&&UI.view.z===b?null:{pi:+a,z:b};render();return}if(t.id==="lay"){UI.lay={auto:"pc",pc:"sp",sp:"auto"}[UI.lay];try{localStorage.setItem("sano_lay",UI.lay)}catch(e){}render();return}if(d.pan!==undefined){UI.panMin=!UI.panMin;render();return}if(G.over&&t.id!=="rs2")return;
   if(t.id==="rs"||t.id==="rs2"){if(t.id==="rs2"||G.armRs){G=null;render()}else{G.armRs=true;t.textContent="もう一度押すと終了"}return}
   if(G.replay)return;
-  if(t.id==="undo")return undo();
+  if(t.id==="undo"||d.undo!==undefined)return undo();
   const vw=G.tut?0:isAI(0)&&isAI(1)?0:isAI(1)?0:isAI(0)?1:G.a;
   if(t.id==="sur"){if(G.armSur){G.armSur=false;surrender(1-(isAI(0)||isAI(1)?vw:G.a))}else{G.armSur=true;t.textContent="もう一度押すと降参"}return}
   const q=G.pend[0];
   if(isAI(q?owner(q):G.a))return;
   if(q){if(d.pc!==undefined)return pPick(+d.pc);if(d.y52!==undefined)return p52(d.y52==="1");if(d.skip!==undefined)return pSkip();if(d.at!==undefined)return pAttr(d.at);if(d.sl!==undefined)return pSlot(d.sl==="f"?"f":+d.sl);if(d.pp!==undefined)return pPw(+d.pp);if(d.yes!==undefined)return pYes();
    if(d.p22!==undefined)return p22(d.p22==="f"?"f":+d.p22);if(d.rd!==undefined)return pRedir(+d.rd);if(d.od!==undefined)return pOrd(+d.od);
+   if((q.k==="slot"||q.k==="play22")&&d.s!==undefined&&d.s!=="p"&&+d.pi===q.pi){const s=d.s==="f"?"f":+d.s;if(q.k==="slot")return pSlot(s);if(!hh(q.pi,s))return p22(s);return}
    if(q.k==="tgt"&&d.s!==undefined){const pi=+d.pi,s=d.s==="f"?"f":+d.s;if(cands(q).some(x=>x[0]===pi&&x[1]===s))pTgt(pi,s)}return}
   if(t.id==="tomain")return toMain();
   if(t.id==="end"){if(UI.cfe&&!G.tut&&!UI.endArm&&!q&&anyAct(G.a)){UI.endArm=true;render();return}UI.endArm=false;return endTurn()}
@@ -1000,7 +1161,7 @@ function resolveDeck(i){const v=UI.sel[i];
  if(v.startsWith("auto:"))return{pj:+v.slice(5),cards:null};
  let d=null;if(v.startsWith("mine:"))d=ST.mine.find(x=>x.id===v.slice(5));
  else if(v.startsWith("pub:")){const r=v.slice(4),k=r.lastIndexOf(":");d=ST.pubs.find(x=>x.owner===r.slice(0,k)&&x.id===r.slice(k+1))}
- else if(v.startsWith("rec:")){const r=RECD[+v.slice(4)];d=r&&fromCode(r.code)}
+ else if(v.startsWith("rec:")){const r=RECD[+v.slice(4)]||RECD[0];d=r&&fromCode(r.code)}
  else if(v==="code"){d=fromCode(UI.pc[i]);if(!d)return{err:"デッキコードを正しく貼り付けてください"}}
  if(!d)return{err:"デッキが見つかりません"};const e=validate(d.pj,d.cards);if(e.length)return{err:e[0]};return{pj:d.pj,cards:[...d.cards]}}
 function deckOptions(sel){
@@ -1371,7 +1532,7 @@ const TUT=[
  {s:"最後は、デッキの組み方だよ。デッキは、プロジェクト1枚と、ヒーローとアイテムをあわせて20枚で作るんだ。"},
  {s:"ヒーローは、プロジェクトと同じ属性のものだけ入れられるよ。たとえば「ささゆりとイチョウ」(緑・守)なら、緑と守のヒーローが使えるんだ。全属性のプロジェクトなら、どの属性でも大丈夫!"},
  {s:"アイテムは、属性に関係なく入れられるよ。同じ名前のカードは2枚まで。それから「市長」のカードは、3種類あわせて1枚までなんだ。"},
- {s:"はじめは、「デッキ構築」のいちばん上にある「おすすめデッキ」から選ぶのがおすすめ!プロジェクトごとに、そのまま対戦に使えるデッキがあるよ。「コピーして編集」でカードを入れ替えれば、自分だけのデッキ作りの第一歩になるね。"},
+ {s:"はじめは、「デッキ構築」のいちばん上にある「おすすめデッキ」から選ぶのがおすすめ!第1弾のプロジェクトで、そのまま対戦に使えるデッキがあるよ。「コピーして編集」でカードを入れ替えれば、自分だけのデッキ作りの第一歩になるね。"},
  {s:"「デッキ構築」タブでは、使えるカードだけを表示して、枚数や制限を自動でチェックしてくれるよ。完成したら保存して、「対戦の準備」で選んでね。"},
  {s:"これでチュートリアルはおしまい!まずはおすすめデッキで、AI(弱い)と対戦してみてね。慣れてきたら強いAIにも挑戦してみてね。応援してるよ!",end:1,fin:1}]}];
 function tutStart(ch){if(ch>=TUT.length){TUTS=null;G=null;UI.tab="tut";render();return}
@@ -1410,15 +1571,15 @@ function tutMenuHTML(){const done=tutDone();let h="";
 try{if(localStorage.getItem("sano_tb"))UI.tb=true}catch(e){}
 // ===== クリック削減:自動スキップ・自動選択・ドラッグ&ドロップ・ターン終了の強調 =====
 try{UI.autoSb=localStorage.getItem("sano_autosb")==="1";UI.auto1=localStorage.getItem("sano_auto1")!=="0"}catch(e){UI.autoSb=false;UI.auto1=true}
-function optsHTML(){return`<div class="opts"><label><input type="checkbox" data-opt="autoSb" ${UI.autoSb?"checked":""}> スタンバイを自動スキップ<small>(スイッチは使えなくなります)</small></label><label><input type="checkbox" data-opt="auto1" ${UI.auto1?"checked":""}> 選択肢が1つなら自動で選ぶ</label><label><input type="checkbox" data-opt="cfe" ${UI.cfe?"checked":""}> ターン終了を確認<small>(行動が残っているとき)</small></label><span class="kbh7" title="キーボード操作">キー操作:E ターン終了・Z 取り消し・M メインへ・1〜9 効果の選択・Esc 選択解除</span>${seHTML()}</div>`}
+function optsHTML(){return`<div class="opts"><label><input type="checkbox" data-opt="autoSb" ${UI.autoSb?"checked":""}> スタンバイを自動スキップ<small>(スイッチは使えなくなります)</small></label><label><input type="checkbox" data-opt="auto1" ${UI.auto1?"checked":""}> 選択肢が1つなら自動で選ぶ</label><label><input type="checkbox" data-opt="cfe" ${UI.cfe?"checked":""}> ターン終了を確認<small>(行動が残っているとき)</small></label><label><input type="checkbox" data-opt="pv" ${UI.pv?"checked":""}> 攻撃の結果を予告<small>(KO・-40 などの印)</small></label><span class="kbh7" title="キーボード操作">キー操作:E ターン終了・Z 取り消し・M メインへ・1〜9 効果の選択・Esc 選択解除</span>${seHTML()}</div>`}
 function gameOpt(e){const t=e.target;if(!t||!t.dataset||!t.dataset.opt)return;const k=t.dataset.opt;UI[k]=t.checked;
- try{localStorage.setItem(k==="autoSb"?"sano_autosb":k==="cfe"?"sano_cfe":"sano_auto1",t.checked?"1":"0")}catch(x){}
+ try{localStorage.setItem(k==="autoSb"?"sano_autosb":k==="cfe"?"sano_cfe":k==="pv"?"sano_pv":"sano_auto1",t.checked?"1":"0")}catch(x){}if(k==="pv"&&G)render();
  if(k==="autoSb"&&G&&!G.tut&&!G.over&&!G.replay)setAsb(t.checked)
  render()}
 function humanAuto(){if(!G||G.over||G.tut||G.replay||!UI.auto1||SIM)return;const q=G.pend[0];if(!q||isAI(owner(q))||humanAuto.t)return;let f=null;
  if(q.k==="tgt"&&!q.opt){const c=cands(q);if(c.length===1)f=()=>pTgt(...c[0])}
  else if(q.k==="slot"){const l=fs(q.pi,q.only,q.c);if(l.length===1)f=()=>pSlot(l[0])}
- else if(q.k==="pick"&&!q.opt&&q.then!=="bottom"){const l=plist(q);if(l.length===1)f=()=>pPick(l[0][1])}
+ else if(q.k==="pick"&&!q.opt&&q.then!=="bottom"&&q.then!=="discOpp"){const l=plist(q);if(l.length===1)f=()=>pPick(l[0][1])}
  if(f)humanAuto.t=setTimeout(()=>{humanAuto.t=null;if(G&&G.pend[0]===q){log("選択肢が1つのため自動で選択");f()}},400)}
 function anyAct(pi){const p=G.p[pi],op=1-pi;if(!G.added&&p.hand.length)return true;
  const blk=hs(op).some(x=>x.s==="f"&&x.h.c===24);
@@ -1451,15 +1612,9 @@ const layMode=()=>UI.lay!=="auto"?UI.lay:(typeof window!=="undefined"&&window.in
 // ===== おすすめデッキ(初めての方へ) =====
 // AI同士の研究(プロジェクト doc「デッキ研究」)で強かったデッキを、プロジェクトごとに1つずつ。key は説明に出す主なカード
 const RECD=[
- {name:"王道ふるさと納税",lv:"はじめての1つに",code:"SH1-93-10.10.14.14.19.19.20.20.22.29.29.30.30.36.36.63.67.67.83.109",key:[29,30,83],x:"活・光のヒーローでまとめた王道デッキ。AI同士の研究で一番強かったプロジェクトです。ふるさと納税キング(HP120)を前衛に置き、コスト2〜5のヒーローを毎ターン出していきましょう。"},
- {name:"速攻ルリビタキ",lv:"どんどん攻めたい方に",code:"SH1-92-5.5.6.6.8.21.21.36.36.45.45.47.47.52.54.73.73.80.85.109",key:[45,80,21],x:"コスト1〜3の軽い緑・絆のヒーローを次々に出して、相手のライフを早く削る速攻型。健推サポーターで相手の固いヒーローのHPを10にして倒すのが決め手です。相手の前衛とライフを優先して攻めましょう。"},
- {name:"郷土芸能バランス",lv:"バランス型",code:"SH1-113-3.20.21.21.27.27.29.29.31.31.32.36.36.62.62.73.77.77.80.80",key:[62,77,31],x:"どの属性のヒーローも使えるプロジェクト。ミスター日本遺産や防災ナビゲーター N で必要なカードを集めながら、敏腕補佐官 にっしゃん などの大きなヒーローで戦います。"},
  {name:"イヌナキンの粘り",lv:"バランス型",code:"SH1-38-19.20.21.21.27.27.29.29.31.31.32.36.36.62.77.77.80.80.96.96",key:[27,32,31],x:"全属性でプロジェクトHP100。ZEN禅ヒロシ(前衛で退場してもライフを失わない)で時間をかせぎ、ライフが少ないときに安く出せるシングルプレイヤーマセッチで巻き返します。"},
  {name:"犬鳴山の番人",lv:"バランス型",code:"SH1-39-14.21.21.22.27.29.29.31.32.32.36.36.62.62.77.77.80.80.96.96",key:[96,14,22],x:"全属性。パワーが増えるほど強くなる農地の番人と、前衛が倒れたときにすぐ出せる地域通貨の番人 いまに～ が中心。アドミニオンマンで相手のアイテムを捨てさせることもできます。"},
- {name:"恋人の聖地の守り",lv:"慣れてきたら",code:"SH1-40-10.10.14.14.19.19.20.20.22.22.29.29.36.36.63.67.67.86.103.103",key:[103,67,86],x:"活・光の大きなヒーロー中心。共生クロスロードが後衛にいるかぎり、相手は自分のプロジェクトを攻撃できません。北庄司酒造のお酒で相手の後衛にまとめてダメージを与えます。"},
- {name:"関西国際空港の守護",lv:"慣れてきたら",code:"SH1-91-10.16.16.20.20.27.27.29.29.31.31.36.36.58.58.68.68.77.81.81",key:[58,68,81],x:"活・守のプロジェクト。財務管理監トシちゃんで登場したターンに味方の攻撃力をそろえて一気に攻め、ソームレンジャー たかぴー で相手の後衛を倒してライフも削ります。"},
- {name:"ささゆりとイチョウ",lv:"慣れてきたら",code:"SH1-89-21.21.31.31.32.32.36.36.50.50.54.54.62.62.77.77.86.86.96.96",key:[86,50,54],x:"緑・守のプロジェクト。北庄司酒造のお酒で相手の後衛にまとめてダメージ。クライシスマネジャーで攻撃を引き受けながら、がっきーで捨て札からパワーを増やします。"},
- {name:"神社仏閣めぐり",lv:"上級者向け",code:"SH1-90-14.14.19.19.22.22.23.23.36.36.57.57.63.63.67.79.80.80.86.86",key:[23,57,79],x:"光・絆のプロジェクトでHPは120。ギカイの盾(後衛に絆のヒーローがいるとダメージ0)やりんくうクラッチで守りを固めて戦う、上級者向けのデッキです。"}];
+ {name:"恋人の聖地の守り",lv:"慣れてきたら",code:"SH1-40-10.10.14.14.19.19.20.20.22.22.29.29.36.36.63.67.67.86.103.103",key:[103,67,86],x:"活・光の大きなヒーロー中心。共生クロスロードが後衛にいるかぎり、相手は自分のプロジェクトを攻撃できません。北庄司酒造のお酒で相手の後衛にまとめてダメージを与えます。"}];
 function recHTML(){const open=UI.rcOpen!=null?UI.rcOpen:!ST.mine.length&&!UI.ed;
  return`<details class="side rcwrap" ${open?"open":""}><summary><b>おすすめデッキ</b><span class="mut">初めての方へ。そのまま対戦に使えるデッキです。コピーして自分好みに直すこともできます</span></summary><div class="rcgrid">${RECD.map((r,k)=>{const d=fromCode(r.code),P=CB[d.pj],u=imgUrl(d.pj),h=d.cards.filter(n=>CB[n].t==="HERO").length;
   const ls=[...new Set(d.cards)].sort((a,b)=>CB[a].cost-CB[b].cost||a-b).map(n=>`${esc(CB[n].name)}×${d.cards.filter(x=>x===n).length}`).join("、");
@@ -2457,8 +2612,24 @@ TUT.push({t:"便利な機能",d:"ルール早見・攻撃力の内訳・効果�
 
 
 // ===== 第3回の追加(2026-11-20):バージョン表示・効果の順番・ターン終了の確認・キー操作・ログ・管理機能 =====
-const APP_VER="2026.12.01j";
+const APP_VER="2026.12.02p";
 const CHG=[
+ {v:"2026.12.02p",d:"2026-12-02",l:["アドミニオンマン(No.14)が登場したとき、相手の手札をすべて画面で確認できるようにした(これまではログに名前が出るだけだった)。捨てるアイテムを選ぶパネルに相手の手札を全部並べ、アイテム以外は押せない形で見せる。アイテムがないときも、手札を見せるパネルを出す(閉じるで消える)"]},
+ {v:"2026.12.02o",d:"2026-12-02",l:["おすすめデッキを第1弾のプロジェクトの3つ(イヌナキンの粘り・犬鳴山の番人・恋人の聖地の守り)だけにした"]},
+ {v:"2026.12.02n",d:"2026-12-02",l:["結果の予告の見た目を変えた:四角い札(「倒せる」「ライフ-1」など)をやめ、ゲームらしい大きな文字で表示する(倒せる相手は「KO」と赤い照準、ダメージは「-40」、ライフを削れるときは「BREAK」、勝てるときは「WIN」)。効果の対象を選ぶときに変化がない相手には何も出さない。PCでマウスを乗せたときに出ていた「この攻撃の結果(予告)」の説明はやめた。対戦画面の設定「攻撃の結果を予告」で印も消せる","おすすめデッキなどで遊んだあと、結果画面の「デッキを直す」を押すと、デッキ構築が開くだけで何も直せなかったのを直した(使ったデッキを編集の画面で開く。自分のデッキ以外はコピーして開き、保存すると自分のデッキに追加)","詰めトレカで、スマホの画面でヒーローを選ぶと、上の問題の枠が攻撃先の数だけ重なって出ていたのを直した"]},
+ {v:"2026.12.02m",d:"2026-12-02",l:["メニューに「詰めトレカ」を追加:決まった盤面から自分のターンが始まり、このターンのうちに勝てば正解の問題集(初級30問・中級30問・上級29問)。AI同士の対戦から自動で作り、運に左右されない・攻撃するだけでは勝てない問題を選んでいます","「ヒント」で最初の一手が光り、「答えを見る」で正解の手順を1手ずつ見られます。解いた問題には印が付き(ヒント・答えを使ったかも表示)、進み具合はブラウザに保存されます(Claude版はログインしていればオンラインにも)"]},
+ {v:"2026.12.02l",d:"2026-12-02",l:["スマホで場のヒーローの攻撃力・HPが見えにくかったのを直した:カードの下の数字を「HP」「攻」の2行で大きく表示し、効果の印に隠れないようにした(ダメージを受けているときは「残り/最大」をオレンジで表示。攻撃力・HPの増減は数字の緑・赤で分かるので、スマホでは「攻+20」などの印を出さない)"]},
+ {v:"2026.12.02k",d:"2026-12-02",l:["デッキ構築のグラフを見やすくした:コストごとの枚数を、ヒーローとアイテムに分けた積み上げの棒で表示し、ヒーローの属性の割合(帯と枚数・%)も出すようにした。カードを入れたり抜いたりするたびに更新されます"]},
+ {v:"2026.12.02j",d:"2026-12-02",l:["見やすさの設定を追加(対戦画面の設定、演出の速さの近く):「文字の大きさ:標準/大きめ」と「属性を記号でも表示」(▲活 ★光 ♥絆 ♣緑 ■守 ◆全。色の見分けがつきにくい方向け)。ブラウザに保存されます"]},
+ {v:"2026.12.02i",d:"2026-12-02",l:["フレンド対戦にスタンプを追加:下の帯の「スタンプ」から「よろしく!」「ナイス!」「ちょっと待って」「ありがとう!」「GG」などを送れます(決まった言葉だけ。続けて送るには3秒あけます)。相手の画面に吹き出しで数秒出て、観戦している人にも見えます","対戦画面の設定に「相手のスタンプを表示しない」を追加(フレンド対戦・観戦のとき)"]},
+ {v:"2026.12.02h",d:"2026-12-02",l:["ターンの区切りに「あなたのターン」「相手のターン」のバナーを一瞬出すようにした(観戦・AI同士では「プレイヤー〇のターン」)","カードの動きを追加:ドローは山札から手札へ、ライフが減るときはライフから手札へ、退場は捨て札へカードが飛ぶ。登場はスライドイン、攻撃は対象へ踏み込んでヒット","動きは「演出の速さ」の設定に従います(「なし」では動きません)。動きの途中でも操作できます"]},
+ {v:"2026.12.02g",d:"2026-12-02",l:["用語の説明:カードの効果の文・ルール早見・チュートリアルの中の用語(前衛・後衛・パワー・退場・効果ダメージ・攻撃ダメージ・スイッチ・ライフ・捨て札・登場したとき など)に点線が付き、押す(PCはマウスを乗せる)と短い説明が出るようにした","ルール早見に「用語」の一覧を追加(同じ説明文)"]},
+ {v:"2026.12.02f",d:"2026-12-02",l:["盤面のカードに、かかっている効果を小さなアイコンで出すようにした:攻撃力・HPの増減(攻+20 など)、このターンだけの効果(今だけ)、攻撃できない、特性が無効、ダメージを受けない条件(守)。PCはマウスを乗せる、スマホは押すと「〇〇の効果で攻撃力+20」のように理由が出ます(カード詳細の「攻撃力・HPの内訳」と同じ計算)","元の値より上がった攻撃力・HPは緑、下がったものは赤で表示するようにした"]},
+ {v:"2026.12.02e",d:"2026-12-02",l:["試合の結果画面を追加:決着したら「WIN」「LOSE」を大きく表示し(自分から見た勝敗。観戦・AI同士・1台で2人のときは勝ったプレイヤーの「WIN」)、そのあと与えたダメージ・退場させたヒーロー・削ったライフ・ターン数と、いちばん活躍したカードを出します","結果画面のボタン:「再戦(同じ設定でもう一度)」「リプレイを見る」「デッキを直す」「盤面を見る」「メニューに戻る」。フレンド対戦では「もう一度対戦」(今までどおり、部屋を作った人が始めます)","ライフが残り1枚になったら、盤面のふちを赤く光らせるようにした(演出の速さが「なし」のときは出しません)"]},
+ {v:"2026.12.02d",d:"2026-12-02",l:["結果の予告:攻撃するヒーローを選ぶと、攻撃できる相手に「倒せる」「-40」「ライフ-1」などの小さな札が付くようにした。PCでは相手にマウスを乗せると「ダメージ40(残りHP 20)」「相手のライフ -1」などを詳しく表示します","効果で盤面のヒーローを選ぶときも、候補に「退場」「手札へ」「-20」などの予告を出すようにした","予告は、盤面を複製して同じ処理をためしに行った結果なので、実際の結果と同じです(相手が攻撃対象を変更できるときは、その注意も出します)"]},
+ {v:"2026.12.02c",d:"2026-12-02",l:["効果が発動したとき、そのカードの絵と効果名を画面の中央に一瞬大きく出すようにした(相手やAIの効果、アイテムの使用、「カード名:〜」と記録される効果)。自分で選ぶ効果は、選択パネルや帯にカードが出るので省きます","効果で対象を選んだときと攻撃したとき、元のカードから対象へ光の線を引くようにした","対戦画面の設定に「演出の速さ:ふつう/速い/なし」を追加(ブラウザに保存)。AIの速さが「はやい」のときは、ふつうでも短めに出します。リプレイの作成中は出しません"]},
+ {v:"2026.12.02b",d:"2026-12-02",l:["効果で盤面のヒーローを選ぶとき(にゅーさつ執行人のダメージ、泉州タオルの属性変更など)は、盤面のすぐ上に、どのカードの効果か(絵と名前)と説明、「使わない」「取り消し」を大きく出すようにした","選べるヒーローを光らせ、選べないヒーローは少し暗くして、候補が分かりやすいようにした。PCでは候補に番号が付き、数字キーでも選べます"]},
+ {v:"2026.12.02",d:"2026-12-02",l:["効果でカードを選ぶとき(捨て札・手札・山札から選ぶ、属性を選ぶ、効果の順番、登場させる場所、攻撃対象の変更など)は、盤面の上に出る選択パネルで選ぶようにした(PCは画面の中央、スマホは画面の下から出ます)。どのカードの効果かを絵と名前で大きく表示し、候補のカードは絵・コスト・攻撃力・HP・効果の要点つきで並びます","選択パネル:PCはカードにマウスを乗せると左に詳細、スマホは長押しで詳細。「盤面を見る」でパネルをたたんで盤面を確認でき、下の帯の「選ぶパネルを開く」で戻せます。数字キー1〜9でも選べます","登場させる場所は、盤面の光っている場所を押しても選べるようにした","相手やAIが効果を選んでいる間は「〇〇が選んでいます(「カード名」の効果)」と表示するようにした(候補のカードは見せません)"]},
  {v:"2026.12.01j",d:"2026-12-01",l:["自動テストを1件追加(131件):フレンド対戦で、相手の番に発動する効果の選択(のりザエモンなどの攻撃の変更、地域通貨の番人 いまに～の登場、にっしゃんの退場時の効果)を相手から正しく受け取れること"]},
  {v:"2026.12.01i",d:"2026-12-01",l:["フレンド対戦の守りを強くした:相手から、こちらの番の操作(ターン終了など)が届いても実行せず、盤面を合わせ直すようにした。相手のデッキがデッキのルールに合っていないときは対戦を始めないようにした","フレンド対戦で受け取る操作の一覧を、記録用の一覧から作るようにした(片方だけ直して、ある操作だけ相手に伝わらなくなることを防ぐ)。自動テストを2件追加(130件)"]},
  {v:"2026.12.01h",d:"2026-12-01",l:["超・徴税吏員はっしー(No.61)は、泉州だんじり祭り(No.111)やチヨマックスの采配(No.112)の効果で登場させるときも、前衛にしか登場させられないようにした(後衛には置けない。ルールブック第14条3の改定案どおり)"]},
@@ -2520,7 +2691,7 @@ if(typeof document!=="undefined"&&document.addEventListener)document.addEventLis
  const clk=sel=>{const b=document.querySelector(sel);if(b&&!b.disabled){e.preventDefault();b.click();return true}return false};const k=e.key.toLowerCase();
  if(k==="e")return clk("#end");if(k==="z")return clk("#undo");if(k==="m")return clk("#tomain");
  if(e.key==="Escape"){if(sel||UI.view){sel=null;UI.view=null;UI.endArm=false;render()}return}
- if(/^[1-9]$/.test(e.key)&&q){const bs=[...document.querySelectorAll(".actb button")].filter(b=>b.id!=="undo"&&b.id!=="end"&&!b.disabled);const b=bs[+e.key-1];if(b){e.preventDefault();b.click()}}});
+ if(/^[1-9]$/.test(e.key)&&q){const pn=document.querySelector(".cpan:not(.min)"),tb=!pn&&document.querySelector(".tgband"),qa=s=>[...document.querySelectorAll(s)],bs=(pn?qa(".cpan .cpk"):tb?[...tgList(),...qa(".tgband .cpk")]:qa(".actb button")).filter(b=>b.id!=="undo"&&b.id!=="end"&&!b.disabled);const b=bs[+e.key-1];if(b){e.preventDefault();b.click()}}});
 
 // --- 更新情報・ログのコピー・デッキ構築→連続対戦などの操作(data-ed="x7…") ---
 function x7Act(a,t){const d=t.dataset;
@@ -2660,6 +2831,418 @@ function poolCmp(F,E){const k=F.sort||"n",dsc=F.dir==="d"?-1:1;try{localStorage.
  const num=(c,f)=>{const v=c[f];return typeof v==="number"&&isFinite(v)?v:null};
  const key=c=>k==="cost"?num(c,"cost"):k==="atk"?(c.t==="HERO"?num(c,"atk"):null):k==="hp"?(c.t==="HERO"?num(c,"hp"):null):k==="attr"?(c.t==="HERO"?ATTRORD[c.a]??9:null):k==="set"?num(c,"s"):k==="type"?(c.t==="HERO"?0:1):k==="deck"?(E?E.cards.filter(n=>n===c.n).length:0):k==="name"?c.name:c.n;
  return(a,b)=>{const x=key(a),y=key(b);if(x===null&&y!==null)return 1;if(y===null&&x!==null)return-1;let r=0;if(x!==null&&y!==null)r=k==="name"?String(x).localeCompare(String(y),"ja"):x-y;return r?r*dsc:a.n-b.n}}
+
+// ===== 対戦画面の改善(ver 2026.12.02〜。計画は docs/ui-plan.md) =====
+// 見た目と操作だけを変える。選んだときは、今までのバーのボタンと同じ data-*(data-pc など)を AP.onclick に渡し、
+// 記録される操作(pPick・pAttr など)を呼ぶ。新しい操作は RECF に足さない。
+// 1. カードを選ぶパネル:pick・pickpw・attr・ord・yn・y52・play22・slot・redir は、盤面の上に重ねるパネルで選ぶ
+//    (PCは盤面の中央、スマホは画面の下から出るシート)。選ぶ人(owner(q))の画面だけに出し、相手・観戦者・AIの番では「選んでいます」とだけ出す
+const PANK=new Set(["pick","pickpw","attr","ord","yn","y52","play22","slot","redir"]);
+const SRCN={};
+// カード名(または特性・ワザの名前)からカード番号を引く
+function srcByName(s){s=String(s||"").trim();if(!s)return null;if(s in SRCN)return SRCN[s];const L=Object.values(CB);
+ const c=L.find(c=>c.name===s)||L.find(c=>c.w===s||c.k===s)||L.find(c=>c.name.includes(s)||s.includes(c.name));return SRCN[s]=c?c.n:null}
+// 選択待ち q が、どのカードの効果か(説明の「〇〇:」から引く。分からなければ null)
+function srcOf(q){if(!q)return null;if(q.k==="play22")return 22;if(q.k==="y52")return 52;if(q.k==="yn")return q.att?q.att.c:null;
+ if(q.k==="redir"){const o=q.opts&&q.opts[0];return o?srcByName(o.why):null}
+ const m=String(q.msg||"");if(/[:：]/.test(m)){const n=srcByName(m.split(/[:：]/)[0]);if(n!=null)return n}
+ if(q.k==="slot")return q.c??null;if(q.k==="attr"&&q.t){const h=hh(q.t.pi,q.t.s);return h?h.c:null}return null}
+const srcNm=q=>{const n=srcOf(q);return n!=null&&CB[n]?CB[n].name:null};
+// 説明から「〇〇:」を除く(パネルの上に元のカードの名前を別に出すため)
+function msgBody(q,m){const s=String(m??q.msg??""),i=s.search(/[:：]/);if(i<0)return s;const n=srcOf(q);return n!=null&&srcByName(s.slice(0,i))===n?s.slice(i+1):s}
+// 相手・観戦者・AIの番に出す文(候補は見せない)
+const qWait=q=>{if(!q)return"";const n=srcNm(q);return n?`(「${esc(n)}」の効果)`:"(効果の処理)"};
+// 候補のカード1枚(押すと選ぶ。PCはマウスを乗せると左に詳細、スマホは長押しで詳細)
+function cpCard(c,at,note,face){const d=CB[c];if(face===false||!d)return`<button class="cpc cpk" ${at}><span class="cpi bk"></span><b>${note||"カード"}</b></button>`;
+ const u=imgUrl(c),st=d.t==="HERO"?`<span>コスト${d.cost}</span><span>攻${d.atk}</span><span>HP${[17,49].includes(d.n)?"10+":d.hp}</span>`:d.t==="ITEM"?`<span>アイテム</span><span>コスト${d.cost}</span>`:`<span>プロジェクト</span>`;
+ const tx=(d.k?d.k+":":"")+(d.x||"");
+ return`<button class="cpc cpk" ${at} data-n="${c}" title="${esc(d.name)}"><span class="cpi" ${u?`style="background-image:url('${u}')"`:""}>${u?"":bdg(d.a)}</span><b>${esc(d.name)}</b><small class="cps">${st}</small>${note?`<i class="cpn">${note}</i>`:""}<em class="cpx">${esc(tx)}</em></button>`}
+const slotNm=s=>s==="f"?"前衛":"後衛"+(s+1);
+function panHTML(q){const n=srcOf(q),d=n!=null?CB[n]:null,u=d&&imgUrl(n);let body="",ft="",msg=q.msg||"",cls="";
+ const skipB=l=>`<button class="cpk" data-skip>${l}</button>`;
+ if(q.k==="pick"&&q.then==="discOpp"){const ok=new Map(plist(q).map(([c,i])=>[i,c])),H=G.p[q.ow].hand;msg=`相手の手札(${H.length}枚)を確認しました。捨てるアイテムを1枚選んでください`;
+  body=H.map((c,i)=>ok.has(i)?cpCard(c,`data-pc="${i}"`,"捨てる"):cpCard(c,"disabled").replace('class="cpc cpk"','class="cpc cpv"')).join("")}
+ else if(q.k==="pick"){body=plist(q).map(([c,i])=>cpCard(c,`data-pc="${i}"`)).join("");if(q.opt)ft=skipB("使わない")}
+ else if(q.k==="pickpw"){const mine=q.ow===q.pi;body=G.p[q.ow].pw.map((x,i)=>cpCard(x.c,`data-pp="${i}"`,`パワー${i+1}(${x.u?"横":"縦"})`,mine)).join("");if(q.opt)ft=skipB("使わない")}
+ else if(q.k==="attr"){cls="wide";body=["活","光","絆","緑","守"].map(a=>`<button class="cpk cpat" data-at="${a}" style="--ac2:${AC[a]||"#666"}">${a}</button>`).join("");if(q.opt)ft=skipB("変更しない")}
+ else if(q.k==="ord"){msg="自分の効果が同時に発動しました。先に処理する効果を選んでください";body=ordSrcs(ordGrp(q)).map((x,i)=>{const c=srcByName(x);return c!=null?cpCard(c,`data-od="${i}"`,"この効果を先に"):`<button class="cpk cpbig" data-od="${i}">${esc(x)}</button>`}).join("")}
+ else if(q.k==="yn"){cls="wide";msg=`${q.msg||"効果"}:パワー1を支払い、攻撃力+30しますか?`;body=`<button class="cpk cpbig p" data-yes>はい(パワー1を支払う)</button><button class="cpk cpbig" data-skip>いいえ</button>`}
+ else if(q.k==="y52"){cls="wide";msg="ライフを失います。道路守護神ヒロを捨てて、失うライフを1枚減らしますか?";body=`<button class="cpk cpbig p" data-y52="1">捨てる(ライフを1枚守る)</button><button class="cpk cpbig" data-y52="0">捨てない</button>`}
+ else if(q.k==="play22"){cls="wide top";msg="いまに~を手札からコストなしで登場させますか?(盤面の光っている場所を押しても選べます)";body=["f",0,1].filter(s=>!hh(q.pi,s)).map(s=>`<button class="cpk cpbig" data-p22="${s}">${slotNm(s)}に登場</button>`).join("");ft=skipB("出さない")}
+ else if(q.k==="slot"){cls="wide top";msg=(q.msg||"登場させる場所")+"(盤面の光っている場所を押しても選べます)";body=fs(q.pi,q.only,q.c).map(s=>`<button class="cpk cpbig" data-sl="${s}">${slotNm(s)}</button>`).join("")}
+ else if(q.k==="redir"){msg="攻撃対象を変更できます(変更先のヒーローを選んでください)";body=q.opts.map((o,k)=>{const h=hh(q.who,o.s);return h?cpCard(h.c,`data-rd="${k}"`,`${slotNm(o.s)}に変更(${esc(o.why)})`):""}).join("");ft=`<button class="cpk" data-rd="-1">変更しない</button>`}
+ const und=!G.tut&&!G.net&&hist.length&&!(isAI(0)&&isAI(1))?`<button data-undo>取り消し</button>`:"",sp=layMode()==="sp";
+ return`<div class="cpan ${cls} ${UI.panMin?"min":""}" role="dialog" aria-label="効果の選択"><div class="cph">${d?`<span class="cph-i" data-n="${n}" ${u?`style="background-image:url('${u}')"`:""}>${u?"":bdg(d.a)}</span>`:""}<div class="cph-t"><small>${esc(lab(owner(q)))}・${d?`「${esc(d.name)}」の効果`:"効果の処理"}</small><b>${esc(msgBody(q,msg))}</b></div><button class="cph-m" data-pan title="パネルをたたんで盤面を見る">盤面を見る</button></div>
+ <div class="cpb">${body}</div><div class="cpf">${ft}${und}<span class="cph-k">${sp?"カードを長押しすると詳細":"数字キー1〜9でも選べます。カードにマウスを乗せると左に詳細"}</span></div></div>`}
+// アドミニオンマン:相手の手札にアイテムがないときは、選ぶパネルが出ないので、手札を見せるだけのパネルを出す(閉じるだけ。操作の記録には入らない)
+function pkPeek(pi,op){if(SIM||BATCH||REPLAYING||!G||G.replay||(G.net&&G.net.spec)||isAI(pi))return;const H=G.p[op].hand;if(H.some(c=>CB[c]&&CB[c].t==="ITEM"))return;UI.peek={pi,cards:H.slice(),g:G}}
+function peekHTML(){const P=UI.peek;if(!P||!G)return"";const d=CB[14],u=imgUrl(14);
+ return`<div class="cpan wide" role="dialog" aria-label="相手の手札"><div class="cph"><span class="cph-i" data-n="14" ${u?`style="background-image:url('${u}')"`:""}>${u?"":bdg(d.a)}</span><div class="cph-t"><small>${esc(lab(P.pi))}・「${esc(d.name)}」の効果</small><b>相手の手札(${P.cards.length}枚)を確認しました。アイテムがないので捨てるカードはありません</b></div></div>
+ <div class="cpb">${P.cards.length?P.cards.map(c=>cpCard(c,"disabled").replace('class="cpc cpk"','class="cpc cpv"')).join(""):`<p class="mut">相手の手札はありません</p>`}</div><div class="cpf"><button class="cpk p" data-peekx>閉じる</button></div></div>`}
+if(typeof document!=="undefined")document.addEventListener("click",e=>{const b=e.target&&e.target.closest&&e.target.closest("[data-peekx]");if(!b)return;e.preventDefault();e.stopPropagation();UI.peek=null;render()},true);
+{const R9=render;render=function(){const r=R9.apply(this,arguments);try{if(UI.peek&&(!G||G.over||UI.peek.g!==G))UI.peek=null;if(UI.peek&&G&&!G.pend.length&&typeof document!=="undefined"){const AP=$("#app");if(AP&&!AP.querySelector("[data-peekx]"))AP.insertAdjacentHTML("beforeend",peekHTML())}}catch(e){}return r}}
+// パネルを出すか(選ぶ人がこの画面の人で、リプレイ・観戦・AIの番ではない)
+const panOn=q=>!!(G&&q&&PANK.has(q.k)&&!G.over&&!G.replay&&!(G.net&&G.net.spec)&&!isAI(owner(q)));
+// バーに出す文(効果の処理)
+function qBar(q){if(UI.panQ!==q){UI.panQ=q;UI.panMin=false}
+ if(G.replay)return`${lab(owner(q))}が選んでいます${qWait(q)}`;
+ if(tgOn(q))return`<span class="tgl">効果の処理:</span> <b>${lab(q.pi)}</b> ${srcNm(q)?`「${esc(srcNm(q))}」の効果:`:""}盤面の光っているヒーローを選んでください`+(q.opt?`<button data-skip>使わない</button>`:"");
+ if(panOn(q))return`<span class="tgl">効果の処理:</span> <b>${lab(owner(q))}</b> ${srcNm(q)?`「${esc(srcNm(q))}」の効果を選んでください`:"効果を選んでください"} <button class="${UI.panMin?"p":""}" data-pan>${UI.panMin?"選ぶパネルを開く":"パネルをたたむ"}</button>`;
+ return`<span class="tgl">効果の処理:</span> `+promptHTML(q)}
+const qPanel=q=>panOn(q)?panHTML(q):"";
+// 盤面を押して選べる場所(slot・play22。tgt は cands)
+const qSlots=q=>!q||G.replay||isAI(owner(q))||(G.net&&G.net.spec)?[]:q.k==="slot"?fs(q.pi,q.only,q.c).map(s=>q.pi+","+s):q.k==="play22"?["f",0,1].filter(s=>!hh(q.pi,s)).map(s=>q.pi+","+s):[];
+// PCでは、パネルを盤面の列の真ん中に置く(左のカード詳細を隠さない)
+{const R2=render;render=function(){const r=R2.apply(this,arguments);try{const AP=$("#app"),p=AP&&AP.querySelector(".cpan");if(p&&AP.classList.contains("lay-pc")){const b=AP.querySelector(".boardc");if(b){const R=b.getBoundingClientRect(),w=Math.min(820,Math.max(360,R.width-8));p.style.width=w+"px";p.style.left=Math.max(w/2+8,Math.min(innerWidth-w/2-8,R.left+R.width/2))+"px"}}}catch(e){}return r}}
+// スマホ:候補のカードを長押しすると詳細(カード詳細と同じ内容)をパネルの中に出す。押したまま指を離しても選ばない
+if(typeof document!=="undefined"){let lt=null,lx=0,ly=0,fired=false;
+ const cpDet=n=>{const p=document.querySelector(".cpan");if(!p||!CB[n])return;UI.det={n,pi:null,s:null};let w=p.querySelector(".cpdet");if(!w){w=document.createElement("div");w.className="cpdet";p.appendChild(w)}
+  w.innerHTML=`<div>${detBody()}</div><button class="cpdet-x">閉じる</button>`};
+ document.addEventListener("pointerdown",e=>{const c=e.target&&e.target.closest&&e.target.closest(".cpan [data-n]");clearTimeout(lt);if(!c)return;fired=false;lx=e.clientX;ly=e.clientY;lt=setTimeout(()=>{fired=true;cpDet(+c.dataset.n)},450)},true);
+ const cancel=()=>clearTimeout(lt);document.addEventListener("pointerup",cancel,true);document.addEventListener("pointercancel",cancel,true);
+ document.addEventListener("pointermove",e=>{if(Math.hypot(e.clientX-lx,e.clientY-ly)>10)cancel()},true);
+ document.addEventListener("click",e=>{const t=e.target;if(!t||!t.closest)return;const dw=t.closest(".cpdet");if(dw){e.stopPropagation();e.preventDefault();dw.remove();fired=false;return}
+  if(fired&&t.closest(".cpan")){fired=false;e.stopPropagation();e.preventDefault()}},true);
+ document.addEventListener("contextmenu",e=>{if(e.target&&e.target.closest&&e.target.closest(".cpan [data-n]"))e.preventDefault()},true)}
+
+// 2. 盤面の対象を選ぶ効果(tgt):盤面の上に説明の帯を出し、候補以外のヒーローを暗くする(選ぶ人の画面だけ)
+const tgOn=q=>!!(G&&q&&q.k==="tgt"&&!G.over&&!G.replay&&!(G.net&&G.net.spec)&&!isAI(owner(q)));
+function tgBand(q){if(!tgOn(q))return"";const n=srcOf(q),d=n!=null?CB[n]:null,u=d&&imgUrl(n),und=!G.tut&&!G.net&&hist.length&&!(isAI(0)&&isAI(1));
+ return`<div class="tgband" role="status">${d?`<span class="tgb-i" data-n="${n}" ${u?`style="background-image:url('${u}')"`:""}>${u?"":bdg(d.a)}</span>`:""}<div class="tgb-t"><small>${esc(lab(q.pi))}・${d?`「${esc(d.name)}」の効果`:"効果の処理"}</small><b>${esc(msgBody(q))}</b><span>光っているヒーローを押して選んでください${layMode()==="sp"?"":"(数字キーでも選べます)"}</span></div>${q.opt?`<button class="cpk" data-skip>使わない</button>`:""}${und?`<button data-undo>取り消し</button>`:""}</div>`}
+// 候補のヒーロー(見た目の上から下、左から右の順)。PCでは数字キーの番号を付ける
+const tgList=()=>[...document.querySelectorAll(".boardc .mat .slot.tg")].map(e=>[e,e.getBoundingClientRect()]).sort((a,b)=>Math.round(a[1].top/20)-Math.round(b[1].top/20)||a[1].left-b[1].left).map(x=>x[0]);
+{const R3=render;render=function(){const r=R3.apply(this,arguments);try{const AP=$("#app");if(AP&&AP.classList.contains("lay-pc")&&AP.querySelector(".tgband"))tgList().forEach((el,i)=>{if(i<9)el.insertAdjacentHTML("beforeend",`<i class="tgno">${i+1}</i>`)})}catch(e){}return r}}
+
+// 3. 効果の発動を見せる演出:カードの絵と効果名を画面中央に一瞬出す(カットイン)。元のカードから対象へ光の線を引く
+//    設定「演出の速さ:ふつう/速い/なし」(ブラウザに保存)。AIの速さが「はやい」のときは、ふつうでも短くする
+//    SIM・BATCH・REPLAYING 中は出さない(fx と同じ条件)
+UI.fxs="n";try{const v=localStorage.getItem("sano_fxs");if(v==="n"||v==="f"||v==="0")UI.fxs=v}catch(e){}
+const fxDur=base=>UI.fxs==="0"?0:Math.round(base*(UI.fxs==="f"||(G&&G.ctl&&G.ctl.some(c=>c!=="human")&&(cfg.spd||700)<=300)?.55:1));
+// カード名・特性・ワザの名前と完全に同じときだけ、カード番号を返す(ログの行から効果を見つける用)
+const SRCX={};function srcExact(s){s=String(s||"").trim();if(s in SRCX)return SRCX[s];const L=Object.values(CB);const c=L.find(c=>c.name===s)||L.find(c=>c.k===s||c.w===s);return SRCX[s]=c?c.n:null}
+let CIQ=[],CIT=null;
+function cutIn(o){if(SIM||BATCH||REPLAYING||typeof document==="undefined"||!G||!fxDur(1)||o.c==null||!CB[o.c])return;
+ if(CIQ.some(x=>x.c===o.c&&x.t===o.t))return;CIQ.push(o);if(CIQ.length>3)CIQ.splice(1,CIQ.length-3);if(!CIT)ciNext()}
+function ciNext(){const o=CIQ.shift();let w=document.getElementById("cutin");if(!o){CIT=null;if(w)w.innerHTML="";return}
+ if(!w){w=document.createElement("div");w.id="cutin";document.body.appendChild(w)}const d=CB[o.c],u=imgUrl(o.c),D=fxDur(CIQ.length?650:900);
+ w.innerHTML=`<div class="ci ${o.pi===1?"p2":o.pi===0?"p1":""}" style="--cid:${D}ms"><span class="ci-i" ${u?`style="background-image:url('${u}')"`:""}>${u?"":bdg(d.a)}</span><div class="ci-t"><small>${o.pi!=null?esc(lab(o.pi))+"・":""}${esc(o.t||"効果の発動")}</small><b>${esc(d.name)}</b>${o.x?`<span>${esc(o.x)}</span>`:""}</div></div>`;
+ CIT=setTimeout(ciNext,D)}
+// 線:from・to は {pi,s}。盤面の要素の真ん中どうしを結ぶ
+function fxLine(o){const a=fxEl({pi:o.from.pi,s:o.from.s}),b=fxEl({pi:o.to.pi,s:o.to.s}),D=fxDur(o.atk?650:850);if(!a||!b||!D||a===b)return;
+ const r1=a.getBoundingClientRect(),r2=b.getBoundingClientRect(),x1=r1.left+r1.width/2,y1=r1.top+r1.height/2,x2=r2.left+r2.width/2,y2=r2.top+r2.height/2,len=Math.ceil(Math.hypot(x2-x1,y2-y1));
+ const col=o.atk?"#ff6a4a":"#ffd24a",id="fxa"+Date.now()%100000+Math.floor(Math.random()*1000);
+ const sv=document.createElementNS("http://www.w3.org/2000/svg","svg");sv.id="fxline";sv.setAttribute("aria-hidden","true");
+ sv.innerHTML=`<defs><marker id="${id}" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0L10,5L0,10z" fill="${col}"/></marker></defs><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${col}" stroke-width="7" opacity=".35" style="--len:${len};--lid:${D}ms;filter:blur(3px)"/><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${col}" stroke-width="4" marker-end="url(#${id})" style="--len:${len};--lid:${D}ms"/>`;
+ document.body.appendChild(sv);setTimeout(()=>sv.remove(),D+60)}
+{const F=fxFlush;fxFlush=function(){const mine=FXQ.filter(o=>o.k==="line"||o.k==="cut");FXQ=FXQ.filter(o=>o.k!=="line"&&o.k!=="cut");
+ const it=FXQ.filter(o=>o.k==="item");if(fxDur(1))FXQ=FXQ.filter(o=>o.k!=="item");
+ F.apply(this,arguments);try{it.forEach(o=>{if(fxDur(1)){seFor(o);cutIn({c:o.c,pi:o.pi,t:"アイテムを使用",x:CB[o.c]&&CB[o.c].x})}});mine.forEach(o=>o.k==="line"?fxLine(o):cutIn(o))}catch(e){}}}
+// 効果で対象を選んだとき・攻撃したとき:元のカードから対象へ線
+{const F=pTgt;pTgt=function(pi,s){const q=G&&G.pend[0];try{if(q&&!SIM&&!BATCH&&!REPLAYING){const c=srcOf(q),f=c!=null?hs(q.pi).find(x=>x.h.c===c):null;if(f)fx({k:"line",from:{pi:q.pi,s:f.s},to:{pi,s}})}}catch(e){}return F.apply(this,arguments)}}
+{const F=attack;attack=function(pi,s,tg){try{if(!SIM&&!BATCH&&!REPLAYING&&G)fx({k:"line",atk:1,from:{pi,s},to:{pi:1-pi,s:tg}})}catch(e){}return F.apply(this,arguments)}}
+// 新しく出た効果の処理(選択待ち)と、「カード名:〜」のログの行から、カットインを出す
+let CIG=null,CIL=0;const CISEEN=new WeakSet();
+{const R4=render;render=function(){const r=R4.apply(this,arguments);try{ciScan()}catch(e){}return r}}
+function ciScan(){if(!G||SIM||BATCH||REPLAYING||!G.log)return;if(CIG!==G){CIG=G;CIL=G.log.length;G.pend.forEach(q=>CISEEN.add(q));return}
+ const nl=G.log.slice(CIL);CIL=G.log.length;
+ G.pend.forEach(q=>{if(CISEEN.has(q))return;CISEEN.add(q);if(!q.msg&&q.k!=="play22"&&q.k!=="y52")return;const c=srcOf(q);if(c==null||q.k==="slot"||q.k==="ord")return;
+  // 自分で選ぶ効果は、パネル・帯に元のカードが出るので、相手・AIの効果だけ
+  if(!panOn(q)&&!tgOn(q))cutIn({c,pi:owner(q),t:CB[c].k||"効果の発動",x:msgBody(q)})});
+ nl.forEach(l=>{const m=String(l).replace(/<[^>]+>/g,"").match(/^\[T\d+\] ([^:：「」()（）]{2,24})[:：](.*)$/);if(!m)return;const c=srcExact(m[1]);if(c==null)return;
+  const on=[0,1].find(i=>hs(i).some(x=>x.h.c===c));cutIn({c,pi:on,t:CB[c].k||"効果の発動",x:m[2].trim()})})}
+// 設定:演出の速さ
+{const O=optsHTML;optsHTML=function(){const h=O.apply(this,arguments);return h.replace(/<\/div>\s*$/,"")+`<label class="fxsl">演出の速さ <select data-opt="fxs">${[["n","ふつう"],["f","速い"],["0","なし"]].map(([v,l])=>`<option value="${v}" ${UI.fxs===v?"selected":""}>${l}</option>`).join("")}</select><small>(効果のカットイン・線)</small></label></div>`}}
+{const O=gameOpt;gameOpt=function(e){const t=e&&e.target;if(t&&t.dataset&&t.dataset.opt==="fxs"){UI.fxs=t.value;try{localStorage.setItem("sano_fxs",UI.fxs)}catch(x){}return}return O.apply(this,arguments)}}
+
+// 4. 結果の予告:攻撃する対象・効果の対象を選ぶとき、押す前に結果を出す(候補に小さな札、PCはマウスを乗せると詳しく)
+//    本物の G は変えない:G を複製し、SIM の中で同じ操作を行って、前後の盤面を比べる(乱数の状態も複製するので、実際の結果と同じになる)
+function pvSnap(){return G.p.map((p,pi)=>({life:p.life.length,pd:p.pd,pjhp:pjHp(pi),hand:p.hand.slice(),disc:p.disc.slice(),h:hs(pi).map(x=>({id:x.h.id,c:x.h.c,s:x.s,d:x.h.d,hp:hpOf(pi,x.s)}))}))}
+function pvRun(f){if(!G||SIM||BATCH||REPLAYING)return null;const saved=G,h=hist,rs=RS0,mr=Math.random,sel0=sel;let out=null;SIM++;
+ try{const b=pvSnap();G=JSON.parse(JSON.stringify({...saved,log:[],acts:null,tr:null,net:null}));f();let more=null,g=0;
+  // 攻撃対象の変更(相手の選択)は「変更しない」、ホスピタリティウェーブは「使わない」として進める。ほかの選択が残ったら、そこまでの結果
+  while(G.pend.length&&!G.over&&g++<20){const q=G.pend[0];if(q.k==="redir"){more="redir";pRedir(-1);continue}if(q.k==="yn"){pSkip();continue}more=more||q.k;break}
+  out={b,a:pvSnap(),over:G.over?{w:G.over.w}:null,more}}
+ catch(e){out=null}finally{G=saved;hist=h;RS0=rs;Math.random=mr;sel=sel0;SIM--}return out}
+// 前後の盤面の違いを、遊ぶ人の言葉にする。th は効果の種類(d55・d88 は「捨てる(退場ではない)」)
+function pvLines(r,th){const L=[];if(!r)return L;
+ [0,1].forEach(pi=>{const B=r.b[pi],A=r.a[pi];
+  B.h.forEach(x=>{const y=A.h.find(z=>z.id===x.id),n=nm(x.c);
+   if(!y){const toHand=A.hand.filter(c=>c===x.c).length>B.hand.filter(c=>c===x.c).length;
+    L.push(toHand?{pi,s:x.s,k:"bounce",t:`${n}:手札に戻ります`}:th==="d55"||th==="d88"?{pi,s:x.s,k:"out",t:`${n}:捨て札に置きます(退場ではありません)`}:{pi,s:x.s,k:"out",t:`${n}:退場します`+(x.s!=="f"?"(後衛なのでライフは減りません)":"")});return}
+   if(y.d>x.d)L.push({pi,s:x.s,k:"dmg",v:y.d-x.d,t:`${n}に${y.d-x.d}ダメージ(残りHP ${Math.max(0,y.hp-y.d)})`});
+   if(y.s!==x.s)L.push({pi,s:x.s,k:"move",t:`${n}:${slotNm(y.s)}に移動します`})});
+  A.h.forEach(y=>{if(!B.h.some(x=>x.id===y.id))L.push({pi,s:y.s,k:"in",t:`${nm(y.c)}が${slotNm(y.s)}に登場します`})});
+  if(A.pd>B.pd)L.push({pi,s:"p",k:"dmg",v:A.pd-B.pd,t:`プロジェクトに${A.pd-B.pd}ダメージ(${A.pd}/${A.pjhp})`});
+  if(A.life<B.life)L.push({pi,s:"p",k:"life",t:`${lab(pi)}のライフ -${B.life-A.life}`})});
+ if(r.over)L.unshift({k:"win",t:r.over.w===G.a?`${lab(r.over.w)}の勝利になります`:`${lab(r.over.w)}の勝利になります(注意)`});
+ if(r.more==="redir")L.push({k:"warn",t:"相手は攻撃対象を変更できます(のりザエモンなどの効果)"});else if(r.more)L.push({k:"warn",t:"このあと、さらに選択があります"});
+ return L}
+// 候補1つの短い札
+function pvBadge(L,pi,s,atk){const me=L.filter(x=>x.pi===pi&&String(x.s)===String(s));const w=L.find(x=>x.k==="win");if(w)return{k:"win",t:"WIN"};
+ const o=me.find(x=>x.k==="out"),bo=me.find(x=>x.k==="bounce"),dm=me.find(x=>x.k==="dmg"),li=me.find(x=>x.k==="life"),mv=me.find(x=>x.k==="move");
+ if(o)return{k:"out",t:"KO"};if(bo)return{k:"bounce",t:"RETURN"};if(li)return{k:"life",t:"BREAK"};if(dm)return{k:"dmg",t:"-"+dm.v};if(mv)return{k:"move",t:"MOVE"};
+ return atk?{k:"none",t:"0"}:null}
+const PVL={};UI.pv=true;try{if(localStorage.getItem("sano_pv")==="0")UI.pv=false}catch(e){}
+function pvCalc(){Object.keys(PVL).forEach(k=>delete PVL[k]);if(!UI.pv||!G||G.over||G.replay||G.tut||(G.net&&G.net.spec)||typeof document==="undefined")return;
+ const q=G.pend[0];let mk=null,atk=false,th=null;
+ if(q&&tgOn(q)){th=q.then;mk=(pi,s)=>pvRun(()=>pTgt(pi,s))}
+ else if(!q&&G.ph==="main"&&sel&&sel.k==="hero"&&!isAI(G.a)){const H=hh(G.a,sel.s),op=1-G.a;if(!H)return;atk=true;
+  mk=(pi,s)=>{if(pi!==op)return null;if(m42ok(G.a,sel.s)){if(s==="p"||!hh(op,s)||(H.m42||[]).includes(hh(op,s).id))return null}else if(H.at&&s!=="f")return null;
+   if(s==="p"){if(noPj(G.a)||(G.p[op].f&&!(sel.s==="f"&&H.c===64)))return null}else if(!hh(op,s))return null;const a=sel.s;return pvRun(()=>attack(G.a,a,s))}}
+ if(!mk)return;
+ document.querySelectorAll(".boardc .mat .tg[data-s]").forEach(el=>{const pi=+el.dataset.pi,s=el.dataset.s==="f"||el.dataset.s==="p"?el.dataset.s:+el.dataset.s;let r=null;try{r=mk(pi,s)}catch(e){r=null}if(!r)return;
+  const L=pvLines(r,th);if(!L.length&&!atk)return;PVL[pi+","+s]=L;const b=pvBadge(L,pi,s,atk);if(!b)return;if(b.k==="out"||b.k==="win")el.classList.add("pvko");el.insertAdjacentHTML("beforeend",`<i class="pvb ${b.k}">${esc(b.t)}</i>`)})}
+{const R5=render;render=function(){const r=R5.apply(this,arguments);try{pvCalc()}catch(e){}return r}}
+// PC:マウスを乗せたときのくわしい予告は、うるさいという声があり 2026.12.02n でやめた(印だけ出す)
+
+// 5. 試合の結果画面:決着したら WIN / LOSE(見ている人から見た勝敗)と、試合の数字・活躍したカードを出す
+//    数字は試合中に G.st に数える(fx の呼び出しを見るだけで、ルールの処理は変えない。先読み・連続対戦・リプレイ作成中は数えない)
+let STCUR=null;// いま処理している攻撃・効果の元のカード {pi,c}
+function stG(){if(!G.st)G.st={dmg:[0,0],kill:[0,0],life:[0,0],cards:{}};return G.st}
+function stCard(k,v){if(!STCUR||STCUR.c==null||!CB[STCUR.c])return;const S=stG(),id=STCUR.pi+":"+STCUR.c,x=S.cards[id]||(S.cards[id]={d:0,k:0});x[k]+=v}
+{const F=fx;fx=function(o){try{if(G&&!SIM&&!BATCH&&!REPLAYING&&o&&!G.tut){const S=stG(),by=1-o.pi;
+  if(o.k==="dmg"&&o.v>0){S.dmg[by]+=o.v;stCard("d",o.v)}else if(o.k==="out"){S.kill[by]++;stCard("k",1)}else if(o.k==="life")S.life[by]++}}catch(e){}return F.apply(this,arguments)}}
+// 元のカードを覚えてから元の関数を呼ぶ(呼んだあとは戻す)
+const stWrap=(n,cur)=>{const F=globalThis[n];globalThis[n]=function(...a){const keep=STCUR;try{if(G&&!SIM&&!BATCH&&!REPLAYING)STCUR=cur(...a)||keep}catch(e){}try{return F.apply(this,a)}finally{STCUR=keep}}};
+stWrap("attack",(pi,s)=>{const h=hh(pi,s);return h?{pi,c:h.c}:null});
+stWrap("pTgt",()=>{const q=G.pend[0];return q?{pi:q.pi,c:srcOf(q)}:null});
+stWrap("pRedir",()=>{const st=G.pend.find(x=>x.k==="strike");return st?{pi:st.att.pi,c:st.att.c}:null});
+stWrap("useItem",i=>({pi:G.a,c:G.p[G.a].hand[i]}));
+stWrap("play",i=>({pi:G.a,c:G.p[G.a].hand[i]}));
+stWrap("pPick",i=>{const q=G.pend[0];return q?{pi:q.pi,c:q.then==="free"?G.p[q.ow][q.z][i]:srcOf(q)}:null});
+stWrap("pSlot",()=>{const q=G.pend[0];return q?{pi:q.pi,c:q.c}:null});
+stWrap("p22",()=>{const q=G.pend[0];return q?{pi:q.pi,c:22}:null});
+// 見ている人(勝敗を WIN / LOSE で出す相手)。フレンド対戦は自分、人間1人とAIなら人間。観戦・AI同士・2人で1台は null
+function rsMe(){if(!G)return null;if(G.net)return G.net.spec?null:G.net.me;const hu=[0,1].filter(i=>G.ctl&&G.ctl[i]==="human");return hu.length===1?hu[0]:null}
+function resHTML(){const o=G.over,me=rsMe(),S=G.st,w=o.w;
+ const big=me==null?`<div class="rsbig nt">WIN</div><div class="rswho">${esc(lab(w))}</div>`:`<div class="rsbig ${w===me?"win":"lose"}">${w===me?"WIN":"LOSE"}</div>`;
+ if(UI.rsHide)return`<button class="p rsmini" data-rs="show">結果を見る</button>`;
+ let st="";if(S){const row=(l,k)=>`<span>${l}</span><b>${S[k][0]}</b><b>${S[k][1]}</b>`;
+  const top=k=>{let best=null;Object.entries(S.cards).forEach(([id,x])=>{if(x[k]>0&&(!best||x[k]>best[1][k]))best=[id,x]});return best};
+  const md=top("d"),mk=top("k"),mc=(t,b,v)=>{if(!b)return"";const[pi,c]=b[0].split(":").map(Number),u=imgUrl(c);return`<div class="rsmc"><i ${u?`style="background-image:url('${u}')"`:""}></i><div><small>${t}</small><b>${esc(nm(c))}</b><span>${esc(lab(pi))}・${v}</span></div></div>`};
+  st=`<div class="rsst"><div class="rstb"><span class="h"></span><span class="h">${esc(lab(0))}</span><span class="h">${esc(lab(1))}</span>${row("与えたダメージ","dmg")}${row("退場させたヒーロー","kill")}${row("削ったライフ","life")}<span>ターン数</span><b></b><b>${G.t}</b></div>
+  ${md||mk?`<div class="rsmvp">${mc("いちばんダメージを与えた",md,md&&md[1].d+"ダメージ")}${mk&&(!md||mk[0]!==md[0])?mc("いちばん退場させた",mk,mk&&mk[1].k+"体"):md&&md[1].k?"":""}</div>`:""}</div>`}
+ else st=`<div class="rsst"><div class="rstb"><span>ターン数</span><b></b><b>${G.t}</b></div></div>`;
+ const rp=!G.replay&&!G.net&&!G.noRep&&G.init&&G.ctl.includes("human");// 記録は描画のあとに保存されるので、押したときに探す
+ const again=G.replay?"":G.net?(G.net.spec?"":`<button class="p" data-net="again" ${NET.want?"disabled":""}>${NET.want?"相手を待っています…":NET.opWant?"相手が再戦を希望。もう一度対戦":"もう一度対戦"}</button>`):`<button class="p" data-rs="again">再戦(同じ設定でもう一度)</button>`;
+ return`<div class="rsov"><div class="rsbox">${big}<div class="rswhy">${esc(o.why||"")}</div>${st}<div class="rsbt">${again}${rp?`<button data-rs="rp">リプレイを見る</button>`:""}${G.replay||G.net?"":`<button data-rs="deck">デッキを直す</button>`}<button data-rs="hide">盤面を見る</button><button id="rs2">メニューに戻る</button></div></div></div>`}
+if(typeof document!=="undefined")document.addEventListener("click",e=>{const b=e.target&&e.target.closest&&e.target.closest("[data-rs]");if(!b||!G||!G.over)return;e.preventDefault();e.stopPropagation();const a=b.dataset.rs;
+ if(a==="hide"){UI.rsHide=true;render()}else if(a==="show"){UI.rsHide=false;render()}
+ else if(a==="again"){UI.rsHide=false;hist=[];sel=null;UI.view=null;newGame();render()}
+ else if(a==="rp"){const i=RPS.findIndex(r=>r.init===G.init);if(i<0)return;UI.rsHide=false;rpStart(i)}
+ else if(a==="deck"){UI.rsHide=false;const i=Math.max(0,(G.ctl||[]).indexOf("human")),used=rsUsed(i);G=null;UI.tab="build";rsEditDeck(i,used);UI._top=1;try{window.scrollTo(0,0)}catch(x){}render()}},true);
+// 「デッキを直す」:使ったデッキを編集の画面で開く。自分のデッキはそのまま、おすすめ・公開・コード・自動作成のデッキはコピーして開く(保存すると自分のデッキに追加)
+// 試合で使ったカード(自動作成のデッキ用。場・手札・山札・捨て札・パワー・ライフのすべて)
+function rsUsed(i){try{const P=G.p[i],n=x=>typeof x==="number"?x:x&&typeof x==="object"?(x.c??null):null;
+ const L=[...P.hand,...P.deck,...P.disc,...P.pw,...P.life,P.f,...P.b].map(n).filter(c=>c!=null&&CB[c]&&CB[c].t!=="PROJECT");return L.length===R.deck?L:null}catch(e){return null}}
+function rsEditDeck(i,used){const v=String(UI.sel[i]||"");UI.codeOut="";
+ if(v.startsWith("mine:")){const d=ST.mine.find(x=>x.id===v.slice(5));if(d){UI.ed={...d,cards:[...d.cards]};UI.msg="";return}}
+ let name="使ったデッキ",d=null;
+ if(v.startsWith("rec:")){const r=RECD[+v.slice(4)];if(r){d=fromCode(r.code);name=r.name}}
+ else if(v.startsWith("auto:")){const pj=+v.slice(5),c=CB[pj];d={pj,cards:used||[]};name=c?c.name+"のデッキ":name}
+ else{const r=resolveDeck(i);if(r&&!r.err)d={pj:r.pj,cards:r.cards}}
+ if(!d){UI.msg="";return}
+ if(ST.mine.length>=MAXD){UI.ed=null;UI.msg=`自分のデッキが${MAXD}個あるため、コピーして開けませんでした。不要なデッキを削除してから、もう一度お試しください`;return}
+ UI.ed={id:rid(),name:String(name).slice(0,30),pj:d.pj,cards:[...(d.cards||[])],pub:false,isNew:true};
+ UI.msg=v.startsWith("auto:")&&!used?"同じプロジェクトの空のデッキを開きました。カードを選んで保存してください":`「${name}」をコピーして開きました。直して保存すると自分のデッキに追加されます`}
+// ライフが残り1枚:盤面のふちを赤く光らせる(演出の速さが「なし」のときは出さない)
+{const R6=render;render=function(){const r=R6.apply(this,arguments);try{if(G&&!G.over&&UI.fxs!=="0")document.querySelectorAll("#app .mat").forEach(m=>{const pj=m.querySelector(".slot.pj[data-pi]");if(pj&&G.p[+pj.dataset.pi].life.length===1)m.classList.add("pinch")});if(G&&!G.over)UI.rsHide=false}catch(e){}return r}}
+
+// 6. 状態のアイコンと数値の色:カードにかかっている効果を小さなアイコンで出す。理由は「攻撃力・HPの内訳」(brk)と同じ計算から
+function stIcons(pi,s){const h=hh(pi,s);if(!h)return"";const c=CB[h.c],r=brk(pi,s);if(!r)return"";const T=G.T[pi],I=[];
+ const sg=v=>(v>0?"+":"")+v,rows=(L)=>L.slice(1).filter(x=>!x[3]).map(x=>`${x[0]}:${x[2]==="="?"":sg(x[1])}`);
+ const ba=c.atk,bh=c.hp;
+ if(r.at!==ba)I.push(["攻"+sg(r.at-ba),r.at>ba?"up":"dn",`攻撃力 ${ba}→${r.at}\n`+rows(r.A).join("\n")]);
+ if(r.hp!==bh)I.push(["HP"+sg(r.hp-bh),r.hp>bh?"up":"dn",`HP ${bh}→${r.hp}\n`+rows(r.P).join("\n")]);
+ const tm=[];if(h.ab)tm.push(`攻撃力${sg(h.ab)}(アイテム・特性)`);if(h.dbl)tm.push("元々の攻撃力が2倍(よなよなビアライズ)");if(h.e108)tm.push("捨て札のヒーロー数×10(泉州車海老)");if(h.hb)tm.push(`HP${sg(h.hb)}`);if(h.sh)tm.push(`HPが${h.sh}(健推サポーター)`);
+ if(s==="f"?T.f:T.b)tm.push((s==="f"?"前衛":"後衛")+"へのアイテム効果 "+sg(s==="f"?T.f:T.b));for(const k in T.at)if(am(ao(h),k))tm.push(`${k}属性 ${sg(T.at[k])}(泉州海鮮セット)`);if(h.t111)tm.push("エンドフェイズに捨て札へ(泉州だんじり祭り)");
+ if(tm.length)I.push(["今だけ","tm","このターンだけの効果\n"+tm.join("\n")]);
+ if(h.c===94)I.push(["攻撃×","ng","このヒーローは攻撃できない"]);
+ if(!on(pi,s))I.push(["特性×","ng","相手の効果で、後衛の特性が無効になっている"]);
+ const gd=[];if(h.c===106&&s!=="f"&&on(pi,s))gd.push("コスト2以下のヒーローからの攻撃のダメージを受けない");if(h.c===19)gd.push("元々の攻撃力80以上のヒーローからのダメージを受けない");
+ if(s==="f"&&h.c===23&&hs(pi).some(x=>x.s!=="f"&&am(ao(x.h),"絆")))gd.push("ダメージを受けない(後衛に絆属性のヒーローがいる)");if(h.c===63&&s!=="f"&&on(pi,s))gd.push("同じ属性のヒーローからの攻撃のダメージを受けない");
+ if(gd.length)I.push(["守","gd",gd.join("\n")]);
+ if(r.note&&r.note.length)I.push(["注","",r.note.join("\n")]);
+ return I.length?`<div class="sti">${I.map(x=>`<i class="${x[1]}" data-tip="${esc(nm(h.c)+"\n"+x[2])}">${esc(x[0])}</i>`).join("")}</div>`:""}
+{const H0=heroHTML;heroHTML=function(pi,s,cls){let out=H0.apply(this,arguments);try{const h=hh(pi,s);if(!h)return out;const c=CB[h.c],mx=hpOf(pi,s),at=atkOf(pi,s);
+ const cl=(v,b)=>v>b?"vup":v<b?"vdn":"";out=out.replace(`HP ${mx-h.d}/${mx}・攻${at}`,`<span class="sh ${h.d?"dm":""}"><span class="hl">HP</span><span class="s0"> </span><span class="hc ${h.d?"dmg":"nd"}">${mx-h.d}/</span><span class="${cl(mx,c.hp)}">${mx}</span></span><span class="sep">・</span><span class="sa">攻<span class="${cl(at,c.atk)}">${at}</span></span>`);
+ const ic=stIcons(pi,s);if(ic)out=out.replace(/<\/div>$/,ic+"</div>")}catch(e){}return out}}
+// アイコンの理由:PCはマウスを乗せる、スマホは押す(押してもヒーローは選ばない)
+if(typeof document!=="undefined"){let tip=null,tt=null;const hide=()=>{clearTimeout(tt);if(tip){tip.remove();tip=null}};
+ const show=el=>{hide();tip=document.createElement("div");tip.className="sttip";tip.innerHTML=esc(el.dataset.tip).replace(/\n/g,"<br>");document.body.appendChild(tip);
+  const r=el.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight;tip.style.left=Math.max(8,Math.min(innerWidth-w-8,r.left))+"px";tip.style.top=(r.top-h-6<8?r.bottom+6:r.top-h-6)+"px"};
+ document.addEventListener("mouseover",e=>{const el=e.target&&e.target.closest&&e.target.closest(".sti i[data-tip]");if(el)show(el);else if(tip&&!tt)hide()});
+ document.addEventListener("click",e=>{const el=e.target&&e.target.closest&&e.target.closest(".sti i[data-tip]");if(!el)return;e.stopPropagation();e.preventDefault();show(el);tt=setTimeout(()=>{tt=null;hide()},3500)},true)}
+
+// 7. 用語の説明:カードの効果の文・ルール早見・チュートリアルの用語を押す(PCはマウスを乗せる)と、短い説明を出す
+//    説明の文はここ1か所にまとめ、ルール早見の「用語」でも同じ文を使う(ルールブックv8・ルール早見に合わせる)
+const TERMS=[
+ ["前衛","場の真ん中のヒーローの置き場(1体)。相手の前衛がいるあいだは、相手のプロジェクトに攻撃できない。前衛のヒーローが退場すると、持ち主はライフを1枚失う"],
+ ["後衛","前衛の両側にあるヒーローの置き場(2か所)。後衛のヒーローも攻撃できる。後衛のヒーローが退場しても、ライフは減らない"],
+ ["【前衛】","「【前衛】」と書かれた特性は、そのヒーローが前衛にいるときだけ働く"],
+ ["【後衛】","「【後衛】」と書かれた特性は、そのヒーローが後衛にいるときだけ働く"],
+ ["パワー","手札から1ターンに1枚まで置けるカード。縦向きが未使用で、コストの数だけ横向きにして支払う。どのカードでも置け、置いたカードは手札に戻らない"],
+ ["退場","HP以上のダメージを受けるなどして、ヒーローが場から捨て札に送られること。前衛が退場すると持ち主はライフを1枚失う(「捨てる」効果は退場ではない)"],
+ ["効果ダメージ","カードの効果で与えるダメージ。攻撃のダメージではないので、「攻撃のダメージを受けない」特性では防げない"],
+ ["攻撃ダメージ","ヒーローが攻撃したときに与える、攻撃力ぶんのダメージ"],
+ ["スイッチ","スタンバイフェイズに1回だけ、前衛と後衛のヒーローを入れ替えられる"],
+ ["ライフ","プロジェクトの横に置くカード。失ったライフのカードは手札に加わる。ライフ0のプロジェクトが、さらにHP以上のダメージを受けると負け"],
+ ["捨て札","使ったアイテムや退場したヒーローを置く場所。中身はどちらのプレイヤーも見られる"],
+ ["登場したとき","ヒーローが場に出たときに1回だけ働く効果(登場時の効果)"],
+ ["退場したとき","そのヒーローが退場したときに働く効果"],
+ ["いるかぎり","そのヒーローが場にいるあいだ、ずっと働く効果"],
+ ["元々の攻撃力","カードに書かれた攻撃力。「元々の攻撃力」を変える効果を先に計算し、そのあとほかの効果を足す"],
+ ["プロジェクト","デッキの中心になるカード。HPとライフを持つ。相手の前衛がいないとき攻撃でき、同じターンの合計がHP以上でライフが1枚減る(超過分は持ち越さない)"],
+ ["スタンバイフェイズ","ターンのはじめ。山札から1枚引き、パワーをすべて縦に戻す。スイッチができる"],
+ ["メインフェイズ","パワーを置く・ヒーローを出す・アイテムを使う・攻撃する。順番は自由"],
+ ["エンドフェイズ","ターンの終わり。ヒーローが受けたダメージと、そのターンだけの効果がなくなる"]];
+const TERMM=new Map(TERMS);const TERMRE=new RegExp("("+TERMS.map(x=>x[0]).sort((a,b)=>b.length-a.length).map(s=>s.replace(/[【】]/g,"\\$&")).join("|")+")","g");
+// 1つの入れ物の中で、同じ用語は最初の1回だけ印を付ける(読みにくくならないように)
+function termMark(root){if(!root||root.dataset.tm)return;root.dataset.tm="1";const seen=new Set(),tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),L=[];while(tw.nextNode())L.push(tw.currentNode);
+ L.forEach(n=>{if(n.parentElement&&n.parentElement.closest(".term,button,a"))return;const s=n.nodeValue;TERMRE.lastIndex=0;if(!TERMRE.test(s))return;TERMRE.lastIndex=0;
+  const f=document.createDocumentFragment();let i=0,m;while((m=TERMRE.exec(s))){if(seen.has(m[1]))continue;seen.add(m[1]);f.appendChild(document.createTextNode(s.slice(i,m.index)));const sp=document.createElement("span");sp.className="term";sp.dataset.term=m[1];sp.textContent=m[1];f.appendChild(sp);i=m.index+m[1].length}
+  if(i){f.appendChild(document.createTextNode(s.slice(i)));n.parentNode.replaceChild(f,n)}})}
+const TERMSEL=".dx,.rlg li,.tut-s,.tut-say";
+function termScan(){try{document.querySelectorAll(TERMSEL).forEach(termMark)}catch(e){}}
+if(typeof document!=="undefined"&&typeof MutationObserver!=="undefined"){let pend=0;new MutationObserver(()=>{if(pend)return;pend=1;requestAnimationFrame(()=>{pend=0;termScan()})}).observe(document.body,{childList:true,subtree:true});
+ let tip=null,tt=null;const hide=()=>{clearTimeout(tt);tt=null;if(tip){tip.remove();tip=null}};
+ const show=el=>{hide();const d=TERMM.get(el.dataset.term);if(!d)return;tip=document.createElement("div");tip.className="sttip";tip.innerHTML=`<b>${esc(el.dataset.term)}</b><br>${esc(d)}`;document.body.appendChild(tip);
+  const r=el.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight;tip.style.left=Math.max(8,Math.min(innerWidth-w-8,r.left))+"px";tip.style.top=(r.top-h-6<8?r.bottom+6:r.top-h-6)+"px"};
+ document.addEventListener("mouseover",e=>{const el=e.target&&e.target.closest&&e.target.closest(".term");if(el)show(el);else if(tip&&!tt)hide()});
+ document.addEventListener("click",e=>{const el=e.target&&e.target.closest&&e.target.closest(".term");if(!el){if(tip&&tt)hide();return}e.stopPropagation();e.preventDefault();show(el);tt=setTimeout(hide,5000)},true)}
+// ルール早見に「用語」の一覧(同じ文)
+{const RH=rulesHTML;rulesHTML=function(){const h=RH.apply(this,arguments);return h.replace('</div><p class="mut">カードごとの',`<div class="rlsec rlterm"><h4>用語</h4><dl>${TERMS.filter(x=>!x[0].startsWith("【")).map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl></div></div><p class="mut">カードごとの`)}}
+
+// 8. カードの動きとターンの区切り:「あなたのターン」「相手のターン」のバナー、ドロー・退場・ライフ減少でカードが飛ぶ、登場はスライドイン、攻撃は対象へ踏み込む
+//    演出の速さの設定に従う(「なし」では動かさない)。fx と同じく先読み・連続対戦・リプレイ作成中は動かさない。動きの途中でも操作は受け付ける(pointer-events:none)
+{const F=draw;draw=function(pi){const n=G&&G.p[pi]?G.p[pi].hand.length:0;const r=F.apply(this,arguments);try{if(G&&G.p[pi].hand.length>n)fx({k:"draw",pi})}catch(e){}return r}}
+// 処理の途中(描画の前)に、動きの出発点の位置と絵を覚えておく
+{const F=fx;fx=function(o){try{if(o&&!SIM&&!BATCH&&!REPLAYING&&G&&typeof document!=="undefined"&&(o.k==="out"||o.k==="life"||o.k==="draw")){
+  const m=document.querySelector(`.mat .slot.pj[data-pi="${o.pi}"]`),mat=m&&m.closest(".mat"),el=o.k==="out"?fxEl(o):mat&&mat.querySelector(o.k==="life"?".zone.life":".zone.dk");
+  if(el){const r=el.getBoundingClientRect();o._r={l:r.left,t:r.top,w:r.width,h:r.height};if(o.k==="out"){const u=RETC!=null&&imgUrl(RETC);o._bg=u?`url("${u}")`:""}}}}catch(e){}return F.apply(this,arguments)}}
+// 退場するカード(絵を飛ばすため。retire の中で fx が呼ばれる時点では、もう場にいない)
+let RETC=null;{const F=retire;retire=function(pi,s){const h=G&&hh(pi,s),k=RETC;RETC=h?h.c:null;try{return F.apply(this,arguments)}finally{RETC=k}}}
+function fxGhost(r,bg,to,D){if(!r||!to||!D)return;const g=document.createElement("div");g.className="fxghost"+(bg?"":" bk");if(bg)g.style.backgroundImage=bg;const w=Math.min(r.w,90),h=w*88/63;
+ Object.assign(g.style,{left:(r.l+r.w/2-w/2)+"px",top:(r.t+r.h/2-h/2)+"px",width:w+"px",height:h+"px"});document.body.appendChild(g);const t=to.getBoundingClientRect(),dx=t.left+t.width/2-(r.l+r.w/2),dy=t.top+t.height/2-(r.t+r.h/2);
+ try{g.animate([{transform:"none",opacity:1},{transform:`translate(${dx*.5}px,${dy*.5}px) rotate(8deg) scale(1.05)`,opacity:1,offset:.5},{transform:`translate(${dx}px,${dy}px) scale(.55)`,opacity:.2}],{duration:D,easing:"ease-in-out",fill:"forwards"})}catch(e){}setTimeout(()=>g.remove(),D+40)}
+function tBanner(pi){const D=fxDur(950);if(!D)return;const me=rsMe();let w=document.getElementById("tbanner");if(!w){w=document.createElement("div");w.id="tbanner";document.body.appendChild(w)}
+ const t=G.tut?(pi===0?"きみのターン":"相手のターン"):me==null?`${lab(pi)}のターン`:pi===me?"あなたのターン":"相手のターン";w.innerHTML=`<div class="${me!=null&&pi!==me||G.tut&&pi!==0?"op":""}" style="--tbd:${D}ms">${esc(t)}</div>`;clearTimeout(tBanner.t);tBanner.t=setTimeout(()=>{w.innerHTML=""},D)}
+{const F=fxFlush;fxFlush=function(){const q=FXQ.slice();F.apply(this,arguments);try{if(!G||!fxDur(1))return;const D=fxDur(650);
+ const matOf=pi=>{const m=document.querySelector(`.mat .slot.pj[data-pi="${pi}"]`);return m&&m.closest(".pside")};
+ const handOf=pi=>{const hz=document.querySelector(".handz.on");const vw=hz&&G.p[G.a]&&G.a===pi?hz:null;const ps=matOf(pi);return vw||(ps&&ps.querySelector(".phead"))};
+ q.forEach(o=>{if(o.k==="turn"&&!(G&&G.pz))tBanner(o.pi);
+  else if(o.k==="out"){const ps=matOf(o.pi);fxGhost(o._r,o._bg,ps&&ps.querySelector(".zone.dc"),D)}
+  else if(o.k==="life"||o.k==="draw")fxGhost(o._r,null,handOf(o.pi),D);
+  else if(o.k==="in"){const el=fxEl(o);if(el&&el.animate)el.animate([{transform:"translateY(-28px) scale(.9)",opacity:0},{transform:"none",opacity:1}],{duration:fxDur(420),easing:"cubic-bezier(.2,1.2,.4,1)"})}
+  else if(o.k==="line"&&o.atk){const a=fxEl(o.from),b=fxEl(o.to);if(a&&b&&a.animate){const r1=a.getBoundingClientRect(),r2=b.getBoundingClientRect(),dx=(r2.left-r1.left)*.22,dy=(r2.top-r1.top)*.22;
+   a.animate([{transform:"none"},{transform:`translate(${dx}px,${dy}px) scale(1.06)`,offset:.4},{transform:"none"}],{duration:fxDur(420),easing:"ease-out"});
+   b.animate([{transform:"none"},{transform:"none",offset:.4},{transform:"translateX(-5px)"},{transform:"translateX(5px)"},{transform:"none"}],{duration:fxDur(420)})}}})}catch(e){}}}
+
+// 9. フレンド対戦のスタンプ:決まった言葉だけ送れる(自由な文字は書けない)。盤面の操作とは別のメッセージ(t:"stamp")で、RECF には入れない
+//    相手の画面に吹き出しで数秒出す。観戦者にも、部屋を作った人から転送する。連打できないように3秒あける。設定で相手のスタンプを隠せる
+const STAMPS=["よろしく!","ナイス!","ちょっと待って","ありがとう!","GG","うまい!","しまった…","考え中…"];
+UI.noStamp=false;try{UI.noStamp=localStorage.getItem("sano_nostamp")==="1"}catch(e){}
+let STLAST=0,STIN=0;
+function stampShow(pi,k,mine){if(typeof document==="undefined"||!G||!STAMPS[k])return;const pj=document.querySelector(`.mat .slot.pj[data-pi="${pi}"]`),ps=pj&&pj.closest(".pside"),hd=ps&&ps.querySelector(".phead");
+ const d=document.createElement("div");d.className="stbub"+(mine?"":" op");d.innerHTML=`<small>${esc(mine?"あなた":lab(pi))}</small>${esc(STAMPS[k])}`;document.body.appendChild(d);
+ const r=hd?hd.getBoundingClientRect():{left:innerWidth/2,top:80,width:0,height:0},w=d.offsetWidth;d.style.left=Math.max(8,Math.min(innerWidth-w-8,r.left+r.width/2-w/2))+"px";d.style.top=Math.max(8,r.top+r.height+4)+"px";setTimeout(()=>d.remove(),3000)}
+function stampSend(k){if(!G||!G.net||G.net.spec||!STAMPS[k])return;const now=Date.now();if(now-STLAST<3000)return;STLAST=now;netSend({t:"stamp",k});if(NET.role==="host")try{specPub({t:"stamp",k,pi:G.net.me})}catch(e){}stampShow(G.net.me,k,true);UI.stOpen=false;netBar()}
+{const RV=netRecv;netRecv=function(m){if(m&&m.t==="stamp"){const k=m.k|0,now=Date.now();if(!G||!G.net||G.net.spec||!STAMPS[k]||now-STIN<1000)return;STIN=now;const pi=1-G.net.me;
+  if(NET.role==="host")try{specPub({t:"stamp",k,pi})}catch(e){}if(!UI.noStamp)stampShow(pi,k,false);return}return RV.apply(this,arguments)}}
+{const SR=specRecv;specRecv=function(m){if(m&&m.t==="stamp"){const k=m.k|0;if(NET.role==="spec"&&G&&STAMPS[k]&&(m.pi===0||m.pi===1)&&!UI.noStamp)stampShow(m.pi,k,false);return}return SR.apply(this,arguments)}}
+// フレンド対戦の帯に「スタンプ」ボタン
+{const NB=netBar;netBar=function(){const r=NB.apply(this,arguments);try{const el=document.getElementById("netbar");if(el&&G&&G.net&&!G.net.spec&&!G.replay&&NET.conn){const w=document.createElement("span");w.className="stpw";
+  w.innerHTML=UI.stOpen?STAMPS.map((s,k)=>`<button data-stamp="${k}">${esc(s)}</button>`).join("")+`<button data-stamp-x>閉じる</button>`:`<button data-stamp-open>スタンプ</button>`;el.appendChild(w)}}catch(e){}return r}}
+if(typeof document!=="undefined")document.addEventListener("click",e=>{const b=e.target&&e.target.closest&&e.target.closest("[data-stamp],[data-stamp-open],[data-stamp-x]");if(!b)return;e.preventDefault();e.stopPropagation();
+ if(b.dataset.stampOpen!==undefined){UI.stOpen=true;netBar()}else if(b.dataset.stampX!==undefined){UI.stOpen=false;netBar()}else stampSend(+b.dataset.stamp)},true);
+// 設定:相手のスタンプを表示しない(フレンド対戦・観戦のときだけ出す)
+{const O=optsHTML;optsHTML=function(){const h=O.apply(this,arguments);if(!G||!G.net)return h;return h.replace(/<\/div>\s*$/,"")+`<label><input type="checkbox" data-opt="noStamp" ${UI.noStamp?"checked":""}> 相手のスタンプを表示しない</label></div>`}}
+{const O=gameOpt;gameOpt=function(e){const t=e&&e.target;if(t&&t.dataset&&t.dataset.opt==="noStamp"){UI.noStamp=t.checked;try{localStorage.setItem("sano_nostamp",t.checked?"1":"0")}catch(x){}return}return O.apply(this,arguments)}}
+
+// 10. 見やすさの設定:文字の大きさ(標準/大きめ)、属性を記号でも見分ける表示(色の見分けがつきにくい人向け)。ブラウザに保存し、演出の速さと同じ場所に置く
+const ASYM={"活":"▲","光":"★","絆":"♥","緑":"♣","守":"■","全属性":"◆"};
+UI.fs="n";UI.cbm=false;try{UI.fs=localStorage.getItem("sano_fs")==="l"?"l":"n";UI.cbm=localStorage.getItem("sano_cbm")==="1"}catch(e){}
+function a11yApply(){try{document.documentElement.dataset.fs=UI.fs}catch(e){}}a11yApply();
+{const O=optsHTML;optsHTML=function(){const h=O.apply(this,arguments);return h.replace(/<\/div>\s*$/,"")+`<label>文字の大きさ <select data-opt="fs"><option value="n" ${UI.fs==="n"?"selected":""}>標準</option><option value="l" ${UI.fs==="l"?"selected":""}>大きめ</option></select></label><label><input type="checkbox" data-opt="cbm" ${UI.cbm?"checked":""}> 属性を記号でも表示<small>(▲活 ★光 ♥絆 ♣緑 ■守 ◆全)</small></label></div>`}}
+{const O=gameOpt;gameOpt=function(e){const t=e&&e.target;if(t&&t.dataset&&(t.dataset.opt==="fs"||t.dataset.opt==="cbm")){if(t.dataset.opt==="fs"){UI.fs=t.value==="l"?"l":"n";try{localStorage.setItem("sano_fs",UI.fs)}catch(x){}a11yApply()}else{UI.cbm=t.checked;try{localStorage.setItem("sano_cbm",t.checked?"1":"0")}catch(x){}}render();return}return O.apply(this,arguments)}}
+// 盤面・手札のカードに属性の記号を付ける(盤面は今の属性。効果で変わっていればその属性)
+{const R7=render;render=function(){const r=R7.apply(this,arguments);try{if(UI.cbm&&G&&typeof document!=="undefined"){
+ document.querySelectorAll("#app .mat .slot[data-n][data-s]").forEach(el=>{const pi=+el.dataset.pi,s=el.dataset.s;let a;if(s==="p")a=CB[+el.dataset.n].a;else{const h=hh(pi,s==="f"?"f":+s);a=h?ao(h):null}if(a&&ASYM[a])el.insertAdjacentHTML("beforeend",`<i class="cbm" style="background:${AC[a]||"#666"}">${ASYM[a]}${a==="全属性"?"全":a}</i>`)});
+ document.querySelectorAll("#app .handz .card[data-n]").forEach(el=>{const c=CB[+el.dataset.n];if(c&&ASYM[c.a])el.insertAdjacentHTML("beforeend",`<i class="cbm" style="background:${AC[c.a]||"#666"}">${ASYM[c.a]}${c.a==="全属性"?"全":c.a}</i>`)})}}catch(e){}return r}}
+
+// 11. デッキ構築のグラフ:コストごとの枚数(ヒーローとアイテムを分けた積み上げ棒)と、ヒーローの属性の割合。枚数が変わるたびに描き直す(buildHTML の出力を置き換え)
+function deckGraph(E){const cv=[0,1,2,3,4,5,6].map(k=>({h:E.cards.filter(n=>CB[n].cost===k&&CB[n].t==="HERO").length,t:E.cards.filter(n=>CB[n].cost===k&&CB[n].t!=="HERO").length})),mx=Math.max(1,...cv.map(x=>x.h+x.t));
+ const hs_=E.cards.filter(n=>CB[n].t==="HERO"),at={};hs_.forEach(n=>{const a=CB[n].a;at[a]=(at[a]||0)+1});const AO=["活","光","絆","緑","守","全属性"].filter(a=>at[a]);
+ return`<div class="dgr"><div class="dgr-c">${cv.map((x,k)=>`<div title="コスト${k}:ヒーロー${x.h}・アイテム${x.t}"><b>${x.h+x.t||""}</b><span class="stk" style="height:${((x.h+x.t)/mx*78).toFixed(0)}%"><i class="h" style="flex:${x.h}"></i><i class="t" style="flex:${x.t}"></i></span>${k}</div>`).join("")}</div>
+ <div class="dgr-l"><span>コストごとの枚数</span><span><i style="background:color-mix(in srgb,var(--ac) 70%,transparent)"></i>ヒーロー</span><span><i style="background:#e5a50a"></i>アイテム</span></div>
+ ${hs_.length?`<div class="dgr-a" title="ヒーローの属性の割合">${AO.map(a=>`<i style="flex:${at[a]};background:${AC[a]||"#666"}"></i>`).join("")}</div><div class="dgr-al">${AO.map(a=>`<span><i style="display:inline-block;width:9px;height:9px;border-radius:2px;background:${AC[a]};vertical-align:-1px"></i> ${a==="全属性"?"全":a} <b>${at[a]}</b>(${Math.round(at[a]/hs_.length*100)}%)</span>`).join("")}</div>`:""}</div>`}
+{const B=buildHTML;buildHTML=function(){const h=B.apply(this,arguments);const E=UI.ed;if(!E)return h;try{return h.replace(/<div class="curve">[\s\S]*?<div class="curve-l">コストごとの枚数<\/div>/,deckGraph(E))}catch(e){return h}}}
+
+// ===== 詰めトレカ(問題集。計画は docs/puzzle-plan.md) =====
+// 問題は tools/puzzle_gen.js で自動で作り、PUZ_BEGIN〜PUZ_END の間を置き換える(手で足すときも同じ形)
+// 1問の形:{id,lv(0初級/1中級/2上級),q:問題文,sp:盤面(p0=解く側・p1=相手、seed),sol:正解の手順([RECF の番号,引数…]。G.acts と同じ形),n:最少の手数}
+// ルールの処理・RECF・AIには手を入れない。問題中は戦績・リプレイを保存しない
+const PUZ=/*PUZ_BEGIN*/[{"id":"p1xgd","lv":0,"q":"このターンのうちに勝て。相手のライフは残り0枚、プロジェクト「ささゆりとイチョウ」のHPは90。相手の前衛は「TAXレジェンド ふーしゅん」。","n":3,"sp":{"t":13,"seed":90013,"p0":{"pj":38,"f":null,"b":[19,null],"hand":[76,68],"pw":[9,36,18,87,13],"disc":[27,35,11,95,4,67,51],"life":[65,88],"deck":[48,73,79]},"p1":{"pj":89,"f":12,"b":[51,null],"hand":[],"pw":[74,86,104,37,110,5],"disc":[32,45,88,21,102,17,78],"life":[],"deck":[52,44,27,8,97]}},"sol":[[3,0,0,"f"],[1,1,"f"],[3,0,"f","p"]]},{"id":"p2dnl","lv":0,"q":"このターンのうちに勝て。相手のライフは残り1枚、プロジェクト「ささゆりとイチョウ」のHPは90。相手の前衛は「ミスター日本遺産」。","n":3,"sp":{"t":9,"seed":111009,"p0":{"pj":92,"f":null,"b":[null,73],"hand":[74],"pw":[18,86,21,85],"disc":[47,5,54],"life":[64,82,107,65,6],"deck":[36,98,61,46,104,84]},"p1":{"pj":89,"f":62,"b":[null,null],"hand":[8,69,35,13,85],"pw":[46,110,4,31],"disc":[27,12],"life":[16],"deck":[77,37,102,104,32,50,95]}},"sol":[[1,0,"f"],[3,0,"f","f"],[3,0,1,"p"]]},{"id":"p5yih","lv":0,"q":"このターンのうちに勝て。相手のライフは残り1枚、プロジェクト「関西国際空港」のHPは80。相手の前衛は「ホスピタリティの人」。","n":3,"sp":{"t":9,"seed":278009,"p0":{"pj":113,"f":null,"b":[14,null],"hand":[107],"pw":[9,99,102,86,103],"disc":[37,5,24],"life":[87,98,20,35,94],"deck":[97,64,32,79,43]},"p1":{"pj":91,"f":102,"b":[null,null],"hand":[72,55,49,99],"pw":[25,87,10,59],"disc":[85,41,51],"life":[101],"deck":[20,27,68,111,34,15,50]}},"sol":[[1,0,"f"],[3,0,"f","f"],[3,0,0,"p"]]},{"id":"p68jr","lv":0,"q":"このターンのうちに勝て。相手のライフは残り1枚、プロジェクト「ささゆりとイチョウ」のHPは90。相手の前衛は「グリーンマスター」。","n":3,"sp":{"t":15,"seed":291015,"p0":{"pj":92,"f":null,"b":[106,null],"hand":[65],"pw":[69,9,54,88,7,109],"disc":[47,8,95,45,82],"life":[13,96,17,110],"deck":[5,23,86]},"p1":{"pj":89,"f":97,"b":[54,4],"hand":[74],"pw":[45,51,102,50,24,111,87,13],"disc":[58,32,86],"life":[37],"deck":[68,27,77,78]}},"sol":[[3,0,0,"f"],[1,0,"f"],[3,0,"f","p"]]},{"id":"pe4i1","lv":0,"q":"このターンのうちに勝て。相手のライフは残り0枚、プロジェクト「恋人の聖地 LOVE RINKu」のHPは90。相手の前衛は「グロービー」。","n":3,"sp":{"t":17,"seed":659017,"p0":{"pj":113,"f":null,"b":[17,null],"hand":[106],"pw":[27,70,72,44,10,31,87,2],"disc":[8,73,45,67],"life":[46,35,76,84],"deck":[6,86]},"p1":{"pj":40,"f":47,"b":[2,72],"hand":[48,50],"pw":[13,32,80,56,110,100,7,14],"disc":[35,57,86,43],"life":[],"deck":[108,17,52]}},"sol":[[3,0,0,"f"],[1,0,"f"],[3,0,"f","p"]]},{"id":"pfu89","lv":0,"q":"このターンのうちに勝て。相手のライフは残り0枚、プロジェクト「秘境の地 犬鳴山温泉」のHPは80。相手の前衛は「オペレーション R」。","n":3,"sp":{"t":17,"seed":739017,"p0":{"pj":39,"f":null,"b":[80,null],"hand":[65],"pw":[69,34,107,82,86,85],"disc":[4,3,99,75,43],"life":[20,94,96,102,88],"deck":[27,100]},"p1":{"pj":39,"f":74,"b":[null,null],"hand":[9,49],"pw":[71,14,96,28,57,51,110,87],"disc":[52,85,75,107,109,18],"life":[],"deck":[15,104,47]}},"sol":[[1,0,"f"],[3,0,"f","f"],[3,0,0,"p"]]},{"id":"poub0","lv":0,"q":"このターンのうちに勝て。相手のライフは残り0枚、プロジェクト「ふるさと納税」のHPは100。相手の前衛は「ジェネラル☆マナビ」。","n":3,"sp":{"t":20,"seed":1159020,"p0":{"pj":93,"f":null,"b":[null,63],"hand":[81],"pw":[72,55,108,101,100,111,2],"disc":[48,88,1,15,43,3,30],"life":[75,35],"deck":[99,60]},"p1":{"pj":93,"f":105,"b":[30,41],"hand":[60],"pw":[71,48,103,10,100,1,94],"disc":[110,43,35,109,79,66,34,101],"life":[],"deck":[11]}},"sol":[[3,0,1,"f"],[1,0,"f"],[3,0,"f","p"]]},{"id":"psttg","lv":0,"q":"このターンのうちに勝て。相手のライフは残り1枚、プロジェクト「神社仏閣めぐり」のHPは120。相手の前衛はいない。","n":3,"sp":{"t":12,"seed":1345012,"p0":{"pj":90,"f":61,"b":[82,null],"hand":[34],"pw":[47,36,57,64,76,9],"disc":[87,11],"life":[100,22,60,70],"deck":[98,107,28,63,37]},"p1":{"pj":90,"f":null,"b":[null,null],"hand":[43,6],"pw":[23,30,79,67,9],"disc":[47,34,84,18,11,105],"life":[57],"deck":[36,19,61,35,82,94]}},"sol":[[3,0,0,"p"],[2,0],[3,0,"f","p"]]},{"id":"p1725z","lv":0,"q":"このターンのうちに勝て。相手のライフは残り0枚、プロジェクト「恋人の聖地 LOVE RINKu」のHPは90。相手の前衛は「Re: じんじ」。","n":3,"sp":{"t":15,"seed":2009015,"p0":{"pj":113,"f":49,"b":[47,null],"hand":[35],"pw":[78,9,32,102,84,82],"disc":[86,108,12,41,27,77],"life":[96,53],"deck":[8,61,17]},"p1":{"pj":40,"f":3,"b":[null,null],"hand":[],"pw":[71,2,70,5,62,99,36,110],"disc":[49,88,22,104,28,53,6,29,31],"life":[],"deck":[109,106]}},"sol":[[3,0,"f","f"],[2,0],[3,0,0,"p"]]},{"id":"p18erx","lv":0,"q":"このターンのうちに勝て。相手のライフは残り1枚、プロジェクト「泉佐野郷土芸能の集い」のHPは80。相手の前衛はいない。","n":3,"sp":{"t":13,"seed":2072013,"p0":{"pj":40,"f":null,"b":[null,69],"hand":[70],"pw":[81,36,79,17,2,85],"disc":[52,49,46,26,12,74],"life":[110,5,94],"deck":[109,73,7]},"p1":{"pj":113,"f":null,"b":[49,106],"hand":[10,11],"pw":[104,79,102,34,88,35],"disc":[3,37,22,56,2],"life":[30],"deck":[105,60,78,81]}},"sol":[[3,0,1,"p"],[1,0,"f"],[3,0,"f","p"]]},{"id":"p1983r","lv":0,"q":"このターンのうちに勝て。相手のライフは残り0枚、プロジェクト「神社仏閣めぐり」のHPは120。相手の前衛はいない。","n":3,"sp":{"t":23,"seed":2110023,"p0":{"pj":90,"f":null,"b":[61,null],"hand":[11],"pw":[22,65,57,63,108,86,42,35],"disc":[100,106,14,109,43,107,79],"life":[53,67,73],"deck":[]},"p1":{"pj":90,"f":null,"b":[53,6],"hand":[],"pw":[98,64,106,61,67,108,107,111,79],"disc":[80,3,28,105,57,86,60,22],"life":[],"deck":[85]}},"sol":[[3,0,0,"p"],[1,0,"f"],[3,0,"f","p"]]},{"id":"p1i7eb","lv":0,"q":"このターンのうちに勝て。相手のライフは残り1枚、プロジェクト「たすけて イヌナキン！」のHPは100。相手の前衛はいない。","n":3,"sp":{"t":11,"seed":2529011,"p0":{"pj":89,"f":null,"b":[24,102],"hand":[59],"pw":[97,85,62,109],"disc":[96,50,95],"life":[74,84,51,44],"deck":[52,104,16,111,69,31]},"p1":{"pj":38,"f":null,"b":[{"c":71,"ov":"活"},null],"hand":[70],"pw":[64,97,37,66,85],"disc":[25,9,44,34,7,108],"life":[50],"deck":[58,51,80,28,16,94]}},"sol":[[1,0,"f"],[3,0,0,"p"],[3,0,1,"p"]]},{"id":"p1if49","lv":0,"q":"このターンのうちに勝て。相手のライフは残り0枚、プロジェクト「秘境の地 犬鳴山温泉」のHPは80。相手の前衛は「牛丼つゆだくオジサン」。","n":3,"sp":{"t":17,"seed":2539017,"p0":{"pj":39,"f":null,"b":[30,null],"hand":[107],"pw":[78,50,18,85,1,110,111],"disc":[21,15,27,106,6],"life":[25,3,57,76,9],"deck":[108]},"p1":{"pj":39,"f":5,"b":[54,26],"hand":[],"pw":[6,56,58,42,4,110,18,7,88,37],"disc":[85,94,32,49,96],"life":[],"deck":[107,47]}},"sol":[[3,0,0,"f"],[1,0,"f"],[3,0,"f","p"]]},{"id":"p1ojsn","lv":0,"q":"このターンのうちに勝て。相手のライフは残り0枚、プロジェクト「泉佐野郷土芸能の集い」のHPは80。相手の前衛は「まちゴン」。","n":3,"sp":{"t":15,"seed":2825015,"p0":{"pj":91,"f":null,"b":[68,null],"hand":[31],"pw":[99,16,101,48,34,97],"disc":[50,4,58,15,1],"life":[81,24,35,12],"deck":[84,59,108]},"p1":{"pj":113,"f":42,"b":[50,2],"hand":[12,48],"pw":[20,85,54,109,107,65,47],"disc":[84,28,87,21,22],"life":[],"deck":[72,76,18]}},"sol":[[3,0,0,"f"],[1,0,"f"],[3,0,"f","p"]]},{"id":"p1px6j","lv":0,"q":"このターンのうちに勝て。相手のライフは残り0枚、プロジェクト「たすけて イヌナキン！」のHPは100。相手の前衛は「牛丼つゆだくオジサン」。","n":3,"sp":{"t":19,"seed":2889019,"p0":{"pj":89,"f":31,"b":[null,null],"hand":[104],"pw":[17,46,108,109,58,62],"disc":[8,85,59,68,45,24,5],"life":[52,21,16],"deck":[12,37]},"p1":{"pj":38,"f":5,"b":[2,100],"hand":[],"pw":[17,94,10,110,111,73,37,58,36,96],"disc":[8,106,103,107,98,22],"life":[],"deck":[13]}},"sol":[[3,0,"f","f"],[1,0,0],[3,0,0,"p"]]},{"id":"p1s6yv","lv":0,"q":"このターンのうちに勝て。相手のライフは残り1枚、プロジェクト「ふるさと納税」のHPは100。相手の前衛は「ショーガクのびきやん」。","n":3,"sp":{"t":15,"seed":2995015,"p0":{"pj":93,"f":null,"b":[103,48],"hand":[99,43],"pw":[14,36,88,111,66,84,3],"disc":[72,26,55,101,20],"life":[79],"deck":[41,81,70]},"p1":{"pj":93,"f":19,"b":[70,26],"hand":[],"pw":[2,34,105,66,10,108,109,1],"disc":[75,22,20],"life":[30],"deck":[103,55,85,3,94]}},"sol":[[1,0,"f"],[3,0,1,"f"],[3,0,0,"p"]]},{"id":"p1915h","lv":0,"q":"このターンのうちに勝て。相手のライフは残り0枚、プロジェクト「神社仏閣めぐり」のHPは120。相手の前衛は「政策マスターよーいち」。","n":4,"sp":{"t":13,"seed":2101013,"p0":{"pj":90,"f":70,"b":[22,23],"hand":[47,60],"pw":[73,111,35,65,9,19],"disc":[53],"life":[18,76,84],"deck":[98,30,11,75,37]},"p1":{"pj":90,"f":70,"b":[null,null],"hand":[111,75,6,28,98],"pw":[11,37,57,3,35,85],"disc":[7,80],"life":[],"deck":[61,22,60,42,73,79]}},"sol":[[6],[3,0,"f","f"],[3,0,0,"p"],[3,0,1,"p"]]},{"id":"p7psj","lv":0,"q":"このターンのうちに勝て。相手のライフは残り1枚、プロジェクト「ささゆりとイチョウ」のHPは90。相手の前衛は「嵐を呼ばない男」。","n":3,"sp":{"t":19,"seed":360019,"p0":{"pj":38,"f":null,"b":[31,null],"hand":[34,96],"pw":[49,28,79,24,60,85,53],"disc":[25,9,43,88,51,103,86,99,14],"life":[],"deck":[58]},"p1":{"pj":89,"f":104,"b":[{"c":44,"ov":"活"},null],"hand":[],"pw":[46,4,102,17,108,85,86],"disc":[27,84,49,12,51,52,21,5],"life":[62],"deck":[24,59]}},"sol":[[1,1,"f"],[3,0,"f","f"],[3,0,0,"p"]]},{"id":"p1c51c","lv":0,"q":"このターンのうちに勝て。相手のライフは残り0枚、プロジェクト「関西国際空港」のHPは80。相手の前衛は「サステナブラー」。","n":3,"sp":{"t":16,"seed":2246016,"p0":{"pj":40,"f":107,"b":[null,null],"hand":[53],"pw":[42,28,88,59,87,9,10,35],"disc":[80,15,109,63,11,99,48,57,41],"life":[75],"deck":[]},"p1":{"pj":91,"f":72,"b":[2,null],"hand":[51],"pw":[29,16,71,56,84,111],"disc":[103,97,85,101,15,37,102,41,4,58],"life":[],"deck":[50]}},"sol":[[1,0,0],[3,0,0,"f"],[3,0,"f","p"]]},{"id":"p1tzs9","lv":0,"q":"このターンのうちに勝て。相手のライフは残り1枚、プロジェクト「秘境の地 犬鳴山温泉」のHPは80。相手の前衛は「マンホールY.T」。","n":3,"sp":{"t":17,"seed":3079017,"p0":{"pj":39,"f":76,"b":[60,65],"hand":[109],"pw":[35,85,24,103,78,43],"disc":[7,3,13,52,66],"life":[36,5,28],"deck":[50,21]},"p1":{"pj":39,"f":17,"b":[null,null],"hand":[],"pw":[69,77,105,87,111,94,68],"disc":[46,35,43,51,14,57,76,97,30],"life":[110],"deck":[59,26]}},"sol":[[2,0],[3,0,0,"p"],[3,0,1,"p"]]},{"id":"p32cn","lv":0,"q":"このターンのうちに勝て。相手のライフは残り0枚、プロジェクト「泉佐野郷土芸能の集い」のHPは80。相手の前衛は「ホスピタリティの人」。","n":3,"sp":{"t":15,"seed":143015,"p0":{"pj":91,"f":29,"b":[null,null],"hand":[68],"pw":[10,59,36,111,108,101],"disc":[49,97,85,4,31,66],"life":[72,15,41,81],"deck":[56,26]},"p1":{"pj":113,"f":102,"b":[76,70],"hand":[47,10],"pw":[17,65,35,37,36,62,87,71],"disc":[7,100,99,30],"life":[],"deck":[59,13,58]}},"sol":[[1,0,0],[3,0,0,"f"],[3,0,"f","p"]]},{"id":"p3fgz","lv":0,"q":"このターンのうちに勝て。相手のライフは残り0枚、プロジェクト「ふるさと納税」のHPは100。相手の前衛は「にゅーさつ執行人」。","n":3,"sp":{"t":19,"seed":160019,"p0":{"pj":93,"f":66,"b":[null,79],"hand":[37],"pw":[103,111,71,87,29,1,11],"disc":[2,22,75,15,105],"life":[94,76,70],"deck":[10,84]},"p1":{"pj":93,"f":2,"b":[20,null],"hand":[],"pw":[71,10,11,84,108,63,81,75],"disc":[100,14,1,111,55,15,94,30],"life":[],"deck":[79,109]}},"sol":[[3,0,1,"f"],[2,0],[3,0,"f","p"]]},{"id":"pb0m8","lv":0,"q":"このターンのうちに勝て。相手のライフは残り1枚、プロジェクト「秘境の地 犬鳴山温泉」のHPは80。相手の前衛はいない。","n":3,"sp":{"t":16,"seed":514016,"p0":{"pj":39,"f":10,"b":[106,null],"hand":[34],"pw":[5,56,36,81,76],"disc":[110,43,22,48,45,44,27,87],"life":[15,42,65],"deck":[94]},"p1":{"pj":39,"f":null,"b":[48,null],"hand":[],"pw":[31,108,72,61,82,8,111,35],"disc":[80,18,77,41,60,52,94],"life":[42],"deck":[85,97,106]}},"sol":[[3,0,0,"p"],[2,0],[3,0,"f","p"]]},{"id":"p38it","lv":0,"q":"このターンのうちに勝て。相手のライフは残り0枚、プロジェクト「ふるさと納税」のHPは100。相手の前衛は「カステラおじさん」。","n":3,"sp":{"t":13,"seed":151013,"p0":{"pj":93,"f":null,"b":[14,105],"hand":[109],"pw":[103,55,10,70,57],"disc":[34,60,87],"life":[29,11,85,94],"deck":[48,100,99,63,3]},"p1":{"pj":93,"f":56,"b":[null,null],"hand":[57,63],"pw":[85,100,15,30,94,35],"disc":[111,26,37,79,101,71],"life":[],"deck":[20,11,105,60,76]}},"sol":[[2,0],[3,0,0,"p"],[3,0,1,"p"]]},{"id":"pwopn","lv":0,"q":"このターンのうちに勝て。相手のライフは残り0枚、プロジェクト「神社仏閣めぐり」のHPは120。相手の前衛は「ショーガクのびきやん」。","n":3,"sp":{"t":19,"seed":1525019,"p0":{"pj":90,"f":null,"b":[63,94],"hand":[75],"pw":[14,85,22,82,70,53,76,3,110],"disc":[73,35,61],"life":[86,11,98],"deck":[9,6]},"p1":{"pj":90,"f":19,"b":[105,null],"hand":[73],"pw":[88,87,28,65,76,36,100,84,64],"disc":[14,43,98,23,67,22],"life":[],"deck":[94,106]}},"sol":[[1,0,"f"],[3,0,"f","f"],[3,0,0,"p"]]},{"id":"p1exo","lv":0,"q":"このターンのうちに勝て。相手のライフは残り2枚、プロジェクト「ささゆりとイチョウ」のHPは90。相手の前衛はいない。","n":4,"sp":{"t":12,"seed":66012,"p0":{"pj":92,"f":82,"b":[18,null],"hand":[32],"pw":[46,28,13,111,74,86],"disc":[64,5,54],"life":[9,53,34],"deck":[62,23,85,52,73]},"p1":{"pj":89,"f":null,"b":[null,null],"hand":[52],"pw":[34,12,111,86,8,95],"disc":[25,16,51,24,35],"life":[46,69],"deck":[49,27,68,13,77,74]}},"sol":[[3,0,"f","p"],[1,0,1],[3,0,0,"p"],[3,0,1,"p"]]},{"id":"p3kvg","lv":0,"q":"このターンのうちに勝て。相手のライフは残り1枚、プロジェクト「恋人の聖地 LOVE RINKu」のHPは90。相手の前衛は「シン・街づくりキング」。","n":4,"sp":{"t":20,"seed":167020,"p0":{"pj":91,"f":31,"b":[null,56],"hand":[97],"pw":[16,50,108,24,72,110,27],"disc":[41,51,81,84,86,68,15,58],"life":[102,101],"deck":[]},"p1":{"pj":40,"f":107,"b":[null,null],"hand":[98],"pw":[56,32,77,59,70,109,104,110,87,28],"disc":[13,15,35,79,18,23],"life":[57],"deck":[95]}},"sol":[[3,0,"f","f"],[3,0,1,"p"],[1,0,0],[3,0,0,"p"]]},{"id":"p7uez","lv":0,"q":"このターンのうちに勝て。相手のライフは残り1枚、プロジェクト「たすけて イヌナキン！」のHPは100。相手の前衛は「経済回すマン いまに～」。","n":4,"sp":{"t":11,"seed":366011,"p0":{"pj":92,"f":null,"b":[{"c":45,"ov":"活"},8],"hand":[46,32],"pw":[37,23,42,109,73],"disc":[13,106],"life":[17,64,69,6],"deck":[108,104,86,78,62]},"p1":{"pj":38,"f":106,"b":[null,1],"hand":[88,99],"pw":[65,46,35,87,56],"disc":[84,51,9,12],"life":[42],"deck":[20,21,16,29,27,28]}},"sol":[[3,0,0,"f"],[3,0,1,"f"],[1,1,"f"],[3,0,"f","p"]]},{"id":"p824w","lv":0,"q":"このターンのうちに勝て。相手のライフは残り2枚、プロジェクト「ふるさと納税」のHPは100。相手の前衛はいない。","n":4,"sp":{"t":16,"seed":376016,"p0":{"pj":93,"f":null,"b":[103,19],"hand":[71,48,57],"pw":[35,75,72,110,70,63,60],"disc":[109,29,30,76,94],"life":[],"deck":[86,100,26]},"p1":{"pj":93,"f":null,"b":[15,null],"hand":[],"pw":[19,75,70,72,26,3,84],"disc":[88,41,56,22,29,86],"life":[71,101],"deck":[30,36,55,76]}},"sol":[[3,0,0,"p"],[3,0,1,"p"],[1,1,"f"],[3,0,"f","p"]]},{"id":"p9cfh","lv":0,"q":"このターンのうちに勝て。相手のライフは残り1枚、プロジェクト「神社仏閣めぐり」のHPは120。相手の前衛はいない。","n":4,"sp":{"t":13,"seed":436013,"p0":{"pj":90,"f":null,"b":[70,9],"hand":[53],"pw":[57,11,65],"disc":[19,109,22,88,73],"life":[34,107,3,42],"deck":[43,63,86,18,94]},"p1":{"pj":90,"f":null,"b":[42,null],"hand":[30,65],"pw":[57,14,79,63,110,6],"disc":[86,100,61,43],"life":[47],"deck":[19,108,105,70,87,18]}},"sol":[[3,0,0,"p"],[3,0,1,"p"],[1,0,"f"],[3,0,"f","p"]]},{"id":"p9u6h","lv":1,"q":"このターンのうちに勝て。相手のライフは残り0枚、プロジェクト「たすけて イヌナキン！」のHPは100。相手の前衛は「ギカイダー 92」。","n":4,"sp":{"t":17,"seed":459017,"p0":{"pj":89,"f":32,"b":[{"c":44,"ov":"活"},null],"hand":[86,52],"pw":[46,17,74,85,95,62],"disc":[34,77,12,8,13,31,104],"life":[],"deck":[25,87,49]},"p1":{"pj":38,"f":64,"b":[3,null],"hand":[],"pw":[44,12,101,102,31,85,78],"disc":[57,29,67,71,6,34,37,23],"life":[],"deck":[18,88,26]}},"sol":[[3,0,0,"f"],[1,1,1],[3,0,1,"f"],[3,0,"f","p"]]},{"id":"pbkod","lv":1,"q":"このターンのうちに勝て。相手のライフは残り1枚、プロジェクト「ささゆりとイチョウ」のHPは90。相手の前衛は「ソームレンジャー たかぴー」。","n":4,"sp":{"t":13,"seed":540013,"p0":{"pj":38,"f":null,"b":[73,62],"hand":[99,76],"pw":[95,60,29,77,82,35,49],"disc":[48,54,30],"life":[87,86,2],"deck":[57,108,28]},"p1":{"pj":89,"f":68,"b":[54,null],"hand":[97],"pw":[104,109,111,69,95,4],"disc":[27,45,52,31],"life":[86],"deck":[21,88,78,51,5,102]}},"sol":[[3,0,0,"f"],[1,0,"f"],[3,0,"f","f"],[3,0,1,"p"]]},{"id":"pchuu","lv":1,"q":"このターンのうちに勝て。相手のライフは残り1枚、プロジェクト「ふるさと納税」のHPは100。相手の前衛は「ショーガクのびきやん」。","n":4,"sp":{"t":14,"seed":583014,"p0":{"pj":93,"f":29,"b":[null,20],"hand":[79],"pw":[94,67,37,110],"disc":[43,26,22,1,57,99],"life":[81,108,11],"deck":[36,30,48,70]},"p1":{"pj":93,"f":19,"b":[null,null],"hand":[94],"pw":[35,30,22,10,109,34,111],"disc":[41,56,15,72,14,43],"life":[75],"deck":[29,48,11,103]}},"sol":[[3,0,1,"f"],[1,0,0],[3,0,0,"f"],[3,0,"f","p"]]},{"id":"pfa63","lv":1,"q":"このターンのうちに勝て。相手のライフは残り1枚、プロジェクト「恋人の聖地 LOVE RINKu」のHPは90。相手の前衛は「超・徴税吏員はっしー」。","n":4,"sp":{"t":19,"seed":713019,"p0":{"pj":113,"f":null,"b":[79,57],"hand":[9,105,21],"pw":[87,32,109,107,100,36,16,59,67],"disc":[99,88,94],"life":[53,72,75],"deck":[]},"p1":{"pj":40,"f":61,"b":[24,null],"hand":[],"pw":[6,13,86,67,18,110,34,68,45],"disc":[4,48,28,1,31,76],"life":[88],"deck":[57,81]}},"sol":[[3,0,0,"f"],[1,2,"f"],[3,0,1,"f"],[3,0,"f","p"]]},{"id":"pqk13","lv":1,"q":"このターンのうちに勝て。相手のライフは残り1枚、プロジェクト「ルリビタキの保護」のHPは100。相手の前衛はいない。","n":4,"sp":{"t":15,"seed":1239015,"p0":{"pj":38,"f":null,"b":[30,5],"hand":[101],"pw":[20,36,111,102,65,69,94],"disc":[50,15,31,24],"life":[26,29,10,108],"deck":[88,96]},"p1":{"pj":92,"f":null,"b":[107,null],"hand":[78],"pw":[6,85,80,42,88,65,53],"disc":[8,21,23,5,111,47,106,28],"life":[61],"deck":[87,13]}},"sol":[[3,0,0,"p"],[3,0,1,"p"],[1,0,"f"],[3,0,"f","p"]]},{"id":"pqsij","lv":1,"q":"このターンのうちに勝て。相手のライフは残り1枚、プロジェクト「関西国際空港」のHPは80。相手の前衛は「ふるさと納税キング」。","n":4,"sp":{"t":11,"seed":1250011,"p0":{"pj":113,"f":null,"b":[96,8],"hand":[23,49],"pw":[65,81,24,35,59],"disc":[77,106],"life":[102,5,85,16],"deck":[72,37,105,108,54]},"p1":{"pj":91,"f":29,"b":[72,null],"hand":[15],"pw":[56,2,68,36,50,34],"disc":[25,111,81,20,49],"life":[97],"deck":[99,101,108,12,4]}},"sol":[[1,0,"f"],[3,0,"f",0],[3,0,0,"f"],[3,0,1,"p"]]},{"id":"ps7g5","lv":1,"q":"このターンのうちに勝て。相手のライフは残り1枚、プロジェクト「泉佐野郷土芸能の集い」のHPは80。相手の前衛はいない。","n":4,"sp":{"t":21,"seed":1316021,"p0":{"pj":40,"f":null,"b":[107,76],"hand":[47],"pw":[63,34,82,86,35,44,18],"disc":[1,4,8,11,12,102,28,17],"life":[37,65],"deck":[]},"p1":{"pj":113,"f":null,"b":[1,null],"hand":[],"pw":[10,88,98,69,84,107,79,12,82,24],"disc":[37,2,47,86,55,11,52],"life":[106],"deck":[70]}},"sol":[[3,0,0,"p"],[3,0,1,"p"],[1,0,"f"],[3,0,"f","p"]]},{"id":"puddp","lv":1,"q":"このターンのうちに勝て。相手のライフは残り0枚、プロジェクト「神社仏閣めぐり」のHPは120。相手の前衛は「RGMC ホンブチョー」。","n":4,"sp":{"t":21,"seed":1417021,"p0":{"pj":90,"f":null,"b":[22,70],"hand":[76,9],"pw":[80,63,61,36,86,60,34,73,57,64,75],"disc":[14,43,87,28,79],"life":[],"deck":[]},"p1":{"pj":90,"f":60,"b":[null,null],"hand":[61,79],"pw":[98,107,34,85,14,28,64,36,75,47,73],"disc":[84,63,82,106,22],"life":[],"deck":[3]}},"sol":[[3,0,0,"f"],[1,1,"f"],[3,0,"f","f"],[3,0,1,"p"]]},{"id":"pw4ne","lv":1,"q":"このターンのうちに勝て。相手のライフは残り1枚、プロジェクト「恋人の聖地 LOVE RINKu」のHPは90。相手の前衛は「くらし見守りの灯」。","n":4,"sp":{"t":18,"seed":1499018,"p0":{"pj":91,"f":29,"b":[null,59],"hand":[20],"pw":[50,77,16,110,87,51,102,24],"disc":[72,101,44,109,25,26,97,81],"life":[34],"deck":[]},"p1":{"pj":40,"f":79,"b":[77,null],"hand":[56,47,111],"pw":[70,37,67,64,96,4,6,23,36],"disc":[50,18,15,28],"life":[1],"deck":[110]}},"sol":[[3,0,"f","f"],[1,0,0],[3,0,0,"f"],[3,0,1,"p"]]},{"id":"p17gtl","lv":1,"q":"このターンのうちに勝て。相手のライフは残り1枚、プロジェクト「ルリビタキの保護」のHPは100。相手の前衛は「マンホールY.T」。","n":4,"sp":{"t":9,"seed":2028009,"p0":{"pj":89,"f":null,"b":[102,95],"hand":[31],"pw":[34,78,52,36,59],"disc":[35,21,12],"life":[8,74,96,69],"deck":[16,62,77,87,97]},"p1":{"pj":92,"f":17,"b":[null,null],"hand":[65,61,28,69,74,82,6],"pw":[62,95,88,106],"disc":[21],"life":[80],"deck":[84,47,110,85,107,52]}},"sol":[[3,0,0,"f"],[3,0,1,"f"],[1,0,"f"],[3,0,"f","p"]]},{"id":"p18rw4","lv":1,"q":"このターンのうちに勝て。相手のライフは残り0枚、プロジェクト「秘境の地 犬鳴山温泉」のHPは80。相手の前衛は「ミスター日本遺産」。","n":4,"sp":{"t":12,"seed":2089012,"p0":{"pj":39,"f":null,"b":[19,21],"hand":[1,28],"pw":[110,13,88,9,36,44],"disc":[34,6,75],"life":[58,25,71,106],"deck":[43,15,11]},"p1":{"pj":39,"f":62,"b":[51,null],"hand":[4,110,97,19,37],"pw":[107,111,108,30,55,72],"disc":[46,8,57],"life":[],"deck":[25,63,49,71]}},"sol":[[3,0,0,"f"],[3,0,1,"f"],[1,1,"f"],[3,0,"f","p"]]},{"id":"p1z6id","lv":1,"q":"このターンのうちに勝て。相手のライフは残り0枚、プロジェクト「たすけて イヌナキン！」のHPは100。相手の前衛は「道路守護神ヒロ」。","n":3,"sp":{"t":13,"seed":3321013,"p0":{"pj":89,"f":31,"b":[null,45],"hand":[35],"pw":[86,59,104,49],"disc":[96,44,62,58,13],"life":[8,85,52,97],"deck":[25,46,34,54]},"p1":{"pj":38,"f":52,"b":[54,null],"hand":[84,63],"pw":[26,24,98,13,2,45,1],"disc":[43,95,61,73],"life":[],"deck":[35,37,85,57,14]}},"sol":[[2,0],[3,0,1,"f"],[3,0,"f","p"]]},{"id":"p207jr","lv":1,"q":"このターンのうちに勝て。相手のライフは残り0枚、プロジェクト「ささゆりとイチョウ」のHPは90。相手の前衛は「防災ナビゲーター N」。","n":3,"sp":{"t":15,"seed":3369015,"p0":{"pj":92,"f":null,"b":[80,9],"hand":[35],"pw":[62,106,69,95,6],"disc":[45,5,65,53],"life":[74,23,78,73,13],"deck":[109,88,86]},"p1":{"pj":89,"f":77,"b":[59,null],"hand":[16,78,96,25],"pw":[68,97,87,111,51,13,108],"disc":[49,21,102],"life":[],"deck":[32,62,37,95]}},"sol":[[2,0],[3,0,1,"f"],[3,0,0,"p"]]},{"id":"p21wi1","lv":1,"q":"このターンのうちに勝て。相手のライフは残り1枚、プロジェクト「秘境の地 犬鳴山温泉」のHPは80。相手の前衛はいない。","n":4,"sp":{"t":9,"seed":3448009,"p0":{"pj":39,"f":null,"b":[101,61],"hand":[95],"pw":[6,52,26,16],"disc":[75,85,3],"life":[14,35,98,25,86],"deck":[23,43,108,57,104]},"p1":{"pj":39,"f":null,"b":[15,null],"hand":[42,36,1,109],"pw":[85,72,30],"disc":[48,111,60,81],"life":[105],"deck":[96,77,43,80,24,106,45]}},"sol":[[3,0,0,"p"],[1,0,"f"],[3,0,"f","p"],[3,0,1,"p"]]},{"id":"pivsl","lv":1,"q":"このターンのうちに勝て。相手のライフは残り1枚、プロジェクト「泉佐野郷土芸能の集い」のHPは80。相手の前衛は「シングルプレイヤーマセッチ」。","n":4,"sp":{"t":13,"seed":881013,"p0":{"pj":91,"f":16,"b":[102,77],"hand":[20,34],"pw":[55,72,108,101,86,12],"disc":[],"life":[24,81,58,71,44],"deck":[97,66,56,110]},"p1":{"pj":113,"f":32,"b":[77,null],"hand":[41,74,75,18],"pw":[71,108,62,57,88,49],"disc":[98,94],"life":[79],"deck":[87,65,66,1,37]}},"sol":[[3,0,0,"f"],[3,0,1,"f"],[2,1],[3,0,"f","p"]]},{"id":"pccgc","lv":1,"q":"このターンのうちに勝て。相手のライフは残り1枚、プロジェクト「たすけて イヌナキン！」のHPは100。相手の前衛は「RGMC ホンブチョー」。","n":4,"sp":{"t":12,"seed":576012,"p0":{"pj":89,"f":null,"b":[102,62],"hand":[74,44,97,51,17,86],"pw":[109,78,45,25,37],"disc":[21,35,68],"life":[],"deck":[24,49,52,58]},"p1":{"pj":38,"f":60,"b":[29,null],"hand":[98,97],"pw":[99,87,86,48,110,74],"disc":[13,51,43,56],"life":[106],"deck":[10,36,21,68,75]}},"sol":[[1,0,"f"],[3,0,0,"f"],[3,0,"f","p"],[3,0,1,"p"]]},{"id":"p146rn","lv":1,"q":"このターンのうちに勝て。相手のライフは残り0枚、プロジェクト「ささゆりとイチョウ」のHPは90。相手の前衛は「嵐を呼ばない男」。","n":3,"sp":{"t":11,"seed":1875011,"p0":{"pj":92,"f":null,"b":[null,null],"hand":[13,64,104],"pw":[69,96,21,88,61,36,82],"disc":[47,62,54],"life":[6,7,8,42],"deck":[84,108,65]},"p1":{"pj":89,"f":104,"b":[5,null],"hand":[52],"pw":[17,77,102,110,97,62],"disc":[16,87,96,58],"life":[],"deck":[4,24,46,45,27,86,108]}},"sol":[[1,0,0],[1,0,"f"],[3,0,"f","p"]]},{"id":"p1mhq2","lv":1,"q":"このターンのうちに勝て。相手のライフは残り1枚、プロジェクト「泉佐野郷土芸能の集い」のHPは80。相手の前衛はいない。","n":4,"sp":{"t":18,"seed":2729018,"p0":{"pj":40,"f":62,"b":[63,null],"hand":[52,12],"pw":[49,9,28,6,110,65,35,34],"disc":[16,66,31,108,77],"life":[5,22],"deck":[20]},"p1":{"pj":113,"f":null,"b":[13,57],"hand":[],"pw":[65,88,18,23,56,111,110,101,34],"disc":[26,49,50,82,22,80],"life":[6],"deck":[31,1]}},"sol":[[1,0,1],[3,0,1,0],[3,0,"f","p"],[3,0,0,"p"]]},{"id":"p190ds","lv":1,"q":"このターンのうちに勝て。相手のライフは残り1枚、プロジェクト「ささゆりとイチョウ」のHPは90。相手の前衛は「嵐を呼ばない男」。","n":4,"sp":{"t":16,"seed":2100016,"p0":{"pj":92,"f":23,"b":[107,73],"hand":[37],"pw":[46,36,106,88,82,78,28,53,34],"disc":[42,7,64,54],"life":[95],"deck":[18,8]},"p1":{"pj":89,"f":104,"b":[54,50],"hand":[],"pw":[46,21,69,85,25,110],"disc":[45,5,58,102,49,108],"life":[78],"deck":[12,36,52,74]}},"sol":[[3,0,"f","f"],[3,0,1,"f"],[2,0],[3,0,0,"p"]]},{"id":"p1p333","lv":1,"q":"このターンのうちに勝て。相手のライフは残り0枚、プロジェクト「たすけて イヌナキン！」のHPは100。相手の前衛は「ゼロカーボンゆたか」。","n":4,"sp":{"t":15,"seed":2850015,"p0":{"pj":92,"f":9,"b":[null,18],"hand":[65],"pw":[7,85,107,69,54,88,104],"disc":[47,45,82,61],"life":[95,110,80],"deck":[23,28,34]},"p1":{"pj":38,"f":21,"b":[27,null],"hand":[61,87,105,34,9],"pw":[86,30,69,102,106],"disc":[11,12,74,111,60],"life":[],"deck":[44,58,13]}},"sol":[[1,0,0],[3,0,0,"f"],[3,0,"f","p"],[3,0,1,"p"]]},{"id":"prs0j","lv":1,"q":"このターンのうちに勝て。相手のライフは残り2枚、プロジェクト「ささゆりとイチョウ」のHPは90。相手の前衛は「牛丼つゆだくオジサン」。","n":4,"sp":{"t":19,"seed":1296019,"p0":{"pj":38,"f":69,"b":[66,null],"hand":[56],"pw":[74,17,57,48,87,88,34,4],"disc":[54,105,1,28],"life":[52,84,44,58],"deck":[82]},"p1":{"pj":89,"f":5,"b":[null,null],"hand":[8],"pw":[87,104,102,95,85,44,36,86,16],"disc":[21,17,45,54,46,13],"life":[62,69],"deck":[77]}},"sol":[[1,0,1],[3,0,1,"f"],[3,0,"f","p"],[3,0,0,"p"]]},{"id":"p6yg","lv":1,"q":"このターンのうちに勝て。相手のライフは残り0枚、プロジェクト「ささゆりとイチョウ」のHPは90。相手の前衛は「TAXレジェンド ふーしゅん」。","n":4,"sp":{"t":16,"seed":9016,"p0":{"pj":38,"f":null,"b":[null,null],"hand":[46,59,34],"pw":[99,16,50,72,110,70,5],"disc":[79,49,22,43,19,9],"life":[87],"deck":[86,52,101]},"p1":{"pj":89,"f":12,"b":[32,17],"hand":[51],"pw":[62,84,59,44,46,52,36,97,8],"disc":[35,58,102,31],"life":[],"deck":[85,45,78]}},"sol":[[1,0,"f"],[3,0,"f","f"],[1,0,0],[3,0,0,"p"]]},{"id":"pq8gb","lv":1,"q":"このターンのうちに勝て。相手のライフは残り1枚、プロジェクト「ささゆりとイチョウ」のHPは90。相手の前衛は「マンホールY.T」。","n":4,"sp":{"t":11,"seed":1224011,"p0":{"pj":38,"f":null,"b":[null,57],"hand":[10,99,71],"pw":[41,48,56,81,94],"disc":[79,12],"life":[110,80,87,28],"deck":[105,84,106,85,32]},"p1":{"pj":89,"f":17,"b":[null,null],"hand":[24],"pw":[95,104,51,59,108,36],"disc":[12,111,46,21,109],"life":[102],"deck":[68,50,97,5,25,62]}},"sol":[[3,0,1,"f"],[1,0,"f"],[1,0,0],[3,0,"f","p"]]},{"id":"p183z1","lv":1,"q":"このターンのうちに勝て。相手のライフは残り0枚、プロジェクト「たすけて イヌナキン！」のHPは100。相手の前衛は「嵐を呼ばない男」。","n":4,"sp":{"t":13,"seed":2058013,"p0":{"pj":92,"f":null,"b":[null,null],"hand":[18,8,74,62],"pw":[53,34,35,65,69],"disc":[73,104,52,45],"life":[9,47,32],"deck":[37,28,46,36]},"p1":{"pj":38,"f":104,"b":[null,null],"hand":[15,59,88,96,109],"pw":[28,60,36,103,65,71],"disc":[57,72,7,102],"life":[],"deck":[98,84,17,61]}},"sol":[[1,0,"f"],[1,1,0],[3,0,0,"f"],[3,0,"f","p"]]},{"id":"p1tdel","lv":1,"q":"このターンのうちに勝て。相手のライフは残り0枚、プロジェクト「関西国際空港」のHPは80。相手の前衛は「共生クロスロード」。","n":4,"sp":{"t":13,"seed":3050013,"p0":{"pj":113,"f":null,"b":[null,{"c":57,"ov":"緑"}],"hand":[109,26],"pw":[59,32,68,51,79,101],"disc":[47,100,27,18],"life":[84,110,69],"deck":[78,21,49,36]},"p1":{"pj":91,"f":103,"b":[12,71],"hand":[102],"pw":[110,34,58,10,66,1,101],"disc":[48,84,25,26],"life":[],"deck":[50,24,51,87,55]}},"sol":[[2,0],[1,0,0],[3,0,0,"p"],[3,0,1,"p"]]},{"id":"p1xt4j","lv":1,"q":"このターンのうちに勝て。相手のライフは残り1枚、プロジェクト「泉佐野郷土芸能の集い」のHPは80。相手の前衛は「シン・街づくりキング」。","n":4,"sp":{"t":11,"seed":3257011,"p0":{"pj":91,"f":null,"b":[null,25],"hand":[109,59],"pw":[4,48,84,68,20],"disc":[51,58,26,31],"life":[88,37,71],"deck":[27,102,103,55,24]},"p1":{"pj":113,"f":107,"b":[null,null],"hand":[],"pw":[69,48,23,102],"disc":[109,58,34,11,72,110,88,43],"life":[66],"deck":[21,62,32,14,41,15]}},"sol":[[2,0],[1,0,"f"],[3,0,"f","p"],[3,0,1,"p"]]},{"id":"p1lizt","lv":1,"q":"このターンのうちに勝て。相手のライフは残り0枚、プロジェクト「泉佐野郷土芸能の集い」のHPは80。相手の前衛は「クラブ・コマンダー」。","n":4,"sp":{"t":9,"seed":2684009,"p0":{"pj":40,"f":null,"b":[22,null],"hand":[68,99],"pw":[78,64,61,66],"disc":[41,7,9],"life":[108,59,87,107],"deck":[84,71,37,45,11,60]},"p1":{"pj":113,"f":101,"b":[null,null],"hand":[70,88,107,67,78],"pw":[104,12,87,61],"disc":[37,68,26,85],"life":[],"deck":[31,13,95,56,54,16]}},"sol":[[0,1],[1,0,"f"],[3,0,"f","f"],[3,0,0,"p"]]},{"id":"pzce1","lv":1,"q":"このターンのうちに勝て。相手のライフは残り0枚、プロジェクト「恋人の聖地 LOVE RINKu」のHPは90。相手の前衛は「焼却場の司令塔がっきー」。","n":4,"sp":{"t":17,"seed":1649017,"p0":{"pj":113,"f":null,"b":[null,56],"hand":[13,76],"pw":[62,95,81,59,110,36,34],"disc":[88,44,61,28,25,19],"life":[14,6,43,17],"deck":[]},"p1":{"pj":40,"f":54,"b":[99,98],"hand":[110],"pw":[28,35,105,10,81,102,87,44],"disc":[45,74,78,31,103],"life":[],"deck":[88,7,55]}},"sol":[[1,0,"f"],[3,0,"f","f"],[1,0,0],[3,0,1,"p"]]},{"id":"patc","lv":1,"q":"このターンのうちに勝て。相手のライフは残り0枚、プロジェクト「関西国際空港」のHPは80。相手の前衛は「ZEN禅ヒロシ」。","n":4,"sp":{"t":16,"seed":14016,"p0":{"pj":40,"f":null,"b":[69,null],"hand":[109,55],"pw":[77,65,1,67,35,85,42],"disc":[43,104,98],"life":[5,88,102,9],"deck":[23,13,60]},"p1":{"pj":91,"f":27,"b":[58,56],"hand":[29,41,59],"pw":[66,109,68,103,88,102,36,10],"disc":[97,111,16,20],"life":[],"deck":[12,71]}},"sol":[[2,0],[3,0,0,"p"],[1,0,"f"],[3,0,"f","p"]]},{"id":"pry6j","lv":1,"q":"このターンのうちに勝て。相手のライフは残り1枚、プロジェクト「関西国際空港」のHPは80。相手の前衛は「守り神たっくん」。","n":4,"sp":{"t":11,"seed":1304011,"p0":{"pj":113,"f":null,"b":[null,{"c":45,"ov":"守"}],"hand":[67,37],"pw":[4,111,41,36,74,58],"disc":[50,52],"life":[31,61,11,30,101],"deck":[12,110,98,48]},"p1":{"pj":91,"f":16,"b":[97,71],"hand":[88,85],"pw":[41,48,15,24,34],"disc":[4,55,101],"life":[56],"deck":[49,110,66,26,12,50]}},"sol":[[1,0,"f"],[3,0,1,"f"],[2,0],[3,0,"f","p"]]},{"id":"phre","lv":2,"q":"このターンのうちに勝て。相手のライフは残り0枚、プロジェクト「恋人の聖地 LOVE RINKu」のHPは90。相手の前衛は「グロービー」。","n":4,"sp":{"t":18,"seed":23018,"p0":{"pj":91,"f":null,"b":[null,58],"hand":[72],"pw":[4,59,29,1,36,84,99],"disc":[49,25,35,27,2,68,77],"life":[44,86,102],"deck":[12]},"p1":{"pj":40,"f":47,"b":[74,27],"hand":[49],"pw":[46,86,80,34,106,60,55,26,95],"disc":[35,45,17,66,62,69],"life":[],"deck":[88]}},"sol":[[3,0,1,"f"],[1,0,"f"],[15,0],[3,0,"f","p"]]},{"id":"pw5f5","lv":2,"q":"このターンのうちに勝て。相手のライフは残り0枚、プロジェクト「たすけて イヌナキン！」のHPは100。相手の前衛は「牛丼つゆだくオジサン」。","n":4,"sp":{"t":17,"seed":1500017,"p0":{"pj":92,"f":null,"b":[65,null],"hand":[54],"pw":[98,47,69,86,95,109,23],"disc":[45,62,46,18,32,9],"life":[88,8,13,36],"deck":[64]},"p1":{"pj":38,"f":5,"b":[9,2],"hand":[],"pw":[6,85,47,41,22,45,37,56],"disc":[49,35,48,81,32,96],"life":[],"deck":[36,97,30]}},"sol":[[3,0,0,"f"],[1,0,"f"],[8,0],[3,0,"f","p"]]},{"id":"p1zi31","lv":2,"q":"このターンのうちに勝て。相手のライフは残り1枚、プロジェクト「たすけて イヌナキン！」のHPは100。相手の前衛はいない。","n":4,"sp":{"t":13,"seed":3336013,"p0":{"pj":92,"f":null,"b":[7,54],"hand":[87],"pw":[18,9,84,65,6,45],"disc":[95,53,61],"life":[8,106,111,69,17],"deck":[37,78,74]},"p1":{"pj":38,"f":null,"b":[null,null],"hand":[52,5,44,109],"pw":[12,62,31,29,102],"disc":[108,18,86,7,15],"life":[32],"deck":[17,84,98,58,97]}},"sol":[[3,0,1,"p"],[2,0],[7,0,0],[3,0,0,"p"]]},{"id":"p15gar","lv":2,"q":"このターンのうちに勝て。相手のライフは残り1枚、プロジェクト「関西国際空港」のHPは80。相手の前衛は「水道守護神」。","n":4,"sp":{"t":19,"seed":1934019,"p0":{"pj":113,"f":null,"b":[79,94],"hand":[72,25],"pw":[27,32,103,86,31,87,71,36],"disc":[88,2,53,9,7,104,50,63],"life":[],"deck":[]},"p1":{"pj":91,"f":51,"b":[71,25],"hand":[],"pw":[101,77,68,59,56,2,26,111,10,4],"disc":[102,55,16,66],"life":[110],"deck":[36,109]}},"sol":[[3,0,0,"f"],[1,0,"f"],[15,0],[3,0,"f","p"]]},{"id":"p1m8gh","lv":2,"q":"このターンのうちに勝て。相手のライフは残り1枚、プロジェクト「泉佐野郷土芸能の集い」のHPは80。相手の前衛は「財務管理監トシちゃん」。","n":4,"sp":{"t":9,"seed":2717009,"p0":{"pj":91,"f":null,"b":[29,null],"hand":[25,34],"pw":[37,36,12,85,10],"disc":[58,66],"life":[41,16,81,55,101],"deck":[15,31,51,1,24]},"p1":{"pj":113,"f":58,"b":[2,null],"hand":[85,69,96,36],"pw":[34,16,62,77],"disc":[87,45],"life":[75],"deck":[32,48,42,13,80,95,81]}},"sol":[[1,0,"f"],[2,0],[3,0,"f","f"],[3,0,0,"p"]]},{"id":"p1oi90","lv":2,"q":"このターンのうちに勝て。相手のライフは残り1枚、プロジェクト「たすけて イヌナキン！」のHPは100。相手の前衛は「守り神たっくん」。","n":4,"sp":{"t":12,"seed":2823012,"p0":{"pj":92,"f":null,"b":[{"c":69,"ov":"活"},null],"hand":[61],"pw":[47,36,23,17,88,62],"disc":[28,85,74,6],"life":[106,46,78,107],"deck":[7,45,64,109]},"p1":{"pj":38,"f":16,"b":[48,71],"hand":[75],"pw":[31,86,29,108,85,88,98],"disc":[5,22,79],"life":[73],"deck":[64,66,62,53,96]}},"sol":[[3,0,0,"f"],[1,0,"f"],[15,0],[3,0,"f","p"]]},{"id":"p1qvwe","lv":2,"q":"このターンのうちに勝て。相手のライフは残り1枚、プロジェクト「たすけて イヌナキン！」のHPは100。相手の前衛は「関八州☆リカ」。","n":4,"sp":{"t":14,"seed":2934014,"p0":{"pj":89,"f":null,"b":[16,null],"hand":[12],"pw":[54,13,86,37,17,36,50],"disc":[34,95,51,62,31,27,97],"life":[102,24],"deck":[96,45]},"p1":{"pj":38,"f":10,"b":[72,null],"hand":[],"pw":[81,26,32,82,110,99,111],"disc":[44,45,22,62,6,101,37],"life":[109],"deck":[2,61,29]}},"sol":[[1,0,"f"],[7,1,"f"],[3,0,"f","f"],[3,0,0,"p"]]},{"id":"pzlnf","lv":2,"q":"このターンのうちに勝て。相手のライフは残り0枚、プロジェクト「関西国際空港」のHPは80。相手の前衛は「関八州☆リカ」。","n":4,"sp":{"t":19,"seed":1661019,"p0":{"pj":40,"f":65,"b":[{"c":32,"ov":"活"},null],"hand":[87],"pw":[46,88,10,55,41,42,66,35],"disc":[73,51,49,71],"life":[106,17,104,31],"deck":[86]},"p1":{"pj":91,"f":10,"b":[26,51],"hand":[],"pw":[44,55,81,88,68,101,72,2,41],"disc":[37,20,1,12,108,103],"life":[],"deck":[36,4]}},"sol":[[3,0,"f","f"],[2,0],[7,0,0],[3,0,0,"p"]]},{"id":"pmf3y","lv":2,"q":"このターンのうちに勝て。相手のライフは残り2枚、プロジェクト「恋人の聖地 LOVE RINKu」のHPは90。相手の前衛は「共生の守護神ヤマティ」。","n":5,"sp":{"t":14,"seed":1046014,"p0":{"pj":113,"f":62,"b":[null,null],"hand":[100,22,37],"pw":[50,68,104,29,110,70],"disc":[51,12,64,88,81,53],"life":[21,44],"deck":[85,24]},"p1":{"pj":40,"f":76,"b":[81,null],"hand":[],"pw":[111,35,86,97,7,12],"disc":[5,14,87,2,41,101],"life":[20,49],"deck":[25,74,18,67]}},"sol":[[1,0,0],[3,0,0,"f"],[3,0,"f","p"],[1,0,1],[3,0,1,"p"]]},{"id":"p16jnc","lv":2,"q":"このターンのうちに勝て。相手のライフは残り1枚、プロジェクト「恋人の聖地 LOVE RINKu」のHPは90。相手の前衛は「ザイセイマン」。","n":5,"sp":{"t":16,"seed":1985016,"p0":{"pj":91,"f":null,"b":[103,null],"hand":[97,51],"pw":[15,66,58,2,37,36,55,24,10],"disc":[25,84,110,56,59,26,50],"life":[],"deck":[102]},"p1":{"pj":40,"f":75,"b":[69,null],"hand":[],"pw":[99,86,37,55,108,67,24,6],"disc":[46,18,105,2,80,60],"life":[23],"deck":[73,31,34]}},"sol":[[3,0,0,"f"],[1,0,"f"],[3,0,"f","p"],[1,1,1],[3,0,1,"p"]]},{"id":"pbhld","lv":2,"q":"このターンのうちに勝て。相手のライフは残り0枚、プロジェクト「恋人の聖地 LOVE RINKu」のHPは90。相手の前衛は「さすらいの逸品ハンター」。","n":4,"sp":{"t":17,"seed":536017,"p0":{"pj":91,"f":null,"b":[77,16],"hand":[85],"pw":[37,48,81,66,34,10,1,59],"disc":[4,87,101,102,97],"life":[15,27,51,56],"deck":[]},"p1":{"pj":40,"f":45,"b":[null,null],"hand":[95,35],"pw":[41,67,32,36,96,28,46,97,88],"disc":[111,23,27,80,49,102],"life":[],"deck":[1,24]}},"sol":[[2,0],[13,"守"],[3,0,1,"f"],[3,0,0,"p"]]},{"id":"pr6el","lv":2,"q":"このターンのうちに勝て。相手のライフは残り0枚、プロジェクト「関西国際空港」のHPは80。相手の前衛は「チェンリー」。","n":4,"sp":{"t":13,"seed":1268013,"p0":{"pj":113,"f":null,"b":[96,100],"hand":[87],"pw":[1,108,69,64],"disc":[35,4,95,25],"life":[60,58,75,41,88],"deck":[46,68,3,55]},"p1":{"pj":91,"f":4,"b":[72,26],"hand":[110,86,49],"pw":[24,56,10,31,102,58,87],"disc":[27,51],"life":[],"deck":[16,2,37,68,99]}},"sol":[[3,0,1,"f"],[2,0],[7,0,0],[3,0,0,"p"]]},{"id":"p18ot1","lv":2,"q":"このターンのうちに勝て。相手のライフは残り1枚、プロジェクト「ルリビタキの保護」のHPは100。相手の前衛は「嵐を呼ばない男」。","n":5,"sp":{"t":13,"seed":2085013,"p0":{"pj":38,"f":5,"b":[null,null],"hand":[58,78],"pw":[107,35,16,88,36,29],"disc":[27,47,102,71],"life":[73,17,77,62],"deck":[37,75,79]},"p1":{"pj":92,"f":104,"b":[45,98],"hand":[110,46],"pw":[53,96,85,32,7,65,64],"disc":[54,69],"life":[84],"deck":[106,108,62,13,23]}},"sol":[[1,0,0],[3,0,0,"f"],[1,0,1],[3,0,1,"f"],[3,0,"f","p"]]},{"id":"p1j7nu","lv":2,"q":"このターンのうちに勝て。相手のライフは残り2枚、プロジェクト「恋人の聖地 LOVE RINKu」のHPは90。相手の前衛はいない。","n":5,"sp":{"t":10,"seed":2576010,"p0":{"pj":113,"f":null,"b":[62,47],"hand":[64,99,34,67,60,10],"pw":[100,36,15,43,61],"disc":[21,87,20],"life":[59],"deck":[32,110,56]},"p1":{"pj":40,"f":null,"b":[107,null],"hand":[49,100],"pw":[99,15,87,46,82],"disc":[53,25,27,9],"life":[94,72],"deck":[111,26,35,24,19,36]}},"sol":[[3,0,0,"p"],[1,1,"f"],[3,0,1,"p"],[2,1],[3,0,"f","p"]]},{"id":"pfhvq","lv":2,"q":"このターンのうちに勝て。相手のライフは残り1枚、プロジェクト「ルリビタキの保護」のHPは100。相手の前衛は「マンホールY.T」。","n":5,"sp":{"t":14,"seed":723014,"p0":{"pj":89,"f":null,"b":[null,12],"hand":[17,110,52,54],"pw":[85,24,4,74,32],"disc":[35,49,87,25,68,62],"life":[69],"deck":[59,5,50]},"p1":{"pj":92,"f":17,"b":[98,null],"hand":[],"pw":[9,54,64,108,85,65,69],"disc":[95,78,13,18,110,104],"life":[42],"deck":[96,7,109,32]}},"sol":[[3,0,1,"f"],[1,0,"f"],[3,0,"f","p"],[1,1,0],[3,0,0,"p"]]},{"id":"p8cxn","lv":2,"q":"このターンのうちに勝て。相手のライフは残り1枚、プロジェクト「ルリビタキの保護」のHPは100。相手の前衛は「シングルプレイヤーマセッチ」。","n":5,"sp":{"t":11,"seed":390011,"p0":{"pj":89,"f":31,"b":[27,null],"hand":[77],"pw":[59,34,78,12,36,86],"disc":[45,96,24,4],"life":[110,32],"deck":[104,16,50,58,69]},"p1":{"pj":92,"f":32,"b":[null,null],"hand":[106,65],"pw":[95,54,52,107,88,36],"disc":[9,80,111,87,98],"life":[17],"deck":[28,42,18,6,45]}},"sol":[[3,0,0,"f"],[1,0,1],[8,0],[3,0,1,"f"],[3,0,"f","p"]]},{"id":"p1j5cf","lv":2,"q":"このターンのうちに勝て。相手のライフは残り1枚、プロジェクト「泉佐野郷土芸能の集い」のHPは80。相手の前衛はいない。","n":5,"sp":{"t":7,"seed":2573007,"p0":{"pj":91,"f":25,"b":[12,null],"hand":[72,48,15],"pw":[1,31,85],"disc":[58],"life":[86,110,51,44],"deck":[71,102,88,20,24,66,103]},"p1":{"pj":113,"f":null,"b":[96,null],"hand":[87,35,102,69,37,12,58],"pw":[82,99,28],"disc":[],"life":[43],"deck":[65,98,76,51,29,111,104,15]}},"sol":[[3,0,"f","p"],[3,0,0,"p"],[1,0,1],[15,0],[3,0,1,"p"]]},{"id":"p1q6fq","lv":2,"q":"このターンのうちに勝て。相手のライフは残り2枚、プロジェクト「ルリビタキの保護」のHPは100。相手の前衛は「健推サポーター」。","n":5,"sp":{"t":14,"seed":2901014,"p0":{"pj":89,"f":null,"b":[69,96],"hand":[59,104,102],"pw":[25,109,35,51,58,88],"disc":[21,16,86,74],"life":[95],"deck":[24,45,54,77]},"p1":{"pj":92,"f":80,"b":[13,null],"hand":[],"pw":[18,6,106,53,32,37,78],"disc":[7,87,8,69,104],"life":[96,85],"deck":[17,95,47,34]}},"sol":[[3,0,0,"f"],[1,1,"f"],[7,1,0],[3,0,"f","p"],[3,0,1,"p"]]},{"id":"p1tb3b","lv":2,"q":"このターンのうちに勝て。相手のライフは残り0枚、プロジェクト「関西国際空港」のHPは80。相手の前衛は「敏腕補佐官 にっしゃん」。","n":5,"sp":{"t":15,"seed":3047015,"p0":{"pj":40,"f":30,"b":[null,69],"hand":[68],"pw":[59,84,65,7,32,108,102],"disc":[9,15,37,107],"life":[42,51,28],"deck":[55,53,85]},"p1":{"pj":91,"f":31,"b":[49,41],"hand":[59],"pw":[25,108,10,35,51,16,20],"disc":[86,12,85,56,72,1,2],"life":[],"deck":[55,44]}},"sol":[[3,0,1,"f"],[1,0,0],[3,0,0,"f"],[7,0,0],[3,0,"f","p"]]},{"id":"p14g0z","lv":2,"q":"このターンのうちに勝て。相手のライフは残り1枚、プロジェクト「ルリビタキの保護」のHPは100。相手の前衛は「健康長寿に花束を」。","n":5,"sp":{"t":11,"seed":1887011,"p0":{"pj":38,"f":9,"b":[79,24],"hand":[99],"pw":[63,88,19,10,85],"disc":[6,96],"life":[51,15,20,86],"deck":[80,37,55,95,76]},"p1":{"pj":92,"f":69,"b":[64,98],"hand":[13,96,73],"pw":[85,35,80,74,87,46],"disc":[54],"life":[7],"deck":[18,5,111,82,52,106]}},"sol":[[17,"f"],[7,1,0],[3,0,"f","f"],[3,0,0,"p"],[3,0,1,"p"]]},{"id":"peyla","lv":2,"q":"このターンのうちに勝て。相手のライフは残り1枚、プロジェクト「関西国際空港」のHPは80。相手の前衛はいない。","n":5,"sp":{"t":14,"seed":698014,"p0":{"pj":40,"f":101,"b":[null,47],"hand":[62,80],"pw":[70,105,106,35,13,36,55],"disc":[85,43,27,61,41,42],"life":[],"deck":[50,9,34]},"p1":{"pj":91,"f":null,"b":[16,null],"hand":[88],"pw":[26,24,103,108,4,71],"disc":[50,101,49,58,55,99,77,86],"life":[12],"deck":[41,66,87]}},"sol":[[3,0,"f","p"],[1,1,0],[7,1,0],[3,0,1,"p"],[3,0,0,"p"]]},{"id":"p1pg77","lv":2,"q":"このターンのうちに勝て。相手のライフは残り2枚、プロジェクト「関西国際空港」のHPは80。相手の前衛は「メディカルケアのひでやん」。","n":6,"sp":{"t":11,"seed":2867011,"p0":{"pj":40,"f":null,"b":[104,null],"hand":[57,63,50,23],"pw":[76,3,35,102,69],"disc":[11],"life":[107,86,12,10],"deck":[71,74,36,34,2]},"p1":{"pj":91,"f":{"c":71,"ov":"活"},"b":[null,null],"hand":[99,1,50],"pw":[97,59,35,55,101,36],"disc":[49,51,26],"life":[37,16],"deck":[44,77,34,15,103]}},"sol":[[0,0],[1,0,"f"],[1,0,1],[3,0,1,"f"],[3,0,"f","p"],[3,0,0,"p"]]},{"id":"p12mg1","lv":2,"q":"このターンのうちに勝て。相手のライフは残り0枚、プロジェクト「泉佐野郷土芸能の集い」のHPは80。相手の前衛は「健推サポーター」。","n":5,"sp":{"t":17,"seed":1802017,"p0":{"pj":40,"f":null,"b":[null,null],"hand":[61,53],"pw":[24,36,107,37,19,108],"disc":[35,8,7,22,58,100,76,3],"life":[9,96,81],"deck":[43]},"p1":{"pj":113,"f":80,"b":[3,79],"hand":[88,2],"pw":[64,84,106,51,108,34,11,74],"disc":[75,13,53,56],"life":[],"deck":[17,96,67]}},"sol":[[1,0,"f"],[15,0],[1,0,0],[3,0,0,"f"],[3,0,"f","p"]]},{"id":"p20gt1","lv":2,"q":"このターンのうちに勝て。相手のライフは残り1枚、プロジェクト「ルリビタキの保護」のHPは100。相手の前衛は「正義の味方 山チャン」。","n":5,"sp":{"t":13,"seed":3381013,"p0":{"pj":38,"f":null,"b":[null,null],"hand":[79,37,78,98],"pw":[69,66,111,14,105,5],"disc":[77,52,45,104,34],"life":[2],"deck":[68,85,94,107]},"p1":{"pj":92,"f":82,"b":[7,69],"hand":[36,9,37],"pw":[47,13,18,107,64,86],"disc":[78,74],"life":[54],"deck":[65,62,95,80,84]}},"sol":[[1,0,"f"],[3,0,"f","f"],[2,0],[1,1,0],[3,0,0,"p"]]},{"id":"puex1","lv":2,"q":"このターンのうちに勝て。相手のライフは残り0枚、プロジェクト「ルリビタキの保護」のHPは100。相手の前衛は「ゼロカーボンゆたか」。","n":5,"sp":{"t":13,"seed":1419013,"p0":{"pj":38,"f":null,"b":[32,null],"hand":[87,7],"pw":[71,34,36,98,94,111,58,9],"disc":[56,60,21,5,30,2],"life":[41,57],"deck":[6]},"p1":{"pj":92,"f":21,"b":[74,null],"hand":[85,23,17],"pw":[9,42,96,52,82,65,36],"disc":[45,109,78,69,32],"life":[],"deck":[111,47,62]}},"sol":[[3,0,0,"f"],[1,1,"f"],[2,0],[7,0,"f"],[3,0,"f","p"]]},{"id":"ptypn","lv":2,"q":"このターンのうちに勝て。相手のライフは残り0枚、プロジェクト「ルリビタキの保護」のHPは100。相手の前衛は「マンホールY.T」。","n":5,"sp":{"t":11,"seed":1398011,"p0":{"pj":89,"f":null,"b":[102,null],"hand":[74,77],"pw":[21,25,78,13],"disc":[46,32,44,8],"life":[54,96,109],"deck":[111,27,88,51,17,86]},"p1":{"pj":92,"f":17,"b":[6,null],"hand":[64,107,85],"pw":[65,86,8,42,69],"disc":[52,88,46,61],"life":[],"deck":[111,32,28,9,45,96]}},"sol":[[3,0,0,"f"],[1,1,"f"],[8,0],[1,1,1],[3,0,"f","p"]]},{"id":"p1shro","lv":2,"q":"このターンのうちに勝て。相手のライフは残り2枚、プロジェクト「ルリビタキの保護」のHPは100。相手の前衛はいない。","n":6,"sp":{"t":12,"seed":3009012,"p0":{"pj":89,"f":77,"b":[null,96],"hand":[16,87],"pw":[37,8,17,68,36],"disc":[78,58,46,97],"life":[21,69],"deck":[109,5,54,59,102]},"p1":{"pj":92,"f":null,"b":[23,null],"hand":[109],"pw":[111,95,21,106,82,54],"disc":[28,35,8,18,52],"life":[47,87],"deck":[42,78,73,98,53]}},"sol":[[3,0,1,"p"],[1,0,0],[3,0,0,"p"],[2,0],[7,0,"f"],[3,0,"f","p"]]},{"id":"p3ijz","lv":2,"q":"このターンのうちに勝て。相手のライフは残り1枚、プロジェクト「泉佐野郷土芸能の集い」のHPは80。相手の前衛は「ミスター日本遺産」。","n":6,"sp":{"t":15,"seed":164015,"p0":{"pj":40,"f":null,"b":[null,null],"hand":[11,9,32],"pw":[82,13,102,70,46,35,36,34],"disc":[44,31,18,20,67],"life":[2,88],"deck":[14,59]},"p1":{"pj":113,"f":62,"b":[22,4],"hand":[16,58,18],"pw":[49,106,30,24,111,27,37],"disc":[95,100,74],"life":[19],"deck":[84,110,82]}},"sol":[[1,1,"f"],[1,1,0],[17,"f"],[7,1,1],[3,0,"f","f"],[3,0,0,"p"]]},{"id":"poltb","lv":2,"q":"このターンのうちに勝て。相手のライフは残り1枚、プロジェクト「恋人の聖地 LOVE RINKu」のHPは90。相手の前衛は「敏腕補佐官 にっしゃん」。","n":8,"sp":{"t":15,"seed":1148015,"p0":{"pj":91,"f":null,"b":[20,15],"hand":[41,55],"pw":[77,103,85,16,25,84],"disc":[1,99,31],"life":[29,50,71,111],"deck":[44,49,87]},"p1":{"pj":40,"f":31,"b":[null,10],"hand":[],"pw":[37,58,15,88,62,52,100,86],"disc":[105,46,109,13,50,54,2],"life":[70],"deck":[67,60]}},"sol":[[3,0,0,"f"],[3,0,1,"f"],[1,0,"f"],[3,0,"f","f"],[7,0,0],[1,0,0],[7,0,"f"],[3,0,0,"p"]]}]/*PUZ_END*/;
+const PZLV=["初級","中級","上級"];
+// 盤面から始める(自分=プレイヤー1のメインフェイズ。相手の選択はAI「普通」)
+function pzSet(sp){cfg={p0:sp.p0.pj,p1:sp.p1.pj,first:0,fdraw:1,ctl:["human","normal"],seed:(sp.seed>>>0)||1};newGame();
+ G.t=sp.t||5;G.a=0;
+ [0,1].forEach(i=>{const s=sp["p"+i],p=G.p[i];p.pj=s.pj;p.hand=[...(s.hand||[])];p.deck=[...(s.deck||[])];p.life=[...(s.life||[])];p.disc=[...(s.disc||[])];p.tmp=[];
+  p.pw=(s.pw||[]).map(c=>({c,u:false}));p.pd=0;const mk=x=>{if(!x)return null;const h=mkH(typeof x==="number"?x:x.c);h.en=G.t-1;if(x.ov)h.ov=x.ov;return h};p.f=mk(s.f);p.b=[mk(s.b&&s.b[0]),mk(s.b&&s.b[1])]});
+ Object.assign(G,{ph:"main",added:false,addN:0,sw:true,pend:[],over:null,T:[{f:0,b:0,at:{}},{f:0,b:0,at:{}}],pz:true,noRep:true,rec:true,acts:[],aiN:0,rs:(sp.seed>>>0)||1,log:["[詰めトレカ] このターンのうちに勝ってください"]})}
+// 正解の手順を k 手目まで進めた盤面(答えの再生・確認用。リプレイと同じく、記録される前の関数 ORIG で進める)
+function pzBuild(sp,acts,k){const keepCfg=cfg,keepG=G;REPLAYING++;UI.pzB=(UI.pzB||0)+1;let g=null,err=null;
+ try{pzSet(sp);const n=Math.min(k??acts.length,acts.length);for(let i=0;i<n;i++){const[fi,...a]=acts[i];evBump();ORIG[RECF[fi]](...a)}g=G}catch(e){err=e}finally{REPLAYING--;UI.pzB--;cfg=keepCfg;G=keepG}
+ if(err)throw err;return g}
+// 進み具合:{id:{h:ヒントを使った,a:答えを見た,s:解いた}}
+UI.pzs={};try{const v=JSON.parse(localStorage.getItem("sano_pz")||"{}");if(v&&typeof v==="object")UI.pzs=v}catch(e){}
+function pzSave(){try{localStorage.setItem("sano_pz",JSON.stringify(UI.pzs))}catch(e){}if(ST.db&&ST.uid&&ST.mode==="online"){try{ST.db.doc("data/users/"+ST.uid+"/pz").set({s:UI.pzs}).catch(()=>{})}catch(e){}}}
+async function pzLoad(){if(!ST.db||!ST.uid||UI.pzLd)return;UI.pzLd=1;try{const s=await ST.db.doc("data/users/"+ST.uid+"/pz").get();if(s.exists){const d=s.data();if(d&&d.s&&typeof d.s==="object"){for(const k in d.s){const a=UI.pzs[k]||{},b=d.s[k]||{};UI.pzs[k]={s:a.s||b.s,h:a.h||b.h,a:a.a||b.a}}try{localStorage.setItem("sano_pz",JSON.stringify(UI.pzs))}catch(e){}if(!G)render()}}}catch(e){}}
+const pzMark=id=>{const s=UI.pzs[id];if(!s)return"";if(s.s)return s.a?`<span class="pzm a">✓ 答えを見て解いた</span>`:s.h?`<span class="pzm h">✓ ヒントで解いた</span>`:`<span class="pzm">✓ 解いた</span>`;return s.a?`<span class="pzm a">答えを見た</span>`:""};
+function pzMenuHTML(){pzLoad();const n=PUZ.length,ok=PUZ.filter(p=>UI.pzs[p.id]&&UI.pzs[p.id].s).length;
+ if(!n)return`<div class="side"><b>詰めトレカ</b><div class="mut">問題を準備中です</div></div>`;
+ return`<div class="side"><div class="sec-h"><b>詰めトレカ</b><span class="cnt">${ok} / ${n}問 解いた</span></div><div class="mut">決まった盤面から始まる、自分のターン1回だけの問題です。<b>このターンのうちに勝てば正解</b>。手札・パワー・場のヒーローの効果を組み合わせて、相手のライフを0にして、プロジェクトにとどめを刺しましょう。相手は動きません(効果の選択だけ、相手が行います)。</div>
+ ${PZLV.map((l,lv)=>{const L=PUZ.map((p,i)=>[p,i]).filter(([p])=>p.lv===lv);if(!L.length)return"";const c=L.filter(([p])=>UI.pzs[p.id]&&UI.pzs[p.id].s).length;
+  return`<div class="pzlv"><h3>${l}<small>${c} / ${L.length}問</small></h3><div class="pzg">${L.map(([p,i],k)=>`<button class="pzb ${UI.pzs[p.id]&&UI.pzs[p.id].s?"ok":""}" data-act="pz" data-i="${i}"><b>第${k+1}問</b><small>${esc(CB[p.sp.p0.pj].name)} 対 ${esc(CB[p.sp.p1.pj].name)}・最少${p.n}手</small>${pzMark(p.id)}</button>`).join("")}</div></div>`}).join("")}</div>`}
+// メニューのタブ(カード図鑑とフレンド対戦の間)
+TABS.splice(4,0,["pz","詰めトレカ",'<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/>']);
+{const B=buildHTML;buildHTML=function(){if(UI.tab==="pz")return pzMenuHTML();return B.apply(this,arguments)}}
+function pzStart(i){const p=PUZ[i];if(!p)return;UI.pz={i,fail:false,hint:false,ans:null};UI.rsHide=false;pzSet(p.sp);hist=[];sel=null;UI.view=null;UI.det=null;render()}
+const pzNo=i=>{const p=PUZ[i];return PUZ.slice(0,i+1).filter(x=>x.lv===p.lv).length};
+if(typeof document!=="undefined")document.addEventListener("click",e=>{const b=e.target&&e.target.closest&&e.target.closest('[data-act="pz"],[data-pz]');if(!b)return;
+ if(b.dataset.act==="pz"){e.preventDefault();e.stopPropagation();pzStart(+b.dataset.i);return}
+ if(!G||!G.pz||!UI.pz)return;e.preventDefault();e.stopPropagation();const a=b.dataset.pz,P=PUZ[UI.pz.i],me=UI.pzs[P.id]||(UI.pzs[P.id]={});
+ if(a==="retry")pzStart(UI.pz.i);
+ else if(a==="list"){UI.pz=null;G=null;UI.tab="pz";render()}
+ else if(a==="next"){const j=PUZ.findIndex((p,k)=>k>UI.pz.i&&p.lv===P.lv);if(j>=0)pzStart(j);else{UI.pz=null;G=null;UI.tab="pz";render()}}
+ else if(a==="hint"){me.h=true;pzSave();pzStart(UI.pz.i);UI.pz.hint=true;render()}
+ else if(a==="ans"){me.a=true;pzSave();UI.pz.fail=false;UI.pz.ans={k:0};pzShow()}
+ else if(a==="af"||a==="ab"||a==="a0"||a==="a9"){const A=UI.pz.ans,n=P.sol.length;A.k=a==="af"?Math.min(n,A.k+1):a==="ab"?Math.max(0,A.k-1):a==="a0"?0:n;pzShow()}
+ else if(a==="ax"){UI.pz.ans=null;pzStart(UI.pz.i)}},true);
+// 答えを k 手目まで進めて見せる(盤面はリプレイと同じく操作できない)
+function pzShow(){const P=PUZ[UI.pz.i],A=UI.pz.ans;try{G=pzBuild(P.sp,P.sol,A.k)}catch(e){UI.pz.ans=null;return}G.replay=true;G.pzAns=true;hist=[];sel=null;render()}
+// 手の説明(答えの再生・ヒント用)
+function pzActTxt(a,g){const[fi,...x]=a,n=RECF[fi],c=i=>CB[g.p[0].hand[i]]?CB[g.p[0].hand[i]].name:"カード",sl=s=>s==="f"?"前衛":s==="p"?"プロジェクト":"後衛"+(s+1),hn=(pi,s)=>{const h=s==="p"?null:(s==="f"?g.p[pi].f:g.p[pi].b[s]);return h?CB[h.c].name:sl(s)};
+ if(n==="addPower")return`「${c(x[0])}」をパワーに置く`;if(n==="play")return`「${c(x[0])}」を${sl(x[1])}に登場させる`;if(n==="useItem")return`「${c(x[0])}」を使う`;
+ if(n==="attack")return`「${hn(x[0],x[1])}」で${x[2]==="p"?"相手のプロジェクト":"「"+hn(1-x[0],x[2])+"」"}を攻撃`;if(n==="pTgt")return`効果の対象に「${hn(x[0],x[1])}」を選ぶ`;
+ if(n==="pPick"){const q=g.pend[0];const z=q&&g.p[q.ow]&&g.p[q.ow][q.z];return`「${z&&CB[z[x[0]]]?CB[z[x[0]]].name:"カード"}」を選ぶ`}if(n==="pSlot")return`${sl(x[0])}を選ぶ`;if(n==="pAttr")return`属性「${x[0]}」を選ぶ`;
+ if(n==="pSkip")return"効果を使わない";if(n==="pYes")return"パワーを支払って攻撃力を上げる";if(n==="pRedir")return x[0]<0?"(相手)攻撃対象を変更しない":"(相手)攻撃対象を変更する";if(n==="u70")return"ライフ1枚を捨てて攻撃力+80";if(n==="s9")return"相手の前衛と後衛を入れ替える";
+ if(n==="pPw")return`パワー${x[0]+1}を選ぶ`;if(n==="p22")return`いまに~を${sl(x[0])}に登場させる`;if(n==="p52")return x[0]?"(相手)道路守護神ヒロを捨てる":"(相手)捨てない";if(n==="pOrd")return"効果の順番を選ぶ";return n}
+// ヒント:最初の一手を光らせる
+function pzHintSel(a){const[fi,...x]=a,n=RECF[fi];if(n==="addPower"||n==="play"||n==="useItem")return`.handz [data-h="${x[0]}"]`;if(n==="attack"||n==="u70"||n==="s9")return`.mat [data-pi="0"][data-s="${n==="attack"?x[1]:"f"}"]`;return null}
+// 画面:問題文の箱・結果・答えの帯。ターン終了は「このターンでは勝てませんでした」にする(相手のターンに進まない)
+{const E=endTurn;endTurn=function(){if(G&&G.pz&&!G.over&&!SIM&&!BATCH&&!REPLAYING&&!G.replay&&UI.pz){UI.pz.fail=true;render();return}return E.apply(this,arguments)}}
+{const RH=resHTML;resHTML=function(){if(!G||!G.pz||!UI.pz)return RH.apply(this,arguments);if(G.pzAns)return"";const ok=G.over.w===0;
+ return`<div class="pzov"><div><div class="big ${ok?"ok":"ng"}">${ok?"正解!":"不正解"}</div><div>${ok?"このターンで勝ちました。":esc(G.over.why||"")}</div><div class="bt">${ok?`<button class="p" data-pz="next">次の問題</button>`:`<button class="p" data-pz="retry">やり直す</button><button data-pz="ans">答えを見る</button>`}<button data-pz="retry">${ok?"もう一度":""}</button><button data-pz="list">問題の一覧へ</button></div></div></div>`.replace('<button data-pz="retry"></button>',"")}}
+{const R8=render;render=function(){if(UI.pzB)return;if(G&&G.pz&&G.over&&G.over.w===0&&UI.pz&&!G.pzAns&&!G.pzDone){G.pzDone=true;const P=PUZ[UI.pz.i];if(P){const s=UI.pzs[P.id]||(UI.pzs[P.id]={});s.s=true;pzSave()}}
+ const r=R8.apply(this,arguments);try{if(G&&G.pz&&UI.pz&&!SIM&&typeof document!=="undefined"){const P=PUZ[UI.pz.i],AP=$("#app"),A=UI.pz.ans;
+  const box=`<div class="pzbox"><div class="pzt">詰めトレカ ${PZLV[P.lv]} 第${pzNo(UI.pz.i)}問</div><div class="pzq">${esc(P.q)}</div><div class="pzu">使えるもの:手札${G.p[0].hand.length}枚・パワー${G.p[0].pw.length}枚(最少${P.n}手)</div><div class="pzbt"><button data-pz="hint">ヒント</button><button data-pz="ans">答えを見る</button><button data-pz="retry">やり直す</button><button data-pz="list">一覧へ</button></div></div>`;
+  // 描画しなおしで盤面の一部が残ったときに、問題の枠が重ならないよう、前の枠を消してから入れる
+  const olds=[...AP.querySelectorAll(".pzbox")],old=olds.shift();olds.forEach(e=>e.remove());
+  if(AP.classList.contains("lay-pc")){const lg=AP.querySelector(".sidec .logos");if(lg){if(old)old.remove();lg.outerHTML=box}else if(old)old.outerHTML=box}else{if(old)old.remove();const bc=AP.querySelector(".boardc");if(bc)bc.insertAdjacentHTML("afterbegin",box)}
+  if(UI.pz.hint&&!A&&!G.over&&P.sol[0]){const s=pzHintSel(P.sol[0]);if(s)AP.querySelectorAll(s).forEach(e=>e.classList.add("pzhl"))}
+  if(UI.pz.fail&&!G.over)AP.insertAdjacentHTML("beforeend",`<div class="pzov"><div><div class="big ng">このターンでは勝てませんでした</div><div class="bt"><button class="p" data-pz="retry">やり直す</button><button data-pz="hint">ヒント</button><button data-pz="ans">答えを見る</button><button data-pz="list">問題の一覧へ</button></div></div></div>`);
+  if(A){const g0=pzBuild(P.sp,P.sol,Math.max(0,A.k-1));AP.insertAdjacentHTML("beforeend",`<div class="pzans"><span>答え ${A.k} / ${P.sol.length}手:${A.k?esc(pzActTxt(P.sol[A.k-1],g0)):"最初の盤面"}</span><button data-pz="a0">最初</button><button data-pz="ab">前へ</button><button class="p" data-pz="af">次へ</button><button data-pz="ax">閉じる</button></div>`)}}}catch(e){}return r}}
 
 render();
 </script></body></html>
