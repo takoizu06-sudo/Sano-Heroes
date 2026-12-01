@@ -530,6 +530,12 @@ body:has(.lay-sp) #cutin .ci{gap:12px;padding:12px 16px 12px 12px}
 #tbanner div.op{background:linear-gradient(90deg,transparent,rgba(196,82,32,.92) 18%,rgba(196,82,32,.92) 82%,transparent)}
 @keyframes tbin{0%{opacity:0;transform:scaleX(.3)}15%{opacity:1;transform:none}80%{opacity:1}100%{opacity:0;transform:translateY(-10px)}}
 @media (prefers-reduced-motion:reduce){#tbanner div{animation:fxfade var(--tbd,900ms) forwards}}
+/* ===== フレンド対戦のスタンプ(ver 2026.12.02i) ===== */
+.stpw{display:inline-flex;gap:4px;flex-wrap:wrap;align-items:center}
+#netbar .stpw button{font-size:12px;padding:3px 8px}
+.stbub{position:fixed;z-index:88;pointer-events:none;padding:8px 14px;border-radius:16px;background:#fff;color:#1c1e22;font:800 16px/1.3 system-ui,sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.35);border:2px solid #4f8cff;animation:stbin 3s ease-out forwards;white-space:nowrap}
+.stbub.op{border-color:var(--p2c,#d9642a)}.stbub small{display:block;font-size:11px;color:#6b7280;font-weight:700}
+@keyframes stbin{0%{opacity:0;transform:translateY(8px) scale(.8)}8%{opacity:1;transform:none}85%{opacity:1}100%{opacity:0}}
 </style></head><body><div id="app"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script>
@@ -2557,8 +2563,9 @@ TUT.push({t:"便利な機能",d:"ルール早見・攻撃力の内訳・効果�
 
 
 // ===== 第3回の追加(2026-11-20):バージョン表示・効果の順番・ターン終了の確認・キー操作・ログ・管理機能 =====
-const APP_VER="2026.12.02h";
+const APP_VER="2026.12.02i";
 const CHG=[
+ {v:"2026.12.02i",d:"2026-12-02",l:["フレンド対戦にスタンプを追加:下の帯の「スタンプ」から「よろしく!」「ナイス!」「ちょっと待って」「ありがとう!」「GG」などを送れます(決まった言葉だけ。続けて送るには3秒あけます)。相手の画面に吹き出しで数秒出て、観戦している人にも見えます","対戦画面の設定に「相手のスタンプを表示しない」を追加(フレンド対戦・観戦のとき)"]},
  {v:"2026.12.02h",d:"2026-12-02",l:["ターンの区切りに「あなたのターン」「相手のターン」のバナーを一瞬出すようにした(観戦・AI同士では「プレイヤー〇のターン」)","カードの動きを追加:ドローは山札から手札へ、ライフが減るときはライフから手札へ、退場は捨て札へカードが飛ぶ。登場はスライドイン、攻撃は対象へ踏み込んでヒット","動きは「演出の速さ」の設定に従います(「なし」では動きません)。動きの途中でも操作できます"]},
  {v:"2026.12.02g",d:"2026-12-02",l:["用語の説明:カードの効果の文・ルール早見・チュートリアルの中の用語(前衛・後衛・パワー・退場・効果ダメージ・攻撃ダメージ・スイッチ・ライフ・捨て札・登場したとき など)に点線が付き、押す(PCはマウスを乗せる)と短い説明が出るようにした","ルール早見に「用語」の一覧を追加(同じ説明文)"]},
  {v:"2026.12.02f",d:"2026-12-02",l:["盤面のカードに、かかっている効果を小さなアイコンで出すようにした:攻撃力・HPの増減(攻+20 など)、このターンだけの効果(今だけ)、攻撃できない、特性が無効、ダメージを受けない条件(守)。PCはマウスを乗せる、スマホは押すと「〇〇の効果で攻撃力+20」のように理由が出ます(カード詳細の「攻撃力・HPの内訳」と同じ計算)","元の値より上がった攻撃力・HPは緑、下がったものは赤で表示するようにした"]},
@@ -3057,6 +3064,27 @@ function tBanner(pi){const D=fxDur(950);if(!D)return;const me=rsMe();let w=docum
   else if(o.k==="line"&&o.atk){const a=fxEl(o.from),b=fxEl(o.to);if(a&&b&&a.animate){const r1=a.getBoundingClientRect(),r2=b.getBoundingClientRect(),dx=(r2.left-r1.left)*.22,dy=(r2.top-r1.top)*.22;
    a.animate([{transform:"none"},{transform:`translate(${dx}px,${dy}px) scale(1.06)`,offset:.4},{transform:"none"}],{duration:fxDur(420),easing:"ease-out"});
    b.animate([{transform:"none"},{transform:"none",offset:.4},{transform:"translateX(-5px)"},{transform:"translateX(5px)"},{transform:"none"}],{duration:fxDur(420)})}}})}catch(e){}}}
+
+// 9. フレンド対戦のスタンプ:決まった言葉だけ送れる(自由な文字は書けない)。盤面の操作とは別のメッセージ(t:"stamp")で、RECF には入れない
+//    相手の画面に吹き出しで数秒出す。観戦者にも、部屋を作った人から転送する。連打できないように3秒あける。設定で相手のスタンプを隠せる
+const STAMPS=["よろしく!","ナイス!","ちょっと待って","ありがとう!","GG","うまい!","しまった…","考え中…"];
+UI.noStamp=false;try{UI.noStamp=localStorage.getItem("sano_nostamp")==="1"}catch(e){}
+let STLAST=0,STIN=0;
+function stampShow(pi,k,mine){if(typeof document==="undefined"||!G||!STAMPS[k])return;const pj=document.querySelector(`.mat .slot.pj[data-pi="${pi}"]`),ps=pj&&pj.closest(".pside"),hd=ps&&ps.querySelector(".phead");
+ const d=document.createElement("div");d.className="stbub"+(mine?"":" op");d.innerHTML=`<small>${esc(mine?"あなた":lab(pi))}</small>${esc(STAMPS[k])}`;document.body.appendChild(d);
+ const r=hd?hd.getBoundingClientRect():{left:innerWidth/2,top:80,width:0,height:0},w=d.offsetWidth;d.style.left=Math.max(8,Math.min(innerWidth-w-8,r.left+r.width/2-w/2))+"px";d.style.top=Math.max(8,r.top+r.height+4)+"px";setTimeout(()=>d.remove(),3000)}
+function stampSend(k){if(!G||!G.net||G.net.spec||!STAMPS[k])return;const now=Date.now();if(now-STLAST<3000)return;STLAST=now;netSend({t:"stamp",k});if(NET.role==="host")try{specPub({t:"stamp",k,pi:G.net.me})}catch(e){}stampShow(G.net.me,k,true);UI.stOpen=false;netBar()}
+{const RV=netRecv;netRecv=function(m){if(m&&m.t==="stamp"){const k=m.k|0,now=Date.now();if(!G||!G.net||G.net.spec||!STAMPS[k]||now-STIN<1000)return;STIN=now;const pi=1-G.net.me;
+  if(NET.role==="host")try{specPub({t:"stamp",k,pi})}catch(e){}if(!UI.noStamp)stampShow(pi,k,false);return}return RV.apply(this,arguments)}}
+{const SR=specRecv;specRecv=function(m){if(m&&m.t==="stamp"){const k=m.k|0;if(NET.role==="spec"&&G&&STAMPS[k]&&(m.pi===0||m.pi===1)&&!UI.noStamp)stampShow(m.pi,k,false);return}return SR.apply(this,arguments)}}
+// フレンド対戦の帯に「スタンプ」ボタン
+{const NB=netBar;netBar=function(){const r=NB.apply(this,arguments);try{const el=document.getElementById("netbar");if(el&&G&&G.net&&!G.net.spec&&!G.replay&&NET.conn){const w=document.createElement("span");w.className="stpw";
+  w.innerHTML=UI.stOpen?STAMPS.map((s,k)=>`<button data-stamp="${k}">${esc(s)}</button>`).join("")+`<button data-stamp-x>閉じる</button>`:`<button data-stamp-open>スタンプ</button>`;el.appendChild(w)}}catch(e){}return r}}
+if(typeof document!=="undefined")document.addEventListener("click",e=>{const b=e.target&&e.target.closest&&e.target.closest("[data-stamp],[data-stamp-open],[data-stamp-x]");if(!b)return;e.preventDefault();e.stopPropagation();
+ if(b.dataset.stampOpen!==undefined){UI.stOpen=true;netBar()}else if(b.dataset.stampX!==undefined){UI.stOpen=false;netBar()}else stampSend(+b.dataset.stamp)},true);
+// 設定:相手のスタンプを表示しない(フレンド対戦・観戦のときだけ出す)
+{const O=optsHTML;optsHTML=function(){const h=O.apply(this,arguments);if(!G||!G.net)return h;return h.replace(/<\/div>\s*$/,"")+`<label><input type="checkbox" data-opt="noStamp" ${UI.noStamp?"checked":""}> 相手のスタンプを表示しない</label></div>`}}
+{const O=gameOpt;gameOpt=function(e){const t=e&&e.target;if(t&&t.dataset&&t.dataset.opt==="noStamp"){UI.noStamp=t.checked;try{localStorage.setItem("sano_nostamp",t.checked?"1":"0")}catch(x){}return}return O.apply(this,arguments)}}
 
 render();
 </script></body></html>
