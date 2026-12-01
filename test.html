@@ -8,6 +8,14 @@
 </style></head><body>
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8"><title>【テスト】SANOヒーローズ シミュレーター</title>
+<!-- アクセス数(GoatCounter、外部版だけ。https://sanoheros.goatcounter.com で見られる) -->
+<script data-goatcounter="https://sanoheros.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script>
+// ページを開いた回数に加えて、対戦開始・フレンド対戦・チュートリアルのボタンが押された回数もイベントとして数える
+document.addEventListener("click",e=>{const b=e.target&&e.target.closest&&e.target.closest("button");if(!b||!window.goatcounter||!goatcounter.count)return;let n=null;const d=b.dataset;
+ if(d.act==="go")n="対戦開始";else if(d.net==="create")n="フレンド対戦-部屋を作る";else if(d.net==="join")n="フレンド対戦-部屋に入る";else if(d.net==="start")n="フレンド対戦開始";else if(d.act==="tstart")n="チュートリアル第"+(+d.ch+1)+"章";
+ if(n)try{goatcounter.count({path:"event/"+n,title:n,event:true})}catch(_){}},true);
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@500;700&display=swap" rel="stylesheet">
 <style>
