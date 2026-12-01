@@ -5,7 +5,7 @@
 //   ページを4つ並べて同時に探す(CPU の数に合わせる)。
 const {chromium}=require('playwright'),path=require('path'),fs=require('fs');
 const file=path.resolve(process.argv[2]||'test.html'),MIN=+(process.argv[3]||20),WRITE=process.argv.includes('--write');
-const PER=30;// 1段階の問題数
+const PER=10;// 1段階の問題数(2026-12-01 本人「問題数を絞って難易度を上げて」で 30→10)
 
 // ===== ページの中で動かす部分 =====
 function pageInit(){
@@ -53,30 +53,31 @@ function pageInit(){
  // 1つの盤面を調べる。良い問題なら情報を返す
  window.pzEval=function(sp){const keepG=G,keepC=cfg;try{
   pzSet(sp);const base=JSON.parse(JSON.stringify(G));
-  const r=pzSolve(9,false,6000);if(!r.sol)return{ng:"解けない"};
+  const r=pzSolve(11,false,15000);if(!r.sol)return{ng:"解けない"};
   // 攻撃だけで勝てるものは捨てる
-  G=JSON.parse(JSON.stringify(base));const ra=pzSolve(9,true,3000);if(ra.sol)return{ng:"攻撃だけ"};
-  const sol=r.sol,n=sol.filter(m=>!["pRedir","p52"].includes(m[0])).length;if(n<2)return{ng:"短い"};
-  // 効果の選択がなく2手で終わるもの(アイテム1枚→攻撃 など)は簡単すぎる
-  if(n<3&&!r.sol.some(m=>m[0].startsWith("p")&&m[0]!=="play"))return{ng:"簡単すぎ"};
+  G=JSON.parse(JSON.stringify(base));const ra=pzSolve(11,true,4000);if(ra.sol)return{ng:"攻撃だけ"};
+  const sol=r.sol,n=sol.filter(m=>!["pRedir","p52"].includes(m[0])).length;if(n<4)return{ng:"短い"};
+  // 攻撃以外の手(登場・アイテム・パワー・スイッチ・効果の起動)を2つ以上使わないと勝てないものだけ残す
+  const prep=sol.filter(m=>["play","useItem","addPower","sw","u70","s9"].includes(m[0])).length;if(prep<2)return{ng:"簡単すぎ"};
   // 最初の一手のうち、勝てるものの割合
   G=JSON.parse(JSON.stringify(base));const M=pzMoves(false);let win=0;
-  for(const m of M){G=JSON.parse(JSON.stringify(base));SIM++;try{globalThis[m[0]](...m.slice(1))}catch(e){}finally{SIM--}const rr=pzSolve(8,false,2500);if(rr.sol||(G.over&&G.over.w===0))win++}
-  if(win>M.length/2)return{ng:"勝てる一手が多い"};
+  for(const m of M){G=JSON.parse(JSON.stringify(base));SIM++;try{globalThis[m[0]](...m.slice(1))}catch(e){}finally{SIM--}const rr=pzSolve(10,false,6000);if(rr.sol||(G.over&&G.over.w===0))win++;if(win>2)break}
+  // 最初の一手で勝ちにつながるのが2つまで、かつ全体の1/4以下
+  if(win>2||win>M.length/4)return{ng:"勝てる一手が多い"};
   // 運に左右されないか:種を変えて(山札も混ぜて)同じ手順で勝てるか
   const acts=sol.map(m=>[RECF.indexOf(m[0]),...m.slice(1)]);
   for(const s2 of [7,99,12345,777777]){const sp2=JSON.parse(JSON.stringify(sp));sp2.seed=s2;[0,1].forEach(i=>{const d=sp2["p"+i].deck;for(let j=d.length-1;j>0;j--){const k=(s2*(j+3)*2654435761>>>0)%(j+1);[d[j],d[k]]=[d[k],d[j]]}});
    let g;try{g=pzBuild(sp2,acts)}catch(e){return{ng:"再現できない"}}if(!g.over||g.over.w!==0)return{ng:"運に左右される"}}
   {let g;try{g=pzBuild(sp,acts)}catch(e){return{ng:"再現できない"}}if(!g.over||g.over.w!==0)return{ng:"再現できない"}}
   const ch=sol.filter(m=>m[0].startsWith("p")&&m[0]!=="play").length,use=sol.filter(m=>m[0]==="useItem"||m[0]==="play").length;
-  const wrong=M.length?1-win/M.length:0,score=n*1.0+ch*1.2+use*0.8+wrong*3;
+  const wrong=M.length?1-win/M.length:0,score=n*1.0+ch*1.2+use*0.8+prep*0.8+wrong*4;
   const cards=[...new Set([sp.p0.f,...sp.p0.b,...sp.p1.f?[sp.p1.f]:[],...sp.p1.b].filter(Boolean).map(x=>x.c??x).concat(sp.p0.hand))];
   return{ok:1,acts,n,score,M:M.length,win,cards,nodes:r.nodes}}catch(e){return{ng:"エラー "+String(e&&e.message||e).slice(0,80)}}finally{G=keepG;cfg=keepC}};
  // AI同士で1試合して、問題になりそうな盤面を集める
  window.pzHarvest=function(gi){const out=[],PJS=PJ.map(c=>c.n);const keepG=G,keepC=cfg;BATCH++;
   try{cfg={p0:PJS[gi%PJS.length],p1:PJS[(gi*7+3)%PJS.length],first:gi%2,fdraw:1,ctl:["strong","strong"],seed:1000+gi};G=null;newGame();let st=0,lastT=-1;
    while(!G.over&&st++<4000){if(G.ph==="main"&&!G.pend.length&&G.t!==lastT&&G.t>=3){lastT=G.t;const op=G.p[1-G.a];
-     const heroes=hs(0).length+hs(1).length;if(op.life.length<=2&&heroes<=6&&G.p[G.a].hand.length<=6)out.push(pzSpec(gi*1000+G.t))}
+     const heroes=hs(0).length+hs(1).length;if(op.life.length<=3&&heroes<=6&&G.p[G.a].hand.length<=7)out.push(pzSpec(gi*1000+G.t))}
     btStep()}}catch(e){}finally{BATCH--;G=keepG;cfg=keepC}return out};
 }
 
