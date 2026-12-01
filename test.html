@@ -464,6 +464,18 @@ body:has(#app[class^="lay-"])::after{-webkit-mask:none;mask:none;opacity:.7}
 .lay-sp .cpf{padding:8px 12px}
 @media (max-height:700px){.lay-sp .cpc{width:100px}.lay-sp .cpx{-webkit-line-clamp:2}}
 @media (prefers-reduced-motion:reduce){.cpan{animation:none}}
+/* ===== 盤面の対象を選ぶ効果(ver 2026.12.02b) ===== */
+.tgband{position:sticky;top:0;z-index:6;display:flex;gap:10px;align-items:center;margin:0 auto 6px;width:min(100%,720px);padding:8px 12px;border-radius:14px;background:color-mix(in srgb,var(--panel) 92%,transparent);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);border:2px solid var(--tgc,#ff5a4a);box-shadow:0 8px 24px rgba(0,0,0,.3);color:var(--fg);pointer-events:none;animation:cpin .18s ease-out}
+.tgband button{pointer-events:auto;min-height:38px;padding:4px 14px;font-weight:700;flex:none}
+.tgb-i{flex:none;width:38px;aspect-ratio:63/88;border-radius:5px;background:#26344a center/cover no-repeat;box-shadow:0 2px 6px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center}
+.tgb-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}.tgb-t small{font-size:12px;color:var(--mut);font-weight:700}.tgb-t b{font-size:15.5px;line-height:1.35}.tgb-t span{font-size:12px;color:var(--bad);font-weight:700}
+.lay-pc .tgband{margin-bottom:-70px}
+.lay-sp .tgband{width:auto;margin:0 0 6px;top:env(safe-area-inset-top,0px)}.lay-sp .tgb-t b{font-size:14px}
+.tgmode .mat .slot[data-n]:not(.tg):not(.pj){filter:brightness(.45) saturate(.6);transition:filter .2s}
+.tgmode .mat .tg{animation:tgpulse 1.1s ease-in-out infinite;position:relative;z-index:1}
+@keyframes tgpulse{0%,100%{box-shadow:0 0 0 0 rgba(255,90,74,.0),0 0 10px 2px rgba(255,90,74,.55)}50%{box-shadow:0 0 0 4px rgba(255,90,74,.35),0 0 22px 8px rgba(255,90,74,.75)}}
+.tgno{position:absolute;right:-6px;top:-8px;z-index:3;min-width:22px;height:22px;border-radius:11px;background:var(--tgc,#ff5a4a);color:#fff;font:800 13px/22px system-ui,sans-serif;text-align:center;font-style:normal;box-shadow:0 2px 6px rgba(0,0,0,.4);pointer-events:none}
+@media (prefers-reduced-motion:reduce){.tgmode .mat .tg{animation:none;box-shadow:0 0 14px 4px rgba(255,90,74,.7)}.tgband{animation:none}}
 </style></head><body><div id="app"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script>
@@ -955,7 +967,7 @@ function render(){if(SIM||BATCH)return;const AP=$("#app");
  const hand=G.net&&G.net.spec?`<span class="mut">観戦中は手札は見えません(${G.p[vw].hand.length}枚)</span>`:G.p[vw].hand.map((c,i)=>{const d=CB[c],u=imgUrl(c),cs=costOf(vw,c),sl=vw===G.a&&sel&&sel.k==="hand"&&sel.i===i?"sel":"",hd=vw===G.a?`data-h="${i}"`:"";
   return u?`<div class="card hc im ${sl}" ${hd} ${vw===G.a&&!G.tut?'draggable="true"':""} data-n="${c}" style="background-image:url('${u}')">${d.t==="HERO"&&cs!==d.cost?`<div class="ov2">コスト${cs}</div>`:""}</div>`:`<div class="card hc ${sl}" ${hd} ${vw===G.a&&!G.tut?'draggable="true"':""} data-n="${c}">${bdg(d.a)}<span class="nm">${d.name}</span><div>${d.t==="ITEM"?`アイテム コスト${d.cost}`:`コスト${cs} HP${d.hp} 攻${d.atk}`}</div></div>`}).join("")||'<span class="mut">手札はありません</span>';
  const lm=layMode();AP.className="lay-"+lm;
- AP.innerHTML=`<div class="game">${detAside()}<section class="boardc">${side(1-vw)}${side(vw)}</section><section class="sidec">${G.tut&&TUTS?tutHTML():`<img class="logos" src="img/d5819826053159af2efe1c308eebd539.jpg" alt="SANOヒーローズトレカ">`}<div class="tinfo"><b>ターン${G.t}</b><span class="mut">${G.ph==="standby"?"スタンバイ":"メイン"}フェイズ</span><button id="lay" title="画面レイアウトの切り替え">表示:${LAYN[UI.lay]}${UI.lay==="auto"?"("+LAYN[lm]+")":""}</button></div>
+ AP.innerHTML=`<div class="game">${detAside()}<section class="boardc ${tgOn(q)?"tgmode":""}">${tgBand(q)}${side(1-vw)}${side(vw)}</section><section class="sidec">${G.tut&&TUTS?tutHTML():`<img class="logos" src="img/d5819826053159af2efe1c308eebd539.jpg" alt="SANOヒーローズトレカ">`}<div class="tinfo"><b>ターン${G.t}</b><span class="mut">${G.ph==="standby"?"スタンバイ":"メイン"}フェイズ</span><button id="lay" title="画面レイアウトの切り替え">表示:${LAYN[UI.lay]}${UI.lay==="auto"?"("+LAYN[lm]+")":""}</button></div>
  ${G.tut?"":optsHTML()}<div class="sysb">${G.tut?"":`<button id="sur" ${isAI(0)&&isAI(1)?"disabled":""}>降参</button>`}<button data-ed="rules">ルール早見</button>${G.tut?"":`<button data-ed="repopen">不具合を報告</button>`}${!G.tut&&!G.replay&&ST.admin?`<button data-ed="open">盤面エディタ</button>`+(G.tr?`<button class="p" data-ed="x7trx">記録を終えてテストに保存(${G.tr.acts.length}手)</button><button data-ed="x7trc">記録をやめる</button>`:G.over?"":`<button data-ed="x7trs">テストを記録</button>`):""}<button id="rs">メニューに戻る</button></div></section>${viewHTML(vw)}<div class="bar actb">${bar}${G.tut?"":`<button id="undo" ${hist.length&&!(isAI(0)&&isAI(1))&&!G.net?"":"disabled"}>取り消し</button>`}</div><div class="handz ${vw===G.a?"on":""}"><div class="zl2">${lab(vw)}の手札</div><div class="row">${hand}</div></div></div>
  ${G.over&&!G.tut?`<div class="ov"><div>プレイヤー${G.over.w+1}の勝利<br><small>${G.over.why}</small><br><br><button class="p" id="rs2">メニューに戻る</button></div></div>`:""}${qPanel(q)}${rpBarHTML()}${UI.edOpen&&ST.admin?edHTML():""}${UI.rep?repHTML():""}`;
  AP.onclick=e=>{const t=e.target.closest("[data-h],[data-s],[data-sw],[data-pw],[data-pl],[data-use],[data-s9],[data-pc],[data-y52],[data-at],[data-sl],[data-pp],[data-u70],[data-skip],[data-yes],[data-p22],[data-rd],[data-od],[data-view],[data-tnext],[data-texit],[data-tch],[data-tbuild],[data-tplay],[data-pan],[data-undo],#vclose,#tomain,#end,#undo,#sur,#rs,#rs2,#lay");if(!t)return;
@@ -2491,8 +2503,9 @@ TUT.push({t:"便利な機能",d:"ルール早見・攻撃力の内訳・効果�
 
 
 // ===== 第3回の追加(2026-11-20):バージョン表示・効果の順番・ターン終了の確認・キー操作・ログ・管理機能 =====
-const APP_VER="2026.12.02";
+const APP_VER="2026.12.02b";
 const CHG=[
+ {v:"2026.12.02b",d:"2026-12-02",l:["効果で盤面のヒーローを選ぶとき(にゅーさつ執行人のダメージ、泉州タオルの属性変更など)は、盤面のすぐ上に、どのカードの効果か(絵と名前)と説明、「使わない」「取り消し」を大きく出すようにした","選べるヒーローを光らせ、選べないヒーローは少し暗くして、候補が分かりやすいようにした。PCでは候補に番号が付き、数字キーでも選べます"]},
  {v:"2026.12.02",d:"2026-12-02",l:["効果でカードを選ぶとき(捨て札・手札・山札から選ぶ、属性を選ぶ、効果の順番、登場させる場所、攻撃対象の変更など)は、盤面の上に出る選択パネルで選ぶようにした(PCは画面の中央、スマホは画面の下から出ます)。どのカードの効果かを絵と名前で大きく表示し、候補のカードは絵・コスト・攻撃力・HP・効果の要点つきで並びます","選択パネル:PCはカードにマウスを乗せると左に詳細、スマホは長押しで詳細。「盤面を見る」でパネルをたたんで盤面を確認でき、下の帯の「選ぶパネルを開く」で戻せます。数字キー1〜9でも選べます","登場させる場所は、盤面の光っている場所を押しても選べるようにした","相手やAIが効果を選んでいる間は「〇〇が選んでいます(「カード名」の効果)」と表示するようにした(候補のカードは見せません)"]},
  {v:"2026.12.01j",d:"2026-12-01",l:["自動テストを1件追加(131件):フレンド対戦で、相手の番に発動する効果の選択(のりザエモンなどの攻撃の変更、地域通貨の番人 いまに～の登場、にっしゃんの退場時の効果)を相手から正しく受け取れること"]},
  {v:"2026.12.01i",d:"2026-12-01",l:["フレンド対戦の守りを強くした:相手から、こちらの番の操作(ターン終了など)が届いても実行せず、盤面を合わせ直すようにした。相手のデッキがデッキのルールに合っていないときは対戦を始めないようにした","フレンド対戦で受け取る操作の一覧を、記録用の一覧から作るようにした(片方だけ直して、ある操作だけ相手に伝わらなくなることを防ぐ)。自動テストを2件追加(130件)"]},
@@ -2555,7 +2568,7 @@ if(typeof document!=="undefined"&&document.addEventListener)document.addEventLis
  const clk=sel=>{const b=document.querySelector(sel);if(b&&!b.disabled){e.preventDefault();b.click();return true}return false};const k=e.key.toLowerCase();
  if(k==="e")return clk("#end");if(k==="z")return clk("#undo");if(k==="m")return clk("#tomain");
  if(e.key==="Escape"){if(sel||UI.view){sel=null;UI.view=null;UI.endArm=false;render()}return}
- if(/^[1-9]$/.test(e.key)&&q){const pn=document.querySelector(".cpan:not(.min)"),bs=[...document.querySelectorAll(pn?".cpan .cpk":".actb button")].filter(b=>b.id!=="undo"&&b.id!=="end"&&!b.disabled);const b=bs[+e.key-1];if(b){e.preventDefault();b.click()}}});
+ if(/^[1-9]$/.test(e.key)&&q){const pn=document.querySelector(".cpan:not(.min)"),tb=!pn&&document.querySelector(".tgband"),qa=s=>[...document.querySelectorAll(s)],bs=(pn?qa(".cpan .cpk"):tb?[...tgList(),...qa(".tgband .cpk")]:qa(".actb button")).filter(b=>b.id!=="undo"&&b.id!=="end"&&!b.disabled);const b=bs[+e.key-1];if(b){e.preventDefault();b.click()}}});
 
 // --- 更新情報・ログのコピー・デッキ構築→連続対戦などの操作(data-ed="x7…") ---
 function x7Act(a,t){const d=t.dataset;
@@ -2741,6 +2754,7 @@ const panOn=q=>!!(G&&q&&PANK.has(q.k)&&!G.over&&!G.replay&&!(G.net&&G.net.spec)&
 // バーに出す文(効果の処理)
 function qBar(q){if(UI.panQ!==q){UI.panQ=q;UI.panMin=false}
  if(G.replay)return`${lab(owner(q))}が選んでいます${qWait(q)}`;
+ if(tgOn(q))return`<span class="tgl">効果の処理:</span> <b>${lab(q.pi)}</b> ${srcNm(q)?`「${esc(srcNm(q))}」の効果:`:""}盤面の光っているヒーローを選んでください`+(q.opt?`<button data-skip>使わない</button>`:"");
  if(panOn(q))return`<span class="tgl">効果の処理:</span> <b>${lab(owner(q))}</b> ${srcNm(q)?`「${esc(srcNm(q))}」の効果を選んでください`:"効果を選んでください"} <button class="${UI.panMin?"p":""}" data-pan>${UI.panMin?"選ぶパネルを開く":"パネルをたたむ"}</button>`;
  return`<span class="tgl">効果の処理:</span> `+promptHTML(q)}
 const qPanel=q=>panOn(q)?panHTML(q):"";
@@ -2758,6 +2772,14 @@ if(typeof document!=="undefined"){let lt=null,lx=0,ly=0,fired=false;
  document.addEventListener("click",e=>{const t=e.target;if(!t||!t.closest)return;const dw=t.closest(".cpdet");if(dw){e.stopPropagation();e.preventDefault();dw.remove();fired=false;return}
   if(fired&&t.closest(".cpan")){fired=false;e.stopPropagation();e.preventDefault()}},true);
  document.addEventListener("contextmenu",e=>{if(e.target&&e.target.closest&&e.target.closest(".cpan [data-n]"))e.preventDefault()},true)}
+
+// 2. 盤面の対象を選ぶ効果(tgt):盤面の上に説明の帯を出し、候補以外のヒーローを暗くする(選ぶ人の画面だけ)
+const tgOn=q=>!!(G&&q&&q.k==="tgt"&&!G.over&&!G.replay&&!(G.net&&G.net.spec)&&!isAI(owner(q)));
+function tgBand(q){if(!tgOn(q))return"";const n=srcOf(q),d=n!=null?CB[n]:null,u=d&&imgUrl(n),und=!G.tut&&!G.net&&hist.length&&!(isAI(0)&&isAI(1));
+ return`<div class="tgband" role="status">${d?`<span class="tgb-i" data-n="${n}" ${u?`style="background-image:url('${u}')"`:""}>${u?"":bdg(d.a)}</span>`:""}<div class="tgb-t"><small>${esc(lab(q.pi))}・${d?`「${esc(d.name)}」の効果`:"効果の処理"}</small><b>${esc(msgBody(q))}</b><span>光っているヒーローを押して選んでください${layMode()==="sp"?"":"(数字キーでも選べます)"}</span></div>${q.opt?`<button class="cpk" data-skip>使わない</button>`:""}${und?`<button data-undo>取り消し</button>`:""}</div>`}
+// 候補のヒーロー(見た目の上から下、左から右の順)。PCでは数字キーの番号を付ける
+const tgList=()=>[...document.querySelectorAll(".boardc .mat .slot.tg")].map(e=>[e,e.getBoundingClientRect()]).sort((a,b)=>Math.round(a[1].top/20)-Math.round(b[1].top/20)||a[1].left-b[1].left).map(x=>x[0]);
+{const R3=render;render=function(){const r=R3.apply(this,arguments);try{const AP=$("#app");if(AP&&AP.classList.contains("lay-pc")&&AP.querySelector(".tgband"))tgList().forEach((el,i)=>{if(i<9)el.insertAdjacentHTML("beforeend",`<i class="tgno">${i+1}</i>`)})}catch(e){}return r}}
 
 render();
 </script></body></html>
