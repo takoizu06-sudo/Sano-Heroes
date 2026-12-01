@@ -445,6 +445,7 @@ body:has(#app[class^="lay-"])::after{-webkit-mask:none;mask:none;opacity:.7}
 .cpf{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:10px 14px;border-top:1px solid var(--pbd)}.cph-k{margin-left:auto;font-size:11.5px;color:var(--mut)}
 .cpf button{min-height:40px;padding:6px 16px;font-weight:700}
 .cpc{width:122px;flex:none;display:flex;flex-direction:column;gap:4px;padding:6px;border-radius:12px;border:2px solid var(--pbd);background:var(--card);text-align:left;cursor:pointer;color:var(--fg);font:inherit;transition:transform .12s,border-color .12s,box-shadow .12s;-webkit-touch-callout:none;user-select:none}
+.cpc.cpv{cursor:default;opacity:.55}.cpc.cpv:hover{transform:none;box-shadow:none;border-color:var(--pbd)}
 .cpc:hover,.cpc:focus-visible{border-color:var(--ac);transform:translateY(-3px);box-shadow:0 6px 16px rgba(0,0,0,.22)}
 .cpi{display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:63/88;border-radius:8px;background:#26344a center/cover no-repeat}.cpi.bk{background-image:var(--back)}
 .cpc b{font-size:12.5px;line-height:1.3}
@@ -919,7 +920,7 @@ function enter(pi,s,h,eff){const f=s==="f",op=1-pi,n=h.c;
  if(n===5)Q({k:"pick",pi,ow:pi,z:"hand",filt:"any",then:"pow",opt:1,msg:"牛丼:手札1枚を縦向きでパワーに"});
  if(n===11&&G.p[pi].b.includes(null))Q({k:"pick",pi,ow:pi,z:"hand",filt:"c1",then:"back",opt:1,msg:"ケン:手札のコスト1ヒーローを後衛に登場"});
  if(n===12&&hs(op).length)Q({k:"tgt",pi,tz:"oppAll",then:"dmg",amt:hs(pi).length*20,msg:`ふーしゅん:相手ヒーロー1体に${hs(pi).length*20}ダメージ`});
- if(n===14){log(`P${op+1}の手札:${G.p[op].hand.map(nm).join("、")||"なし"}`);Q({k:"pick",pi,ow:op,z:"hand",filt:"item",then:"discOpp",opt:0,msg:"アドミニオンマン:相手のアイテム1枚を捨てる"})}
+ if(n===14){log(`P${op+1}の手札:${G.p[op].hand.map(nm).join("、")||"なし"}`);if(typeof pkPeek==="function")pkPeek(pi,op);Q({k:"pick",pi,ow:op,z:"hand",filt:"item",then:"discOpp",opt:0,msg:"アドミニオンマン:相手のアイテム1枚を捨てる"})}
  if(n===15)Q({k:"topdisc",pi:op});
  if(n===18)Q({k:"pick",pi,ow:pi,z:"disc",filt:"item",then:"hand",opt:1,msg:"フクチャン:捨て札のアイテム1枚を手札へ"});
  if(n===20)Q({k:"pick",pi,ow:pi,z:"hand",filt:"any",then:"life",opt:1,msg:"アジャスター:手札1枚をライフに追加"});
@@ -1578,7 +1579,7 @@ function gameOpt(e){const t=e.target;if(!t||!t.dataset||!t.dataset.opt)return;co
 function humanAuto(){if(!G||G.over||G.tut||G.replay||!UI.auto1||SIM)return;const q=G.pend[0];if(!q||isAI(owner(q))||humanAuto.t)return;let f=null;
  if(q.k==="tgt"&&!q.opt){const c=cands(q);if(c.length===1)f=()=>pTgt(...c[0])}
  else if(q.k==="slot"){const l=fs(q.pi,q.only,q.c);if(l.length===1)f=()=>pSlot(l[0])}
- else if(q.k==="pick"&&!q.opt&&q.then!=="bottom"){const l=plist(q);if(l.length===1)f=()=>pPick(l[0][1])}
+ else if(q.k==="pick"&&!q.opt&&q.then!=="bottom"&&q.then!=="discOpp"){const l=plist(q);if(l.length===1)f=()=>pPick(l[0][1])}
  if(f)humanAuto.t=setTimeout(()=>{humanAuto.t=null;if(G&&G.pend[0]===q){log("選択肢が1つのため自動で選択");f()}},400)}
 function anyAct(pi){const p=G.p[pi],op=1-pi;if(!G.added&&p.hand.length)return true;
  const blk=hs(op).some(x=>x.s==="f"&&x.h.c===24);
@@ -2611,8 +2612,9 @@ TUT.push({t:"便利な機能",d:"ルール早見・攻撃力の内訳・効果�
 
 
 // ===== 第3回の追加(2026-11-20):バージョン表示・効果の順番・ターン終了の確認・キー操作・ログ・管理機能 =====
-const APP_VER="2026.12.02o";
+const APP_VER="2026.12.02p";
 const CHG=[
+ {v:"2026.12.02p",d:"2026-12-02",l:["アドミニオンマン(No.14)が登場したとき、相手の手札をすべて画面で確認できるようにした(これまではログに名前が出るだけだった)。捨てるアイテムを選ぶパネルに相手の手札を全部並べ、アイテム以外は押せない形で見せる。アイテムがないときも、手札を見せるパネルを出す(閉じるで消える)"]},
  {v:"2026.12.02o",d:"2026-12-02",l:["おすすめデッキを第1弾のプロジェクトの3つ(イヌナキンの粘り・犬鳴山の番人・恋人の聖地の守り)だけにした"]},
  {v:"2026.12.02n",d:"2026-12-02",l:["結果の予告の見た目を変えた:四角い札(「倒せる」「ライフ-1」など)をやめ、ゲームらしい大きな文字で表示する(倒せる相手は「KO」と赤い照準、ダメージは「-40」、ライフを削れるときは「BREAK」、勝てるときは「WIN」)。効果の対象を選ぶときに変化がない相手には何も出さない。PCでマウスを乗せたときに出ていた「この攻撃の結果(予告)」の説明はやめた。対戦画面の設定「攻撃の結果を予告」で印も消せる","おすすめデッキなどで遊んだあと、結果画面の「デッキを直す」を押すと、デッキ構築が開くだけで何も直せなかったのを直した(使ったデッキを編集の画面で開く。自分のデッキ以外はコピーして開き、保存すると自分のデッキに追加)","詰めトレカで、スマホの画面でヒーローを選ぶと、上の問題の枠が攻撃先の数だけ重なって出ていたのを直した"]},
  {v:"2026.12.02m",d:"2026-12-02",l:["メニューに「詰めトレカ」を追加:決まった盤面から自分のターンが始まり、このターンのうちに勝てば正解の問題集(初級30問・中級30問・上級29問)。AI同士の対戦から自動で作り、運に左右されない・攻撃するだけでは勝てない問題を選んでいます","「ヒント」で最初の一手が光り、「答えを見る」で正解の手順を1手ずつ見られます。解いた問題には印が付き(ヒント・答えを使ったかも表示)、進み具合はブラウザに保存されます(Claude版はログインしていればオンラインにも)"]},
@@ -2858,7 +2860,9 @@ function cpCard(c,at,note,face){const d=CB[c];if(face===false||!d)return`<button
 const slotNm=s=>s==="f"?"前衛":"後衛"+(s+1);
 function panHTML(q){const n=srcOf(q),d=n!=null?CB[n]:null,u=d&&imgUrl(n);let body="",ft="",msg=q.msg||"",cls="";
  const skipB=l=>`<button class="cpk" data-skip>${l}</button>`;
- if(q.k==="pick"){body=plist(q).map(([c,i])=>cpCard(c,`data-pc="${i}"`)).join("");if(q.opt)ft=skipB("使わない")}
+ if(q.k==="pick"&&q.then==="discOpp"){const ok=new Map(plist(q).map(([c,i])=>[i,c])),H=G.p[q.ow].hand;msg=`相手の手札(${H.length}枚)を確認しました。捨てるアイテムを1枚選んでください`;
+  body=H.map((c,i)=>ok.has(i)?cpCard(c,`data-pc="${i}"`,"捨てる"):cpCard(c,"disabled").replace('class="cpc cpk"','class="cpc cpv"')).join("")}
+ else if(q.k==="pick"){body=plist(q).map(([c,i])=>cpCard(c,`data-pc="${i}"`)).join("");if(q.opt)ft=skipB("使わない")}
  else if(q.k==="pickpw"){const mine=q.ow===q.pi;body=G.p[q.ow].pw.map((x,i)=>cpCard(x.c,`data-pp="${i}"`,`パワー${i+1}(${x.u?"横":"縦"})`,mine)).join("");if(q.opt)ft=skipB("使わない")}
  else if(q.k==="attr"){cls="wide";body=["活","光","絆","緑","守"].map(a=>`<button class="cpk cpat" data-at="${a}" style="--ac2:${AC[a]||"#666"}">${a}</button>`).join("");if(q.opt)ft=skipB("変更しない")}
  else if(q.k==="ord"){msg="自分の効果が同時に発動しました。先に処理する効果を選んでください";body=ordSrcs(ordGrp(q)).map((x,i)=>{const c=srcByName(x);return c!=null?cpCard(c,`data-od="${i}"`,"この効果を先に"):`<button class="cpk cpbig" data-od="${i}">${esc(x)}</button>`}).join("")}
@@ -2870,6 +2874,13 @@ function panHTML(q){const n=srcOf(q),d=n!=null?CB[n]:null,u=d&&imgUrl(n);let bod
  const und=!G.tut&&!G.net&&hist.length&&!(isAI(0)&&isAI(1))?`<button data-undo>取り消し</button>`:"",sp=layMode()==="sp";
  return`<div class="cpan ${cls} ${UI.panMin?"min":""}" role="dialog" aria-label="効果の選択"><div class="cph">${d?`<span class="cph-i" data-n="${n}" ${u?`style="background-image:url('${u}')"`:""}>${u?"":bdg(d.a)}</span>`:""}<div class="cph-t"><small>${esc(lab(owner(q)))}・${d?`「${esc(d.name)}」の効果`:"効果の処理"}</small><b>${esc(msgBody(q,msg))}</b></div><button class="cph-m" data-pan title="パネルをたたんで盤面を見る">盤面を見る</button></div>
  <div class="cpb">${body}</div><div class="cpf">${ft}${und}<span class="cph-k">${sp?"カードを長押しすると詳細":"数字キー1〜9でも選べます。カードにマウスを乗せると左に詳細"}</span></div></div>`}
+// アドミニオンマン:相手の手札にアイテムがないときは、選ぶパネルが出ないので、手札を見せるだけのパネルを出す(閉じるだけ。操作の記録には入らない)
+function pkPeek(pi,op){if(SIM||BATCH||REPLAYING||!G||G.replay||(G.net&&G.net.spec)||isAI(pi))return;const H=G.p[op].hand;if(H.some(c=>CB[c]&&CB[c].t==="ITEM"))return;UI.peek={pi,cards:H.slice(),g:G}}
+function peekHTML(){const P=UI.peek;if(!P||!G)return"";const d=CB[14],u=imgUrl(14);
+ return`<div class="cpan wide" role="dialog" aria-label="相手の手札"><div class="cph"><span class="cph-i" data-n="14" ${u?`style="background-image:url('${u}')"`:""}>${u?"":bdg(d.a)}</span><div class="cph-t"><small>${esc(lab(P.pi))}・「${esc(d.name)}」の効果</small><b>相手の手札(${P.cards.length}枚)を確認しました。アイテムがないので捨てるカードはありません</b></div></div>
+ <div class="cpb">${P.cards.length?P.cards.map(c=>cpCard(c,"disabled").replace('class="cpc cpk"','class="cpc cpv"')).join(""):`<p class="mut">相手の手札はありません</p>`}</div><div class="cpf"><button class="cpk p" data-peekx>閉じる</button></div></div>`}
+if(typeof document!=="undefined")document.addEventListener("click",e=>{const b=e.target&&e.target.closest&&e.target.closest("[data-peekx]");if(!b)return;e.preventDefault();e.stopPropagation();UI.peek=null;render()},true);
+{const R9=render;render=function(){const r=R9.apply(this,arguments);try{if(UI.peek&&(!G||G.over||UI.peek.g!==G))UI.peek=null;if(UI.peek&&G&&!G.pend.length&&typeof document!=="undefined"){const AP=$("#app");if(AP&&!AP.querySelector("[data-peekx]"))AP.insertAdjacentHTML("beforeend",peekHTML())}}catch(e){}return r}}
 // パネルを出すか(選ぶ人がこの画面の人で、リプレイ・観戦・AIの番ではない)
 const panOn=q=>!!(G&&q&&PANK.has(q.k)&&!G.over&&!G.replay&&!(G.net&&G.net.spec)&&!isAI(owner(q)));
 // バーに出す文(効果の処理)
