@@ -26,11 +26,11 @@ SANOヒーローズトレカ(SANO Heroes TCG)のオンラインシミュレー�
 
 ## 確認
 ```
-npm install            # 初回だけ(playwright)
-npx playwright install chromium
+npm install            # 初回だけ(playwright。版は package.json で 1.63.0 に固定。新しい版が入るとブラウザが合わず動かないため)
+npx playwright install chromium   # Claude Code のクラウド環境ではブラウザが入っているので不要
 sh tools/check_all.sh test.html
 ```
-- `tools/run_tests.js`:ページ内の自動テスト runTests(128件、全カードの効果とルール)
+- `tools/run_tests.js`:ページ内の自動テスト runTests(130件、全カードの効果とルール、操作の記録の並び、フレンド対戦の受け取りの守り)
 - `tools/ai_games.js`:AI「普通」同士200戦でエラー・打ち切り0
 - `tools/tutorial_check.js`:チュートリアル全11章を PC・スマホの画面サイズで最後まで進める
 - `tools/net_test.js`:フレンド対戦(タブ同士、`#netlocal`)と観戦2人で、全員の盤面が一致するか
@@ -45,7 +45,7 @@ sh tools/check_all.sh test.html
 
 ## コードの注意
 - ゲームの状態は全体の変数 `G`。描画は `render()`。画面の状態は `UI`
-- 操作は `RECF` の関数単位で `G.acts` に記録し、リプレイ・フレンド対戦・観戦で同じ順に再生する。**`RECF` には末尾にだけ追加する**(番号がずれると過去の記録が再生できない)
+- 操作は `RECF` の関数単位で `G.acts` に記録し、リプレイ・フレンド対戦・観戦で同じ順に再生する。**`RECF` には末尾にだけ追加する**(番号がずれると過去の記録が再生できない)。足したら自動テスト S1 の並びにも足す(フレンド対戦の受け取り `NF` は RECF から自動で引く)
 - 機能を足すときは、元の関数を包む形(`{const F=f;f=function(){…}}`)で足していることが多い。関数宣言の名前に代入し直すと、ほかの場所からの呼び出しにも効く
 - `APP_VER` と更新情報 `CHG` を、変更のたびに更新する(テスト版は「2026.12.01b」のように末尾に英字)
 - ルールの判断は `docs/rulebook-v8-check.md`(本人の裁定を含む)を優先する
