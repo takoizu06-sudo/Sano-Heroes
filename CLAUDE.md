@@ -30,7 +30,7 @@ npm install            # 初回だけ(playwright。版は package.json で 1.63.
 npx playwright install chromium   # Claude Code のクラウド環境ではブラウザが入っているので不要
 sh tools/check_all.sh test.html
 ```
-- `tools/run_tests.js`:ページ内の自動テスト runTests(135件、全カードの効果とルール、操作の記録の並び、フレンド対戦の受け取り)
+- `tools/run_tests.js`:ページ内の自動テスト runTests(136件、全カードの効果とルール、操作の記録の並び、フレンド対戦の受け取り)
 - `tools/ai_games.js`:AI「普通」同士200戦でエラー・打ち切り0
 - `tools/tutorial_check.js`:チュートリアル全11章を PC・スマホの画面サイズで最後まで進める
 - `tools/net_test.js`:フレンド対戦(タブ同士、`#netlocal`)と観戦2人で、全員の盤面が一致するか
