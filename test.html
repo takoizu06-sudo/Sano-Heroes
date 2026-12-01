@@ -494,6 +494,23 @@ body:has(.lay-sp) #cutin .ci{gap:12px;padding:12px 16px 12px 12px}
 .pvb.out,.pvb.win{background:#d23a2a}.pvb.dmg{background:#b86a12}.pvb.bounce,.pvb.move{background:#2f6fd0}.pvb.life{background:#c2410c}.pvb.none{background:#5b6472}
 .pvtip{position:fixed;z-index:90;pointer-events:none;max-width:300px;padding:8px 12px;border-radius:10px;background:rgba(12,20,36,.95);color:#eef3fa;font-size:13px;line-height:1.55;box-shadow:0 8px 24px rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.18)}
 .pvtip b{display:block;font-size:12px;color:#ffd76a;margin-bottom:2px}.pvtip .w{color:#ffb4a8}.pvtip .k{color:#ff8a7a;font-weight:800}
+/* ===== 試合の結果画面(ver 2026.12.02e) ===== */
+.rsov{position:fixed;inset:0;z-index:9;display:flex;background:rgba(4,10,22,.74);overflow:auto;padding:16px;align-items:flex-start;justify-content:center;-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+.rsbox{margin:auto;width:min(560px,100%);display:flex;flex-direction:column;align-items:center;gap:12px;color:#eef3fa;text-align:center}
+.rsbig{font:900 clamp(64px,16vw,120px)/1 system-ui,sans-serif;letter-spacing:.06em;animation:rsin .6s cubic-bezier(.2,1.4,.4,1) both}
+.rsbig.win{color:#ffd24a;text-shadow:0 0 24px rgba(255,200,60,.7),0 4px 0 #8a5a00}.rsbig.lose{color:#9fb4d6;text-shadow:0 0 18px rgba(120,150,200,.5),0 4px 0 #2a3a58}.rsbig.nt{color:#ffd24a;text-shadow:0 0 24px rgba(255,200,60,.6),0 4px 0 #8a5a00}
+.rswho{font-size:18px;font-weight:800;margin-top:-4px}.rswhy{font-size:13px;color:#b9c7dd}
+@keyframes rsin{from{opacity:0;transform:scale(1.8)}to{opacity:1;transform:none}}
+.rsst{width:100%;background:rgba(20,30,50,.92);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:10px;animation:rsup .4s ease-out .7s both}
+@keyframes rsup{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.rstb{display:grid;grid-template-columns:1fr auto auto;gap:4px 14px;font-size:14px;text-align:left;align-items:center}.rstb b{text-align:right;font-variant-numeric:tabular-nums;font-size:16px}.rstb .h{font-size:12px;color:#93a4bb;text-align:right;font-weight:700}
+.rsmvp{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.rsmc{display:flex;gap:8px;align-items:center;background:rgba(255,255,255,.06);border-radius:10px;padding:6px 10px 6px 6px;text-align:left;max-width:250px}
+.rsmc i{flex:none;width:40px;aspect-ratio:63/88;border-radius:5px;background:#26344a center/cover no-repeat}.rsmc small{display:block;font-size:11px;color:#ffd76a;font-weight:700}.rsmc b{font-size:13px}.rsmc span{display:block;font-size:12px;color:#b9c7dd}
+.rsbt{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;animation:rsup .4s ease-out .9s both}.rsbt button{min-height:42px;padding:6px 16px;font-weight:700}
+.rsmini{position:fixed;right:12px;bottom:12px;z-index:31}
+.mat.pinch{box-shadow:0 0 0 3px #ff3b30,0 0 22px 6px rgba(255,59,48,.55);animation:pinch 1.4s ease-in-out infinite}
+@keyframes pinch{0%,100%{box-shadow:0 0 0 2px #ff3b30,0 0 12px 2px rgba(255,59,48,.4)}50%{box-shadow:0 0 0 4px #ff3b30,0 0 26px 8px rgba(255,59,48,.7)}}
+@media (prefers-reduced-motion:reduce){.rsbig,.rsst,.rsbt{animation:none}.mat.pinch{animation:none}}
 </style></head><body><div id="app"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script>
@@ -987,7 +1004,7 @@ function render(){if(SIM||BATCH)return;const AP=$("#app");
  const lm=layMode();AP.className="lay-"+lm;
  AP.innerHTML=`<div class="game">${detAside()}<section class="boardc ${tgOn(q)?"tgmode":""}">${tgBand(q)}${side(1-vw)}${side(vw)}</section><section class="sidec">${G.tut&&TUTS?tutHTML():`<img class="logos" src="img/d5819826053159af2efe1c308eebd539.jpg" alt="SANOヒーローズトレカ">`}<div class="tinfo"><b>ターン${G.t}</b><span class="mut">${G.ph==="standby"?"スタンバイ":"メイン"}フェイズ</span><button id="lay" title="画面レイアウトの切り替え">表示:${LAYN[UI.lay]}${UI.lay==="auto"?"("+LAYN[lm]+")":""}</button></div>
  ${G.tut?"":optsHTML()}<div class="sysb">${G.tut?"":`<button id="sur" ${isAI(0)&&isAI(1)?"disabled":""}>降参</button>`}<button data-ed="rules">ルール早見</button>${G.tut?"":`<button data-ed="repopen">不具合を報告</button>`}${!G.tut&&!G.replay&&ST.admin?`<button data-ed="open">盤面エディタ</button>`+(G.tr?`<button class="p" data-ed="x7trx">記録を終えてテストに保存(${G.tr.acts.length}手)</button><button data-ed="x7trc">記録をやめる</button>`:G.over?"":`<button data-ed="x7trs">テストを記録</button>`):""}<button id="rs">メニューに戻る</button></div></section>${viewHTML(vw)}<div class="bar actb">${bar}${G.tut?"":`<button id="undo" ${hist.length&&!(isAI(0)&&isAI(1))&&!G.net?"":"disabled"}>取り消し</button>`}</div><div class="handz ${vw===G.a?"on":""}"><div class="zl2">${lab(vw)}の手札</div><div class="row">${hand}</div></div></div>
- ${G.over&&!G.tut?`<div class="ov"><div>プレイヤー${G.over.w+1}の勝利<br><small>${G.over.why}</small><br><br><button class="p" id="rs2">メニューに戻る</button></div></div>`:""}${qPanel(q)}${rpBarHTML()}${UI.edOpen&&ST.admin?edHTML():""}${UI.rep?repHTML():""}`;
+ ${G.over&&!G.tut?resHTML():""}${qPanel(q)}${rpBarHTML()}${UI.edOpen&&ST.admin?edHTML():""}${UI.rep?repHTML():""}`;
  AP.onclick=e=>{const t=e.target.closest("[data-h],[data-s],[data-sw],[data-pw],[data-pl],[data-use],[data-s9],[data-pc],[data-y52],[data-at],[data-sl],[data-pp],[data-u70],[data-skip],[data-yes],[data-p22],[data-rd],[data-od],[data-view],[data-tnext],[data-texit],[data-tch],[data-tbuild],[data-tplay],[data-pan],[data-undo],#vclose,#tomain,#end,#undo,#sur,#rs,#rs2,#lay");if(!t)return;
   const d=t.dataset;if(t.id!=="end"&&UI.endArm){UI.endArm=false}if(tutClick(t,d))return;if(t.id==="vclose"){UI.view=null;render();return}if(d.view!==undefined){const[a,b]=d.view.split(",");UI.view=UI.view&&UI.view.pi===+a&&UI.view.z===b?null:{pi:+a,z:b};render();return}if(t.id==="lay"){UI.lay={auto:"pc",pc:"sp",sp:"auto"}[UI.lay];try{localStorage.setItem("sano_lay",UI.lay)}catch(e){}render();return}if(d.pan!==undefined){UI.panMin=!UI.panMin;render();return}if(G.over&&t.id!=="rs2")return;
   if(t.id==="rs"||t.id==="rs2"){if(t.id==="rs2"||G.armRs){G=null;render()}else{G.armRs=true;t.textContent="もう一度押すと終了"}return}
@@ -2521,8 +2538,9 @@ TUT.push({t:"便利な機能",d:"ルール早見・攻撃力の内訳・効果�
 
 
 // ===== 第3回の追加(2026-11-20):バージョン表示・効果の順番・ターン終了の確認・キー操作・ログ・管理機能 =====
-const APP_VER="2026.12.02d";
+const APP_VER="2026.12.02e";
 const CHG=[
+ {v:"2026.12.02e",d:"2026-12-02",l:["試合の結果画面を追加:決着したら「WIN」「LOSE」を大きく表示し(自分から見た勝敗。観戦・AI同士・1台で2人のときは勝ったプレイヤーの「WIN」)、そのあと与えたダメージ・退場させたヒーロー・削ったライフ・ターン数と、いちばん活躍したカードを出します","結果画面のボタン:「再戦(同じ設定でもう一度)」「リプレイを見る」「デッキを直す」「盤面を見る」「メニューに戻る」。フレンド対戦では「もう一度対戦」(今までどおり、部屋を作った人が始めます)","ライフが残り1枚になったら、盤面のふちを赤く光らせるようにした(演出の速さが「なし」のときは出しません)"]},
  {v:"2026.12.02d",d:"2026-12-02",l:["結果の予告:攻撃するヒーローを選ぶと、攻撃できる相手に「倒せる」「-40」「ライフ-1」などの小さな札が付くようにした。PCでは相手にマウスを乗せると「ダメージ40(残りHP 20)」「相手のライフ -1」などを詳しく表示します","効果で盤面のヒーローを選ぶときも、候補に「退場」「手札へ」「-20」などの予告を出すようにした","予告は、盤面を複製して同じ処理をためしに行った結果なので、実際の結果と同じです(相手が攻撃対象を変更できるときは、その注意も出します)"]},
  {v:"2026.12.02c",d:"2026-12-02",l:["効果が発動したとき、そのカードの絵と効果名を画面の中央に一瞬大きく出すようにした(相手やAIの効果、アイテムの使用、「カード名:〜」と記録される効果)。自分で選ぶ効果は、選択パネルや帯にカードが出るので省きます","効果で対象を選んだときと攻撃したとき、元のカードから対象へ光の線を引くようにした","対戦画面の設定に「演出の速さ:ふつう/速い/なし」を追加(ブラウザに保存)。AIの速さが「はやい」のときは、ふつうでも短めに出します。リプレイの作成中は出しません"]},
  {v:"2026.12.02b",d:"2026-12-02",l:["効果で盤面のヒーローを選ぶとき(にゅーさつ執行人のダメージ、泉州タオルの属性変更など)は、盤面のすぐ上に、どのカードの効果か(絵と名前)と説明、「使わない」「取り消し」を大きく出すようにした","選べるヒーローを光らせ、選べないヒーローは少し暗くして、候補が分かりやすいようにした。PCでは候補に番号が付き、数字キーでも選べます"]},
@@ -2888,6 +2906,45 @@ if(typeof document!=="undefined"){let tip=null;const hide=()=>{if(tip){tip.remov
   tip.innerHTML=`<b>${sel&&!G.pend.length?"この攻撃の結果(予告)":"この効果の結果(予告)"}</b>`+(L.length?L.map(x=>`<div class="${x.k==="warn"?"w":x.k==="out"||x.k==="win"?"k":""}">${esc(x.t)}</div>`).join(""):"<div>ダメージを与えられません</div>");
   const r=el.getBoundingClientRect(),tw=tip.offsetWidth,th=tip.offsetHeight;let x=r.right+10,y=r.top+r.height/2-th/2;if(x+tw>innerWidth-8)x=r.left-tw-10;tip.style.left=Math.max(8,x)+"px";tip.style.top=Math.max(8,Math.min(innerHeight-th-8,y))+"px"});
  document.addEventListener("pointerdown",hide,true)}
+
+// 5. 試合の結果画面:決着したら WIN / LOSE(見ている人から見た勝敗)と、試合の数字・活躍したカードを出す
+//    数字は試合中に G.st に数える(fx の呼び出しを見るだけで、ルールの処理は変えない。先読み・連続対戦・リプレイ作成中は数えない)
+let STCUR=null;// いま処理している攻撃・効果の元のカード {pi,c}
+function stG(){if(!G.st)G.st={dmg:[0,0],kill:[0,0],life:[0,0],cards:{}};return G.st}
+function stCard(k,v){if(!STCUR||STCUR.c==null||!CB[STCUR.c])return;const S=stG(),id=STCUR.pi+":"+STCUR.c,x=S.cards[id]||(S.cards[id]={d:0,k:0});x[k]+=v}
+{const F=fx;fx=function(o){try{if(G&&!SIM&&!BATCH&&!REPLAYING&&o&&!G.tut){const S=stG(),by=1-o.pi;
+  if(o.k==="dmg"&&o.v>0){S.dmg[by]+=o.v;stCard("d",o.v)}else if(o.k==="out"){S.kill[by]++;stCard("k",1)}else if(o.k==="life")S.life[by]++}}catch(e){}return F.apply(this,arguments)}}
+// 元のカードを覚えてから元の関数を呼ぶ(呼んだあとは戻す)
+const stWrap=(n,cur)=>{const F=globalThis[n];globalThis[n]=function(...a){const keep=STCUR;try{if(G&&!SIM&&!BATCH&&!REPLAYING)STCUR=cur(...a)||keep}catch(e){}try{return F.apply(this,a)}finally{STCUR=keep}}};
+stWrap("attack",(pi,s)=>{const h=hh(pi,s);return h?{pi,c:h.c}:null});
+stWrap("pTgt",()=>{const q=G.pend[0];return q?{pi:q.pi,c:srcOf(q)}:null});
+stWrap("pRedir",()=>{const st=G.pend.find(x=>x.k==="strike");return st?{pi:st.att.pi,c:st.att.c}:null});
+stWrap("useItem",i=>({pi:G.a,c:G.p[G.a].hand[i]}));
+stWrap("play",i=>({pi:G.a,c:G.p[G.a].hand[i]}));
+stWrap("pPick",i=>{const q=G.pend[0];return q?{pi:q.pi,c:q.then==="free"?G.p[q.ow][q.z][i]:srcOf(q)}:null});
+stWrap("pSlot",()=>{const q=G.pend[0];return q?{pi:q.pi,c:q.c}:null});
+stWrap("p22",()=>{const q=G.pend[0];return q?{pi:q.pi,c:22}:null});
+// 見ている人(勝敗を WIN / LOSE で出す相手)。フレンド対戦は自分、人間1人とAIなら人間。観戦・AI同士・2人で1台は null
+function rsMe(){if(!G)return null;if(G.net)return G.net.spec?null:G.net.me;const hu=[0,1].filter(i=>G.ctl&&G.ctl[i]==="human");return hu.length===1?hu[0]:null}
+function resHTML(){const o=G.over,me=rsMe(),S=G.st,w=o.w;
+ const big=me==null?`<div class="rsbig nt">WIN</div><div class="rswho">${esc(lab(w))}</div>`:`<div class="rsbig ${w===me?"win":"lose"}">${w===me?"WIN":"LOSE"}</div>`;
+ if(UI.rsHide)return`<button class="p rsmini" data-rs="show">結果を見る</button>`;
+ let st="";if(S){const row=(l,k)=>`<span>${l}</span><b>${S[k][0]}</b><b>${S[k][1]}</b>`;
+  const top=k=>{let best=null;Object.entries(S.cards).forEach(([id,x])=>{if(x[k]>0&&(!best||x[k]>best[1][k]))best=[id,x]});return best};
+  const md=top("d"),mk=top("k"),mc=(t,b,v)=>{if(!b)return"";const[pi,c]=b[0].split(":").map(Number),u=imgUrl(c);return`<div class="rsmc"><i ${u?`style="background-image:url('${u}')"`:""}></i><div><small>${t}</small><b>${esc(nm(c))}</b><span>${esc(lab(pi))}・${v}</span></div></div>`};
+  st=`<div class="rsst"><div class="rstb"><span class="h"></span><span class="h">${esc(lab(0))}</span><span class="h">${esc(lab(1))}</span>${row("与えたダメージ","dmg")}${row("退場させたヒーロー","kill")}${row("削ったライフ","life")}<span>ターン数</span><b></b><b>${G.t}</b></div>
+  ${md||mk?`<div class="rsmvp">${mc("いちばんダメージを与えた",md,md&&md[1].d+"ダメージ")}${mk&&(!md||mk[0]!==md[0])?mc("いちばん退場させた",mk,mk&&mk[1].k+"体"):md&&md[1].k?"":""}</div>`:""}</div>`}
+ else st=`<div class="rsst"><div class="rstb"><span>ターン数</span><b></b><b>${G.t}</b></div></div>`;
+ const rp=!G.replay&&!G.net&&!G.noRep&&G.init&&G.ctl.includes("human");// 記録は描画のあとに保存されるので、押したときに探す
+ const again=G.replay?"":G.net?(G.net.spec?"":`<button class="p" data-net="again" ${NET.want?"disabled":""}>${NET.want?"相手を待っています…":NET.opWant?"相手が再戦を希望。もう一度対戦":"もう一度対戦"}</button>`):`<button class="p" data-rs="again">再戦(同じ設定でもう一度)</button>`;
+ return`<div class="rsov"><div class="rsbox">${big}<div class="rswhy">${esc(o.why||"")}</div>${st}<div class="rsbt">${again}${rp?`<button data-rs="rp">リプレイを見る</button>`:""}${G.replay||G.net?"":`<button data-rs="deck">デッキを直す</button>`}<button data-rs="hide">盤面を見る</button><button id="rs2">メニューに戻る</button></div></div></div>`}
+if(typeof document!=="undefined")document.addEventListener("click",e=>{const b=e.target&&e.target.closest&&e.target.closest("[data-rs]");if(!b||!G||!G.over)return;e.preventDefault();e.stopPropagation();const a=b.dataset.rs;
+ if(a==="hide"){UI.rsHide=true;render()}else if(a==="show"){UI.rsHide=false;render()}
+ else if(a==="again"){UI.rsHide=false;hist=[];sel=null;UI.view=null;newGame();render()}
+ else if(a==="rp"){const i=RPS.findIndex(r=>r.init===G.init);if(i<0)return;UI.rsHide=false;rpStart(i)}
+ else if(a==="deck"){UI.rsHide=false;G=null;UI.tab="build";render()}},true);
+// ライフが残り1枚:盤面のふちを赤く光らせる(演出の速さが「なし」のときは出さない)
+{const R6=render;render=function(){const r=R6.apply(this,arguments);try{if(G&&!G.over&&UI.fxs!=="0")document.querySelectorAll("#app .mat").forEach(m=>{const pj=m.querySelector(".slot.pj[data-pi]");if(pj&&G.p[+pj.dataset.pi].life.length===1)m.classList.add("pinch")});if(G&&!G.over)UI.rsHide=false}catch(e){}return r}}
 
 render();
 </script></body></html>
