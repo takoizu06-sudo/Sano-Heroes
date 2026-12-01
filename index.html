@@ -619,7 +619,7 @@ function mkDeck(pn){const at=CB[pn].a.split("・");
 function log(m){if(SIM)return;G.log.push(`[T${G.t}] ${m}`)}
 function newGame(){G=null;const seed=cfg.seed!=null?cfg.seed>>>0:(Math.random()*4294967296)>>>0;RS0=seed;
  const mk=(pn,list)=>{const d=list?shuffle([...list]):mkDeck(pn),ag=aggroDeck(d),life=d.splice(0,CB[pn].life),hand=d.splice(0,R.hand);return{pj:pn,ag,pd:0,life,deck:d,hand,pw:[],f:null,b:Array(R.back).fill(null),disc:[],tmp:[]}};
- G={t:1,rs:null,acts:[],init:{seed,p0:+cfg.p0,p1:+cfg.p1,d0:cfg.d0?[...cfg.d0]:null,d1:cfg.d1?[...cfg.d1]:null,first:cfg.first,fdraw:cfg.fdraw,ctl:[...(cfg.ctl||["human","human"])],asb:typeof UI!=="undefined"&&!!UI.autoSb,R:{...R}},asb:typeof UI!=="undefined"&&!!UI.autoSb,nd1:cfg.fdraw===0,a:cfg.first,ph:"standby",p:[mk(+cfg.p0,cfg.d0),mk(+cfg.p1,cfg.d1)],added:false,sw:false,ld:-1,over:null,log:[],pend:[],ctl:cfg.ctl||["human","human"],aiSkip:[],aiDone:[],aiN:0,T:[{f:0,b:0,at:{}},{f:0,b:0,at:{}}]};G.rs=RS0;RS0=null;
+ G={t:1,rs:null,acts:[],init:{seed,p0:+cfg.p0,p1:+cfg.p1,d0:cfg.d0?[...cfg.d0]:null,d1:cfg.d1?[...cfg.d1]:null,first:cfg.first,fdraw:cfg.fdraw,ctl:[...(cfg.ctl||["human","human"])],ls:cfg.ls?[!!cfg.ls[0],!!cfg.ls[1]]:null,asb:typeof UI!=="undefined"&&!!UI.autoSb,R:{...R}},asb:typeof UI!=="undefined"&&!!UI.autoSb,nd1:cfg.fdraw===0,ls:cfg.ls?[!!cfg.ls[0],!!cfg.ls[1]]:null,a:cfg.first,ph:"standby",p:[mk(+cfg.p0,cfg.d0),mk(+cfg.p1,cfg.d1)],added:false,sw:false,ld:-1,over:null,log:[],pend:[],ctl:cfg.ctl||["human","human"],aiSkip:[],aiDone:[],aiN:0,T:[{f:0,b:0,at:{}},{f:0,b:0,at:{}}]};G.rs=RS0;RS0=null;
  hist=[];sel=null;log(`ゲーム開始。先攻はプレイヤー${cfg.first+1}`+(G.nd1?"(先攻1ターン目はドローなし)":""));beginTurn();render()}
 function beginTurn(){fx({k:"turn",pi:G.a});if(G.dz!=null&&G.dz===G.a&&!G.over){G.dz=null;G.ld=G.a;const l0=G.p[0].life.length,l1=G.p[1].life.length;if(l0!==l1)win(l0>l1?0:1,`山札切れ判定(ライフ${l0}対${l1})`);else win(G.a===0?1:0,"山札切れ判定(同数、山札が0枚になった側が敗北)");return}G.aiSkip=[];G.aiDone=[];G.aiN=0;const p=G.p[G.a];p.pw.forEach(x=>x.u=false);G.added=false;G.addN=0;G.sw=false;G.ph="standby";if(G.t===1&&G.nd1)log(`先攻1ターン目のためドローなし`);else draw(G.a);if(!hs(G.a).length){G.ph="main";log(`P${G.a+1}の場にヒーローがいないため、スタンバイ(スイッチ)を省略`)}else if(!G.tut&&G.ctl&&G.ctl[G.a]==="human"&&G.asb){G.ph="main";log(`P${G.a+1}のスタンバイを自動でスキップ`)}}
 function draw(pi){const p=G.p[pi];if(p.deck.length){p.hand.push(p.deck.shift());G.ld=pi;G.ldT=G.t;log(`P${pi+1}がドロー(山札残${p.deck.length})`)}else log(`P${pi+1}は山札が0枚でドローできない`)}
@@ -652,7 +652,7 @@ function aura(pi,s,h){let a=0,hp=0;const me=G.p[pi],op=G.p[1-pi],f=s==="f",at=ao
  return{a,hp}}
 let AR=null;
 function atkOf(pi,s,vs,isP){const h=hh(pi,s);if(!h)return 0;const T=G.T[pi];let b=h.fa??CB[h.c].atk;
- if(h.fa==null&&(h.dbl||(h.c===102&&on(pi,s)&&hs(pi).length<hs(1-pi).length)))b*=2;
+ if(h.dbl||(h.c===102&&on(pi,s)&&hs(pi).length<hs(1-pi).length))b*=2;
  let a=b+h.ab+aura(pi,s,h).a+(s==="f"?T.f:T.b);
  for(const k in T.at)if(am(ao(h),k))a+=T.at[k];
  if(h.e108)a+=h.e108*G.p[pi].disc.filter(c=>CB[c].t==="HERO").length*10;
@@ -716,7 +716,7 @@ const unatt=pi=>hs(pi).filter(x=>x.h.c!==94&&!x.h.at);
 function itemOk(pi,c){const p=G.p[pi],op=1-pi,ua=unatt(pi);
  switch(c){case 34:return!!(p.f&&!p.f.at&&p.f.c!==94);case 35:return ua.some(x=>x.s!=="f");case 36:return true;case 37:return!!G.p[op].f&&!effImmune(op,"f");
   case 84:return false;case 85:return ua.length>=2;case 86:return hs(op).some(x=>x.s!=="f");case 87:return ua.length>0;
-  case 88:{const best=p.hand.filter(x=>CB[x].t==="HERO"&&CB[x].cost>=4).sort((a,b)=>val(b)-val(a))[0],worst=hs(pi).sort((a,b)=>val(a.h.c)-val(b.h.c))[0];return!!(best&&worst&&val(best)>val(worst.h.c)+30)}
+  case 88:{const best=p.hand.filter(x=>CB[x].t==="HERO"&&(CB[x].cost===4||CB[x].cost===5)).sort((a,b)=>val(b)-val(a))[0],worst=hs(pi).sort((a,b)=>val(a.h.c)-val(b.h.c))[0];return!!(best&&worst&&val(best)>val(worst.h.c)+30)}
   case 108:return ua.length>0&&p.disc.filter(x=>CB[x].t==="HERO").length>=2;case 109:return!!G.p[op].f&&CB[G.p[op].f.c].cost>=3;
   case 110:return ua.some(x=>(x.h.fa??CB[x.h.c].atk)>=60);case 112:return true;case 111:return p.b.includes(null)&&p.hand.some(x=>CB[x].t==="HERO"&&CB[x].cost<=4)}return false}
 AIL.normal={
@@ -781,7 +781,7 @@ AIL.normal={
     if(q.opt)return pSkip();const at=CB[G.p[pi].pj].a.split("・")[0];return pAttr(at==="全属性"?"活":at)}
    case"slot":return pSlot(chooseSlot(q.pi,q.c,fs(q.pi,q.only,q.c)));
    case"pickpw":{if(q.then==="b72")return pSkip();const pw=G.p[q.ow].pw,i=pw.findIndex(x=>!x.u);return pPw(i<0?0:i)}
-   case"ord":return pOrd(0);case"y52":return p52(true)}
+   case"ord":return pOrd(0);case"y52":return p52(true);case"lifepk":return pLife(rnd(G.p[q.pi].life.length))}
   return pSkip()}};
 
 let SIM=0,AISEED=1,AIPI=null;const mb32=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
@@ -877,7 +877,7 @@ AIL.strong={
    case"attr":["活","光","絆","緑","守"].forEach(a=>o.push(()=>pAttr(a)));if(q.opt)o.push(()=>pSkip());break;
    case"slot":fs(q.pi,q.only,q.c).forEach(s=>o.push(()=>pSlot(s)));break;
    case"pickpw":G.p[q.ow].pw.forEach((x,i)=>o.push(()=>pPw(i)));if(q.opt)o.push(()=>pSkip());break;
-   case"ord":return pOrd(0);case"y52":o.push(()=>p52(true),()=>p52(false));break}
+   case"ord":return pOrd(0);case"y52":o.push(()=>p52(true),()=>p52(false));break;case"lifepk":return pLife(rnd(G.p[q.pi].life.length))}
   if(!o.length)return pSkip();if(o.length===1)return o[0]();
   return(bestOf(pi,o)||o[0])()}};
 
@@ -900,9 +900,15 @@ function aiSchedule(){if(typeof window==="undefined"||aiT||!G||!aiCtl(G)||UI.edO
 const Q=o=>{if(o.ev==null)o.ev=G.evn|0;const i=G.pend.findIndex(x=>x.tail);if(i<0)G.pend.push(o);else G.pend.splice(i,0,o)};
 function lifeEvt(pi){const p=G.p[pi];if(p.life.length&&hs(pi).some(x=>x.s!=="f"&&x.h.c===52&&on(pi,x.s)))G.pend.splice(0,0,{k:"y52",pi});else loseLife(pi)}
 function p52(y){const q=G.pend[0];snap();const x=hs(q.pi).find(x=>x.s!=="f"&&x.h.c===52&&on(q.pi,x.s));
- if(y&&x){G.p[q.pi].b[x.s]=null;G.p[q.pi].disc.push(52);log("道路守護神ヒロを捨て、今回失うライフを1枚減らした")}else loseLife(q.pi);fin()}
-function loseLife(pi){const p=G.p[pi];if(!p.life.length){log(`P${pi+1}はライフ0のため不発`);return}
- p.hand.push(p.life.splice(rnd(p.life.length),1)[0]);fx({k:"life",pi});log(`P${pi+1}のライフが1枚減り手札に加わった(残${p.life.length})`)}
+ if(y&&x){G.p[q.pi].b[x.s]=null;G.p[q.pi].disc.push(52);log("道路守護神ヒロを捨て、今回失うライフを1枚減らした")}else loseLife(q.pi,1);fin()}
+// ライフの札のうち、自分の効果(アジャスターなど)で自分が選んで加えた札の印 p.lv(life と同じ並び。1=持ち主は中身を知っている)
+function lvFix(p){if(!Array.isArray(p.lv)||p.lv.length!==p.life.length)p.lv=p.life.map(()=>0)}
+function lifeTake(p,i){lvFix(p);p.lv.splice(i,1);return p.life.splice(i,1)[0]}
+// ライフを自分で選ぶ(オプション。試合の開始時に決まり G.ls に入る):ライフが2枚以上なら、どれを失う/捨てるかを持ち主が選ぶ。at は選択待ちに入れる位置
+const lsOn=(pi,n)=>!!(G.ls&&G.ls[pi])&&n>1;
+function loseLife(pi,at){const p=G.p[pi];if(!p.life.length){log(`P${pi+1}はライフ0のため不発`);return}
+ if(lsOn(pi,p.life.length)){G.pend.splice(at||0,0,{k:"lifepk",pi,m:"lose",msg:"失うライフを選ぶ"});return}
+ p.hand.push(lifeTake(p,rnd(p.life.length)));fx({k:"life",pi});log(`P${pi+1}のライフが1枚減り手札に加わった(残${p.life.length})`)}
 function win(pi,why){G.over={w:pi,why};log(`P${pi+1}の勝利(${why})`);stRec();fx({k:"end"})}
 function retire(pi,s,noLife){const p=G.p[pi],h=hh(pi,s),f=s==="f",at=ao(h),o=on(pi,s);if(f)p.f=null;else p.b[s]=null;log(`P${pi+1}の${nm(h.c)}が退場`);fx({k:"out",pi,s});
  if(h.c===10&&o){p.pw.push({c:10,u:false});log("関八州☆リカは縦向きでパワーに移動")}else p.disc.push(h.c);
@@ -937,7 +943,7 @@ function enter(pi,s,h,eff){const f=s==="f",op=1-pi,n=h.c;
  if(n===48&&f&&G.p[pi].life.length<G.p[op].life.length)Q({k:"life",pi:op});
  if(n===54)Q({k:"pick",pi,ow:pi,z:"disc",filt:"any",then:"pow",opt:1,msg:"がっきー:捨て札1枚を縦向きでパワーに"});
  if(n===55)Q({k:"tgt",pi,tz:"own活",ex:s,self:s,then:"d55",opt:1,msg:"ピンチヒッター:自分の活ヒーロー1体を捨てて攻撃力を得る"});
- if(n===56){const p=G.p[pi];p.tmp=p.deck.splice(0,3);log(`P${pi+1}が山札の上${p.tmp.length}枚を公開:${p.tmp.map(nm).join("、")}`);Q({k:"pick",pi,ow:pi,z:"tmp",filt:"item",then:"hand",opt:0,msg:"カステラおじさん:アイテム1枚を手札へ"});Q({k:"tmpend",pi})}
+ if(n===56){const p=G.p[pi];p.tmp=p.deck.splice(0,3);log(`P${pi+1}が山札の上${p.tmp.length}枚を公開:${p.tmp.map(nm).join("、")}`);if(p.tmp.length&&!p.tmp.some(c=>CB[c].t==="ITEM")&&typeof csPeek==="function")csPeek(pi,p.tmp);Q({k:"pick",pi,ow:pi,z:"tmp",filt:"item",then:"hand",opt:0,msg:"カステラおじさん:アイテム1枚を手札へ"});Q({k:"tmpend",pi})}
  if(n===58){const b=h.fa??CB[58].atk;h.f58=b;G.T[pi].f58=b;hs(pi).forEach(x=>x.h.fa=b);log(`自分のヒーロー全員の元々の攻撃力が${b}に固定された`)}
  if(n===61&&G.p[op].pw.length)Q({k:"pickpw",pi,ow:op,then:"disc",opt:0,msg:"はっしー:相手のパワー1つを捨てる"});
  if(n===62){const p=G.p[pi];p.tmp=p.deck.splice(0,3);log(`P${pi+1}が山札の上${p.tmp.length}枚を見た`);if(p.tmp.length){Q({k:"pick",pi,ow:pi,z:"tmp",filt:"any",then:"hand",opt:0,msg:"ミスター日本遺産:手札に加える1枚"});for(let i=1;i<p.tmp.length;i++)Q({k:"pick",pi,ow:pi,z:"tmp",filt:"any",then:"bottom",opt:0,msg:"山札の下に戻す順に選ぶ"})}}
@@ -960,7 +966,7 @@ const AUTO={tmpend:q=>{const p=G.p[q.pi];p.deck.push(...p.tmp);p.tmp=[];shuffle(
 const cands=q=>{const o=1-q.pi;switch(q.tz){case"oppBack":return hs(o).filter(x=>x.s!=="f").map(x=>[o,x.s]);case"all":return[0,1].flatMap(i=>hs(i).map(x=>[i,x.s]));case"ownAny":return hs(q.pi).map(x=>[q.pi,x.s]);case"own活":return hs(q.pi).filter(x=>x.s!==q.ex&&am(ao(x.h),"活")).map(x=>[q.pi,x.s]);default:return hs(o).map(x=>[o,x.s])}};
 // c を渡すと、そのカードを置けない場所も除く(No.61は効果で登場させるときも前衛のみ:第14条3)
 const fs=(pi,only,c)=>["f",0,1].filter(s=>(!only||s===only||(only==="b"&&s!=="f"))&&!hh(pi,s)&&!(c===61&&s!=="f"));
-const plist=q=>{if(q.then==="toSlot"&&!fs(q.pi,q.only).length)return[];return G.p[q.ow][q.z].map((c,i)=>[c,i]).filter(([c])=>{const d=CB[c],H=d.t==="HERO";switch(q.filt){case"any":return true;case"item":return d.t==="ITEM";case"c1":return H&&d.cost===1;case"item1":return d.t==="ITEM"&&d.cost===1;case"h76":return H&&d.cost<=2&&(d.a==="光"||d.a==="絆");case"b82":return H&&d.a==="絆"&&c!==82;case"c45":return H&&d.cost>=4;case"c3x":return H&&d.cost===3&&c!==101;case"c4":return H&&d.cost<=4;case"c5":return H&&d.cost<=5}return false}).filter(([c])=>q.then!=="toSlot"||fs(q.pi,q.only,c).length>0)};
+const plist=q=>{if(q.then==="toSlot"&&!fs(q.pi,q.only).length)return[];return G.p[q.ow][q.z].map((c,i)=>[c,i]).filter(([c])=>{const d=CB[c],H=d.t==="HERO";switch(q.filt){case"any":return true;case"item":return d.t==="ITEM";case"c1":return H&&d.cost===1;case"item1":return d.t==="ITEM"&&d.cost===1&&(c!==110||G.p[q.pi].life.length<G.p[1-q.pi].life.length);case"h76":return H&&d.cost<=2&&(d.a==="光"||d.a==="絆");case"b82":return H&&d.a==="絆"&&c!==82;case"c45":return H&&(d.cost===4||d.cost===5);case"c3x":return H&&d.cost===3&&c!==101;case"c4":return H&&d.cost<=4;case"c5":return H&&d.cost<=5}return false}).filter(([c])=>q.then!=="toSlot"||fs(q.pi,q.only,c).length>0)};
 function viable(q){if(q.k==="tgt")return cands(q).length>0;if(q.k==="pick")return plist(q).length>0;
  if(q.k==="yn")return !!hh(q.att.pi,q.att.s)&&G.p[q.pi].pw.some(x=>!x.u);
  if(q.k==="y52")return G.p[q.pi].life.length>0&&hs(q.pi).some(x=>x.s!=="f"&&x.h.c===52&&on(q.pi,x.s));
@@ -986,7 +992,7 @@ function pTgt(pi,s){const q=G.pend[0];snap();const h=hh(pi,s);
  fin()}
 function pPick(i){const q=G.pend[0];snap();const z=G.p[q.ow][q.z],c=z.splice(i,1)[0],p=G.p[q.pi];
  if(q.then==="pow"){p.pw.push({c,u:false});log("カードが縦向きでパワーになった")}
- else if(q.then==="life"){p.life.push(c);log("手札1枚がライフに追加された")}
+ else if(q.then==="life"){lvFix(p);p.life.push(c);p.lv.push(1);log("手札1枚がライフに追加された")}
  else if(q.then==="hand"){p.hand.push(c);log(`${nm(c)}を手札に加えた`)}
  else if(q.then==="discOpp"){G.p[q.ow].disc.push(c);log(`相手の${nm(c)}を捨てた`)}
  else if(q.then==="bottom"){p.deck.push(c);log("1枚を山札の下に戻した")}
@@ -998,6 +1004,8 @@ function pSlot(s){const q=G.pend[0];if(q&&q.k==="slot"&&!fs(q.pi,q.only,q.c).inc
 function pAttr(a){const q=G.pend[0];snap();if(a){if(q.mode==="m33"){const h=hh(q.t.pi,q.t.s);if(h){h.m33=a;log(`チヨマックスが「${a}」を宣言:${a}属性のヒーロー全員の攻撃力+30`)}}else if(q.mode==="t85"){const T=G.T[q.pi].at;T[a]=(T[a]||0)+30;log(`このターン${a}属性のヒーロー全員の攻撃力+30`)}else{hh(q.t.pi,q.t.s).ov=a;log(`${nm(hh(q.t.pi,q.t.s).c)}の属性が${a}になった`)}}fin()}
 function pPw(i){const q=G.pend[0];snap();const c=G.p[q.ow].pw.splice(i,1)[0].c;G.p[q.ow].disc.push(c);log(`パワー1枚を捨て札に送った`);
  if(q.then==="b72"){const h=hh(q.att.pi,q.att.s);if(h){h.ab+=50;log("攻撃力+50(そのターンのみ)")}}fin()}
+function pLife(i){const q=G.pend[0];if(!q||q.k!=="lifepk")return;snap();const p=G.p[q.pi];i=+i;if(!(i>=0&&i<p.life.length))i=0;const c=lifeTake(p,i);
+ if(q.m==="disc"){p.disc.push(c);log(`政策マスターよーいち:ライフ1枚(${nm(c)})を捨て札に送った`)}else{p.hand.push(c);fx({k:"life",pi:q.pi});log(`P${q.pi+1}のライフが1枚減り手札に加わった(残${p.life.length})`)}fin()}
 function pSkip(){if(G.pend[0]&&G.pend[0].k==="ord")return pOrd(0);snap();log(`${G.pend[0].msg||"効果"}:使用しない`);fin()}
 function pYes(){const q=G.pend[0];snap();const p=G.p[q.pi];const x=p.pw.find(x=>!x.u);x.u=true;hh(q.att.pi,q.att.s).ab+=30;log("パワー1を支払い、攻撃力+30");fin()}
 function p22(s){const q=G.pend[0];snap();const p=G.p[q.pi];const i=p.hand.indexOf(22);p.hand.splice(i,1);place(q.pi,22,s);if(p.hand.includes(22)&&["f",0,1].some(x=>!hh(q.pi,x)))G.pend.splice(1,0,{k:"play22",pi:q.pi});fin()}
@@ -1028,7 +1036,7 @@ function endTurn(){snap();log(`P${G.a+1}のエンドフェイズ`);
  if(!G.over){G.a=1-G.a;G.t++;beginTurn()}sel=null;render()}
 const free=p=>p.pw.filter(x=>!x.u).length;
 const costOf=(pi,c)=>{let k=c===32&&G.p[pi].life.length<G.p[1-pi].life.length?3:CB[c].cost;if(CB[c].t==="HERO"&&CB[c].cost>=3&&pjOn(pi)&&G.p[pi].pj===89&&(am(CB[c].a,"緑")||am(CB[c].a,"守")))k--;return k};
-const canUse=c=>{const p=G.p[G.a];if(c===88)return hs(G.a).length>0&&p.hand.some(x=>CB[x].t==="HERO"&&CB[x].cost>=4);if(c===110)return p.life.length<G.p[1-G.a].life.length&&hs(G.a).length>0;if(c===112)return["f",0,1].some(s=>!hh(G.a,s))&&p.disc.some(x=>CB[x].t==="HERO"&&CB[x].cost<=5);if(c===111)return p.b.includes(null)&&p.hand.some(x=>CB[x].t==="HERO"&&CB[x].cost<=4);return true};
+const canUse=c=>{const p=G.p[G.a];if(c===88)return hs(G.a).length>0&&p.hand.some(x=>CB[x].t==="HERO"&&(CB[x].cost===4||CB[x].cost===5));if(c===110)return p.life.length<G.p[1-G.a].life.length&&hs(G.a).length>0;if(c===112)return["f",0,1].some(s=>!hh(G.a,s))&&p.disc.some(x=>CB[x].t==="HERO"&&CB[x].cost<=5);if(c===111)return p.b.includes(null)&&p.hand.some(x=>CB[x].t==="HERO"&&CB[x].cost<=4);return true};
 function pay(p,n){p.pw.forEach(x=>{if(n>0&&!x.u){x.u=true;n--}})}
 function addPower(i){snap();const p=G.p[G.a],c=p.hand.splice(i,1)[0];p.pw.push({c,u:false});G.addN=(G.addN||0)+1;G.added=G.addN>=(R.pwN||1);fx({k:"pw",pi:G.a});log(`P${G.a+1}が手札1枚をパワーに置いた`);sel=null;render()}
 function play(i,s){snap();const p=G.p[G.a],c=p.hand[i];pay(p,costOf(G.a,c));p.hand.splice(i,1);place(G.a,c,s);run();sel=null;render()}
@@ -1049,7 +1057,7 @@ function itemEffect(pi,c){const p=G.p[pi],op=1-pi;let tp=false;
  hs(pi).filter(x=>x.h.c===95&&on(pi,x.s)).forEach(x=>{x.h.ab+=20;log("そらエネマイスター:攻撃力+20")});
  hs(pi).filter(x=>x.h.c===2&&on(pi,x.s)).forEach(()=>Q({k:"tgt",pi,tz:"oppAll",then:"dmg",amt:20,msg:"にゅーさつ執行人:相手ヒーロー1体に20ダメージ"}));return tp}
 function useItem(i){if(hs(1-G.a).some(x=>x.s==="f"&&x.h.c===24))return note("相手のエリアガーディアンの効果で、アイテムを使えません");snap();const pi=G.a,p=G.p[pi],c=p.hand[i];pay(p,CB[c].cost);p.hand.splice(i,1);log(`P${pi+1}が${nm(c)}を使用`);fx({k:"item",pi,c});if(!itemEffect(pi,c))p.disc.push(c);run();sel=null;render()}
-function u70(){snap();const p=G.p[G.a],h=hh(G.a,"f");const c=p.life.splice(rnd(p.life.length),1)[0];p.disc.push(c);h.ab+=80;h.u70=true;log("政策マスターよーいち:ライフ1枚を捨て札に送り、攻撃力+80");render()}
+function u70(){snap();const p=G.p[G.a],h=hh(G.a,"f");if(lsOn(G.a,p.life.length)){h.ab+=80;h.u70=true;log("政策マスターよーいち:捨てるライフを選ぶ(攻撃力+80)");G.pend.splice(0,0,{k:"lifepk",pi:G.a,m:"disc",msg:"捨てるライフを選ぶ"});run();render();return}const c=lifeTake(p,rnd(p.life.length));p.disc.push(c);h.ab+=80;h.u70=true;log("政策マスターよーいち:ライフ1枚を捨て札に送り、攻撃力+80");render()}
 function s9(s){snap();Q({k:"tgt",pi:G.a,tz:"oppBack",then:"swap",s9:s,msg:"ガリガリビッグベリー:入れ替える相手の後衛を選択"});run();render()}
 function toMain(m){snap();G.ph="main";if(m)log(m);render()}
 function surrender(w){snap();win(w,"降参");render()}
@@ -1092,7 +1100,7 @@ function render(){if(SIM||BATCH)return;const AP=$("#app");
  AP.innerHTML=`<div class="game">${detAside()}<section class="boardc ${tgOn(q)?"tgmode":""}">${tgBand(q)}${side(1-vw)}${side(vw)}</section><section class="sidec">${G.tut&&TUTS?tutHTML():`<img class="logos" src="img/d5819826053159af2efe1c308eebd539.jpg" alt="SANOヒーローズトレカ">`}<div class="tinfo"><b>ターン${G.t}</b><span class="mut">${G.ph==="standby"?"スタンバイ":"メイン"}フェイズ</span><button id="lay" title="画面レイアウトの切り替え">表示:${LAYN[UI.lay]}${UI.lay==="auto"?"("+LAYN[lm]+")":""}</button></div>
  ${G.tut?"":optsHTML()}<div class="sysb">${G.tut?"":`<button id="sur" ${isAI(0)&&isAI(1)?"disabled":""}>降参</button>`}<button data-ed="rules">ルール早見</button>${G.tut?"":`<button data-ed="repopen">不具合を報告</button>`}${!G.tut&&!G.replay&&ST.admin?`<button data-ed="open">盤面エディタ</button>`+(G.tr?`<button class="p" data-ed="x7trx">記録を終えてテストに保存(${G.tr.acts.length}手)</button><button data-ed="x7trc">記録をやめる</button>`:G.over?"":`<button data-ed="x7trs">テストを記録</button>`):""}<button id="rs">メニューに戻る</button></div></section>${viewHTML(vw)}<div class="bar actb">${bar}${G.tut?"":`<button id="undo" ${hist.length&&!(isAI(0)&&isAI(1))&&!G.net?"":"disabled"}>取り消し</button>`}</div><div class="handz ${vw===G.a?"on":""}"><div class="zl2">${lab(vw)}の手札</div><div class="row">${hand}</div></div></div>
  ${G.over&&!G.tut?resHTML():""}${qPanel(q)}${rpBarHTML()}${UI.edOpen&&ST.admin?edHTML():""}${UI.rep?repHTML():""}`;
- AP.onclick=e=>{const t=e.target.closest("[data-h],[data-s],[data-sw],[data-pw],[data-pl],[data-use],[data-s9],[data-pc],[data-y52],[data-at],[data-sl],[data-pp],[data-u70],[data-skip],[data-yes],[data-p22],[data-rd],[data-od],[data-view],[data-tnext],[data-texit],[data-tch],[data-tbuild],[data-tplay],[data-pan],[data-undo],#vclose,#tomain,#end,#undo,#sur,#rs,#rs2,#lay");if(!t)return;
+ AP.onclick=e=>{const t=e.target.closest("[data-h],[data-s],[data-sw],[data-pw],[data-pl],[data-use],[data-s9],[data-pc],[data-lf],[data-y52],[data-at],[data-sl],[data-pp],[data-u70],[data-skip],[data-yes],[data-p22],[data-rd],[data-od],[data-view],[data-tnext],[data-texit],[data-tch],[data-tbuild],[data-tplay],[data-pan],[data-undo],#vclose,#tomain,#end,#undo,#sur,#rs,#rs2,#lay");if(!t)return;
   const d=t.dataset;if(t.id!=="end"&&UI.endArm){UI.endArm=false}if(tutClick(t,d))return;if(t.id==="vclose"){UI.view=null;render();return}if(d.view!==undefined){const[a,b]=d.view.split(",");UI.view=UI.view&&UI.view.pi===+a&&UI.view.z===b?null:{pi:+a,z:b};render();return}if(t.id==="lay"){UI.lay={auto:"pc",pc:"sp",sp:"auto"}[UI.lay];try{localStorage.setItem("sano_lay",UI.lay)}catch(e){}render();return}if(d.pan!==undefined){UI.panMin=!UI.panMin;render();return}if(G.over&&t.id!=="rs2")return;
   if(t.id==="rs"||t.id==="rs2"){if(t.id==="rs2"||G.armRs){G=null;render()}else{G.armRs=true;t.textContent="もう一度押すと終了"}return}
   if(G.replay)return;
@@ -1101,7 +1109,7 @@ function render(){if(SIM||BATCH)return;const AP=$("#app");
   if(t.id==="sur"){if(G.armSur){G.armSur=false;surrender(1-(isAI(0)||isAI(1)?vw:G.a))}else{G.armSur=true;t.textContent="もう一度押すと降参"}return}
   const q=G.pend[0];
   if(isAI(q?owner(q):G.a))return;
-  if(q){if(d.pc!==undefined)return pPick(+d.pc);if(d.y52!==undefined)return p52(d.y52==="1");if(d.skip!==undefined)return pSkip();if(d.at!==undefined)return pAttr(d.at);if(d.sl!==undefined)return pSlot(d.sl==="f"?"f":+d.sl);if(d.pp!==undefined)return pPw(+d.pp);if(d.yes!==undefined)return pYes();
+  if(q){if(d.lf!==undefined)return pLife(+d.lf);if(d.pc!==undefined)return pPick(+d.pc);if(d.y52!==undefined)return p52(d.y52==="1");if(d.skip!==undefined)return pSkip();if(d.at!==undefined)return pAttr(d.at);if(d.sl!==undefined)return pSlot(d.sl==="f"?"f":+d.sl);if(d.pp!==undefined)return pPw(+d.pp);if(d.yes!==undefined)return pYes();
    if(d.p22!==undefined)return p22(d.p22==="f"?"f":+d.p22);if(d.rd!==undefined)return pRedir(+d.rd);if(d.od!==undefined)return pOrd(+d.od);
    if((q.k==="slot"||q.k==="play22")&&d.s!==undefined&&d.s!=="p"&&+d.pi===q.pi){const s=d.s==="f"?"f":+d.s;if(q.k==="slot")return pSlot(s);if(!hh(q.pi,s))return p22(s);return}
    if(q.k==="tgt"&&d.s!==undefined){const pi=+d.pi,s=d.s==="f"?"f":+d.s;if(cands(q).some(x=>x[0]===pi&&x[1]===s))pTgt(pi,s)}return}
@@ -1326,7 +1334,7 @@ function renderMenu(AP){AP.className="";const _sy=window.scrollY,_sk={};AP.query
   case"use":if(E){UI.tab="play";UI.sel[0]="code";UI.pc[0]=toCode(E);UI.msg=""}break;
   case"close":UI.ed=null;UI.msg="";break;
   case"go":{const r0=resolveDeck(0),r1=resolveDeck(1);if(r0.err||r1.err){UI.msg=[r0.err&&"プレイヤー1:"+r0.err,r1.err&&"プレイヤー2:"+r1.err].filter(Boolean).join(" / ");break}
-   UI.msg="";cfg={p0:r0.pj,p1:r1.pj,d0:r0.cards,d1:r1.cards,first:UI.first,fdraw:UI.fdraw,ctl:[...UI.ctl],spd:UI.spd};newGame();try{[0,1].forEach(i=>{if(UI.ctl[i]!=="human")return;const P=G.p[i],l=[P.pj];["deck","hand","life","disc"].forEach(z=>(P[z]||[]).forEach(x=>l.push(typeof x==="number"?x:x&&x.c)));markUsed(l.filter(x=>typeof x==="number"))})}catch(e){}return}}
+   UI.msg="";cfg={p0:r0.pj,p1:r1.pj,d0:r0.cards,d1:r1.cards,first:UI.first,fdraw:UI.fdraw,ctl:[...UI.ctl],spd:UI.spd,ls:UI.ctl.map(c=>c==="human"&&!!UI.lifeSel)};newGame();try{[0,1].forEach(i=>{if(UI.ctl[i]!=="human")return;const P=G.p[i],l=[P.pj];["deck","hand","life","disc"].forEach(z=>(P[z]||[]).forEach(x=>l.push(typeof x==="number"?x:x&&x.c)));markUsed(l.filter(x=>typeof x==="number"))})}catch(e){}return}}
   render()}}
 
 const IMGB={"33":"b22ec05be964d7f402658773b3e46149","83":"b490f2a5b46efd73f5ce8c6bc13b7246","112":"fb18b08119c2c65a521aa683d475430d","1":"cdea6d835264f9e9f4cbb7eef9a08626","2":"a54b304e08b441145e0251cde653f839","3":"6a458966a6dad200ec4bcf9bbd15504a","4":"051bef1900cdf874dadcebeabee45d30","5":"1d20ae72c6d568d645e13c1bf63f2b41","6":"d9f05bf6ee1d9ef5244ab721039046a1","7":"1b827b130511b07e0b936323fa33053a","8":"4dd714a21d42f024263ae78aa1f0ddc3","9":"61d8fe6e6f204754adce3a3c87d64c7f","10":"a9e7ed1bb34b815a7e108bfdb0fa10f8","11":"e07e0b774af2e59acf2f4501995e033d","12":"a50e3df9dcfee2ef4807d72cf901641f","13":"7b33bcbfa30aa6496987a87939290494","14":"7130d3c25920d8664ec037373dd8bdc4","15":"c4854817a022886e9c3e4500dea99d0d","16":"b662f0345bbe0244b96a2d64895a53a6","17":"3eb5b07fa12fd8574d987073be168675","18":"eefaed618c6ab5f148523a5a42c32c77","19":"8c4205f18066fe2bf0b43a6861063f33","20":"fbdc814e3b7060171b511b4886e6d64e","21":"f08deb57475e3bb5bce4d092c53134fe","22":"3358fa3c709851dc26edfbae44ced2e7","23":"d3d3f0048df889ffbf9686b0bd42856f","24":"729c869137b4fe43b9f241206a02256b","25":"65e3cee6272663b004276e58fc2eef7f","26":"2de21c543a16a8be4e3369438a08117f","27":"86ea9a3096989081b298056cb97a5f58","28":"a4f8488db55c45ffbb5166e5c5084ced","29":"47ae5780115ca10f5b25378f5c79157e","30":"d857876c83bc5fb4f212e225d1b65e27","31":"179c8fcebb39a5b693f116f960c8b707","32":"7d9c9a6718b7523681baedf54f569408","34":"e79a2b4a37fa12c1b3349f5c79adeb4d","35":"9ccfd4cebe96371db5738a00eb9628f2","36":"d6edf6677cd20db2cd86a019f60e70ae","37":"1719ea72720622fa9c379c7e13453a16","38":"e55f67d87a353e83a7c16e564aed8efb","39":"6dc6b2a1125f9d3e5f88e034ad2ad12b","40":"55240baef6ff102b0a8ba40583423b40","41":"14ed9340d0e0dcc7df660bc7c9de6932","42":"1ed05824e8e0104eda691f460ec4b520","43":"c2683ea7947336a3a8edf709d848cb87","44":"380abe545ae35f6afd1d4bce0b31f521","45":"14154a246417127d4663138a84620587","46":"41b7907f8f12f64c5a750167581291f9","47":"7894ff83dc8df572b4423657281b2713","48":"110dfc9b33719cca481a156429fc9baf","49":"0ffb423f8271378db9901dd3a10ea810","50":"c4334bd83ed5f517c2a2b333cdd514ab","51":"6a27d63305d87ef7948602a50935a200","52":"e91ddd121353ce3bf5501f6cf5af8aef","53":"9dd553883147d4bde3dbd4ddb6393077","54":"e563ea16459ae091f17e4368915ab7fc","55":"5f9ac57dbf6cdf524f2559d03bc579d0","56":"4c89d51a7535f866fb22e932c0e07704","57":"14611ae21d432180d6c7bafed9810ae6","58":"9c3b917a6ec91c888c0ec15e65d513a8","59":"b6dbe73e288f214ee9390f0c9a2af56c","60":"fc116f448421b1fb70409270806d035e","61":"911bcfd625e8100ea11080e5e144f804","62":"8acca89f706856e6101f17aede2dd5e3","63":"175956964e4fdd61ba859847584b8735","64":"2904e05970723d68747e50fc4955f705","65":"651e783b3d02ebe68e9d097ff9db5c68","66":"e787db8631d35b7133bc7260e5382c9a","67":"037a273a4c8df50c969a66533e8d2600","68":"20e37a5d8a29edb68ffca649e2820594","69":"b63106f6a1d89733b4a5ec92f1853484","70":"a152f494d6250bce58b5f7a41407b6c3","71":"c70357d2d1a1a35f621054416371c20b","72":"bfea0b294ae8bc0c41ee84ec780e5625","73":"d63a654257a9bfdf55378c4901d5b44d","74":"4d33a71bc951db49f44e6c8bb303ceab","75":"7e5008f533de9fd940dac1f91b73d70e","76":"715b646760e097e7c44893927e0f1488","77":"50481c403a1b2d54c8f4ae27dc08d515","78":"0f52bdbf16b3b6090c357df3142838e4","79":"97f738aa8ccaa1b563e1db6f7185a27e","80":"e44129555a5eeafff0df0c7b470e6393","81":"bda4352fdf9145f7799b47d097218655","82":"8e60f0672a02c265e3398bd7cbb622f0","84":"18cdfe9974d89f34c5f58ac49e03731d","85":"da1ac7d9c5da29825cc96053e6298e4e","86":"08865151b181ebd9cfe9b3bd7832768c","87":"efcc059491418515022c944edfc6132e","88":"110e90f194eec0dc55174c1331ef5a52","89":"fadc313393fd48a1c5ee9a8f70e9235c","90":"11a9f152a072e16b63ae85e61505a355","91":"1ff6b41ea8aaa760c25e24c9538e9fe0","92":"92facbdee487c25dd9a093104cf6fae1","93":"b3c80c02a1a02c98494627949ca4cfdf","94":"1f8cca9c846eda6bc9e946eb9c1051f2","95":"35f6d2c7dc1ec6f0333c2d7ebfb75427","96":"5b74d6e8a1db026c64084bb0a68f5bdd","97":"671804600114413ca602a07db582d60e","98":"1100553af02c4928782b883e7ffce7e5","99":"1ece17c197593cde3427f95c53695b24","100":"ca865cc2945d9d7b80f2c01ec7326f7b","101":"561b20e98f304d770ae8da48f2d1cf9e","102":"e98ec64f2b0c72ed7f8fcb298c71b20b","103":"5741477eec05050350fb01df03ae0107","104":"0e07a21361cb6fafebb91a6bc3e1616f","105":"a3bd066852ca037e09b424c9f8fa7741","106":"d74978ada5be847e0fa8b2d101f468fe","107":"a2bb8e5d2cd70e79943ece82bb1982d0","108":"dbf4e0c4c9d3e3b71ff46d7b708b0785","109":"2c987e5a0d40eb851076642b04bd70cc","110":"6142c7853ea7866713ddf3253ba4fe99","111":"5588c65af8dadc59a58045b9d2346711","113":"f8f4809e9e686533ccac1bcc4744207e"};
@@ -1374,6 +1382,8 @@ function detBody(){const d=UI.det;if(!d||!CB[d.n])return`<div class="dempty"><di
  <div class="dsec"><div class="dlab">${c.t==="HERO"?"特性":"効果"}</div>${c.k?`<div class="dk">${esc(c.k)}</div>`:""}<div class="dx">${esc(c.x)}</div></div>
  ${c.fl?`<div class="dfl">${esc(c.fl)}</div>`:""}</div>`}
 function viewHTML(vw){const v=UI.view;if(!v||!G)return"";const p=G.p[v.pi];
+ if(v.z==="life"){if(v.pi!==vw||(G.net&&G.net.spec)||isAI(v.pi))return"";const lv=Array.isArray(p.lv)&&p.lv.length===p.life.length?p.lv:[],kn=lv.filter(x=>x).length;
+  return`<div class="zview"><div class="zview-h"><b>${lab(v.pi)}のライフ(${p.life.length}枚・自分で加えたカード${kn}枚は表向き)</b><button id="vclose">閉じる</button></div><div class="zview-l">${p.life.map((c,i)=>lv[i]?`<div class="zv" data-n="${c}">${imgUrl(c)?`<img src="${imgUrl(c)}" alt="${esc(CB[c].name)}" loading="lazy">`:`<span>${bdg(CB[c].a)}${esc(CB[c].name)}</span>`}<i>自分で加えた</i></div>`:`<div class="zv"><span class="mut">裏向き</span><i>ライフ${i+1}</i></div>`).join("")||'<span class="mut">ライフはありません</span>'}</div></div>`}
  const list=v.z==="disc"?p.disc.slice().reverse():(v.pi===vw?p.pw.map(x=>x.c):[]);
  const ttl=v.z==="disc"?`${lab(v.pi)}の捨て札(${p.disc.length}枚・新しい順)`:`${lab(v.pi)}のパワーカード(${p.pw.length}枚)`;
  return`<div class="zview"><div class="zview-h"><b>${ttl}</b><button id="vclose">閉じる</button></div><div class="zview-l">${list.map((c,i)=>{const u=imgUrl(c),used=v.z==="pw"&&p.pw[i]&&p.pw[i].u;
@@ -1392,7 +1402,7 @@ function heroHTML(pi,s,cls){const h=hh(pi,s),lb=s==="f"?"前衛<br><b>FRONT</b>"
 function matHTML(pi,opp,cl,pjTg){const p=G.p[pi],u=imgUrl(p.pj),pj=CB[p.pj],act=pi===G.a,top=p.disc[p.disc.length-1];
  const pjInfo=`HP ${pjHp(pi)-p.pd}/${pjHp(pi)}${pjOn(pi)?"":"・効果無効"}`;
  const pjH=`<div class="slot pj ${u?"im":""} ${pjTg?"tg":""}" data-pi="${pi}" data-s="p" data-n="${p.pj}" style="grid-area:pj;${u?`background-image:url('${u}')`:""}">${u?`<div class="ov2">${pjInfo}</div>`:`${bdg(pj.a)}<span class="nm">${pj.name}</span><div>${pjInfo}</div>`}</div>`;
- const life=`<div class="zone life" style="grid-area:lf"><div class="zl">ライフ<br><b>LIFE</b></div><div class="stack">${p.life.map(()=>'<i></i>').join("")}</div><div class="cnt">${p.life.length}</div></div>`;
+ const life=`<div class="zone life ${opp?"":"clk"}" ${opp?"":`data-view="${pi},life" title="自分のライフを見る(自分で加えたカードは表向き)"`} style="grid-area:lf"><div class="zl">ライフ<br><b>LIFE</b></div><div class="stack">${p.life.map(()=>'<i></i>').join("")}</div><div class="cnt">${p.life.length}</div></div>`;
  const deck=`<div class="zone dk" style="grid-area:dk" title="デッキ ${p.deck.length}枚"><div class="zl">デッキ<br><b>DECK</b></div><div class="cnt">${p.deck.length}</div></div>`;
  const disc=`<div data-view="${pi},disc" title="捨て札を見る(${p.disc.length}枚)" class="zone dc clk ${top&&imgUrl(top)?"im":""}" style="grid-area:dc;${top&&imgUrl(top)?`background-image:url('${imgUrl(top)}')`:""}" ${top?`data-n="${top}"`:""}><div class="zl">捨て札<br><b>DISCARD</b></div><div class="cnt">${p.disc.length}</div></div>`;
  const pw=`<div class="zone pwz ${opp?"":"clk"}" ${opp?"":`data-view="${pi},pw" title="自分のパワーカードを見る"`} style="grid-area:pw"><span class="zl">パワー <b>POWER</b> ${free(p)}/${p.pw.length}</span>${p.pw.map(x=>`<span class="pwc ${x.u?"u":""}"></span>`).join("")}</div>`;
@@ -1577,16 +1587,17 @@ function tutMenuHTML(){const done=tutDone();let h="";
 
 try{if(localStorage.getItem("sano_tb"))UI.tb=true}catch(e){}
 // ===== クリック削減:自動スキップ・自動選択・ドラッグ&ドロップ・ターン終了の強調 =====
+UI.lifeSel=false;try{UI.lifeSel=localStorage.getItem("sano_lsel")==="1"}catch(e){}
 try{UI.autoSb=localStorage.getItem("sano_autosb")==="1";UI.auto1=localStorage.getItem("sano_auto1")!=="0"}catch(e){UI.autoSb=false;UI.auto1=true}
-function optsHTML(){return`<div class="opts"><label><input type="checkbox" data-opt="autoSb" ${UI.autoSb?"checked":""}> スタンバイを自動スキップ<small>(スイッチは使えなくなります)</small></label><label><input type="checkbox" data-opt="auto1" ${UI.auto1?"checked":""}> 選択肢が1つなら自動で選ぶ</label><label><input type="checkbox" data-opt="cfe" ${UI.cfe?"checked":""}> ターン終了を確認<small>(行動が残っているとき)</small></label><label><input type="checkbox" data-opt="pv" ${UI.pv?"checked":""}> 攻撃の結果を予告<small>(KO・-40 などの印)</small></label><span class="kbh7" title="キーボード操作">キー操作:E ターン終了・Z 取り消し・M メインへ・1〜9 効果の選択・Esc 選択解除</span>${seHTML()}</div>`}
+function optsHTML(){return`<div class="opts"><label><input type="checkbox" data-opt="autoSb" ${UI.autoSb?"checked":""}> スタンバイを自動スキップ<small>(スイッチは使えなくなります)</small></label><label><input type="checkbox" data-opt="auto1" ${UI.auto1?"checked":""}> 選択肢が1つなら自動で選ぶ</label><label><input type="checkbox" data-opt="lifeSel" ${UI.lifeSel?"checked":""}> ライフを失うとき自分で選ぶ<small>(オフは自動でランダム。次の試合から)</small></label><label><input type="checkbox" data-opt="cfe" ${UI.cfe?"checked":""}> ターン終了を確認<small>(行動が残っているとき)</small></label><label><input type="checkbox" data-opt="pv" ${UI.pv?"checked":""}> 攻撃の結果を予告<small>(KO・-40 などの印)</small></label><span class="kbh7" title="キーボード操作">キー操作:E ターン終了・Z 取り消し・M メインへ・1〜9 効果の選択・Esc 選択解除</span>${seHTML()}</div>`}
 function gameOpt(e){const t=e.target;if(!t||!t.dataset||!t.dataset.opt)return;const k=t.dataset.opt;UI[k]=t.checked;
- try{localStorage.setItem(k==="autoSb"?"sano_autosb":k==="cfe"?"sano_cfe":k==="pv"?"sano_pv":"sano_auto1",t.checked?"1":"0")}catch(x){}if(k==="pv"&&G)render();
+ try{localStorage.setItem(k==="autoSb"?"sano_autosb":k==="cfe"?"sano_cfe":k==="pv"?"sano_pv":k==="lifeSel"?"sano_lsel":"sano_auto1",t.checked?"1":"0")}catch(x){}if(k==="pv"&&G)render();
  if(k==="autoSb"&&G&&!G.tut&&!G.over&&!G.replay)setAsb(t.checked)
  render()}
 function humanAuto(){if(!G||G.over||G.tut||G.replay||!UI.auto1||SIM)return;const q=G.pend[0];if(!q||isAI(owner(q))||humanAuto.t)return;let f=null;
  if(q.k==="tgt"&&!q.opt){const c=cands(q);if(c.length===1)f=()=>pTgt(...c[0])}
  else if(q.k==="slot"){const l=fs(q.pi,q.only,q.c);if(l.length===1)f=()=>pSlot(l[0])}
- else if(q.k==="pick"&&!q.opt&&q.then!=="bottom"&&q.then!=="discOpp"){const l=plist(q);if(l.length===1)f=()=>pPick(l[0][1])}
+ else if(q.k==="pick"&&!q.opt&&q.then!=="bottom"&&q.then!=="discOpp"&&!(q.z==="tmp"&&q.filt==="item")){const l=plist(q);if(l.length===1)f=()=>pPick(l[0][1])}
  if(f)humanAuto.t=setTimeout(()=>{humanAuto.t=null;if(G&&G.pend[0]===q){log("選択肢が1つのため自動で選択");f()}},400)}
 function anyAct(pi){const p=G.p[pi],op=1-pi;if(!G.added&&p.hand.length)return true;
  const blk=hs(op).some(x=>x.s==="f"&&x.h.c===24);
@@ -2029,7 +2040,7 @@ function netAttach(c){NET.conn=c;NET.opLeft=false;NET.pingAt=0;NET.auto=null;NET
   if(NET.role==="guest"&&!NET.opLeft&&!NET.verNg){NET.st="lost";netAutoRejoin();return}
   NET.st=NET.role==="host"?"wait":"lost";NET.op=NET.role==="host"?null:NET.op;
   netMsg(NET.opLeft?(NET.role==="host"?"相手が部屋を出ました。この部屋コードで、また入ってもらえます":"相手が部屋を閉じました"):NET.role==="host"?"相手との接続が切れました。相手が同じ部屋コードで入り直すと、続きから再開できます":"相手との接続が切れました。「入り直す」で続きから再開できます")});
- if(NET.role==="guest"){const r=resolveDeck(2);netSend({t:"hello",v:APP_VER,deck:r.err?null:{pj:r.pj,cards:r.cards},resume:G&&G.net?{n:G.net.n,k:G.acts.length}:null});NET.st="joined";NET.msg="";render()}}
+ if(NET.role==="guest"){const r=resolveDeck(2);netSend({t:"hello",v:APP_VER,ls:!!UI.lifeSel,deck:r.err?null:{pj:r.pj,cards:r.cards},resume:G&&G.net?{n:G.net.n,k:G.acts.length}:null});NET.st="joined";NET.msg="";render()}}
 
 // --- 部屋を作る・入る・出る ---
 function netCreate(again){netEnsureSel();const r=resolveDeck(2);if(r.err)return netMsg("使うデッキ:"+r.err);
@@ -2063,10 +2074,10 @@ function netLeave(){NET.msg="";netClose(false)}
 // --- 試合の開始 ---
 function netStart(){if(NET.role!=="host"||!NET.op||!NET.conn)return;const r=resolveDeck(2);if(r.err)return netMsg("使うデッキ:"+r.err);
  const first=NET.first==="me"?0:NET.first==="op"?1:(Math.random()<0.5?0:1);
- const init={n:++NET.n,seed:(Math.random()*4294967296)>>>0,p0:r.pj,p1:NET.op.pj,d0:r.cards,d1:NET.op.cards,first,fdraw:UI.fdraw,R:{...R}};
+ const init={n:++NET.n,seed:(Math.random()*4294967296)>>>0,p0:r.pj,p1:NET.op.pj,d0:r.cards,d1:NET.op.cards,first,fdraw:UI.fdraw,ls:[!!UI.lifeSel,!!NET.opLs],R:{...R}};
  netSend({t:"start",init});netBegin(init,0)}
 function netBegin(init,me){if(!NET.keepR)NET.keepR={...R};Object.keys(R).forEach(x=>delete R[x]);Object.assign(R,init.R||{});
- cfg={p0:init.p0,p1:init.p1,d0:init.d0,d1:init.d1,first:init.first,fdraw:init.fdraw,seed:init.seed,ctl:["human","human"]};
+ cfg={p0:init.p0,p1:init.p1,d0:init.d0,d1:init.d1,first:init.first,fdraw:init.fdraw,seed:init.seed,ctl:["human","human"],ls:init.ls||null};
  const a=UI.autoSb;UI.autoSb=false;try{newGame()}finally{UI.autoSb=a}
  G.net={me,n:init.n,sent:0};G.init.n=init.n;hist=[];sel=null;UI.view=null;UI.det=null;UI.rp=null;NET.st="play";NET.want=NET.opWant=false;NET.msg="";NET.hashNg=0;render()}
 // 途中から再開:開始時の条件と操作の記録から盤面を作り直す
@@ -2082,7 +2093,7 @@ function netRecv(m){if(!m||typeof m!=="object")return;
   if(m.v!==APP_VER){netSend({t:"err",code:"ver",v:APP_VER,m:`シミュレーターのバージョンが違います(部屋を作った人:${APP_VER}/あなた:${m.v})。ページを再読み込みしてから入り直してください`});NET.msg="バージョンの違う相手が入ろうとしました";setTimeout(()=>{try{NET.conn&&NET.conn.close()}catch(e){}},800);render();return}
   if(!m.deck){netSend({t:"err",m:"使うデッキが選ばれていません"});return}
   if(!netDeckOk(m.deck)){netSend({t:"err",m:"このデッキは使えません(デッキのルールに合っていません)。デッキを選び直してください"});NET.op=null;NET.msg="相手のデッキがルールに合っていません(相手が直すまで対戦を始められません)";render();return}
-  NET.op=m.deck;NET.st="ready";
+  NET.op=m.deck;NET.opLs=!!m.ls;NET.st="ready";
   if(G&&G.net&&!G.net.spec&&(!G.over||(m.resume&&m.resume.n===G.net.n))){netSend({t:"sync",init:G.init,acts:G.acts});NET.st="play";NET.msg="相手が戻ってきました"}
   else NET.msg="相手が入室しました。「対戦開始」を押してください";
   render();return}
@@ -2461,6 +2472,14 @@ tc("N106",[106],"後衛のとき、コスト2以下からの攻撃ダメージ�
 tc("N107",[107],"前衛で相手の前衛を攻撃したとき、相手の後衛全員にも30",()=>{TS({p0:{f:107},p1:{f:16,b:[41]}});A("f","f");eq(G.p[1].b[0].d,30,"相手の後衛")});
 tc("N108",[108],"このターン1体の攻撃力を捨て札のヒーロー数×10(数の変化に追従・Q31)",()=>{TS({p0:{f:21,hand:[108],pw:1,disc:[16,19,8]}});U(108);T(0,"f");eq(at_(0,"f"),110,"3枚");G.p[0].disc.push(41);eq(at_(0,"f"),120,"4枚に増えたとき")});
 tc("N109",[109],"相手の前衛を相手の手札に戻す",()=>{TS({p0:{hand:[109],pw:1},p1:{f:21}});U(109);ok(G.p[1].hand.includes(21)&&!G.p[1].f,"手札に戻っていない")});
+tc("N88b",[88,33],"ゆるナキン人形:コスト6(市長)のヒーローは登場させられない",()=>{TS({p0:{f:25,hand:[88,33],pw:2}});ok(!canUse(88),"コスト6しかないのに使える");TS({p0:{f:25,hand:[88,33,31],pw:2}});U(88);T(0,"f");PQ("pick");ok(!plist(G.pend[0]).some(([c])=>c===33),"コスト6が候補にある");K(31)});
+tc("N43b",[43,110],"がんちゃん:よなよなビアライズは、ライフが相手より少ないときだけコストなしで使える",()=>{TS({p0:{hand:[43,110],pw:1}});P(43,0);ok(G.p[0].hand.includes(110),"ライフが同じなのに使えた");TS({p0:{f:21,hand:[43,110],pw:1,life:2}});P(43,0);K(110);T(0,"f");eq(at_(0,"f"),160,"攻撃力")});
+tc("N58c",[58,110,102],"トシちゃんが出たターンも、よなよなビアライズ・ホスピタリティの人の2倍が効く",()=>{TS({p0:{f:21,hand:[58,110],pw:4,life:2}});P(58,0);const b=at_(0,"f");U(110);T(0,"f");eq(at_(0,"f"),b*2,"よなよなの2倍");TS({p0:{f:102,hand:[58],pw:3},p1:{f:16,b:[25,1]}});P(58,0);eq(at_(0,"f"),CB[58].atk*2,"ホスピタリティの人の2倍")});
+tc("L1",[20,70],"ライフを自分で選ぶ(オプション):失う・捨てるライフを選べ、自分で加えたライフに印がつく",()=>{TS({p0:{hand:[20,31],pw:3}});P(20,0);K(31);eq(G.p[0].lv[G.p[0].lv.length-1],1,"アジャスターで加えたライフの印");
+ lifeEvt(0);run();eq(G.pend.length,0,"オフなのに選ぶ待ちになった");
+ TS({p0:{f:70}});G.ls=[true,false];G.p[0].life=[1,2,3];G.p[0].lv=[0,0,1];lifeEvt(0);run();PQ("lifepk");pLife(2);ok(G.p[0].hand.includes(3),"選んだライフが手札にない");eq(G.p[0].life.join(),"1,2","残りのライフ");eq(G.p[0].lv.join(),"0,0","印の並び");
+ const b=at_(0,"f");u70();PQ("lifepk");pLife(0);ok(G.p[0].disc.includes(1),"選んだライフが捨て札にない");eq(at_(0,"f"),b+80,"攻撃力+80");
+ G.p[0].life=[5];lifeEvt(0);run();eq(G.pend.length,0,"1枚なのに選ぶ待ちになった");eq(G.p[0].life.length,0,"ライフが減っていない")});
 tc("N110",[110],"ライフが少ないときだけ使え、1体の元々の攻撃力を2倍(Q29)",()=>{TS({p0:{f:21,hand:[110],pw:1,life:2}});ok(canUse(110),"使えない");U(110);T(0,"f");eq(at_(0,"f"),160,"攻撃力");TS({p0:{f:21,hand:[110],pw:1}});ok(!canUse(110),"ライフが同じなのに使える")});
 tc("N111",[111],"手札のコスト4以下を後衛に登場し、ターン終了時に捨て札(退場ではない・Q32)",()=>{TS({p0:{hand:[111,21],pw:2}});U(111);K(21);PQ("slot");pSlot(0);eq(slot_(0,0),21,"後衛1");endTurn();eq(slot_(0,0),null,"ターン終了後");ok(G.p[0].disc.includes(21),"捨て札にない");eq(life_(0),5,"ライフ")});
 tc("N112",[112],"捨て札のコスト5以下を登場(登場時効果も発動・Q33)",()=>{TS({p0:{hand:[112],pw:2,disc:[21],deck:[25,25]}});ok(canUse(112),"使えない");U(112);K(21);pSlot("f");eq(slot_(0,"f"),21,"前衛");eq(G.p[0].hand.length,1,"登場時効果で引いた手札");TS({p0:{hand:[112],pw:2}});ok(!canUse(112),"捨て札にヒーローがいないのに使える")});
@@ -2478,7 +2497,7 @@ tc("R9",[],"第16条4:HPが変わってもすぐには退場せず、次のダ�
 tc("R10",[],"第26条:山札0枚でのドローは引けずに続行/山札が足りなければある分だけ見る",()=>{TS({p0:{hand:[21],pw:3,deck:[]}});P(21,"f");eq(G.p[0].hand.length,0,"手札");ok(!G.over,"ゲームが終わった");TS({p0:{hand:[62],pw:4,deck:[34]}});P(62,"f");K(34);ok(G.p[0].hand.includes(34),"手札にない")});
 tc("R11",[42,22],"Q3:まちゴンの攻撃中にNo.22で出た新しい前衛にも攻撃できる",()=>{TS({p0:{f:42,b:[4]},p1:{f:41,hand:[22]}});A("f","f");PQ("play22");p22("f");eq(slot_(1,"f"),22,"相手の新しい前衛");ok(m42ok(0,"f"),"新しい前衛に攻撃できない");A("f","f");eq(G.p[1].f.d,50,"新しい前衛へのダメージ")});
 tc("R12",[],"第13条:HPちょうどのダメージでもライフが減る/ヒーローもHPちょうどで退場",()=>{TS({p0:{f:29}});A("f","p");eq(life_(1),4,"HP90にダメージ90");TS({p0:{f:21},p1:{f:21}});A("f","f");eq(slot_(1,"f"),null,"HP80に攻撃力80")});
-tc("S1",[],"操作の記録の番号(RECF)の並びが変わっていない/フレンド対戦で全部の操作を受け取れる(RECF には末尾にだけ追加する。足したらここにも足す)",()=>{eq(RECF.join(","),"addPower,play,useItem,attack,sw,endTurn,u70,pTgt,pPick,pSkip,pYes,p22,pRedir,pAttr,pSlot,pPw,p52,s9,toMain,surrender,setAsb,pOrd","RECF の並び");RECF.forEach(n=>ok(typeof NF(n)==="function"&&NF(n)===globalThis[n],"フレンド対戦で受け取れない操作:"+n));ok(NF("render")===null,"RECF にない関数を引けてしまう")});
+tc("S1",[],"操作の記録の番号(RECF)の並びが変わっていない/フレンド対戦で全部の操作を受け取れる(RECF には末尾にだけ追加する。足したらここにも足す)",()=>{eq(RECF.join(","),"addPower,play,useItem,attack,sw,endTurn,u70,pTgt,pPick,pSkip,pYes,p22,pRedir,pAttr,pSlot,pPw,p52,s9,toMain,surrender,setAsb,pOrd,pLife","RECF の並び");RECF.forEach(n=>ok(typeof NF(n)==="function"&&NF(n)===globalThis[n],"フレンド対戦で受け取れない操作:"+n));ok(NF("render")===null,"RECF にない関数を引けてしまう")});
 tc("S3",[7,22,31],"フレンド対戦:相手の番に発動する効果の選択(のりザエモンの攻撃の変更・No.22の登場・No.31の退場時の効果)を相手から受け取れる",()=>{const kS=netSend,kN={...NET},sent=[];netSend=m=>sent.push(m);
  const net=(me,role)=>{G.acts=G.acts||[];G.net={me,n:1,sent:0};NET.role=role},rcv=(n,...a)=>netRecv({t:"acts",n:1,k:G.acts.length,a:[[RECF.indexOf(n),...a]]});
  try{TS({p0:{f:21},p1:{f:16,b:[7,25]}});net(0,"host");A("f",1);PQ("redir");rcv("pRedir",0);eq(slot_(1,0),null,"のりザエモンの攻撃の変更を受け取れない");eq(G.p[1].b[1].d,0,"元の対象にダメージ");
@@ -2625,8 +2644,10 @@ TUT.push({t:"便利な機能",d:"ルール早見・攻撃力の内訳・効果�
 
 
 // ===== 第3回の追加(2026-11-20):バージョン表示・効果の順番・ターン終了の確認・キー操作・ログ・管理機能 =====
-const APP_VER="2026.12.02r";
+const APP_VER="2026.12.02t";
 const CHG=[
+ {v:"2026.12.02t",d:"2026-12-02",l:["オプション「ライフを失うとき自分で選ぶ」を追加した(対戦画面のオプション。次の試合から。オフのときはこれまでどおり自動でランダム)。オンにすると、ライフを失うときと、政策マスターよーいちでライフを捨てるときに、どのライフにするかを選べる。フレンド対戦では、それぞれが部屋を作った・入ったときの設定を使う","アジャスターなど、自分の効果で自分が選んでライフに加えたカードは、自分だけが後から確認できるようにした(自分のライフ置き場を押すと、そのカードだけ表向きで表示。ライフを選ぶときも表向き)"]},
+ {v:"2026.12.02s",d:"2026-12-02",l:["よなよなビアライズ(No.110)・ホスピタリティの人(No.102)の「元々の攻撃力の2倍」が、財務管理監トシちゃん(No.58)が出たターンにも効くようにした(トシちゃんで変わった元々の攻撃力を2倍にする。これまでは2倍が消えていた)","カステラおじさん(No.56)が公開した山札の上の3枚を、画面で確認できるようにした(これまではログに名前が出るだけだった)。手札に加えるアイテムを選ぶパネルに3枚を全部並べ、アイテム以外は押せない形で見せる。アイテムが1枚だけでも自動では選ばない。アイテムがないときも、公開した札を見せるパネルを出す(閉じるで消える)","ゆるナキン人形(No.88):登場させられるのを、文言どおりコスト4か5のヒーローだけにした(これまではコスト6の市長のヒーローも出せた)","人工無能がんちゃん(No.43):コストなしで使えるアイテムに、よなよなビアライズ(No.110)は、自分のライフが相手より少ないときだけ含めるようにした(これまでは条件を無視して使えた)"]},
  {v:"2026.12.02r",d:"2026-12-02",l:["AI「強い」「チャンピオン」:次の相手のターンに倒されそうなヒーローでも、出すことで属性がそろうなどして、まだ攻撃していない味方と合わせて相手のヒーローを倒せる(またはプロジェクトに届く)ようになるなら、出す候補から外さないようにした(例:ルリビタキの保護で、前衛の牛丼つゆだくオジサンにグロービーを足して、強化込みHP140のふるさと納税キングを70+90=160で倒す)"]},
  {v:"2026.12.02q",d:"2026-12-02",l:["詰めトレカを難しくした:問題を89問から30問(初級・中級・上級 各10問)に絞って作り直した。最少4手以上かかり、登場・アイテムなど攻撃以外の手を2つ以上使わないと勝てず、勝ちにつながる最初の一手が2つまでの問題だけを選んでいる(最少の手数は初級4〜5手、中級5〜6手、上級6〜9手)"]},
  {v:"2026.12.02p",d:"2026-12-02",l:["アドミニオンマン(No.14)が登場したとき、相手の手札をすべて画面で確認できるようにした(これまではログに名前が出るだけだった)。捨てるアイテムを選ぶパネルに相手の手札を全部並べ、アイテム以外は押せない形で見せる。アイテムがないときも、手札を見せるパネルを出す(閉じるで消える)"]},
@@ -2687,6 +2708,7 @@ function pOrd(k){const q=G.pend[0];if(!q||q.k!=="ord")return;snap();const g=ordG
  if(s.length<=2)g.forEach(x=>x.ordd=true);log(`P${q.pi+1}は「${pick}」の効果を先に処理する`);fin()}
 function ordHTML(q){const s=ordSrcs(ordGrp(q));return`<b>P${q.pi+1}</b> 自分の効果が同時に発動しました。先に処理する効果を選んでください: `+s.map((x,i)=>`<button data-od="${i}">${esc(x)}</button>`).join("")}
 RECF.push("pOrd");pOrd=recWrap("pOrd",pOrd);
+RECF.push("pLife");pLife=recWrap("pLife",pLife);
 
 // --- ログの色分けとコピー ---
 function logLine(s){const t=String(s),c=/勝利/.test(t)?"lgw":/ライフ/.test(t)?"lgl":/退場/.test(t)?"lgo":/ダメージ/.test(t)?"lgd":/不発|できない|使えな|上限|切れ/.test(t)?"lgx":/ターン開始|エンドフェイズ/.test(t)?"lgt":"";
@@ -2852,7 +2874,7 @@ function poolCmp(F,E){const k=F.sort||"n",dsc=F.dir==="d"?-1:1;try{localStorage.
 // 記録される操作(pPick・pAttr など)を呼ぶ。新しい操作は RECF に足さない。
 // 1. カードを選ぶパネル:pick・pickpw・attr・ord・yn・y52・play22・slot・redir は、盤面の上に重ねるパネルで選ぶ
 //    (PCは盤面の中央、スマホは画面の下から出るシート)。選ぶ人(owner(q))の画面だけに出し、相手・観戦者・AIの番では「選んでいます」とだけ出す
-const PANK=new Set(["pick","pickpw","attr","ord","yn","y52","play22","slot","redir"]);
+const PANK=new Set(["lifepk","pick","pickpw","attr","ord","yn","y52","play22","slot","redir"]);
 const SRCN={};
 // カード名(または特性・ワザの名前)からカード番号を引く
 function srcByName(s){s=String(s||"").trim();if(!s)return null;if(s in SRCN)return SRCN[s];const L=Object.values(CB);
@@ -2877,6 +2899,10 @@ function panHTML(q){const n=srcOf(q),d=n!=null?CB[n]:null,u=d&&imgUrl(n);let bod
  const skipB=l=>`<button class="cpk" data-skip>${l}</button>`;
  if(q.k==="pick"&&q.then==="discOpp"){const ok=new Map(plist(q).map(([c,i])=>[i,c])),H=G.p[q.ow].hand;msg=`相手の手札(${H.length}枚)を確認しました。捨てるアイテムを1枚選んでください`;
   body=H.map((c,i)=>ok.has(i)?cpCard(c,`data-pc="${i}"`,"捨てる"):cpCard(c,"disabled").replace('class="cpc cpk"','class="cpc cpv"')).join("")}
+ else if(q.k==="lifepk"){const p=G.p[q.pi],lv=Array.isArray(p.lv)&&p.lv.length===p.life.length?p.lv:[];cls="wide";msg=q.m==="disc"?"捨てるライフを1枚選んでください":"失うライフを1枚選んでください(選んだカードは手札に加わります)";
+  body=p.life.map((c,i)=>lv[i]?cpCard(c,`data-lf="${i}"`,"自分で加えたカード"):cpCard(c,`data-lf="${i}"`,`ライフ${i+1}(裏向き)`,false)).join("")}
+ else if(q.k==="pick"&&q.z==="tmp"&&q.filt==="item"){const ok=new Map(plist(q).map(([c,i])=>[i,c])),H=G.p[q.ow].tmp;msg=`山札の上から公開した${H.length}枚です。手札に加えるアイテムを1枚選んでください`;
+  body=H.map((c,i)=>ok.has(i)?cpCard(c,`data-pc="${i}"`,"手札に加える"):cpCard(c,"disabled").replace('class="cpc cpk"','class="cpc cpv"')).join("")}
  else if(q.k==="pick"){body=plist(q).map(([c,i])=>cpCard(c,`data-pc="${i}"`)).join("");if(q.opt)ft=skipB("使わない")}
  else if(q.k==="pickpw"){const mine=q.ow===q.pi;body=G.p[q.ow].pw.map((x,i)=>cpCard(x.c,`data-pp="${i}"`,`パワー${i+1}(${x.u?"横":"縦"})`,mine)).join("");if(q.opt)ft=skipB("使わない")}
  else if(q.k==="attr"){cls="wide";body=["活","光","絆","緑","守"].map(a=>`<button class="cpk cpat" data-at="${a}" style="--ac2:${AC[a]||"#666"}">${a}</button>`).join("");if(q.opt)ft=skipB("変更しない")}
@@ -2891,8 +2917,10 @@ function panHTML(q){const n=srcOf(q),d=n!=null?CB[n]:null,u=d&&imgUrl(n);let bod
  <div class="cpb">${body}</div><div class="cpf">${ft}${und}<span class="cph-k">${sp?"カードを長押しすると詳細":"数字キー1〜9でも選べます。カードにマウスを乗せると左に詳細"}</span></div></div>`}
 // アドミニオンマン:相手の手札にアイテムがないときは、選ぶパネルが出ないので、手札を見せるだけのパネルを出す(閉じるだけ。操作の記録には入らない)
 function pkPeek(pi,op){if(SIM||BATCH||REPLAYING||!G||G.replay||(G.net&&G.net.spec)||isAI(pi))return;const H=G.p[op].hand;if(H.some(c=>CB[c]&&CB[c].t==="ITEM"))return;UI.peek={pi,cards:H.slice(),g:G}}
-function peekHTML(){const P=UI.peek;if(!P||!G)return"";const d=CB[14],u=imgUrl(14);
- return`<div class="cpan wide" role="dialog" aria-label="相手の手札"><div class="cph"><span class="cph-i" data-n="14" ${u?`style="background-image:url('${u}')"`:""}>${u?"":bdg(d.a)}</span><div class="cph-t"><small>${esc(lab(P.pi))}・「${esc(d.name)}」の効果</small><b>相手の手札(${P.cards.length}枚)を確認しました。アイテムがないので捨てるカードはありません</b></div></div>
+// カステラおじさん:公開した札にアイテムがないときは、選ぶパネルが出ないので、公開した札を見せるだけのパネルを出す(閉じるだけ。操作の記録には入らない)
+function csPeek(pi,cards){if(SIM||BATCH||REPLAYING||!G||G.replay||(G.net&&G.net.spec)||isAI(pi))return;UI.peek={pi,cards:cards.slice(),g:G,src:56,t:`山札の上から公開した${cards.length}枚です。アイテムがないので、すべて山札に戻してシャッフルします`,lb:"公開した札"}}
+function peekHTML(){const P=UI.peek;if(!P||!G)return"";const sn=P.src||14,d=CB[sn],u=imgUrl(sn);
+ return`<div class="cpan wide" role="dialog" aria-label="${esc(P.lb||"相手の手札")}"><div class="cph"><span class="cph-i" data-n="${sn}" ${u?`style="background-image:url('${u}')"`:""}>${u?"":bdg(d.a)}</span><div class="cph-t"><small>${esc(lab(P.pi))}・「${esc(d.name)}」の効果</small><b>${P.t?esc(P.t):`相手の手札(${P.cards.length}枚)を確認しました。アイテムがないので捨てるカードはありません`}</b></div></div>
  <div class="cpb">${P.cards.length?P.cards.map(c=>cpCard(c,"disabled").replace('class="cpc cpk"','class="cpc cpv"')).join(""):`<p class="mut">相手の手札はありません</p>`}</div><div class="cpf"><button class="cpk p" data-peekx>閉じる</button></div></div>`}
 if(typeof document!=="undefined")document.addEventListener("click",e=>{const b=e.target&&e.target.closest&&e.target.closest("[data-peekx]");if(!b)return;e.preventDefault();e.stopPropagation();UI.peek=null;render()},true);
 {const R9=render;render=function(){const r=R9.apply(this,arguments);try{if(UI.peek&&(!G||G.over||UI.peek.g!==G))UI.peek=null;if(UI.peek&&G&&!G.pend.length&&typeof document!=="undefined"){const AP=$("#app");if(AP&&!AP.querySelector("[data-peekx]"))AP.insertAdjacentHTML("beforeend",peekHTML())}}catch(e){}return r}}
