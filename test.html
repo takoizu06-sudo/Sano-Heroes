@@ -522,6 +522,14 @@ body:has(.lay-sp) #cutin .ci{gap:12px;padding:12px 16px 12px 12px}
 .term{text-decoration:underline dotted 1.5px;text-underline-offset:3px;text-decoration-color:color-mix(in srgb,var(--ac) 70%,transparent);cursor:help}
 .term:hover{background:color-mix(in srgb,var(--ac) 14%,transparent);border-radius:3px}
 .rlterm dt{font-weight:800;margin-top:6px}.rlterm dd{margin:0 0 2px 0;font-size:13px;line-height:1.6}
+/* ===== カードの動きとターンの区切り(ver 2026.12.02h) ===== */
+.fxghost{position:fixed;z-index:83;pointer-events:none;border-radius:8px;background:#26344a center/cover no-repeat;box-shadow:0 8px 22px rgba(0,0,0,.45)}
+.fxghost.bk{background-image:var(--back)}
+#tbanner{position:fixed;left:0;right:0;top:38%;z-index:86;pointer-events:none;display:flex;justify-content:center}
+#tbanner div{padding:12px 48px;font:900 clamp(22px,4vw,34px)/1.2 system-ui,sans-serif;letter-spacing:.08em;color:#fff;background:linear-gradient(90deg,transparent,rgba(31,95,191,.92) 18%,rgba(31,95,191,.92) 82%,transparent);text-shadow:0 2px 0 rgba(0,0,0,.4);animation:tbin var(--tbd,900ms) ease-out forwards}
+#tbanner div.op{background:linear-gradient(90deg,transparent,rgba(196,82,32,.92) 18%,rgba(196,82,32,.92) 82%,transparent)}
+@keyframes tbin{0%{opacity:0;transform:scaleX(.3)}15%{opacity:1;transform:none}80%{opacity:1}100%{opacity:0;transform:translateY(-10px)}}
+@media (prefers-reduced-motion:reduce){#tbanner div{animation:fxfade var(--tbd,900ms) forwards}}
 </style></head><body><div id="app"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script>
@@ -2549,8 +2557,9 @@ TUT.push({t:"便利な機能",d:"ルール早見・攻撃力の内訳・効果�
 
 
 // ===== 第3回の追加(2026-11-20):バージョン表示・効果の順番・ターン終了の確認・キー操作・ログ・管理機能 =====
-const APP_VER="2026.12.02g";
+const APP_VER="2026.12.02h";
 const CHG=[
+ {v:"2026.12.02h",d:"2026-12-02",l:["ターンの区切りに「あなたのターン」「相手のターン」のバナーを一瞬出すようにした(観戦・AI同士では「プレイヤー〇のターン」)","カードの動きを追加:ドローは山札から手札へ、ライフが減るときはライフから手札へ、退場は捨て札へカードが飛ぶ。登場はスライドイン、攻撃は対象へ踏み込んでヒット","動きは「演出の速さ」の設定に従います(「なし」では動きません)。動きの途中でも操作できます"]},
  {v:"2026.12.02g",d:"2026-12-02",l:["用語の説明:カードの効果の文・ルール早見・チュートリアルの中の用語(前衛・後衛・パワー・退場・効果ダメージ・攻撃ダメージ・スイッチ・ライフ・捨て札・登場したとき など)に点線が付き、押す(PCはマウスを乗せる)と短い説明が出るようにした","ルール早見に「用語」の一覧を追加(同じ説明文)"]},
  {v:"2026.12.02f",d:"2026-12-02",l:["盤面のカードに、かかっている効果を小さなアイコンで出すようにした:攻撃力・HPの増減(攻+20 など)、このターンだけの効果(今だけ)、攻撃できない、特性が無効、ダメージを受けない条件(守)。PCはマウスを乗せる、スマホは押すと「〇〇の効果で攻撃力+20」のように理由が出ます(カード詳細の「攻撃力・HPの内訳」と同じ計算)","元の値より上がった攻撃力・HPは緑、下がったものは赤で表示するようにした"]},
  {v:"2026.12.02e",d:"2026-12-02",l:["試合の結果画面を追加:決着したら「WIN」「LOSE」を大きく表示し(自分から見た勝敗。観戦・AI同士・1台で2人のときは勝ったプレイヤーの「WIN」)、そのあと与えたダメージ・退場させたヒーロー・削ったライフ・ターン数と、いちばん活躍したカードを出します","結果画面のボタン:「再戦(同じ設定でもう一度)」「リプレイを見る」「デッキを直す」「盤面を見る」「メニューに戻る」。フレンド対戦では「もう一度対戦」(今までどおり、部屋を作った人が始めます)","ライフが残り1枚になったら、盤面のふちを赤く光らせるようにした(演出の速さが「なし」のときは出しません)"]},
@@ -3023,6 +3032,31 @@ if(typeof document!=="undefined"&&typeof MutationObserver!=="undefined"){let pen
  document.addEventListener("click",e=>{const el=e.target&&e.target.closest&&e.target.closest(".term");if(!el){if(tip&&tt)hide();return}e.stopPropagation();e.preventDefault();show(el);tt=setTimeout(hide,5000)},true)}
 // ルール早見に「用語」の一覧(同じ文)
 {const RH=rulesHTML;rulesHTML=function(){const h=RH.apply(this,arguments);return h.replace('</div><p class="mut">カードごとの',`<div class="rlsec rlterm"><h4>用語</h4><dl>${TERMS.filter(x=>!x[0].startsWith("【")).map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl></div></div><p class="mut">カードごとの`)}}
+
+// 8. カードの動きとターンの区切り:「あなたのターン」「相手のターン」のバナー、ドロー・退場・ライフ減少でカードが飛ぶ、登場はスライドイン、攻撃は対象へ踏み込む
+//    演出の速さの設定に従う(「なし」では動かさない)。fx と同じく先読み・連続対戦・リプレイ作成中は動かさない。動きの途中でも操作は受け付ける(pointer-events:none)
+{const F=draw;draw=function(pi){const n=G&&G.p[pi]?G.p[pi].hand.length:0;const r=F.apply(this,arguments);try{if(G&&G.p[pi].hand.length>n)fx({k:"draw",pi})}catch(e){}return r}}
+// 処理の途中(描画の前)に、動きの出発点の位置と絵を覚えておく
+{const F=fx;fx=function(o){try{if(o&&!SIM&&!BATCH&&!REPLAYING&&G&&typeof document!=="undefined"&&(o.k==="out"||o.k==="life"||o.k==="draw")){
+  const m=document.querySelector(`.mat .slot.pj[data-pi="${o.pi}"]`),mat=m&&m.closest(".mat"),el=o.k==="out"?fxEl(o):mat&&mat.querySelector(o.k==="life"?".zone.life":".zone.dk");
+  if(el){const r=el.getBoundingClientRect();o._r={l:r.left,t:r.top,w:r.width,h:r.height};if(o.k==="out"){const u=RETC!=null&&imgUrl(RETC);o._bg=u?`url("${u}")`:""}}}}catch(e){}return F.apply(this,arguments)}}
+// 退場するカード(絵を飛ばすため。retire の中で fx が呼ばれる時点では、もう場にいない)
+let RETC=null;{const F=retire;retire=function(pi,s){const h=G&&hh(pi,s),k=RETC;RETC=h?h.c:null;try{return F.apply(this,arguments)}finally{RETC=k}}}
+function fxGhost(r,bg,to,D){if(!r||!to||!D)return;const g=document.createElement("div");g.className="fxghost"+(bg?"":" bk");if(bg)g.style.backgroundImage=bg;const w=Math.min(r.w,90),h=w*88/63;
+ Object.assign(g.style,{left:(r.l+r.w/2-w/2)+"px",top:(r.t+r.h/2-h/2)+"px",width:w+"px",height:h+"px"});document.body.appendChild(g);const t=to.getBoundingClientRect(),dx=t.left+t.width/2-(r.l+r.w/2),dy=t.top+t.height/2-(r.t+r.h/2);
+ try{g.animate([{transform:"none",opacity:1},{transform:`translate(${dx*.5}px,${dy*.5}px) rotate(8deg) scale(1.05)`,opacity:1,offset:.5},{transform:`translate(${dx}px,${dy}px) scale(.55)`,opacity:.2}],{duration:D,easing:"ease-in-out",fill:"forwards"})}catch(e){}setTimeout(()=>g.remove(),D+40)}
+function tBanner(pi){const D=fxDur(950);if(!D)return;const me=rsMe();let w=document.getElementById("tbanner");if(!w){w=document.createElement("div");w.id="tbanner";document.body.appendChild(w)}
+ const t=G.tut?(pi===0?"きみのターン":"相手のターン"):me==null?`${lab(pi)}のターン`:pi===me?"あなたのターン":"相手のターン";w.innerHTML=`<div class="${me!=null&&pi!==me||G.tut&&pi!==0?"op":""}" style="--tbd:${D}ms">${esc(t)}</div>`;clearTimeout(tBanner.t);tBanner.t=setTimeout(()=>{w.innerHTML=""},D)}
+{const F=fxFlush;fxFlush=function(){const q=FXQ.slice();F.apply(this,arguments);try{if(!G||!fxDur(1))return;const D=fxDur(650);
+ const matOf=pi=>{const m=document.querySelector(`.mat .slot.pj[data-pi="${pi}"]`);return m&&m.closest(".pside")};
+ const handOf=pi=>{const hz=document.querySelector(".handz.on");const vw=hz&&G.p[G.a]&&G.a===pi?hz:null;const ps=matOf(pi);return vw||(ps&&ps.querySelector(".phead"))};
+ q.forEach(o=>{if(o.k==="turn")tBanner(o.pi);
+  else if(o.k==="out"){const ps=matOf(o.pi);fxGhost(o._r,o._bg,ps&&ps.querySelector(".zone.dc"),D)}
+  else if(o.k==="life"||o.k==="draw")fxGhost(o._r,null,handOf(o.pi),D);
+  else if(o.k==="in"){const el=fxEl(o);if(el&&el.animate)el.animate([{transform:"translateY(-28px) scale(.9)",opacity:0},{transform:"none",opacity:1}],{duration:fxDur(420),easing:"cubic-bezier(.2,1.2,.4,1)"})}
+  else if(o.k==="line"&&o.atk){const a=fxEl(o.from),b=fxEl(o.to);if(a&&b&&a.animate){const r1=a.getBoundingClientRect(),r2=b.getBoundingClientRect(),dx=(r2.left-r1.left)*.22,dy=(r2.top-r1.top)*.22;
+   a.animate([{transform:"none"},{transform:`translate(${dx}px,${dy}px) scale(1.06)`,offset:.4},{transform:"none"}],{duration:fxDur(420),easing:"ease-out"});
+   b.animate([{transform:"none"},{transform:"none",offset:.4},{transform:"translateX(-5px)"},{transform:"translateX(5px)"},{transform:"none"}],{duration:fxDur(420)})}}})}catch(e){}}}
 
 render();
 </script></body></html>
