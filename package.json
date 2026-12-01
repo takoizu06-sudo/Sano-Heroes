@@ -7,6 +7,6 @@
     "test": "node tools/run_tests.js test.html"
   },
   "devDependencies": {
-    "playwright": "^1.48.0"
+    "playwright": "1.63.0"
   }
 }
