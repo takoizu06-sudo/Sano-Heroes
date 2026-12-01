@@ -535,7 +535,7 @@ const AIL={
     case"play22":return Math.random()<.7?p22(pickR(["f",0,1].filter(s=>!hh(q.pi,s)))):pSkip();
     case"redir":return pRedir(arnd(q.opts.length+1)-1);
     case"attr":if(q.opt&&sk)return pSkip();return pAttr(pickR(["活","光","絆","緑","守"]));
-    case"slot":return pSlot(pickR(fs(q.pi,q.only)));
+    case"slot":return pSlot(pickR(fs(q.pi,q.only,q.c)));
     case"pickpw":if(q.opt&&sk)return pSkip();return pPw(arnd(G.p[q.ow].pw.length));
     case"ord":return pOrd(0);case"y52":return p52(Math.random()<.5);
    }return pSkip()}}};
@@ -619,7 +619,7 @@ AIL.normal={
    case"attr":{if(q.mode==="t85"){const cnt={};unatt(pi).forEach(x=>{const a=ao(x.h);(a==="全属性"?["活","光","絆","緑","守"]:[a]).forEach(k=>cnt[k]=(cnt[k]||0)+1)});
      return pAttr(Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a])[0]||"活")}
     if(q.opt)return pSkip();const at=CB[G.p[pi].pj].a.split("・")[0];return pAttr(at==="全属性"?"活":at)}
-   case"slot":return pSlot(chooseSlot(q.pi,q.c,fs(q.pi,q.only)));
+   case"slot":return pSlot(chooseSlot(q.pi,q.c,fs(q.pi,q.only,q.c)));
    case"pickpw":{if(q.then==="b72")return pSkip();const pw=G.p[q.ow].pw,i=pw.findIndex(x=>!x.u);return pPw(i<0?0:i)}
    case"ord":return pOrd(0);case"y52":return p52(true)}
   return pSkip()}};
@@ -708,7 +708,7 @@ AIL.strong={
    case"play22":["f",0,1].filter(s=>!hh(q.pi,s)).forEach(s=>o.push(()=>p22(s)));o.push(()=>pSkip());break;
    case"redir":o.push(()=>pRedir(-1));q.opts.forEach((x,k)=>o.push(()=>pRedir(k)));break;
    case"attr":["活","光","絆","緑","守"].forEach(a=>o.push(()=>pAttr(a)));if(q.opt)o.push(()=>pSkip());break;
-   case"slot":fs(q.pi,q.only).forEach(s=>o.push(()=>pSlot(s)));break;
+   case"slot":fs(q.pi,q.only,q.c).forEach(s=>o.push(()=>pSlot(s)));break;
    case"pickpw":G.p[q.ow].pw.forEach((x,i)=>o.push(()=>pPw(i)));if(q.opt)o.push(()=>pSkip());break;
    case"ord":return pOrd(0);case"y52":o.push(()=>p52(true),()=>p52(false));break}
   if(!o.length)return pSkip();if(o.length===1)return o[0]();
@@ -791,12 +791,13 @@ function place(pi,c,s,eff){const h=mkH(c);if(s==="f")G.p[pi].f=h;else G.p[pi].b[
 log(`P${pi+1}が${nm(c)}を${s==="f"?"前衛":"後衛"+(s+1)}に登場`);fx({k:"in",pi,s});enter(pi,s,h,eff)}
 const AUTO={tmpend:q=>{const p=G.p[q.pi];p.deck.push(...p.tmp);p.tmp=[];shuffle(p.deck);log("残りの札を山札に戻してシャッフル")},life:q=>lifeEvt(q.pi),m42:q=>{const op=1-q.att.pi,h=hh(q.att.pi,q.att.s);if(!h||h.id!==q.att.id)return;const nx=hs(op).find(x=>!q.done.includes(x.h.id));if(!nx){log("まちゴンの全体攻撃が終了");return}q.done.push(nx.h.id);G.pend.splice(0,0,{k:"strike",att:q.att,tg:nx.s,nr:1});G.pend.push(q)},draw:q=>draw(q.pi),topdisc:q=>{const p=G.p[q.pi];if(p.deck.length){const c=p.deck.shift();p.disc.push(c);log(`P${q.pi+1}の山札の上${nm(c)}を捨てた`)}},strike:q=>strike(q)};
 const cands=q=>{const o=1-q.pi;switch(q.tz){case"oppBack":return hs(o).filter(x=>x.s!=="f").map(x=>[o,x.s]);case"all":return[0,1].flatMap(i=>hs(i).map(x=>[i,x.s]));case"ownAny":return hs(q.pi).map(x=>[q.pi,x.s]);case"own活":return hs(q.pi).filter(x=>x.s!==q.ex&&am(ao(x.h),"活")).map(x=>[q.pi,x.s]);default:return hs(o).map(x=>[o,x.s])}};
-const fs=(pi,only)=>["f",0,1].filter(s=>(!only||s===only||(only==="b"&&s!=="f"))&&!hh(pi,s));
-const plist=q=>{if(q.then==="toSlot"&&!fs(q.pi,q.only).length)return[];return G.p[q.ow][q.z].map((c,i)=>[c,i]).filter(([c])=>{const d=CB[c],H=d.t==="HERO";switch(q.filt){case"any":return true;case"item":return d.t==="ITEM";case"c1":return H&&d.cost===1;case"item1":return d.t==="ITEM"&&d.cost===1;case"h76":return H&&d.cost<=2&&(d.a==="光"||d.a==="絆");case"b82":return H&&d.a==="絆"&&c!==82;case"c45":return H&&d.cost>=4;case"c3x":return H&&d.cost===3&&c!==101;case"c4":return H&&d.cost<=4;case"c5":return H&&d.cost<=5}return false})};
+// c を渡すと、そのカードを置けない場所も除く(No.61は効果で登場させるときも前衛のみ:第14条3)
+const fs=(pi,only,c)=>["f",0,1].filter(s=>(!only||s===only||(only==="b"&&s!=="f"))&&!hh(pi,s)&&!(c===61&&s!=="f"));
+const plist=q=>{if(q.then==="toSlot"&&!fs(q.pi,q.only).length)return[];return G.p[q.ow][q.z].map((c,i)=>[c,i]).filter(([c])=>{const d=CB[c],H=d.t==="HERO";switch(q.filt){case"any":return true;case"item":return d.t==="ITEM";case"c1":return H&&d.cost===1;case"item1":return d.t==="ITEM"&&d.cost===1;case"h76":return H&&d.cost<=2&&(d.a==="光"||d.a==="絆");case"b82":return H&&d.a==="絆"&&c!==82;case"c45":return H&&d.cost>=4;case"c3x":return H&&d.cost===3&&c!==101;case"c4":return H&&d.cost<=4;case"c5":return H&&d.cost<=5}return false}).filter(([c])=>q.then!=="toSlot"||fs(q.pi,q.only,c).length>0)};
 function viable(q){if(q.k==="tgt")return cands(q).length>0;if(q.k==="pick")return plist(q).length>0;
  if(q.k==="yn")return !!hh(q.att.pi,q.att.s)&&G.p[q.pi].pw.some(x=>!x.u);
  if(q.k==="y52")return G.p[q.pi].life.length>0&&hs(q.pi).some(x=>x.s!=="f"&&x.h.c===52&&on(q.pi,x.s));
- if(q.k==="attr")return q.mode==="t85"||!!hh(q.t.pi,q.t.s);if(q.k==="slot")return fs(q.pi,q.only).length>0;if(q.k==="pickpw")return G.p[q.ow].pw.length>0&&(q.then!=="b72"||!!hh(q.att.pi,q.att.s));
+ if(q.k==="attr")return q.mode==="t85"||!!hh(q.t.pi,q.t.s);if(q.k==="slot")return fs(q.pi,q.only,q.c).length>0;if(q.k==="pickpw")return G.p[q.ow].pw.length>0&&(q.then!=="b72"||!!hh(q.att.pi,q.att.s));
  if(q.k==="play22")return G.p[q.pi].hand.includes(22)&&["f",0,1].some(s=>!hh(q.pi,s));return true}
 function run(){let g=0;while(G.pend.length&&!G.over&&g++<300){const q=G.pend[0];
  if(AUTO[q.k]){G.pend.shift();AUTO[q.k](q);continue}
@@ -826,7 +827,7 @@ function pPick(i){const q=G.pend[0];snap();const z=G.p[q.ow][q.z],c=z.splice(i,1
  else if(q.then==="free"){log(`${nm(c)}をコストなしで使用`);if(!itemEffect(q.pi,c))p.disc.push(c)}
  else if(q.then==="toSlot")G.pend.splice(1,0,{k:"slot",pi:q.pi,c,only:q.only,eff:q.eff,t111:q.t111,msg:`${nm(c)}を登場させる場所`});
  else if(q.then==="back"){const s=p.b.indexOf(null);place(q.pi,c,s,true)}fin()}
-function pSlot(s){const q=G.pend[0];snap();place(q.pi,q.c,s,q.eff);if(q.t111&&hh(q.pi,s))hh(q.pi,s).t111=true;fin()}
+function pSlot(s){const q=G.pend[0];if(q&&q.k==="slot"&&!fs(q.pi,q.only,q.c).includes(s))return note("そこには登場させられません");snap();place(q.pi,q.c,s,q.eff);if(q.t111&&hh(q.pi,s))hh(q.pi,s).t111=true;fin()}
 function pAttr(a){const q=G.pend[0];snap();if(a){if(q.mode==="m33"){const h=hh(q.t.pi,q.t.s);if(h){h.m33=a;log(`チヨマックスが「${a}」を宣言:${a}属性のヒーロー全員の攻撃力+30`)}}else if(q.mode==="t85"){const T=G.T[q.pi].at;T[a]=(T[a]||0)+30;log(`このターン${a}属性のヒーロー全員の攻撃力+30`)}else{hh(q.t.pi,q.t.s).ov=a;log(`${nm(hh(q.t.pi,q.t.s).c)}の属性が${a}になった`)}}fin()}
 function pPw(i){const q=G.pend[0];snap();const c=G.p[q.ow].pw.splice(i,1)[0].c;G.p[q.ow].disc.push(c);log(`パワー1枚を捨て札に送った`);
  if(q.then==="b72"){const h=hh(q.att.pi,q.att.s);if(h){h.ab+=50;log("攻撃力+50(そのターンのみ)")}}fin()}
@@ -892,7 +893,7 @@ function promptHTML(q){
  if(q.k==="y52")return`<b>${lab(q.pi)}</b> ライフを失います。道路守護神ヒロを捨てて、失うライフを1枚減らしますか? <button class="p" data-y52="1">捨てる</button><button data-y52="0">捨てない</button>`;
  if(q.k==="tgt")return`<b>P${q.pi+1}</b> ${q.msg}(盤面で対象を選択)`+(q.opt?`<button data-skip>使わない</button>`:"");
  if(q.k==="attr")return`<b>P${q.pi+1}</b> ${q.msg} `+["活","光","絆","緑","守"].map(a=>`<button data-at="${a}">${a}</button>`).join("")+(q.opt?`<button data-skip>変更しない</button>`:"");
- if(q.k==="slot")return`<b>P${q.pi+1}</b> ${q.msg} `+fs(q.pi,q.only).map(s=>`<button data-sl="${s}">${s==="f"?"前衛":"後衛"+(s+1)}</button>`).join("");
+ if(q.k==="slot")return`<b>P${q.pi+1}</b> ${q.msg} `+fs(q.pi,q.only,q.c).map(s=>`<button data-sl="${s}">${s==="f"?"前衛":"後衛"+(s+1)}</button>`).join("");
  if(q.k==="pickpw")return`<b>P${q.pi+1}</b> ${q.msg} `+G.p[q.ow].pw.map((x,i)=>`<button data-pp="${i}">パワー${i+1}(${x.u?"横":"縦"})</button>`).join("")+(q.opt?`<button data-skip>使わない</button>`:"");
  if(q.k==="pick")return`<b>P${q.pi+1}</b> ${q.msg} `+plist(q).map(([c,i])=>`<button data-pc="${i}">${nm(c)}</button>`).join("")+(q.opt?`<button data-skip>使わない</button>`:"");
  if(q.k==="yn")return`<b>P${q.pi+1}</b> ${q.msg}:パワー1を支払い攻撃力+30しますか? <button class="p" data-yes>はい</button><button data-skip>いいえ</button>`;
@@ -1416,7 +1417,7 @@ function gameOpt(e){const t=e.target;if(!t||!t.dataset||!t.dataset.opt)return;co
  render()}
 function humanAuto(){if(!G||G.over||G.tut||G.replay||!UI.auto1||SIM)return;const q=G.pend[0];if(!q||isAI(owner(q))||humanAuto.t)return;let f=null;
  if(q.k==="tgt"&&!q.opt){const c=cands(q);if(c.length===1)f=()=>pTgt(...c[0])}
- else if(q.k==="slot"){const l=fs(q.pi,q.only);if(l.length===1)f=()=>pSlot(l[0])}
+ else if(q.k==="slot"){const l=fs(q.pi,q.only,q.c);if(l.length===1)f=()=>pSlot(l[0])}
  else if(q.k==="pick"&&!q.opt&&q.then!=="bottom"){const l=plist(q);if(l.length===1)f=()=>pPick(l[0][1])}
  if(f)humanAuto.t=setTimeout(()=>{humanAuto.t=null;if(G&&G.pend[0]===q){log("選択肢が1つのため自動で選択");f()}},400)}
 function anyAct(pi){const p=G.p[pi],op=1-pi;if(!G.added&&p.hand.length)return true;
@@ -2236,6 +2237,7 @@ tc("N58",[58],"登場ターン、自分全員の元々の攻撃力を自身と�
 tc("N59",[59],"登場ターン、他の守全員+50",()=>{TS({p0:{f:21,b:[16],hand:[59],pw:4}});P(59,1);eq(at_(0,0),100,"守");eq(at_(0,"f"),80,"緑");endTurn();eq(at_(0,0),50,"次のターン")});
 tc("N60",[60],"捨て札の光ヒーロー数×20",()=>{TS({p0:{f:60,disc:[19,3,21]}});eq(at_(0,"f"),120,"光2枚")});
 tc("N61",[61],"前衛にのみ登場できる(登場後のスイッチは可)/登場時、相手のパワー1つを捨てる",()=>{TS({p0:{hand:[61],pw:4},p1:{pw:2}});eq(slotsFor(0,61).join(","),"f","登場できる場所");P(61,"f");PQ("pickpw");pPw(0);eq(G.p[1].pw.length,1,"相手のパワー");TS({p0:{f:61,b:[21],ph:"standby"}});sw(0);eq(slot_(0,0),61,"スイッチ後の位置")});
+tc("N61b",[61,111,112],"No.61は効果で登場させるときも前衛のみ(No.111では選べない、No.112では前衛だけ)",()=>{TS({p0:{hand:[111,61,21],pw:2}});U(111);eq(plist(G.pend[0]).map(([c])=>c).join(","),"21","No.111で選べるヒーロー");TS({p0:{hand:[112],pw:2,disc:[61]}});U(112);K(61);eq(fs(0,G.pend[0].only,G.pend[0].c).join(","),"f","No.112で登場できる場所");pSlot(0);eq(slot_(0,0),null,"後衛には置けない");pSlot("f");eq(slot_(0,"f"),61,"前衛に登場");TS({p0:{hand:[112],pw:2,f:21,disc:[61]}});U(112);eq(G.pend.length,0,"前衛が埋まっていれば選べない(不発)");eq(G.p[0].disc.includes(61),true,"No.61は捨て札のまま")});
 tc("N62",[62],"登場時、山札3枚から1枚を手札・残りは好きな順で山札の下",()=>{TS({p0:{hand:[62],pw:4,deck:[25,34,41,16,15]}});P(62,"f");K(34);PQ("pick");pPick(0);PQ("pick");pPick(0);ok(G.p[0].hand.includes(34),"手札にない");eq(G.p[0].deck.slice(-2).join(","),"25,41","山札の下")});
 tc("N63",[63],"後衛のとき同じ属性の攻撃ダメージを受けない(全属性は貫通・効果ダメージは受ける)",()=>{TS({p0:{f:19},p1:{b:[63]}});A("f",0);eq(G.p[1].b[0].d,0,"光から");TS({p0:{f:33},p1:{b:[63]}});A("f",0);eq(slot_(1,0),null,"全属性から");TS({p0:{hand:[86],pw:1},p1:{b:[63]}});U(86);eq(G.p[1].b[0].d,40,"効果ダメージ")});
 tc("N64",[64],"前衛のとき相手の前衛がいてもプロジェクトを攻撃(No.103が優先・Q2)",()=>{TS({p0:{f:64},p1:{f:16}});A("f","p");eq(G.p[1].pd,80,"プロジェクトへ");TS({p0:{f:64},p1:{f:16,b:[103]}});A("f","p");eq(G.p[1].pd,0,"No.103がいるとき")});
@@ -2425,8 +2427,9 @@ TUT.push({t:"便利な機能",d:"ルール早見・攻撃力の内訳・効果�
 
 
 // ===== 第3回の追加(2026-11-20):バージョン表示・効果の順番・ターン終了の確認・キー操作・ログ・管理機能 =====
-const APP_VER="2026.12.01g";
+const APP_VER="2026.12.01h";
 const CHG=[
+ {v:"2026.12.01h",d:"2026-12-01",l:["超・徴税吏員はっしー(No.61)は、泉州だんじり祭り(No.111)やチヨマックスの采配(No.112)の効果で登場させるときも、前衛にしか登場させられないようにした(後衛には置けない。ルールブック第14条3の改定案どおり)"]},
  {v:"2026.12.01g",d:"2026-12-01",l:["AI「チャンピオン」:「秘境の地 犬鳴山温泉」のときだけ、先読みを1手番深くした(相手の手番のあと、自分の次の手番まで進めてから形勢を判断する)。調整前のチャンピオン相手の勝率が約51%→約55%に上がった(各1,620戦)。ほかのプロジェクトでは、読みを深くしても、先読みの回数を2倍にしても、はっきりした差は出なかった"]},
  {v:"2026.12.01e",d:"2026-12-01",l:["フレンド対戦の接続を安定させた:つながっているかを4秒ごとに確かめ、返事が20秒ないときは切れたと判断する(片方だけ「接続中」のまま止まらないように)。部屋に入った人は、切れると自動で入り直す(最大5分。画面に戻ったときはすぐ)","フレンド対戦:部屋を作った人がページを読み込み直したり、スマホでページが閉じられたりしても、同じタブで30分以内なら「部屋を開き直す」で同じ部屋コードのまま続きから再開できるようにした。入った人がページを読み込み直したときも、同じ部屋コードで入り直せば続きから再開できる","フレンド対戦:バージョンが違う相手のときは、入る前にお断りし、どちらのページが古いかと「ページを再読み込み」ボタンを出すようにした(これまではメッセージがすぐ「接続が切れました」に上書きされていた)","観戦:部屋を作った人の接続が切れても、すぐには終わらず5分まで戻ってくるのを待つようにした(「部屋を閉じる」を押したときはすぐ終わる)"]},
  {v:"2026.12.01d",d:"2026-12-01",l:["ジェネラル☆マナビ(No.105)のカード詳細の補足を直した(チヨマックスの采配で登場したときも発動すること、くらし見守りの灯がいるときの扱いを追記)。自動テストに、クラブ・コマンダー・チヨマックスの采配から登場する場合などを追加(効果の動きは変更なし)","フレンド対戦:部屋に入った直後、まれに部屋を作った側に入室が伝わらず「対戦開始」が押せないままになることがあったのを直した(届いたあいさつを、受け取る準備ができるまで取っておく)"]},
