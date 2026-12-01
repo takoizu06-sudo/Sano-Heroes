@@ -156,6 +156,14 @@
 - 名前:in(登場)/pw(パワー)/atk(攻撃)/dmg(ダメージ)/zero(ダメージ0)/out(退場)/life(ライフ減少)/item(アイテム)/turn(ターン開始)/win(勝利)/lose(敗北)
 - 設定(オン・オフ、音量)はブラウザに保存(sano_se)
 
+## カードバランスの自動分析(2026-12-01、計画は docs/balance-plan.md)
+- `.github/workflows/balance.yml` が毎晩 2:00(日本時間、cron は UTC 17:00)に動く。Actions の画面から手動実行もでき、回す時間(分)を指定できる
+- `tools/balance_run.js test.html --minutes 120 --out <フォルダ>`:ブラウザを使わず、ページのゲーム処理(連続対戦の Web Worker と同じもの)を node の vm で読み込み、コアの数だけ並列で AI「強い」同士を対戦させる。デッキはおすすめ(RECD)+ docs/deck-research.md のデッキコード+プロジェクトごとのランダム4つ(毎晩作り直し)。ルールに合わないデッキは除く。プロジェクトを均等に選んでからデッキを選ぶ。先攻・後攻と先攻1ターン目のドローあり・なしは4試合で一巡。試合ごとに両デッキ・勝敗・先攻・ターン数・場に出したカード(出したターン)・与えたダメージを記録
+  - 場に出したカードは `place`・`itemEffect`、ダメージは `fx` の dmg を包んで数える(AI の先読み SIM 中は数えない)。ページ側は変えていない
+  - 手元の4コアで1試合 約1.3秒(4並列で1分に約180試合)
+- `tools/balance_report.js --run <フォルダ> --repo <sano-heroes-balance のフォルダ>`:非公開リポジトリの `data/<APP_VER>/games.jsonl.gz` に積み増し(同じ晩をやり直すと入れ替え)、`reports/YYYY-MM-DD.md` と `README.md`(最新)を作る。同じ APP_VER でもカードデータ(C と R)が違えば `<APP_VER>-<ハッシュ>` として数え直す。前の晩・前の版との比較つき
+- 結果はこの公開リポジトリには置かない。push には Secret `BALANCE_TOKEN`(sano-heroes-balance だけに書き込める fine-grained token、最長1年。切れたら作り直して Secret を更新)
+
 ## 反映の記録
 - 2026-11-19 テスト版を作成(本番 1795069399-d74b のコピー)
 - 2026-11-19 誤って本番に直接AI改善を公開(1795073985-352e)→ 同日、本番を 1795069399-d74b と同じ内容に戻した(1795074047-74a1)
