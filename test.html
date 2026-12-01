@@ -543,6 +543,16 @@ html[data-fs="l"] .lay-pc .mat .ov2{font-size:12.5px}
 html[data-fs="l"] .cpan,html[data-fs="l"] .pvtip,html[data-fs="l"] .sttip,html[data-fs="l"] #cutin .ci,html[data-fs="l"] .stbub{zoom:1.13}
 .cbm{position:absolute;right:2px;top:2px;z-index:3;font:900 11px/16px system-ui,sans-serif;font-style:normal;color:#fff;padding:0 5px;border-radius:8px;border:1.5px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.45);pointer-events:none;white-space:nowrap}
 .handz .card{position:relative}
+/* ===== デッキ構築のグラフ(ver 2026.12.02k) ===== */
+.dgr{margin:10px 0 8px;display:flex;flex-direction:column;gap:8px}
+.dgr-c{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;align-items:end;height:70px}
+.dgr-c>div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:10px;color:var(--mut);gap:2px}
+.dgr-c .stk{display:flex;flex-direction:column-reverse;width:100%;border-radius:4px 4px 0 0;overflow:hidden;min-height:2px;background:color-mix(in srgb,var(--mut) 18%,transparent)}
+.dgr-c .stk i{display:block;width:100%}.dgr-c .stk .h{background:color-mix(in srgb,var(--ac) 70%,transparent)}.dgr-c .stk .t{background:color-mix(in srgb,#e5a50a 80%,transparent)}
+.dgr-c b{font-size:10px;color:var(--fg);font-weight:700;line-height:1}
+.dgr-l{display:flex;gap:10px;justify-content:center;font-size:10.5px;color:var(--mut)}.dgr-l i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:3px;vertical-align:-1px}
+.dgr-a{display:flex;height:12px;border-radius:6px;overflow:hidden;background:color-mix(in srgb,var(--mut) 18%,transparent)}.dgr-a i{display:block;height:100%}
+.dgr-al{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:10.5px;color:var(--mut);justify-content:center}.dgr-al span b{color:var(--fg)}
 </style></head><body><div id="app"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script>
@@ -2570,8 +2580,9 @@ TUT.push({t:"便利な機能",d:"ルール早見・攻撃力の内訳・効果�
 
 
 // ===== 第3回の追加(2026-11-20):バージョン表示・効果の順番・ターン終了の確認・キー操作・ログ・管理機能 =====
-const APP_VER="2026.12.02j";
+const APP_VER="2026.12.02k";
 const CHG=[
+ {v:"2026.12.02k",d:"2026-12-02",l:["デッキ構築のグラフを見やすくした:コストごとの枚数を、ヒーローとアイテムに分けた積み上げの棒で表示し、ヒーローの属性の割合(帯と枚数・%)も出すようにした。カードを入れたり抜いたりするたびに更新されます"]},
  {v:"2026.12.02j",d:"2026-12-02",l:["見やすさの設定を追加(対戦画面の設定、演出の速さの近く):「文字の大きさ:標準/大きめ」と「属性を記号でも表示」(▲活 ★光 ♥絆 ♣緑 ■守 ◆全。色の見分けがつきにくい方向け)。ブラウザに保存されます"]},
  {v:"2026.12.02i",d:"2026-12-02",l:["フレンド対戦にスタンプを追加:下の帯の「スタンプ」から「よろしく!」「ナイス!」「ちょっと待って」「ありがとう!」「GG」などを送れます(決まった言葉だけ。続けて送るには3秒あけます)。相手の画面に吹き出しで数秒出て、観戦している人にも見えます","対戦画面の設定に「相手のスタンプを表示しない」を追加(フレンド対戦・観戦のとき)"]},
  {v:"2026.12.02h",d:"2026-12-02",l:["ターンの区切りに「あなたのターン」「相手のターン」のバナーを一瞬出すようにした(観戦・AI同士では「プレイヤー〇のターン」)","カードの動きを追加:ドローは山札から手札へ、ライフが減るときはライフから手札へ、退場は捨て札へカードが飛ぶ。登場はスライドイン、攻撃は対象へ踏み込んでヒット","動きは「演出の速さ」の設定に従います(「なし」では動きません)。動きの途中でも操作できます"]},
@@ -3104,6 +3115,14 @@ function a11yApply(){try{document.documentElement.dataset.fs=UI.fs}catch(e){}}a1
 {const R7=render;render=function(){const r=R7.apply(this,arguments);try{if(UI.cbm&&G&&typeof document!=="undefined"){
  document.querySelectorAll("#app .mat .slot[data-n][data-s]").forEach(el=>{const pi=+el.dataset.pi,s=el.dataset.s;let a;if(s==="p")a=CB[+el.dataset.n].a;else{const h=hh(pi,s==="f"?"f":+s);a=h?ao(h):null}if(a&&ASYM[a])el.insertAdjacentHTML("beforeend",`<i class="cbm" style="background:${AC[a]||"#666"}">${ASYM[a]}${a==="全属性"?"全":a}</i>`)});
  document.querySelectorAll("#app .handz .card[data-n]").forEach(el=>{const c=CB[+el.dataset.n];if(c&&ASYM[c.a])el.insertAdjacentHTML("beforeend",`<i class="cbm" style="background:${AC[c.a]||"#666"}">${ASYM[c.a]}${c.a==="全属性"?"全":c.a}</i>`)})}}catch(e){}return r}}
+
+// 11. デッキ構築のグラフ:コストごとの枚数(ヒーローとアイテムを分けた積み上げ棒)と、ヒーローの属性の割合。枚数が変わるたびに描き直す(buildHTML の出力を置き換え)
+function deckGraph(E){const cv=[0,1,2,3,4,5,6].map(k=>({h:E.cards.filter(n=>CB[n].cost===k&&CB[n].t==="HERO").length,t:E.cards.filter(n=>CB[n].cost===k&&CB[n].t!=="HERO").length})),mx=Math.max(1,...cv.map(x=>x.h+x.t));
+ const hs_=E.cards.filter(n=>CB[n].t==="HERO"),at={};hs_.forEach(n=>{const a=CB[n].a;at[a]=(at[a]||0)+1});const AO=["活","光","絆","緑","守","全属性"].filter(a=>at[a]);
+ return`<div class="dgr"><div class="dgr-c">${cv.map((x,k)=>`<div title="コスト${k}:ヒーロー${x.h}・アイテム${x.t}"><b>${x.h+x.t||""}</b><span class="stk" style="height:${((x.h+x.t)/mx*78).toFixed(0)}%"><i class="h" style="flex:${x.h}"></i><i class="t" style="flex:${x.t}"></i></span>${k}</div>`).join("")}</div>
+ <div class="dgr-l"><span>コストごとの枚数</span><span><i style="background:color-mix(in srgb,var(--ac) 70%,transparent)"></i>ヒーロー</span><span><i style="background:#e5a50a"></i>アイテム</span></div>
+ ${hs_.length?`<div class="dgr-a" title="ヒーローの属性の割合">${AO.map(a=>`<i style="flex:${at[a]};background:${AC[a]||"#666"}"></i>`).join("")}</div><div class="dgr-al">${AO.map(a=>`<span><i style="display:inline-block;width:9px;height:9px;border-radius:2px;background:${AC[a]};vertical-align:-1px"></i> ${a==="全属性"?"全":a} <b>${at[a]}</b>(${Math.round(at[a]/hs_.length*100)}%)</span>`).join("")}</div>`:""}</div>`}
+{const B=buildHTML;buildHTML=function(){const h=B.apply(this,arguments);const E=UI.ed;if(!E)return h;try{return h.replace(/<div class="curve">[\s\S]*?<div class="curve-l">コストごとの枚数<\/div>/,deckGraph(E))}catch(e){return h}}}
 
 render();
 </script></body></html>
