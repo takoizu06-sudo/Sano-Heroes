@@ -716,7 +716,7 @@ const unatt=pi=>hs(pi).filter(x=>x.h.c!==94&&!x.h.at);
 function itemOk(pi,c){const p=G.p[pi],op=1-pi,ua=unatt(pi);
  switch(c){case 34:return!!(p.f&&!p.f.at&&p.f.c!==94);case 35:return ua.some(x=>x.s!=="f");case 36:return true;case 37:return!!G.p[op].f&&!effImmune(op,"f");
   case 84:return false;case 85:return ua.length>=2;case 86:return hs(op).some(x=>x.s!=="f");case 87:return ua.length>0;
-  case 88:{const best=p.hand.filter(x=>CB[x].t==="HERO"&&CB[x].cost>=4).sort((a,b)=>val(b)-val(a))[0],worst=hs(pi).sort((a,b)=>val(a.h.c)-val(b.h.c))[0];return!!(best&&worst&&val(best)>val(worst.h.c)+30)}
+  case 88:{const best=p.hand.filter(x=>CB[x].t==="HERO"&&(CB[x].cost===4||CB[x].cost===5)).sort((a,b)=>val(b)-val(a))[0],worst=hs(pi).sort((a,b)=>val(a.h.c)-val(b.h.c))[0];return!!(best&&worst&&val(best)>val(worst.h.c)+30)}
   case 108:return ua.length>0&&p.disc.filter(x=>CB[x].t==="HERO").length>=2;case 109:return!!G.p[op].f&&CB[G.p[op].f.c].cost>=3;
   case 110:return ua.some(x=>(x.h.fa??CB[x.h.c].atk)>=60);case 112:return true;case 111:return p.b.includes(null)&&p.hand.some(x=>CB[x].t==="HERO"&&CB[x].cost<=4)}return false}
 AIL.normal={
@@ -960,7 +960,7 @@ const AUTO={tmpend:q=>{const p=G.p[q.pi];p.deck.push(...p.tmp);p.tmp=[];shuffle(
 const cands=q=>{const o=1-q.pi;switch(q.tz){case"oppBack":return hs(o).filter(x=>x.s!=="f").map(x=>[o,x.s]);case"all":return[0,1].flatMap(i=>hs(i).map(x=>[i,x.s]));case"ownAny":return hs(q.pi).map(x=>[q.pi,x.s]);case"own活":return hs(q.pi).filter(x=>x.s!==q.ex&&am(ao(x.h),"活")).map(x=>[q.pi,x.s]);default:return hs(o).map(x=>[o,x.s])}};
 // c を渡すと、そのカードを置けない場所も除く(No.61は効果で登場させるときも前衛のみ:第14条3)
 const fs=(pi,only,c)=>["f",0,1].filter(s=>(!only||s===only||(only==="b"&&s!=="f"))&&!hh(pi,s)&&!(c===61&&s!=="f"));
-const plist=q=>{if(q.then==="toSlot"&&!fs(q.pi,q.only).length)return[];return G.p[q.ow][q.z].map((c,i)=>[c,i]).filter(([c])=>{const d=CB[c],H=d.t==="HERO";switch(q.filt){case"any":return true;case"item":return d.t==="ITEM";case"c1":return H&&d.cost===1;case"item1":return d.t==="ITEM"&&d.cost===1;case"h76":return H&&d.cost<=2&&(d.a==="光"||d.a==="絆");case"b82":return H&&d.a==="絆"&&c!==82;case"c45":return H&&d.cost>=4;case"c3x":return H&&d.cost===3&&c!==101;case"c4":return H&&d.cost<=4;case"c5":return H&&d.cost<=5}return false}).filter(([c])=>q.then!=="toSlot"||fs(q.pi,q.only,c).length>0)};
+const plist=q=>{if(q.then==="toSlot"&&!fs(q.pi,q.only).length)return[];return G.p[q.ow][q.z].map((c,i)=>[c,i]).filter(([c])=>{const d=CB[c],H=d.t==="HERO";switch(q.filt){case"any":return true;case"item":return d.t==="ITEM";case"c1":return H&&d.cost===1;case"item1":return d.t==="ITEM"&&d.cost===1&&(c!==110||G.p[q.pi].life.length<G.p[1-q.pi].life.length);case"h76":return H&&d.cost<=2&&(d.a==="光"||d.a==="絆");case"b82":return H&&d.a==="絆"&&c!==82;case"c45":return H&&(d.cost===4||d.cost===5);case"c3x":return H&&d.cost===3&&c!==101;case"c4":return H&&d.cost<=4;case"c5":return H&&d.cost<=5}return false}).filter(([c])=>q.then!=="toSlot"||fs(q.pi,q.only,c).length>0)};
 function viable(q){if(q.k==="tgt")return cands(q).length>0;if(q.k==="pick")return plist(q).length>0;
  if(q.k==="yn")return !!hh(q.att.pi,q.att.s)&&G.p[q.pi].pw.some(x=>!x.u);
  if(q.k==="y52")return G.p[q.pi].life.length>0&&hs(q.pi).some(x=>x.s!=="f"&&x.h.c===52&&on(q.pi,x.s));
@@ -1028,7 +1028,7 @@ function endTurn(){snap();log(`P${G.a+1}のエンドフェイズ`);
  if(!G.over){G.a=1-G.a;G.t++;beginTurn()}sel=null;render()}
 const free=p=>p.pw.filter(x=>!x.u).length;
 const costOf=(pi,c)=>{let k=c===32&&G.p[pi].life.length<G.p[1-pi].life.length?3:CB[c].cost;if(CB[c].t==="HERO"&&CB[c].cost>=3&&pjOn(pi)&&G.p[pi].pj===89&&(am(CB[c].a,"緑")||am(CB[c].a,"守")))k--;return k};
-const canUse=c=>{const p=G.p[G.a];if(c===88)return hs(G.a).length>0&&p.hand.some(x=>CB[x].t==="HERO"&&CB[x].cost>=4);if(c===110)return p.life.length<G.p[1-G.a].life.length&&hs(G.a).length>0;if(c===112)return["f",0,1].some(s=>!hh(G.a,s))&&p.disc.some(x=>CB[x].t==="HERO"&&CB[x].cost<=5);if(c===111)return p.b.includes(null)&&p.hand.some(x=>CB[x].t==="HERO"&&CB[x].cost<=4);return true};
+const canUse=c=>{const p=G.p[G.a];if(c===88)return hs(G.a).length>0&&p.hand.some(x=>CB[x].t==="HERO"&&(CB[x].cost===4||CB[x].cost===5));if(c===110)return p.life.length<G.p[1-G.a].life.length&&hs(G.a).length>0;if(c===112)return["f",0,1].some(s=>!hh(G.a,s))&&p.disc.some(x=>CB[x].t==="HERO"&&CB[x].cost<=5);if(c===111)return p.b.includes(null)&&p.hand.some(x=>CB[x].t==="HERO"&&CB[x].cost<=4);return true};
 function pay(p,n){p.pw.forEach(x=>{if(n>0&&!x.u){x.u=true;n--}})}
 function addPower(i){snap();const p=G.p[G.a],c=p.hand.splice(i,1)[0];p.pw.push({c,u:false});G.addN=(G.addN||0)+1;G.added=G.addN>=(R.pwN||1);fx({k:"pw",pi:G.a});log(`P${G.a+1}が手札1枚をパワーに置いた`);sel=null;render()}
 function play(i,s){snap();const p=G.p[G.a],c=p.hand[i];pay(p,costOf(G.a,c));p.hand.splice(i,1);place(G.a,c,s);run();sel=null;render()}
@@ -2461,6 +2461,8 @@ tc("N106",[106],"後衛のとき、コスト2以下からの攻撃ダメージ�
 tc("N107",[107],"前衛で相手の前衛を攻撃したとき、相手の後衛全員にも30",()=>{TS({p0:{f:107},p1:{f:16,b:[41]}});A("f","f");eq(G.p[1].b[0].d,30,"相手の後衛")});
 tc("N108",[108],"このターン1体の攻撃力を捨て札のヒーロー数×10(数の変化に追従・Q31)",()=>{TS({p0:{f:21,hand:[108],pw:1,disc:[16,19,8]}});U(108);T(0,"f");eq(at_(0,"f"),110,"3枚");G.p[0].disc.push(41);eq(at_(0,"f"),120,"4枚に増えたとき")});
 tc("N109",[109],"相手の前衛を相手の手札に戻す",()=>{TS({p0:{hand:[109],pw:1},p1:{f:21}});U(109);ok(G.p[1].hand.includes(21)&&!G.p[1].f,"手札に戻っていない")});
+tc("N88b",[88,33],"ゆるナキン人形:コスト6(市長)のヒーローは登場させられない",()=>{TS({p0:{f:25,hand:[88,33],pw:2}});ok(!canUse(88),"コスト6しかないのに使える");TS({p0:{f:25,hand:[88,33,31],pw:2}});U(88);T(0,"f");PQ("pick");ok(!plist(G.pend[0]).some(([c])=>c===33),"コスト6が候補にある");K(31)});
+tc("N43b",[43,110],"がんちゃん:よなよなビアライズは、ライフが相手より少ないときだけコストなしで使える",()=>{TS({p0:{hand:[43,110],pw:1}});P(43,0);ok(G.p[0].hand.includes(110),"ライフが同じなのに使えた");TS({p0:{f:21,hand:[43,110],pw:1,life:2}});P(43,0);K(110);T(0,"f");eq(at_(0,"f"),160,"攻撃力")});
 tc("N110",[110],"ライフが少ないときだけ使え、1体の元々の攻撃力を2倍(Q29)",()=>{TS({p0:{f:21,hand:[110],pw:1,life:2}});ok(canUse(110),"使えない");U(110);T(0,"f");eq(at_(0,"f"),160,"攻撃力");TS({p0:{f:21,hand:[110],pw:1}});ok(!canUse(110),"ライフが同じなのに使える")});
 tc("N111",[111],"手札のコスト4以下を後衛に登場し、ターン終了時に捨て札(退場ではない・Q32)",()=>{TS({p0:{hand:[111,21],pw:2}});U(111);K(21);PQ("slot");pSlot(0);eq(slot_(0,0),21,"後衛1");endTurn();eq(slot_(0,0),null,"ターン終了後");ok(G.p[0].disc.includes(21),"捨て札にない");eq(life_(0),5,"ライフ")});
 tc("N112",[112],"捨て札のコスト5以下を登場(登場時効果も発動・Q33)",()=>{TS({p0:{hand:[112],pw:2,disc:[21],deck:[25,25]}});ok(canUse(112),"使えない");U(112);K(21);pSlot("f");eq(slot_(0,"f"),21,"前衛");eq(G.p[0].hand.length,1,"登場時効果で引いた手札");TS({p0:{hand:[112],pw:2}});ok(!canUse(112),"捨て札にヒーローがいないのに使える")});
@@ -2625,8 +2627,9 @@ TUT.push({t:"便利な機能",d:"ルール早見・攻撃力の内訳・効果�
 
 
 // ===== 第3回の追加(2026-11-20):バージョン表示・効果の順番・ターン終了の確認・キー操作・ログ・管理機能 =====
-const APP_VER="2026.12.02r";
+const APP_VER="2026.12.02s";
 const CHG=[
+ {v:"2026.12.02s",d:"2026-12-02",l:["ゆるナキン人形(No.88):登場させられるのを、文言どおりコスト4か5のヒーローだけにした(これまではコスト6の市長のヒーローも出せた)","人工無能がんちゃん(No.43):コストなしで使えるアイテムに、よなよなビアライズ(No.110)は、自分のライフが相手より少ないときだけ含めるようにした(これまでは条件を無視して使えた)"]},
  {v:"2026.12.02r",d:"2026-12-02",l:["AI「強い」「チャンピオン」:次の相手のターンに倒されそうなヒーローでも、出すことで属性がそろうなどして、まだ攻撃していない味方と合わせて相手のヒーローを倒せる(またはプロジェクトに届く)ようになるなら、出す候補から外さないようにした(例:ルリビタキの保護で、前衛の牛丼つゆだくオジサンにグロービーを足して、強化込みHP140のふるさと納税キングを70+90=160で倒す)"]},
  {v:"2026.12.02q",d:"2026-12-02",l:["詰めトレカを難しくした:問題を89問から30問(初級・中級・上級 各10問)に絞って作り直した。最少4手以上かかり、登場・アイテムなど攻撃以外の手を2つ以上使わないと勝てず、勝ちにつながる最初の一手が2つまでの問題だけを選んでいる(最少の手数は初級4〜5手、中級5〜6手、上級6〜9手)"]},
  {v:"2026.12.02p",d:"2026-12-02",l:["アドミニオンマン(No.14)が登場したとき、相手の手札をすべて画面で確認できるようにした(これまではログに名前が出るだけだった)。捨てるアイテムを選ぶパネルに相手の手札を全部並べ、アイテム以外は押せない形で見せる。アイテムがないときも、手札を見せるパネルを出す(閉じるで消える)"]},
