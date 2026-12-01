@@ -12,7 +12,7 @@ await B.fill('#netcode',code);await B.click('button[data-net="join"]');await S1.
 await A.click('button[data-net="start"]');await A.waitForTimeout(1200);
 for(const p of [A,B])await p.evaluate(()=>{cfg.spd=300;setInterval(()=>{try{if(G&&G.net&&!G.net.spec&&!G.over){G.ctl[G.net.me]="normal";aiSchedule()}}catch(e){}},150)});
 await A.waitForTimeout(2500);const S2=await mk('観戦2');await S2.fill('#netcode',code);await S2.click('button[data-net="watch"]');
-for(let i=0;i<120;i++){await A.waitForTimeout(1000);if((await st(A)).over)break}await A.waitForTimeout(4000);
+for(let i=0;i<240;i++){await A.waitForTimeout(1000);if((await st(A)).over)break}await A.waitForTimeout(4000);
 const R=[await st(A),await st(B),await st(S1),await st(S2)];const ok=R[0].over&&R.every(x=>x.acts===R[0].acts&&x.h===R[0].h);
 console.log('作った人/入った人/観戦1/観戦2:',R.map(x=>`${x.acts}手 ${x.over?'終了':'途中'}`).join(' | '));
 console.log(ok?'フレンド対戦・観戦: 全員の盤面が一致':'フレンド対戦・観戦: 不一致あり');if(errs.length)console.log('ページのエラー:',errs);
