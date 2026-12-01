@@ -13,7 +13,7 @@
 <script>
 // ページを開いた回数に加えて、対戦開始・フレンド対戦・チュートリアルのボタンが押された回数もイベントとして数える
 document.addEventListener("click",e=>{const b=e.target&&e.target.closest&&e.target.closest("button");if(!b||!window.goatcounter||!goatcounter.count)return;let n=null;const d=b.dataset;
- if(d.act==="go")n="対戦開始";else if(d.net==="create")n="フレンド対戦-部屋を作る";else if(d.net==="join")n="フレンド対戦-部屋に入る";else if(d.net==="start")n="フレンド対戦開始";else if(d.act==="tstart")n="チュートリアル第"+(+d.ch+1)+"章";
+ if(d.act==="go")n="対戦開始";else if(d.net==="create")n="フレンド対戦-部屋を作る";else if(d.net==="join")n="フレンド対戦-部屋に入る";else if(d.net==="start")n="フレンド対戦開始";else if(d.net==="watch")n="フレンド対戦-観戦";else if(d.act==="tstart")n="チュートリアル第"+(+d.ch+1)+"章";
  if(n)try{goatcounter.count({path:"event/"+n,title:n,event:true})}catch(_){}},true);
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -309,6 +309,17 @@ button.go:not(:disabled):hover{box-shadow:0 10px 26px rgba(226,113,26,.45);filte
 .dt-b{display:flex;gap:4px;flex-wrap:wrap;margin-top:2px}.dt-b i{font-style:normal;font-size:10.5px;border-radius:99px;padding:0 7px;background:color-mix(in srgb,var(--mut) 15%,transparent);color:var(--fg)}
 .dt-b i.ok{background:color-mix(in srgb,#2e8b57 20%,transparent);color:#2e8b57}.dt-b i.ng{background:color-mix(in srgb,var(--bad) 15%,transparent);color:var(--bad)}
 .imp{margin-top:12px}.imp textarea{flex:1}
+.rcwrap>summary{cursor:pointer;display:flex;align-items:center;gap:10px;flex-wrap:wrap}.rcwrap>summary b{font-size:15px}.rcwrap[open]>summary{margin-bottom:10px}
+.rcgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.rcd{display:flex;flex-direction:column;gap:5px;padding:12px;border-radius:12px;border:1px solid var(--pbd);border-left:5px solid var(--ac2);background:var(--card)}
+.rc-hd{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}.rc-hd img{width:88px;height:58px;object-fit:cover;object-position:center 30%;border-radius:7px;flex:none;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.rcd .rc-nm{font-weight:700;font-size:14.5px}.rcd .rc-sub{font-size:11.5px;color:var(--mut);display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.rcd .rc-x{font-size:12.5px;line-height:1.65;margin:2px 0}.rc-k{font-size:11.5px;color:var(--mut);line-height:1.6}
+.rc-lv{font-style:normal;font-size:10.5px;border-radius:99px;padding:1px 8px;background:color-mix(in srgb,var(--ac) 16%,transparent);color:var(--fg)}
+.rcd details{font-size:12px}.rcd details summary{cursor:pointer;color:var(--mut)}.rcd .row{margin-top:auto}
+.shr{border:1px dashed var(--pbd);border-radius:10px;padding:10px 12px;margin:8px 0;display:flex;flex-direction:column;gap:6px}
+.shr textarea{width:100%;box-sizing:border-box;font-family:ui-monospace,monospace;font-size:12px}.shr .oktx{font-size:12px}
+.impv{font-size:12px;margin-top:6px;line-height:1.6}
 .bl{align-items:start;gap:14px}
 .pool{gap:8px;padding:2px 4px 4px 2px}
 .pc{border-radius:10px;padding:8px;transition:border-color .15s,box-shadow .15s;border-color:var(--pbd)}
@@ -493,7 +504,7 @@ const LV={human:"人間",weak:"弱い",normal:"普通",strong:"強い",champ:"�
 const owner=q=>q.k==="redir"?q.who:q.pi;
 const aiCtl=s=>{if(!s||s.over||s.replay)return false;const q=s.pend[0],pi=q?owner(q):s.a;return(s.ctl||[])[pi]&&s.ctl[pi]!=="human"};
 const isAI=pi=>G.ctl[pi]!=="human"||!!(G.net&&pi!==G.net.me);
-const lab=pi=>G&&G.tut?(pi===0?"きみ":"相手"):`プレイヤー${pi+1}`+(G&&G.net?(pi===G.net.me?"(あなた)":"(フレンド)"):isAI(pi)?`(AI・${LV[G.ctl[pi]]})`:"");
+const lab=pi=>G&&G.tut?(pi===0?"きみ":"相手"):`プレイヤー${pi+1}`+(G&&G.net?(G.net.spec?"":pi===G.net.me?"(あなた)":"(フレンド)"):isAI(pi)?`(AI・${LV[G.ctl[pi]]})`:"");
 const m42ok=(pi,s)=>{const h=hh(pi,s);return!!(h&&h.c===42&&s==="f"&&h.at&&h.m42&&h.m42.length&&hs(1-pi).some(x=>!h.m42.includes(x.h.id)))},m42T=pi=>{const h=hh(pi,"f");return hs(1-pi).filter(x=>!h.m42.includes(x.h.id)).map(x=>x.s)},canAtk=(pi,s)=>{const h=hh(pi,s);return!!h&&h.c!==94&&(!h.at||(h.x65&&!h.x65u)||m42ok(pi,s))};
 const slotsFor=(pi,c)=>["f",0,1].filter(s=>!hh(pi,s)&&!(c===61&&s!=="f"));
 const pickR=a=>a[arnd(a.length)];
@@ -887,13 +898,13 @@ function promptHTML(q){
 function render(){if(SIM||BATCH)return;const AP=$("#app");
  if(!G)return renderMenu(AP);
  AP.oninput=null;AP.onchange=gameOpt;dndInit(AP);
- const vw=G.tut?0:isAI(0)&&isAI(1)?0:isAI(1)?0:isAI(0)?1:G.a,me=G.p[G.a],q=G.pend[0],ctl=q?owner(q):G.a,main=G.ph==="main"&&!q,selH=sel&&sel.k==="hand"?me.hand[sel.i]:null;
+ const vw=G.tut?0:G.net&&G.net.spec?(UI.spv|0):isAI(0)&&isAI(1)?0:isAI(1)?0:isAI(0)?1:G.a,me=G.p[G.a],q=G.pend[0],ctl=q?owner(q):G.a,main=G.ph==="main"&&!q,selH=sel&&sel.k==="hand"?me.hand[sel.i]:null;
  const cs=q&&q.k==="tgt"?cands(q).map(x=>x.join()):[];
  const side=pi=>{const act=pi===G.a,tg=sel&&sel.k==="hero"&&!act&&main,sec=tg&&hh(G.a,sel.s).at,
   cl=s=>(act&&sel&&sel.k==="hero"&&sel.s===s&&!q?"sel":"")+((tg&&hh(pi,s)&&(!sec||s==="f"))||cs.includes(pi+","+s)?" tg":"");
   return matHTML(pi,pi!==vw,cl,tg&&!sec&&!noPj(G.a)&&(!G.p[pi].f||(sel.s==="f"&&hh(G.a,"f").c===64)))};
  let bar="";
- if(G.net&&isAI(ctl))bar=`${lab(ctl)}の操作を待っています…`;else if(isAI(ctl))bar=`${lab(ctl)}が考えています…`;
+ if(G.net&&G.net.spec)bar=G.over?"観戦中:試合が終わりました":`観戦中:${lab(ctl)}が操作しています…`;else if(G.net&&isAI(ctl))bar=`${lab(ctl)}の操作を待っています…`;else if(isAI(ctl))bar=`${lab(ctl)}が考えています…`;
  else if(q)bar=`<span class="tgl">効果の処理:</span> `+promptHTML(q);
  else if(G.ph==="standby")bar=`スタンバイ:`+(G.sw?"スイッチ済み":[...Array(R.back).keys()].map(k=>`<button data-sw="${k}">前衛⇔後衛${k+1}</button>`).join(""))+`<button class="p" id="tomain">メインフェイズへ</button>`;
  else{bar=`メイン:`;
@@ -904,7 +915,7 @@ function render(){if(SIM||BATCH)return;const AP=$("#app");
   else if(sel){const h=hh(G.a,sel.s);bar+=h.at?(m42ok(G.a,sel.s)?`続けて攻撃する相手のヒーローを選んでください(まだ攻撃していないヒーローのみ) `:`2回目の攻撃:相手の前衛を選んでください `):h.c===42&&sel.s==="f"?`攻撃対象を選んでください(ヒーローを攻撃すると、まだ攻撃していない相手のヒーローに続けて攻撃できます) `:`攻撃対象を相手の盤面から選んでください `;if(h.c===70&&sel.s==="f"&&!h.u70&&me.life.length)bar+=`<button data-u70>ライフ1枚を捨てて攻撃力+80</button>`;if(h.c===9&&sel.s==="f"&&!h.u9&&G.p[1-G.a].f&&hs(1-G.a).some(x=>x.s!=="f"))bar+=`<button data-s9>相手の前衛を後衛と入れ替える</button>`}
   else bar+=`手札のカードか自分のヒーローを選んでください`;
   bar+=`<button class="p ${!q&&!anyAct(G.a)?"endpulse":""}" id="end">${UI.endArm?"まだ行動できます。もう一度押すと終了":"ターン終了"}</button>`}
- const hand=G.p[vw].hand.map((c,i)=>{const d=CB[c],u=imgUrl(c),cs=costOf(vw,c),sl=vw===G.a&&sel&&sel.k==="hand"&&sel.i===i?"sel":"",hd=vw===G.a?`data-h="${i}"`:"";
+ const hand=G.net&&G.net.spec?`<span class="mut">観戦中は手札は見えません(${G.p[vw].hand.length}枚)</span>`:G.p[vw].hand.map((c,i)=>{const d=CB[c],u=imgUrl(c),cs=costOf(vw,c),sl=vw===G.a&&sel&&sel.k==="hand"&&sel.i===i?"sel":"",hd=vw===G.a?`data-h="${i}"`:"";
   return u?`<div class="card hc im ${sl}" ${hd} ${vw===G.a&&!G.tut?'draggable="true"':""} data-n="${c}" style="background-image:url('${u}')">${d.t==="HERO"&&cs!==d.cost?`<div class="ov2">コスト${cs}</div>`:""}</div>`:`<div class="card hc ${sl}" ${hd} ${vw===G.a&&!G.tut?'draggable="true"':""} data-n="${c}">${bdg(d.a)}<span class="nm">${d.name}</span><div>${d.t==="ITEM"?`アイテム コスト${d.cost}`:`コスト${cs} HP${d.hp} 攻${d.atk}`}</div></div>`}).join("")||'<span class="mut">手札はありません</span>';
  const lm=layMode();AP.className="lay-"+lm;
  AP.innerHTML=`<div class="game">${detAside()}<section class="boardc">${side(1-vw)}${side(vw)}</section><section class="sidec">${G.tut&&TUTS?tutHTML():`<img class="logos" src="img/d5819826053159af2efe1c308eebd539.jpg" alt="SANOヒーローズトレカ">`}<div class="tinfo"><b>ターン${G.t}</b><span class="mut">${G.ph==="standby"?"スタンバイ":"メイン"}フェイズ</span><button id="lay" title="画面レイアウトの切り替え">表示:${LAYN[UI.lay]}${UI.lay==="auto"?"("+LAYN[lm]+")":""}</button></div>
@@ -941,7 +952,7 @@ function render(){if(SIM||BATCH)return;const AP=$("#app");
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const MAXD=10,LK="sano_decks_v1",rid=()=>Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4);
 const ST={mode:"loading",msg:"",uid:null,mine:[],pubs:[],names:{},db:null,user:null};
-const UI={tab:"play",ed:null,f:{set:"",type:"",attr:"",cost:"",q:"",ok:true,sort:"n",dir:"a"},code:"",codeOut:"",msg:"",sel:["auto:"+PJ[0].n,"auto:"+PJ[1].n],pc:["",""],first:0,fdraw:1,det:null,lay:"auto",ctl:["human","weak"],spd:700,showImg:true,delArm:false};
+const UI={tab:"play",ed:null,f:{set:"",type:"",attr:"",cost:"",q:"",ok:true,sort:"n",dir:"a"},code:"",codeOut:"",msg:"",sel:["rec:0","auto:"+PJ[1].n],pc:["",""],first:0,fdraw:1,det:null,lay:"auto",ctl:["human","weak"],spd:700,showImg:true,delArm:false};
 function cleanDeck(d){if(!d||typeof d!=="object")return null;const cards=(Array.isArray(d.cards)?d.cards:[]).map(Number).filter(n=>CB[n]&&CB[n].t!=="PROJECT").slice(0,40);
  const pj=CB[+d.pj]&&CB[+d.pj].t==="PROJECT"?+d.pj:PJ[0].n;return{id:String(d.id||"").replace(/[^a-z0-9]/gi,"").slice(0,40)||rid(),name:String(d.name||"無題").slice(0,30),pj,cards,pub:!!d.pub,upd:+d.upd||0}}
 function validate(pj,cards){const P=CB[pj];if(!P||P.t!=="PROJECT")return["プロジェクトが正しくありません"];const e=[],at=P.a.split("・"),cnt={};let mayor=0;
@@ -953,7 +964,7 @@ function validate(pj,cards){const P=CB[pj];if(!P||P.t!=="PROJECT")return["プロ
 const isMayor=n=>n===33||n===83||n===112;
 const legal=(pj,c)=>{if(c.t==="ITEM"||c.a==="全属性")return true;const at=CB[pj].a.split("・");return at.includes("全属性")||at.includes(c.a)};
 const toCode=d=>"SH1-"+d.pj+"-"+[...d.cards].sort((a,b)=>a-b).join(".");
-function fromCode(s){const m=String(s||"").trim().match(/^SH1-(\d+)-([\d.]*)$/);if(!m)return null;const pj=+m[1],cards=m[2]?m[2].split(".").filter(Boolean).map(Number):[];
+function fromCode(s){const m=String(s||"").match(/SH1-(\d+)-(\d+(?:\.\d+)*)?/);if(!m)return null;const pj=+m[1],cards=m[2]?m[2].split(".").filter(Boolean).map(Number):[];
  if(!CB[pj]||CB[pj].t!=="PROJECT"||cards.length>40||cards.some(n=>!CB[n]||CB[n].t==="PROJECT"))return null;return{pj,cards}}
 function lsGet(){try{const v=JSON.parse(localStorage.getItem(LK)||"[]");return Array.isArray(v)?v.map(cleanDeck).filter(Boolean).slice(0,MAXD):[]}catch(e){return[]}}
 function lsSet(l){try{localStorage.setItem(LK,JSON.stringify(l));return true}catch(e){return false}}
@@ -985,10 +996,11 @@ function resolveDeck(i){const v=UI.sel[i];
  if(v.startsWith("auto:"))return{pj:+v.slice(5),cards:null};
  let d=null;if(v.startsWith("mine:"))d=ST.mine.find(x=>x.id===v.slice(5));
  else if(v.startsWith("pub:")){const r=v.slice(4),k=r.lastIndexOf(":");d=ST.pubs.find(x=>x.owner===r.slice(0,k)&&x.id===r.slice(k+1))}
+ else if(v.startsWith("rec:")){const r=RECD[+v.slice(4)];d=r&&fromCode(r.code)}
  else if(v==="code"){d=fromCode(UI.pc[i]);if(!d)return{err:"デッキコードを正しく貼り付けてください"}}
  if(!d)return{err:"デッキが見つかりません"};const e=validate(d.pj,d.cards);if(e.length)return{err:e[0]};return{pj:d.pj,cards:[...d.cards]}}
 function deckOptions(sel){
- let o=`<optgroup label="自動作成(プロジェクトを選ぶ)">`+PJ.map(c=>`<option value="auto:${c.n}" ${sel==="auto:"+c.n?"selected":""}>自動:${esc(c.name)}(${c.a})</option>`).join("")+`</optgroup>`;
+ let o=`<optgroup label="おすすめデッキ(初めての方へ)">`+RECD.map((r,k)=>`<option value="rec:${k}" ${sel==="rec:"+k?"selected":""}>おすすめ:${esc(r.name)}</option>`).join("")+`</optgroup><optgroup label="自動作成(プロジェクトを選ぶ)">`+PJ.map(c=>`<option value="auto:${c.n}" ${sel==="auto:"+c.n?"selected":""}>自動:${esc(c.name)}(${c.a})</option>`).join("")+`</optgroup>`;
  if(ST.mine.length)o+=`<optgroup label="自分のデッキ">`+ST.mine.map(d=>{const ok=!validate(d.pj,d.cards).length;return`<option value="mine:${d.id}" ${sel==="mine:"+d.id?"selected":""} ${ok?"":"disabled"}>${esc(d.name)}${ok?"":"(未完成)"}</option>`}).join("")+`</optgroup>`;
  const pv=ST.pubs.filter(d=>!validate(d.pj,d.cards).length);
  if(pv.length)o+=`<optgroup label="公開デッキ">`+pv.map(d=>`<option value="pub:${esc(d.owner)}:${d.id}" ${sel===`pub:${d.owner}:${d.id}`?"selected":""}>${esc(d.name)}/${esc(who(d.owner))}</option>`).join("")+`</optgroup>`;
@@ -1006,9 +1018,9 @@ function playHTML(){const card=i=>{const r=resolveDeck(i),pj=r.pj,c=pj&&CB[pj],u
  <div class="startbar"><label class="fld"><span>AIの速さ</span>${sel_("spd",UI.spd,[[1500,"ゆっくり"],[700,"ふつう"],[250,"はやい"]])}</label><label class="fld"><span>先攻</span><select data-act="first"><option value="0">プレイヤー1</option><option value="1" ${UI.first?"selected":""}>プレイヤー2</option></select></label><label class="fld"><span>先攻1ターン目のドロー</span>${sel_("fdraw",UI.fdraw,[[1,"あり(標準)"],[0,"なし"]])}</label><div class="fld seb"><span>効果音</span><div class="row ai">${seHTML()}</div></div><button data-ed="rules">ルール早見</button><button class="p go" data-act="go">ゲーム開始</button></div>${stHTML()}${rpListHTML()}${btHTML()}`}
 function sel_(act,cur,opts){return`<select data-act="${act}">`+opts.map(([v,l])=>`<option value="${v}" ${String(cur)===String(v)?"selected":""}>${l}</option>`).join("")+`</select>`}
 function buildHTML(){const E=UI.ed;
- let h=`<div class="side"><div class="sec-h"><b>自分のデッキ</b><span class="cnt">${ST.mine.length} / ${MAXD}</span><button class="p" data-act="new">＋ 新規作成</button></div>
+ let h=recHTML()+`<div class="side"><div class="sec-h"><b>自分のデッキ</b><span class="cnt">${ST.mine.length} / ${MAXD}</span><button class="p" data-act="new">＋ 新規作成</button></div>
  ${ST.mine.length?`<div class="dgrid">${ST.mine.map(d=>{const e=validate(d.pj,d.cards),u=imgUrl(d.pj);return`<button class="dtile ${E&&E.id===d.id?"on":""}" data-act="edit" data-id="${d.id}" ${u?`style="--pimg:url('${u}')"`:""}><span class="dt-nm">${esc(d.name)}</span><span class="dt-sub">${CB[d.pj].a!=="-"?bdg(CB[d.pj].a):""}${esc(CB[d.pj].name)}</span><span class="dt-b"><i class="${e.length?"ng":"ok"}">${e.length?"未完成":"完成"}</i><i>${d.cards.length}/${R.deck}枚</i><i>${d.pub?"公開":"非公開"}</i></span></button>`}).join("")}</div>`:'<div class="mut">まだ保存したデッキはありません。「新規作成」から作ってみましょう</div>'}
- <div class="row ai imp"><textarea id="icode" data-act="icode" rows="1" placeholder="デッキコード(SH1-…)を貼り付け">${esc(UI.code)}</textarea><button data-act="import">コードから読み込む</button></div></div>
+ <div class="row ai imp"><textarea id="icode" data-act="icode" rows="1" placeholder="デッキコード(SH1-…)を貼り付け">${esc(UI.code)}</textarea><button data-act="import">コードから読み込む</button></div>${UI.code.trim()?impPrev(UI.code):`<div class="mut impv">デッキコードのほか、共有リンクや「カード一覧つき」で受け取った文をそのまま貼り付けても読み込めます</div>`}</div>
  <div class="side"><b>公開デッキ</b>${ST.mode==="local"?'<div class="mut">この外部版では、ほかの人の公開デッキは見られません(デッキコードで受け取れます)</div>':""}
  ${ST.pubs.map((d,k)=>`<div class="row ai"><span class="nm">${esc(d.name)}</span><span class="mut">${esc(who(d.owner))}・${esc(CB[d.pj].name)}</span><button data-act="copy" data-k="${k}">コピーして編集</button></div>`).join("")||(ST.mode==="local"?"":'<div class="mut">公開デッキはまだありません</div>')}</div>`;
  if(!E)return h;
@@ -1020,8 +1032,8 @@ function buildHTML(){const E=UI.ed;
  <label>プロジェクト ${sel_("pj",E.pj,PJ.map(c=>[c.n,`${esc(c.name)}(${c.a}・ライフ${c.life}・HP${c.hp})`]))}</label>
  <label><input type="checkbox" data-act="pub" ${E.pub?"checked":""}> 公開する</label></div>
  ${(()=>{const P=CB[E.pj],u=imgUrl(E.pj);return`<div class="pjbox" data-n="${P.n}" style="--ac2:${AC[P.a.split("・")[0]]||"#6b4fbb"}">${u?`<img src="${u}" alt="${esc(P.name)}">`:""}<div class="pjb-t"><div class="pjb-h"><span class="pjb-k">PROJECT</span><b>${esc(P.name)}</b></div><div class="pjb-m">${P.a.split("・").map(bdg).join("")}<span>ライフ <b>${P.life}</b></span><span>HP <b>${P.hp}</b></span></div><p class="pjb-x">${esc(P.x)}</p>${P.fl?`<p class="pjb-fl">${esc(P.fl)}</p>`:""}<div class="pjb-n">使えるカード:${P.a.includes("全属性")?"すべての属性のヒーロー":P.a.split("・").map(x=>x+"属性").join("・")+"のヒーローと全属性のヒーロー"}、すべてのアイテム</div></div></div>`})()}
- <div class="row"><button class="p" data-act="save">保存</button><button data-act="export">デッキコードを書き出す</button><button data-act="use" ${errs.length?"disabled":""}>このデッキで対戦へ</button><button data-ed="x7bt" ${errs.length?"disabled":""}>AI同士の連続対戦で試す</button>${E.isNew?"":`<button data-act="del" class="${UI.delArm?"danger":""}">${UI.delArm?"もう一度押すと削除":"削除"}</button>`}<button data-act="close">閉じる</button></div>
- ${UI.codeOut?`<div class="row ai"><textarea id="ocode" readonly rows="1" onclick="this.select()">${esc(UI.codeOut)}</textarea><span class="mut">選択してコピーしてください</span></div>`:""}
+ <div class="row"><button class="p" data-act="save">保存</button><button data-act="export" class="${UI.codeOut?"on":""}">${UI.codeOut?"共有を閉じる":"デッキを共有"}</button><button data-act="use" ${errs.length?"disabled":""}>このデッキで対戦へ</button><button data-ed="x7bt" ${errs.length?"disabled":""}>AI同士の連続対戦で試す</button>${E.isNew?"":`<button data-act="del" class="${UI.delArm?"danger":""}">${UI.delArm?"もう一度押すと削除":"削除"}</button>`}<button data-act="close">閉じる</button></div>
+ ${UI.codeOut?shareHTML(E):""}
  <div class="${errs.length?"badtx":"oktx"}">${errs.length?errs.map(esc).join("<br>"):"このデッキは対戦に使えます"}</div>
  <div class="bl"><div><div class="row ai">${sel_("f-set",F.set,[["","全弾"],[1,"第1弾"],[2,"第2弾"],[3,"第3弾"]])}${sel_("f-type",F.type,[["","全種別"],["HERO","ヒーロー"],["ITEM","アイテム"]])}${sel_("f-attr",F.attr,[["","すべての属性"],...["活","光","絆","緑","守"].map(a=>[a,a]),["全属性","全"]])}${sel_("f-cost",F.cost,[["","全コスト"],...[0,1,2,3,4,5,6].map(c=>[c,"コスト"+c])])}
   <span class="srt7">並べ替え ${sel_("f-sort",F.sort,POOLSORT.map(([k,l])=>[k,l]))}${sel_("f-dir",F.dir,dirLabels(F.sort))}</span>
@@ -1105,7 +1117,7 @@ function renderMenu(AP){AP.className="";const _sy=window.scrollY,_sk={};AP.query
  AP.querySelectorAll("[data-sk]").forEach(e=>{if(_sk[e.dataset.sk]!=null)e.scrollTop=_sk[e.dataset.sk]});if(!UI._top&&Math.abs(window.scrollY-_sy)>1)window.scrollTo(0,_sy);UI._top=0;
  document.body.style.overflow=UI.tab==="zk"&&UI.zk.open?"hidden":"";if(UI._zkf){UI._zkf=0;const bk=AP.querySelector(".zkbook");if(bk){bk.querySelectorAll(".zkpg").forEach(x=>x.scrollTop=0);const cl=bk.querySelector(".zkclose");if(cl)cl.focus({preventScroll:true})}}
  AP.oninput=e=>{if(G)return;const t=e.target,a=t.dataset.act;if(!a)return;
-  if(a==="name"&&UI.ed)UI.ed.name=t.value;else if(a==="icode")UI.code=t.value;else if(a==="pcode"){UI.pc[+t.dataset.i]=t.value;if(!e.isComposing)render()}else if(a==="f-q"){UI.f.q=t.value;if(!e.isComposing)render()}else if(a==="z-q"){UI.zk.q=t.value;if(!e.isComposing)render()}};
+  if(a==="name"&&UI.ed)UI.ed.name=t.value;else if(a==="icode"){UI.code=t.value;if(!e.isComposing)render()}else if(a==="pcode"){UI.pc[+t.dataset.i]=t.value;if(!e.isComposing)render()}else if(a==="f-q"){UI.f.q=t.value;if(!e.isComposing)render()}else if(a==="z-q"){UI.zk.q=t.value;if(!e.isComposing)render()}};
  // 日本語入力の変換中は描き直さず、確定したときに描き直す(変換中に描き直すと入力が壊れるため)
  if(!AP._ce){AP._ce=1;AP.addEventListener("compositionend",e=>{if(G)return;const t=e.target,a=t.dataset&&t.dataset.act;if(a==="f-q"){UI.f.q=t.value;render()}else if(a==="z-q"){UI.zk.q=t.value;render()}else if(a==="pcode"){UI.pc[+t.dataset.i]=t.value;render()}})}
  AP.onchange=e=>{if(G)return;const t=e.target,a=t.dataset.act;if(!a)return;const E=UI.ed;
@@ -1126,7 +1138,7 @@ function renderMenu(AP){AP.className="";const _sy=window.scrollY,_sk={};AP.query
   case"new":if(ST.mine.length>=MAXD){full();break}UI.ed={id:rid(),name:"新しいデッキ",pj:PJ[0].n,cards:[],pub:false,isNew:true};UI.codeOut="";UI.msg="";break;
   case"edit":{const d=ST.mine.find(x=>x.id===t.dataset.id);if(d)UI.ed={...d,cards:[...d.cards]};UI.codeOut="";UI.msg="";break}
   case"copy":{const d=ST.pubs[+t.dataset.k];if(!d)break;if(ST.mine.length>=MAXD){full();break}UI.ed={id:rid(),name:(d.name+"(コピー)").slice(0,30),pj:d.pj,cards:[...d.cards],pub:false,isNew:true};UI.codeOut="";UI.msg="コピーしました。保存すると自分のデッキに追加されます";break}
-  case"import":{const d=fromCode(UI.code);if(!d){UI.msg="デッキコードが正しくありません";break}if(ST.mine.length>=MAXD){full();break}UI.ed={id:rid(),name:"読み込んだデッキ",pj:d.pj,cards:d.cards,pub:false,isNew:true};UI.code="";UI.codeOut="";UI.msg="読み込みました。保存すると自分のデッキに追加されます";break}
+  case"import":{const d=fromCode(UI.code);if(!d){UI.msg="デッキコードが正しくありません";break}if(ST.mine.length>=MAXD){full();break}UI.ed={id:rid(),name:shareName(UI.code)||"読み込んだデッキ",pj:d.pj,cards:d.cards,pub:false,isNew:true};UI.code="";UI.codeOut="";UI.msg="読み込みました。保存すると自分のデッキに追加されます";break}
   case"add":if(E&&E.cards.length<DMAX)E.cards.push(+t.dataset.n);break;
   case"rem":if(E){const i=E.cards.lastIndexOf(+t.dataset.n);if(i>=0)E.cards.splice(i,1)}break;
   case"save":{if(!E)break;const errs=validate(E.pj,E.cards);let note="";if(E.pub&&errs.length){E.pub=false;note="未完成のデッキは公開できないため、非公開で保存します。"}
@@ -1134,7 +1146,11 @@ function renderMenu(AP){AP.className="";const _sy=window.scrollY,_sk={};AP.query
    const has=ST.mine.some(x=>x.id===d.id);if(!has&&ST.mine.length>=MAXD){full();break}
    E.isNew=false;persist(has?ST.mine.map(x=>x.id===d.id?d:x):[...ST.mine,d],note);break}
   case"del":if(!E)break;if(!UI.delArm){UI.delArm=true;break}UI.delArm=false;persist(ST.mine.filter(x=>x.id!==E.id),"デッキを削除しました。");UI.ed=null;break;
-  case"export":if(E)UI.codeOut=toCode(E);break;
+  case"export":if(E){UI.codeOut=UI.codeOut?"":toCode(E);UI.shMsg=""}break;
+  case"shcopy":if(E){const w=t.dataset.w,tx=w==="url"?shareURL(E):w==="text"?shareText(E):toCode(E);shCopy(tx,w==="url"?"共有リンク":w==="text"?"カード一覧つきの文":"デッキコード")}return;
+  case"shsend":if(E&&navigator.share){navigator.share({title:"SANOヒーローズ デッキ「"+E.name+"」",text:shareText(E)}).catch(()=>{})}return;
+  case"reccopy":{const r=RECD[+t.dataset.k],d=r&&fromCode(r.code);if(!d)break;if(ST.mine.length>=MAXD){full();break}UI.ed={id:rid(),name:r.name.slice(0,30),pj:d.pj,cards:d.cards,pub:false,isNew:true};UI.codeOut="";UI.rcOpen=null;UI.msg=`おすすめデッキ「${r.name}」をコピーしました。カードを入れ替えて「保存」すると、自分のデッキに追加されます`;setTimeout(()=>{const x=document.querySelector(".side.act");if(x)x.scrollIntoView({block:"start"})},0);break}
+  case"recuse":{const r=RECD[+t.dataset.k];if(!r)break;UI.tab="play";UI.rcOpen=null;UI.sel[0]="rec:"+t.dataset.k;UI.msg=`プレイヤー1のデッキを「${r.name}」にしました。相手を選んで「ゲーム開始」を押してください`;UI._top=1;window.scrollTo(0,0);break}
   case"use":if(E){UI.tab="play";UI.sel[0]="code";UI.pc[0]=toCode(E);UI.msg=""}break;
   case"close":UI.ed=null;UI.msg="";break;
   case"go":{const r0=resolveDeck(0),r1=resolveDeck(1);if(r0.err||r1.err){UI.msg=[r0.err&&"プレイヤー1:"+r0.err,r1.err&&"プレイヤー2:"+r1.err].filter(Boolean).join(" / ");break}
@@ -1351,8 +1367,9 @@ const TUT=[
  {s:"最後は、デッキの組み方だよ。デッキは、プロジェクト1枚と、ヒーローとアイテムをあわせて20枚で作るんだ。"},
  {s:"ヒーローは、プロジェクトと同じ属性のものだけ入れられるよ。たとえば「ささゆりとイチョウ」(緑・守)なら、緑と守のヒーローが使えるんだ。全属性のプロジェクトなら、どの属性でも大丈夫!"},
  {s:"アイテムは、属性に関係なく入れられるよ。同じ名前のカードは2枚まで。それから「市長」のカードは、3種類あわせて1枚までなんだ。"},
+ {s:"はじめは、「デッキ構築」のいちばん上にある「おすすめデッキ」から選ぶのがおすすめ!プロジェクトごとに、そのまま対戦に使えるデッキがあるよ。「コピーして編集」でカードを入れ替えれば、自分だけのデッキ作りの第一歩になるね。"},
  {s:"「デッキ構築」タブでは、使えるカードだけを表示して、枚数や制限を自動でチェックしてくれるよ。完成したら保存して、「対戦の準備」で選んでね。"},
- {s:"これでチュートリアルはおしまい!まずはAI(弱い)と対戦して、慣れてきたら強いAIにも挑戦してみてね。応援してるよ!",end:1,fin:1}]}];
+ {s:"これでチュートリアルはおしまい!まずはおすすめデッキで、AI(弱い)と対戦してみてね。慣れてきたら強いAIにも挑戦してみてね。応援してるよ!",end:1,fin:1}]}];
 function tutStart(ch){if(ch>=TUT.length){TUTS=null;G=null;UI.tab="tut";render();return}
  TUTS={ch,step:0,busy:false};const c=TUT[ch];
  if(c.menu){G=null;UI.tab="tut";render();return}
@@ -1427,7 +1444,53 @@ function doDrop(d,t){const q=s=>document.querySelector(s);
 const LAYN={auto:"自動",pc:"PC",sp:"スマホ"};
 try{const v=localStorage.getItem("sano_lay");if(LAYN[v])UI.lay=v}catch(e){}
 const layMode=()=>UI.lay!=="auto"?UI.lay:(typeof window!=="undefined"&&window.innerWidth<820?"sp":"pc");
-if(typeof window!=="undefined"){initStore();zoomInit();let rt=null,lastM=layMode();window.addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(()=>{const m=layMode();if(G&&m!==lastM){lastM=m;render()}},150)})}
+// ===== おすすめデッキ(初めての方へ) =====
+// AI同士の研究(プロジェクト doc「デッキ研究」)で強かったデッキを、プロジェクトごとに1つずつ。key は説明に出す主なカード
+const RECD=[
+ {name:"王道ふるさと納税",lv:"はじめての1つに",code:"SH1-93-10.10.14.14.19.19.20.20.22.29.29.30.30.36.36.63.67.67.83.109",key:[29,30,83],x:"活・光のヒーローでまとめた王道デッキ。AI同士の研究で一番強かったプロジェクトです。ふるさと納税キング(HP120)を前衛に置き、コスト2〜5のヒーローを毎ターン出していきましょう。"},
+ {name:"速攻ルリビタキ",lv:"どんどん攻めたい方に",code:"SH1-92-5.5.6.6.8.21.21.36.36.45.45.47.47.52.54.73.73.80.85.109",key:[45,80,21],x:"コスト1〜3の軽い緑・絆のヒーローを次々に出して、相手のライフを早く削る速攻型。健推サポーターで相手の固いヒーローのHPを10にして倒すのが決め手です。相手の前衛とライフを優先して攻めましょう。"},
+ {name:"郷土芸能バランス",lv:"バランス型",code:"SH1-113-3.20.21.21.27.27.29.29.31.31.32.36.36.62.62.73.77.77.80.80",key:[62,77,31],x:"どの属性のヒーローも使えるプロジェクト。ミスター日本遺産や防災ナビゲーター N で必要なカードを集めながら、敏腕補佐官 にっしゃん などの大きなヒーローで戦います。"},
+ {name:"イヌナキンの粘り",lv:"バランス型",code:"SH1-38-19.20.21.21.27.27.29.29.31.31.32.36.36.62.77.77.80.80.96.96",key:[27,32,31],x:"全属性でプロジェクトHP100。ZEN禅ヒロシ(前衛で退場してもライフを失わない)で時間をかせぎ、ライフが少ないときに安く出せるシングルプレイヤーマセッチで巻き返します。"},
+ {name:"犬鳴山の番人",lv:"バランス型",code:"SH1-39-14.21.21.22.27.29.29.31.32.32.36.36.62.62.77.77.80.80.96.96",key:[96,14,22],x:"全属性。パワーが増えるほど強くなる農地の番人と、前衛が倒れたときにすぐ出せる地域通貨の番人 いまに～ が中心。アドミニオンマンで相手のアイテムを捨てさせることもできます。"},
+ {name:"恋人の聖地の守り",lv:"慣れてきたら",code:"SH1-40-10.10.14.14.19.19.20.20.22.22.29.29.36.36.63.67.67.86.103.103",key:[103,67,86],x:"活・光の大きなヒーロー中心。共生クロスロードが後衛にいるかぎり、相手は自分のプロジェクトを攻撃できません。北庄司酒造のお酒で相手の後衛にまとめてダメージを与えます。"},
+ {name:"関西国際空港の守護",lv:"慣れてきたら",code:"SH1-91-10.16.16.20.20.27.27.29.29.31.31.36.36.58.58.68.68.77.81.81",key:[58,68,81],x:"活・守のプロジェクト。財務管理監トシちゃんで登場したターンに味方の攻撃力をそろえて一気に攻め、ソームレンジャー たかぴー で相手の後衛を倒してライフも削ります。"},
+ {name:"ささゆりとイチョウ",lv:"慣れてきたら",code:"SH1-89-21.21.31.31.32.32.36.36.50.50.54.54.62.62.77.77.86.86.96.96",key:[86,50,54],x:"緑・守のプロジェクト。北庄司酒造のお酒で相手の後衛にまとめてダメージ。クライシスマネジャーで攻撃を引き受けながら、がっきーで捨て札からパワーを増やします。"},
+ {name:"神社仏閣めぐり",lv:"上級者向け",code:"SH1-90-14.14.19.19.22.22.23.23.36.36.57.57.63.63.67.79.80.80.86.86",key:[23,57,79],x:"光・絆のプロジェクトでHPは120。ギカイの盾(後衛に絆のヒーローがいるとダメージ0)やりんくうクラッチで守りを固めて戦う、上級者向けのデッキです。"}];
+function recHTML(){const open=UI.rcOpen!=null?UI.rcOpen:!ST.mine.length&&!UI.ed;
+ return`<details class="side rcwrap" ${open?"open":""}><summary><b>おすすめデッキ</b><span class="mut">初めての方へ。そのまま対戦に使えるデッキです。コピーして自分好みに直すこともできます</span></summary><div class="rcgrid">${RECD.map((r,k)=>{const d=fromCode(r.code),P=CB[d.pj],u=imgUrl(d.pj),h=d.cards.filter(n=>CB[n].t==="HERO").length;
+  const ls=[...new Set(d.cards)].sort((a,b)=>CB[a].cost-CB[b].cost||a-b).map(n=>`${esc(CB[n].name)}×${d.cards.filter(x=>x===n).length}`).join("、");
+  return`<div class="rcd" style="--ac2:${AC[P.a.split("・")[0]]||"#6b4fbb"}"><div class="rc-hd"><div><div class="rc-nm">${esc(r.name)}</div><div class="rc-sub"><i class="rc-lv">${esc(r.lv)}</i>${P.a!=="-"?P.a.split("・").map(bdg).join(""):""}${esc(P.name)}</div></div>${u?`<img src="${u}" alt="" loading="lazy">`:""}</div>
+  <div class="rc-x">${esc(r.x)}</div><div class="rc-k">主なカード:${r.key.map(n=>esc(CB[n].name)).join("、")} / ヒーロー${h}・アイテム${d.cards.length-h}</div><details><summary>20枚の内容を見る</summary>${ls}</details>
+  <div class="row ai"><button class="p" data-act="recuse" data-k="${k}">このデッキで対戦</button><button data-act="reccopy" data-k="${k}">コピーして編集</button></div></div>`}).join("")}</div></details>`}
+{const DS=deckSummary;deckSummary=function(i){const s=DS(i),v=UI.sel[i]||"";if(v.startsWith("rec:")){const r=RECD[+v.slice(4)];if(r)return s+`<div class="rc-k">${esc(r.x)}</div>`}return s}}
+
+// ===== デッキの共有 =====
+// 外部版(https で開いたページ)では「#deck=コード&name=名前」の共有リンクを作れる。claude.ai の中ではページのURLが使えないので、コードとカード一覧つきの文だけ
+const shareURLok=()=>{try{return/^https?:$/.test(location.protocol)&&!(window.claude&&window.claude.use)}catch(e){return false}};
+function shareURL(E){return shareURLok()?location.origin+location.pathname+"#deck="+toCode(E)+"&name="+encodeURIComponent(E.name||""):""}
+function shareText(E){const P=CB[E.pj],h=E.cards.filter(n=>CB[n].t==="HERO").length,u=shareURL(E);
+ return[`【SANOヒーローズ デッキ】${E.name}`,`プロジェクト:${P.name}`,`ヒーロー${h}枚・アイテム${E.cards.length-h}枚`,...[...new Set(E.cards)].sort((a,b)=>a-b).map(n=>`No.${n} ${CB[n].name} ×${E.cards.filter(x=>x===n).length}`),`デッキコード:${toCode(E)}`,...(u?[u]:[])].join("\n")}
+function shareName(tx){const m=String(tx||"").match(/【SANOヒーローズ デッキ】([^\n]{1,30})/)||String(tx||"").match(/[#&]name=([^&\s]+)/);if(!m)return"";try{return(m[0].startsWith("【")?m[1]:decodeURIComponent(m[1])).trim().slice(0,30)}catch(e){return""}}
+function shCopy(tx,what){const done=ok=>{UI.shMsg=ok?what+"をコピーしました。LINEやメールに貼り付けて送れます":what+"をコピーできませんでした。上の欄を長押し(右クリック)してコピーしてください";render()};
+ const fb=()=>{try{const ta=document.createElement("textarea");ta.value=tx;ta.setAttribute("readonly","");ta.style.cssText="position:fixed;left:-9999px;top:0";document.body.appendChild(ta);ta.select();const ok=document.execCommand("copy");ta.remove();done(ok)}catch(e){done(false)}};
+ try{if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(tx).then(()=>done(true),fb);else fb()}catch(e){fb()}}
+function shareHTML(E){const code=toCode(E),u=shareURL(E),errs=validate(E.pj,E.cards);
+ return`<div class="shr"><b>デッキを共有</b><div class="mut">受け取った人は「デッキ構築」の「コードから読み込む」や、対戦の準備・フレンド対戦の「デッキコードを貼り付ける」で使えます。${u?"共有リンクを開くと、そのままデッキ構築にこのデッキが読み込まれます。":""}</div>
+ ${errs.length?`<div class="badtx">このデッキはまだ未完成です(${esc(errs[0])})。未完成のままでも共有はできます</div>`:""}
+ <textarea id="ocode" readonly rows="2" onclick="this.select()">${esc(u||code)}</textarea>
+ <div class="row ai"><button class="p" data-act="shcopy" data-w="code">デッキコードをコピー</button>${u?`<button data-act="shcopy" data-w="url">共有リンクをコピー</button>`:""}<button data-act="shcopy" data-w="text">カード一覧つきでコピー</button>${typeof navigator!=="undefined"&&navigator.share?`<button data-act="shsend">アプリで送る</button>`:""}</div>
+ ${UI.shMsg?`<div class="oktx">${esc(UI.shMsg)}</div>`:""}</div>`}
+function impPrev(tx){const d=fromCode(tx);if(!d)return`<div class="badtx impv">デッキコード(SH1-…)が見つかりません</div>`;const P=CB[d.pj],h=d.cards.filter(n=>CB[n].t==="HERO").length,e=validate(d.pj,d.cards),nm=shareName(tx);
+ return`<div class="impv">${nm?`「${esc(nm)}」 `:""}プロジェクト「${esc(P.name)}」・${d.cards.length}枚(ヒーロー${h}・アイテム${d.cards.length-h})<br><span class="${e.length?"badtx":"oktx"}">${e.length?"未完成:"+esc(e[0]):"このまま対戦に使えます"}</span></div>`}
+// 共有リンク(#deck=…)で開かれたら、デッキ構築にそのデッキを読み込む
+function deckFromHash(){try{const h=location.hash||"";if(!/[#&]deck=/.test(h))return false;const d=fromCode(decodeURIComponent(h)),nm=shareName(h);
+  try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}
+  if(!d){UI.msg="共有リンクのデッキを読み込めませんでした(リンクが途中で切れていないか確かめてください)";return true}
+  UI.tab="build";UI.codeOut="";UI.ed={id:rid(),name:nm||"共有されたデッキ",pj:d.pj,cards:d.cards,pub:false,isNew:true};
+  UI.msg="共有されたデッキを開きました。「保存」で自分のデッキに追加できます。「このデッキで対戦へ」でそのまま対戦にも使えます";return true}catch(e){return false}}
+if(typeof document!=="undefined")document.addEventListener("click",e=>{const s=e.target&&e.target.closest&&e.target.closest(".rcwrap>summary");if(s)UI.rcOpen=!s.parentNode.open},true);
+if(typeof window!=="undefined"&&window.addEventListener)window.addEventListener("hashchange",()=>{if(deckFromHash()&&!G){window.scrollTo(0,0);render()}});
+if(typeof window!=="undefined"){deckFromHash();initStore();zoomInit();let rt=null,lastM=layMode();window.addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(()=>{const m=layMode();if(G&&m!==lastM){lastM=m;render()}},150)})}
 
 // ===== 攻撃力・HPの内訳 =====
 const ZN={hand:"手札",f:"前衛",b0:"後衛1",b1:"後衛2",pwv:"パワー(縦)",pwh:"パワー(横)",disc:"捨て札",life:"ライフ",deck:"山札の上"};
@@ -1760,6 +1823,7 @@ function mkConn(send,peer){const H={},c={open:false,peer,on:(k,f)=>{(H[k]=H[k]||
 const brokers=()=>netLocal()?[0]:mqList().map((_,i)=>i);
 function roomHost(code){const base=MQT+code,me="h";let cur=null;const R={on:{}},buses=[];
  const onMsg=bus=>(t,m)=>{if(!m||!m.from)return;
+  if(m.k==="watch"||m.k==="wbye"){R.on.spec&&R.on.spec(m,bus);return}
   if(m.k==="join"){const to=base+"/g/"+m.from;
    if(cur&&cur.open){const old=cur;old.bus.pub(base+"/g/"+old.peer,{k:"x",from:me});old.open=false;old._e("close")}
    const c=mkConn(x=>bus.pub(to,{...x,from:me}),m.from);c.bus=bus;cur=c;c.open=true;bus.pub(to,{k:"ok",from:me});R.on.conn&&R.on.conn(c);setTimeout(()=>c._e("open"),0)}
@@ -1793,7 +1857,7 @@ function netAttach(c){NET.conn=c;NET.opLeft=false;
 function netCreate(){netEnsureSel();const r=resolveDeck(2);if(r.err)return netMsg("使うデッキ:"+r.err);
  netClose(true);NET.role="host";NET.st="opening";NET.msg="";NET.n=0;render();
  const tok={};NET.peer=tok;const code=mkCode();
- netLib().then(()=>{const room=roomHost(code);tok.end=room.end;
+ netLib().then(()=>{const room=roomHost(code);tok.end=room.end;NET.room=room;room.on.spec=(m,b)=>{if(NET.peer===tok)specHostMsg(m,b,MQT+code)};
   room.on.conn=c=>{if(NET.peer!==tok)return;c.on("open",()=>netAttach(c))};
   return room.ready.then(()=>{if(NET.peer!==tok){room.end();return}NET.code=code;NET.st="wait";render()})})
  .catch(e=>{if(NET.peer!==tok)return;NET.st="idle";NET.role=null;NET.peer=null;
@@ -1909,6 +1973,83 @@ if(typeof document!=="undefined"){
  document.addEventListener("change",e=>{const t=e.target;if(t&&t.dataset&&t.dataset.netfirst){NET.first=t.value;e.stopPropagation()}},true);
  window.addEventListener("beforeunload",()=>{try{NET.conn&&NET.conn.send(JSON.stringify({t:"leave"}))}catch(e){}});
 }
+
+// ===== 観戦モード =====
+// 観戦する人は部屋コードで部屋を作った人(ホスト)につなぎ、試合の開始条件と操作の記録を受け取って同じ盤面を再現する(操作はできない・手札は見えない)。
+// 観戦者→ホスト:<部屋>/h に {k:"watch",from,v,n,len,need?}(4秒ごと、生存確認を兼ねる)、やめるときは {k:"wbye"}
+// ホスト→観戦者:<部屋>/s に {t:"hi"|"start"|"sync"|"acts"|"err",to?}(to がなければ観戦者全員あて)。ホストがいなくなると <部屋>/x に {k:"x",from:"h"}
+NET.specs=new Map();NET.specK=0;NET.specN=0;NET.specBase="";
+const SPEC={me:null,bus:null,base:""};
+function specPub(m){const bs=new Set();NET.specs.forEach(x=>bs.add(x.bus));bs.forEach(b=>{try{b.pub(NET.specBase+"/s",m)}catch(e){}})}
+function specCount(){const now=Date.now();NET.specs.forEach((x,id)=>{if(now-x.t>13000)NET.specs.delete(id)});const c=NET.specs.size;if(c!==NET.specN){NET.specN=c;netSend({t:"spec",c});render()}}
+function specHostMsg(m,bus,base){const id=String(m.from||"").slice(0,24);if(!id)return;NET.specBase=base;
+ if(m.k==="wbye"){NET.specs.delete(id);specCount();return}
+ const send=x=>{try{bus.pub(base+"/s",{...x,to:id})}catch(e){}};
+ if(m.v!==APP_VER){send({t:"err",m:`シミュレーターのバージョンが違います(部屋を作った人:${APP_VER}/あなた:${m.v})。ページを再読み込みしてから観戦してください`});return}
+ const isNew=!NET.specs.has(id);NET.specs.set(id,{bus,t:Date.now()});if(isNew)send({t:"hi"});
+ if(G&&G.net&&!G.replay&&!G.net.spec){if(m.n!==G.net.n||m.need||m.len>G.acts.length)send({t:"sync",init:G.init,acts:G.acts});else if(m.len<G.acts.length)send({t:"acts",n:G.net.n,k:m.len,a:G.acts.slice(m.len),h:netHash()})}
+ specCount()}
+function specPush(){if(NET.role!=="host"||!NET.specs.size||!G||!G.net)return;const k=Math.min(NET.specK|0,G.acts.length);if(G.acts.length<=k)return;
+ specPub({t:"acts",n:G.net.n,k,a:G.acts.slice(k),h:netHash()});NET.specK=G.acts.length}
+function specPing(need){const b=SPEC.bus;if(!b||NET.role!=="spec")return;try{b.pub(SPEC.base+"/h",{k:"watch",from:SPEC.me,v:APP_VER,n:G&&G.net?G.net.n:-1,len:G&&G.net?G.acts.length:0,need:!!need})}catch(e){}}
+function specWatch(code){code=String(code||"").toUpperCase().replace(/[^A-Z0-9]/g,"");if(code.length!==5)return netMsg("部屋コード(5文字)を確かめてください");
+ netClose(true);NET.role="spec";NET.code=code;NET.st="wconn";NET.msg="";render();
+ const tok={},me="w"+rid8(),base=MQT+code;NET.peer=tok;SPEC.me=me;SPEC.base=base;SPEC.bus=null;
+ netLib().then(async()=>{let any=false;
+  for(const bi of brokers()){if(NET.peer!==tok)return;const box={};let bus;
+   try{bus=await mkBus(bi,{t:base+"/h",m:{k:"wbye",from:me}},(t,m)=>box.f&&box.f(t,m))}catch(e){continue}
+   any=true;SPEC.bus=bus;
+   const r=await new Promise(res=>{let done=false;
+    box.f=(t,m)=>{if(!m||NET.peer!==tok)return;if(t===base+"/x"){if(m.from==="h")specRecv({t:"closed"});return}
+     if(m.to&&m.to!==me)return;if(!done&&(m.t==="hi"||m.t==="err")){done=true;res("ok")}specRecv(m)};
+    bus.sub(base+"/s");bus.sub(base+"/x");setTimeout(()=>specPing(),netLocal()?50:400);setTimeout(()=>{if(!done){done=true;res("no")}},5000)});
+   if(NET.peer!==tok){bus.end();return}
+   if(r==="ok"){tok.end=()=>bus.end();if(NET.st==="wconn")NET.st="watch";render();return}
+   SPEC.bus=null;bus.end()}
+  throw Error(any?"notfound":"nobroker")})
+ .catch(e=>{if(NET.peer!==tok)return;NET.peer=null;NET.st="idle";NET.role=null;SPEC.bus=null;const m=e&&e.message;
+  netMsg(m==="notfound"?"その部屋コードの部屋が見つかりません。コードを確かめるか、部屋を作った人にページを開いたままにしてもらってください":m==="lib"?"通信の部品を読み込めませんでした。インターネットにつながっているか確認してください":NETNG)})}
+function specBegin(init){netBegin(init,-1);G.net.spec=true;NET.st="watch";NET.msg="";render()}
+function specRecv(m){if(NET.role!=="spec"||!m)return;
+ switch(m.t){
+ case"hi":if(NET.st==="wconn")NET.st="watch";if(!G)NET.msg="観戦を始めました。部屋の2人が対戦を始めると、自動で盤面が表示されます";render();return;
+ case"err":NET.msg=m.m||"エラー";render();return;
+ case"start":specBegin(m.init);return;
+ case"sync":{const init=m.init,acts=m.acts||[];if(!init)return;if(!NET.keepR)NET.keepR={...R};Object.keys(R).forEach(x=>delete R[x]);Object.assign(R,init.R||{});
+  let g;try{g=rpBuild({init,acts})}catch(e){return netMsg("観戦する盤面を作れませんでした")}
+  g.replay=false;g.acts=acts.slice();g.net={me:-1,spec:true,n:init.n,sent:acts.length};g.saved=true;
+  G=g;hist=[];sel=null;UI.view=null;UI.rp=null;UI.det=null;NET.st="watch";NET.msg="";render();return}
+ case"acts":{if(!G||!G.net||!G.net.spec||m.n!==G.net.n)return;let k=m.k,a=m.a||[];if(k>G.acts.length){specPing(true);return}
+  a=a.slice(G.acts.length-k);
+  for(const x of a){const[fi,...args]=x;const f=NF(RECF[fi]);if(!f)continue;NETIN++;try{f(...args)}catch(e){}finally{NETIN--}}
+  if(G&&G.net&&m.h!=null&&m.k+m.a.length===G.acts.length&&netHash()!==m.h)specPing(true);render();return}
+ case"closed":NET.msg="部屋を作った人が部屋を閉じたため、観戦を終わりました";NET.st="wend";try{NET.peer&&NET.peer.end&&NET.peer.end()}catch(e){}NET.peer=null;SPEC.bus=null;render();return}}
+function specHTML(){const S=NET.st,c=esc(NET.code);let b;
+ if(S==="wconn")b=`<p>部屋 <b>${c}</b> につないでいます…</p><div class="netrow"><button data-net="wleave">やめる</button></div>`;
+ else b=`<p>部屋 <b>${c}</b> を観戦${S==="wend"?"していました":"しています"}</p><p class="mut">${S==="wend"?"":"部屋の2人が対戦を始めると、自動で盤面が表示されます。メニューに戻ったときは「対戦を見る」で盤面に戻れます"}</p>
+  <div class="netrow">${S==="watch"?`<button class="p" data-net="wview">対戦を見る</button>`:""}<button data-net="wleave">${S==="wend"?"閉じる":"観戦をやめる"}</button></div>`;
+ return`<div class="side netp"><b>フレンド対戦(観戦)</b>${b}${NET.msg?`<div class="bar">${esc(NET.msg)}</div>`:""}<p class="mut">観戦中は操作できません。どちらのプレイヤーの手札も見えません。</p></div>`}
+// 既存の処理に観戦を足す
+{const F=netFlush;netFlush=function(){const r=F.apply(this,arguments);specPush();return r}}
+{const RV=netRecv;netRecv=function(m){if(m&&m.t==="spec"){NET.specN=m.c|0;render();return}const r=RV.apply(this,arguments);if(m&&m.t==="acts")specPush();return r}}
+{const B=netBegin;netBegin=function(init,me){const r=B.apply(this,arguments);if(NET.role==="host"){NET.specK=0;specPub({t:"start",init})}return r}}
+{const C=netClose;netClose=function(){if(NET.role==="spec"){SPEC.bus=null}NET.specs.clear();NET.specN=0;NET.room=null;return C.apply(this,arguments)}}
+{const RS=rpSaveGame;rpSaveGame=function(g){if(g&&g.net&&g.net.spec){g.saved=true;return}return RS.apply(this,arguments)}}
+{const H=netHTML;netHTML=function(){if(NET.role==="spec")return specHTML();let h=H.apply(this,arguments);
+ if(NET.st==="idle")h=h.replace('<button data-net="join">部屋に入る</button></div>','<button data-net="join">部屋に入る</button><button data-net="watch">観戦する</button></div><p class="mut">「観戦する」:部屋コードを入れると、その部屋の対戦を見るだけで参加できます(操作はできません。手札は見えません)</p>');
+ else if(NET.specN&&NET.role==="host")h=h.replace('<div class="netrow"><button class="p" data-net="start"',`<p class="mut">観戦している人:${NET.specN}人</p><div class="netrow"><button class="p" data-net="start"`);
+ return h}}
+{const NB=netBar;netBar=function(){if(typeof document==="undefined")return;
+ if(!(G&&G.net&&G.net.spec)){const r=NB.apply(this,arguments);const el=document.getElementById("netbar");if(el&&NET.specN&&!el.querySelector(".spn")){const b=el.querySelector('[data-net="leave"]');const sp=document.createElement("span");sp.className="spn";sp.textContent="観戦 "+NET.specN+"人";el.insertBefore(sp,b)}return r}
+ let el=document.getElementById("netbar");if(G.replay){if(el)el.remove();return}if(!el){el=document.createElement("div");el.id="netbar";document.body.appendChild(el)}
+ const cn=NET.role==="spec"&&NET.st==="watch";el.className=cn?"":"off";
+ el.innerHTML=`<b>観戦中</b><span>部屋 ${esc(NET.code)}</span><span class="${cn?"okc":"ngc"}">${cn?"接続中":"切断"}</span>${NET.msg?`<span class="mut">${esc(NET.msg)}</span>`:""}<button data-net="spv">下側をプレイヤー${2-(UI.spv|0)}にする</button><button data-net="wleave">観戦をやめる</button>`}}
+if(typeof setInterval!=="undefined"&&typeof document!=="undefined")setInterval(()=>{if(NET.role==="host")specCount();else if(NET.role==="spec"&&NET.st==="watch")specPing()},4000);
+if(typeof document!=="undefined")document.addEventListener("click",e=>{const b=e.target&&e.target.closest&&e.target.closest("[data-net]");if(!b||b.disabled)return;const a=b.dataset.net;
+ if(a==="watch"){const i=document.getElementById("netcode");NET.inCode=i?i.value:NET.inCode;specWatch(NET.inCode)}
+ else if(a==="wleave"){NET.msg="";netClose(false)}
+ else if(a==="wview"){NET.msg=G?"":"盤面を取り寄せています…(対戦が始まっていないときは、始まると表示されます)";specPing(true);if(!G)render()}
+ else if(a==="spv"){UI.spv=1-(UI.spv|0);render()}},true);
 
 addPower=recWrap("addPower",addPower);play=recWrap("play",play);useItem=recWrap("useItem",useItem);attack=recWrap("attack",attack);sw=recWrap("sw",sw);endTurn=recWrap("endTurn",endTurn);u70=recWrap("u70",u70);
 pTgt=recWrap("pTgt",pTgt);pPick=recWrap("pPick",pPick);pSkip=recWrap("pSkip",pSkip);pYes=recWrap("pYes",pYes);p22=recWrap("p22",p22);pRedir=recWrap("pRedir",pRedir);pAttr=recWrap("pAttr",pAttr);
@@ -2180,22 +2321,28 @@ function rpAct(a,t){if(a==="rpgo")return rpStart(+t.dataset.i);if(!UI.rp)return;
 
 
 // ===== 9. チュートリアル:便利な機能の章 =====
-TUT.push({t:"便利な機能",d:"ルール早見・攻撃力の内訳・効果音・リプレイなど、遊ぶときに役立つ機能を紹介するよ",
+TUT.push({t:"便利な機能",d:"ルール早見・攻撃力の内訳・効果音・リプレイ・デッキの共有・フレンド対戦など、遊ぶときに役立つ機能を紹介するよ",
  setup:()=>tset({p0:{f:21,b:[4,null],hand:[34]},p1:{f:16}}),
  steps:[
- {s:"最後に、遊ぶときに役立つ機能を紹介するね!"},
+ {s:"次は、遊ぶときに役立つ機能を紹介するね!"},
  {s:"「ルール早見」を押すと、ルールのまとめがいつでも見られるよ。迷ったら開いてみてね。",hl:'.sysb [data-ed="rules"]'},
  {s:"場のヒーローにマウスを乗せると(スマホではタップすると)、詳細欄に「攻撃力・HPの内訳」が出るよ。ゆたかの攻撃力100は、元々の80に、後衛のチェンリーの+20を足した数字なんだ。",hl:own("f")},
  {s:"ふつうの対戦では、画面の設定欄で「効果音」のオン・オフと音量を変えられるよ。攻撃やダメージのときに、派手な音が鳴るんだ。"},
  {s:"ふつうの対戦では、ここに「不具合を報告」ボタンも出るよ。おかしな動きに気づいたら、その場の盤面ごと送ってね。",hl:".sysb"},
  {s:"「対戦の準備」タブには、AIとの戦績、終わった試合のリプレイ、AI同士の連続対戦があるよ。デッキの強さを確かめたいときに使ってみてね。"},
  {s:"デッキ構築の「試し引き」では、最初の手札を何度も引き直して、事故の起きやすさを確かめられるよ。"},
- {s:"これで紹介はおしまい!楽しんでね!",end:1}]});
+ {s:"デッキ構築の「デッキを共有」では、デッキコードやカード一覧をコピーして、友だちに送れるよ。受け取ったコードや文は、「コードから読み込む」に貼り付けてね。"},
+ {s:"「フレンド対戦」タブでは、部屋コードを使って、友だちとインターネットで対戦できるよ。部屋コードを教えてもらえば、「観戦する」で2人の対戦を見ることもできるんだ。"},
+ {s:"これで紹介はおしまい!次は最後の章、デッキの組み方だよ。",end:1}]});
+// 「デッキの組み方」(チュートリアルのしめくくり)を最後の章にする。クリア済みの記録(章の番号)も入れ替える
+{const i=TUT.findIndex(c=>c.t==="デッキの組み方");if(i>=0&&i<TUT.length-1){const j=TUT.length-1;TUT.push(TUT.splice(i,1)[0]);
+ try{if(typeof localStorage!=="undefined"&&!localStorage.getItem("sano_tut_v2")){const d=tutDone().map(n=>n===i?j:n>i&&n<=j?n-1:n);localStorage.setItem("sano_tut",JSON.stringify(d));localStorage.setItem("sano_tut_v2","1")}}catch(e){}}}
 
 
 // ===== 第3回の追加(2026-11-20):バージョン表示・効果の順番・ターン終了の確認・キー操作・ログ・管理機能 =====
-const APP_VER="2026.12.01";
+const APP_VER="2026.12.01b";
 const CHG=[
+ {v:"2026.12.01b",d:"2026-12-01",l:["おすすめデッキ(初めての方へ)を追加。プロジェクトごとに1つ、そのまま対戦に使えるデッキを、デッキ構築の上と、対戦の準備・フレンド対戦のデッキ選びから選べる(コピーして編集も可)","デッキの共有:デッキ構築の「デッキを共有」で、デッキコード・カード一覧つきの文をコピー(外部版は共有リンクも)。受け取った文やリンクをそのまま貼り付けても読み込め、読み込む前に内容を確認できる","フレンド対戦に観戦モードを追加。部屋コードで「観戦する」と、その部屋の対戦を見るだけで参加できる(操作不可・手札は非表示。途中からでも見られる)","チュートリアル:「便利な機能」を第10章、「デッキの組み方」を最後の第11章に入れ替えた(クリア済みの記録も合わせて入れ替え)。第10章にデッキの共有とフレンド対戦(観戦)、第11章におすすめデッキの紹介を追加"]},
  {v:"2026.12.01",d:"2026-12-01",l:["カードのフレーバーテキストを、カード画像に印刷されている文に合わせた(空欄だった47枚を追加、プロジェクトは入手方法ではなく本来の文に、アイテムなどの短い説明を全文に)","チュートリアル中は「ターン終了」の確認(まだ行動できます…)を出さないようにした","スマホ表示のチュートリアルで、上の吹き出しに相手のプロジェクトなどが隠れないよう、盤面を吹き出しの下に下げた"]},
  {v:"2026.11.30h",d:"2026-11-30",l:["フレンド対戦で、部屋に入ったあとも試合が始まるまではデッキを選び直せるようにした(試合のあとは「メニューに戻る」で選び直して再戦できる)。入った人が選び直すと、部屋を作った人にも伝わる"]},
  {v:"2026.11.30g",d:"2026-11-30",l:["AI「チャンピオン」:プロジェクトごとに盤面の評価のしかたを調整した(ふるさと納税・たすけて イヌナキン!・神社仏閣めぐり・ルリビタキの保護・泉佐野郷土芸能の集いの5つ。自己対戦で勝率が約2〜8ポイント上がった)","AI「チャンピオン」:この5つのプロジェクトでは、低コストのデッキでも「速攻モード」を使わず、ライフと手札を重く見る戦い方にした"]},
