@@ -536,6 +536,13 @@ body:has(.lay-sp) #cutin .ci{gap:12px;padding:12px 16px 12px 12px}
 .stbub{position:fixed;z-index:88;pointer-events:none;padding:8px 14px;border-radius:16px;background:#fff;color:#1c1e22;font:800 16px/1.3 system-ui,sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.35);border:2px solid #4f8cff;animation:stbin 3s ease-out forwards;white-space:nowrap}
 .stbub.op{border-color:var(--p2c,#d9642a)}.stbub small{display:block;font-size:11px;color:#6b7280;font-weight:700}
 @keyframes stbin{0%{opacity:0;transform:translateY(8px) scale(.8)}8%{opacity:1;transform:none}85%{opacity:1}100%{opacity:0}}
+/* ===== 見やすさの設定(ver 2026.12.02j) ===== */
+html[data-fs="l"] #app.lay-sp{zoom:1.12}
+html[data-fs="l"] .lay-pc .detp,html[data-fs="l"] .lay-pc .sidec,html[data-fs="l"] .lay-pc .actb,html[data-fs="l"] .lay-pc .phead,html[data-fs="l"] .lay-pc .handz .zl2{zoom:1.12}
+html[data-fs="l"] .lay-pc .mat .ov2{font-size:12.5px}
+html[data-fs="l"] .cpan,html[data-fs="l"] .pvtip,html[data-fs="l"] .sttip,html[data-fs="l"] #cutin .ci,html[data-fs="l"] .stbub{zoom:1.13}
+.cbm{position:absolute;right:2px;top:2px;z-index:3;font:900 11px/16px system-ui,sans-serif;font-style:normal;color:#fff;padding:0 5px;border-radius:8px;border:1.5px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.45);pointer-events:none;white-space:nowrap}
+.handz .card{position:relative}
 </style></head><body><div id="app"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script>
@@ -2563,8 +2570,9 @@ TUT.push({t:"便利な機能",d:"ルール早見・攻撃力の内訳・効果�
 
 
 // ===== 第3回の追加(2026-11-20):バージョン表示・効果の順番・ターン終了の確認・キー操作・ログ・管理機能 =====
-const APP_VER="2026.12.02i";
+const APP_VER="2026.12.02j";
 const CHG=[
+ {v:"2026.12.02j",d:"2026-12-02",l:["見やすさの設定を追加(対戦画面の設定、演出の速さの近く):「文字の大きさ:標準/大きめ」と「属性を記号でも表示」(▲活 ★光 ♥絆 ♣緑 ■守 ◆全。色の見分けがつきにくい方向け)。ブラウザに保存されます"]},
  {v:"2026.12.02i",d:"2026-12-02",l:["フレンド対戦にスタンプを追加:下の帯の「スタンプ」から「よろしく!」「ナイス!」「ちょっと待って」「ありがとう!」「GG」などを送れます(決まった言葉だけ。続けて送るには3秒あけます)。相手の画面に吹き出しで数秒出て、観戦している人にも見えます","対戦画面の設定に「相手のスタンプを表示しない」を追加(フレンド対戦・観戦のとき)"]},
  {v:"2026.12.02h",d:"2026-12-02",l:["ターンの区切りに「あなたのターン」「相手のターン」のバナーを一瞬出すようにした(観戦・AI同士では「プレイヤー〇のターン」)","カードの動きを追加:ドローは山札から手札へ、ライフが減るときはライフから手札へ、退場は捨て札へカードが飛ぶ。登場はスライドイン、攻撃は対象へ踏み込んでヒット","動きは「演出の速さ」の設定に従います(「なし」では動きません)。動きの途中でも操作できます"]},
  {v:"2026.12.02g",d:"2026-12-02",l:["用語の説明:カードの効果の文・ルール早見・チュートリアルの中の用語(前衛・後衛・パワー・退場・効果ダメージ・攻撃ダメージ・スイッチ・ライフ・捨て札・登場したとき など)に点線が付き、押す(PCはマウスを乗せる)と短い説明が出るようにした","ルール早見に「用語」の一覧を追加(同じ説明文)"]},
@@ -3085,6 +3093,17 @@ if(typeof document!=="undefined")document.addEventListener("click",e=>{const b=e
 // 設定:相手のスタンプを表示しない(フレンド対戦・観戦のときだけ出す)
 {const O=optsHTML;optsHTML=function(){const h=O.apply(this,arguments);if(!G||!G.net)return h;return h.replace(/<\/div>\s*$/,"")+`<label><input type="checkbox" data-opt="noStamp" ${UI.noStamp?"checked":""}> 相手のスタンプを表示しない</label></div>`}}
 {const O=gameOpt;gameOpt=function(e){const t=e&&e.target;if(t&&t.dataset&&t.dataset.opt==="noStamp"){UI.noStamp=t.checked;try{localStorage.setItem("sano_nostamp",t.checked?"1":"0")}catch(x){}return}return O.apply(this,arguments)}}
+
+// 10. 見やすさの設定:文字の大きさ(標準/大きめ)、属性を記号でも見分ける表示(色の見分けがつきにくい人向け)。ブラウザに保存し、演出の速さと同じ場所に置く
+const ASYM={"活":"▲","光":"★","絆":"♥","緑":"♣","守":"■","全属性":"◆"};
+UI.fs="n";UI.cbm=false;try{UI.fs=localStorage.getItem("sano_fs")==="l"?"l":"n";UI.cbm=localStorage.getItem("sano_cbm")==="1"}catch(e){}
+function a11yApply(){try{document.documentElement.dataset.fs=UI.fs}catch(e){}}a11yApply();
+{const O=optsHTML;optsHTML=function(){const h=O.apply(this,arguments);return h.replace(/<\/div>\s*$/,"")+`<label>文字の大きさ <select data-opt="fs"><option value="n" ${UI.fs==="n"?"selected":""}>標準</option><option value="l" ${UI.fs==="l"?"selected":""}>大きめ</option></select></label><label><input type="checkbox" data-opt="cbm" ${UI.cbm?"checked":""}> 属性を記号でも表示<small>(▲活 ★光 ♥絆 ♣緑 ■守 ◆全)</small></label></div>`}}
+{const O=gameOpt;gameOpt=function(e){const t=e&&e.target;if(t&&t.dataset&&(t.dataset.opt==="fs"||t.dataset.opt==="cbm")){if(t.dataset.opt==="fs"){UI.fs=t.value==="l"?"l":"n";try{localStorage.setItem("sano_fs",UI.fs)}catch(x){}a11yApply()}else{UI.cbm=t.checked;try{localStorage.setItem("sano_cbm",t.checked?"1":"0")}catch(x){}}render();return}return O.apply(this,arguments)}}
+// 盤面・手札のカードに属性の記号を付ける(盤面は今の属性。効果で変わっていればその属性)
+{const R7=render;render=function(){const r=R7.apply(this,arguments);try{if(UI.cbm&&G&&typeof document!=="undefined"){
+ document.querySelectorAll("#app .mat .slot[data-n][data-s]").forEach(el=>{const pi=+el.dataset.pi,s=el.dataset.s;let a;if(s==="p")a=CB[+el.dataset.n].a;else{const h=hh(pi,s==="f"?"f":+s);a=h?ao(h):null}if(a&&ASYM[a])el.insertAdjacentHTML("beforeend",`<i class="cbm" style="background:${AC[a]||"#666"}">${ASYM[a]}${a==="全属性"?"全":a}</i>`)});
+ document.querySelectorAll("#app .handz .card[data-n]").forEach(el=>{const c=CB[+el.dataset.n];if(c&&ASYM[c.a])el.insertAdjacentHTML("beforeend",`<i class="cbm" style="background:${AC[c.a]||"#666"}">${ASYM[c.a]}${c.a==="全属性"?"全":c.a}</i>`)})}}catch(e){}return r}}
 
 render();
 </script></body></html>
