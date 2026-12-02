@@ -25,6 +25,14 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 180
     steps:
+      # 鍵がないと2時間回しても結果を送れないので、最初に確かめる
+      - name: Secret BALANCE_TOKEN があるか確かめる
+        env:
+          BALANCE_TOKEN: ${{ secrets.BALANCE_TOKEN }}
+        run: |
+          if [ -z "$BALANCE_TOKEN" ]; then echo "::error::Secret BALANCE_TOKEN がありません。Sano-Heroes の Settings → Secrets and variables → Actions の Repository secrets に登録してください"; exit 1; fi
+          echo "BALANCE_TOKEN あり(${#BALANCE_TOKEN}文字)"
+
       - uses: actions/checkout@v4
 
       - uses: actions/setup-node@v4
