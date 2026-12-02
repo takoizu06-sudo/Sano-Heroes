@@ -638,7 +638,7 @@ html:has(body.th-h),body.th-h{background:#1b2a3a !important;background-image:non
 
 /* 新しい対戦画面:配置(説明欄・ログ・手札)、相手の番、カードの拡大、スマホの傾き */
 #app.th-h.lay-pc .detp{display:flex;flex-direction:column;gap:10px;background:#090d14;border:3px solid #fff;border-radius:10px;padding:10px;overflow:auto}
-#app.th-h.lay-pc .detp #det-body{flex:0 1 auto}
+#app.th-h.lay-pc .detp #det-body,#app.th-h.lay-pc .detp .actb,#app.th-h.lay-pc .detp .tgband{flex:none}
 #app.th-h.lay-pc:not(.thlog) .detp .lgh7,#app.th-h.lay-pc:not(.thlog) .detp #log{display:none}
 #app.th-h.lay-pc.thlog .detp .lgh7{position:fixed;left:0;top:0;width:440px;z-index:41;padding:16px 18px 10px;box-sizing:border-box;background:#090d14;font-size:18px;font-weight:900;display:flex;justify-content:space-between;align-items:center;border-right:3px solid #fff}
 #app.th-h.lay-pc.thlog .detp #log{position:fixed;left:0;top:62px;bottom:0;width:440px;height:auto;z-index:40;box-sizing:border-box;border:0;border-right:3px solid #fff;border-radius:0;padding:8px 18px;font-size:13.5px;line-height:1.7}
