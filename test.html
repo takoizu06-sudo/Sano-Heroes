@@ -596,6 +596,7 @@ html[data-fs="l"] .cpan,html[data-fs="l"] .pvtip,html[data-fs="l"] .sttip,html[d
 html:has(body.th-h),body.th-h{background:#1b2a3a !important;background-image:none !important}
 #app.th-h{--dp1:#090d14;--dp2:#090d14;--bg:#1b2a3a;--fg:#eef3fa;--card:#0f1924;--bd:rgba(255,255,255,.35);--mut:#9fb4c2;--hi:#0f1924;--ac:#4fc3ff;--mat:#0f1924;--mat2:#0f1924;--matln:#fff;--matlb:#c9d5de;--slotbg:#090d14;--matfg:#fff;color:#eef3fa;color-scheme:dark}
 #app.th-h .game{font-weight:600}
+#app.th-h.lay-pc .game{--hh:clamp(96px,16vh,160px)}
 #app.th-h button{background:#090d14;color:#fff;border:3px solid #fff;border-radius:6px;font-weight:800}
 #app.th-h button:disabled{opacity:.4}
 #app.th-h button.p{background:#4fc3ff;color:#090d14;border-color:#4fc3ff}
@@ -634,6 +635,34 @@ html:has(body.th-h),body.th-h{background:#1b2a3a !important;background-image:non
 #app.th-h.thopt .sidec .opts{display:flex}
 #app.th-h .rsbig.win{color:#fff;-webkit-text-stroke:5px #c99512;paint-order:stroke;text-shadow:0 0 36px rgba(245,197,66,.7),0 8px 24px rgba(0,0,0,.6);letter-spacing:.1em}
 #app.th-h .rsbig.lose{color:#c9d5de;-webkit-text-stroke:5px #24344a;paint-order:stroke;text-shadow:0 0 32px rgba(90,130,190,.45),0 8px 24px rgba(0,0,0,.7);letter-spacing:.1em}
+
+/* 新しい対戦画面:配置(説明欄・ログ・手札)、相手の番、カードの拡大、スマホの傾き */
+#app.th-h.lay-pc .detp{display:flex;flex-direction:column;gap:10px;background:#090d14;border:3px solid #fff;border-radius:10px;padding:10px;overflow:auto}
+#app.th-h.lay-pc .detp #det-body{flex:0 1 auto}
+#app.th-h.lay-pc:not(.thlog) .detp .lgh7,#app.th-h.lay-pc:not(.thlog) .detp #log{display:none}
+#app.th-h.lay-pc.thlog .detp .lgh7{position:fixed;left:0;top:0;width:440px;z-index:41;padding:16px 18px 10px;box-sizing:border-box;background:#090d14;font-size:18px;font-weight:900;display:flex;justify-content:space-between;align-items:center;border-right:3px solid #fff}
+#app.th-h.lay-pc.thlog .detp #log{position:fixed;left:0;top:62px;bottom:0;width:440px;height:auto;z-index:40;box-sizing:border-box;border:0;border-right:3px solid #fff;border-radius:0;padding:8px 18px;font-size:13.5px;line-height:1.7}
+#app.th-h.lay-pc .detp .actb{position:static;margin:0;flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:8px;border-color:#4fc3ff;padding:10px;font-size:14px;line-height:1.6}
+#app.th-h.lay-pc .detp .actb button{min-height:48px;font-size:15px}
+#app.th-h.lay-pc .detp .tgband{flex-direction:column;align-items:stretch;gap:8px;margin:0}
+#app.th-h.lay-pc .detp .tgband button{min-height:48px}
+#app.th-h.lay-pc .handz{background:transparent;border:0;padding:0 10px;margin-top:-18px;position:relative;z-index:3}
+#app.th-h.lay-pc .handz .zl2{display:none}
+#app.th-h.lay-pc .handz .row{justify-content:center;overflow:visible;padding-top:16px}
+#app.th-h.lay-pc .handz .card.hc{margin:0 -6px;transform:translateY(var(--hy,0)) rotate(var(--hr,0deg));transition:transform .15s;box-shadow:0 8px 18px rgba(0,0,0,.55)}
+#app.th-h.lay-pc .handz .card.hc:hover,#app.th-h.lay-pc .handz .card.hc.sel{transform:translateY(-18px) rotate(0deg);z-index:2}
+#app.th-h.thwait .pside.pm .mat{filter:brightness(.62) saturate(.8)}
+#app.th-h.thwait .handz{opacity:.6}
+body.th-h #tbanner div{padding:18px 70px;font:900 clamp(28px,5vw,64px)/1.2 "Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;color:#fff;-webkit-text-stroke:4px #c99512;paint-order:stroke;text-shadow:none;background:rgba(9,13,20,.92);border-top:3px solid #f5c542;border-bottom:3px solid #f5c542}
+body.th-h #tbanner div.op{-webkit-text-stroke:4px #24344a;color:#c9d5de;border-color:#c9d5de;background:rgba(9,13,20,.92)}
+body.th-h .thzoom{position:fixed;inset:0;z-index:90;background:rgba(9,13,20,.85);display:flex;align-items:center;justify-content:center;gap:32px;padding:24px;box-sizing:border-box;color:#fff}
+body.th-h .thzoom .zi{width:min(400px,40vw);aspect-ratio:63/88;border-radius:14px;background:center/cover no-repeat;box-shadow:0 0 0 4px #fff;flex:none}
+body.th-h .thzoom .zt{width:min(520px,92vw);max-height:92vh;overflow:auto;background:#090d14;border:3px solid #fff;border-radius:10px;padding:14px;font-size:15px}
+@media (max-width:760px){body.th-h .thzoom{flex-direction:column;gap:14px}body.th-h .thzoom .zi{width:60vw}body.th-h .thzoom .zt{width:auto;max-height:40vh}}
+#app.th-h.lay-sp .boardc{perspective:1100px}
+#app.th-h.lay-sp .thplane{transform:rotateX(14deg);transform-origin:50% 100%;padding:12px 8px}
+#app.th-h .ring-in{animation:thring .9s ease-out}
+@keyframes thring{0%{box-shadow:0 0 0 0 rgba(245,197,66,.9)}100%{box-shadow:0 0 0 22px rgba(245,197,66,0)}}
 </style></head><body><div id="app"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script>
@@ -2768,8 +2797,9 @@ TUT.push({t:"便利な機能",d:"ルール早見・攻撃力の内訳・効果�
 
 
 // ===== 第3回の追加(2026-11-20):バージョン表示・効果の順番・ターン終了の確認・キー操作・ログ・管理機能 =====
-const APP_VER="2026.12.02w";
+const APP_VER="2026.12.02x";
 const CHG=[
+ {v:"2026.12.02x",d:"2026-12-02",l:["新しい対戦画面の続き:PCでは、操作のボタン(登場させる・攻撃先を選ぶ・効果の「使わない」など)を左のカードの説明の欄にまとめた。ログは右の欄の「ログ」で左から開く。手札は盤面の下に扇形に並べる。相手の番の間は自分の側を少し暗くする","ターンの始まりのバナーを新しい見た目に(金色のふちの大きな文字)。ヒーローが登場したときに金色の光が広がる","カードを右クリック(スマホは長押し)すると、大きな絵と説明を画面の中央に出す(押すかEscで閉じる)","スマホでも盤面を少し傾けた","PCで相手のライフが減ったとき、カードが右上の相手の手札へ飛ぶようにした"]},
  {v:"2026.12.02w",d:"2026-12-02",l:["対戦画面の新しいデザインを試験的に入れた(公式プレイシートの色と線、盤面を少し傾けた立体の台、台の外側に地図の模様、ターン終了は右側の金色のボタン、勝ち負けは「勝利」「敗北」の文字)。PCでは左右のプレイヤー表示をなくし、相手の手札の枚数だけ右上に出す。設定は「設定」ボタンで開く。「画面:新/旧」で、これまでの画面に戻せる"]},
  {v:"2026.12.02v",d:"2026-12-02",l:["ヴァリアントケン(No.11)で手札のコスト1のヒーローを登場させるとき、後衛が2つとも空いていれば、どちらの後衛に置くか選べるようにした(これまでは左の後衛に自動で置いていた)","AI「普通」が、サステナブラー・ピンチヒッター・ショウジDX・メディカルケアのひでやん・泉州タオル・ガリガリビッグベリーの入れ替えを、使うと得なときに使うようにした(これまでは一度も使わなかった)。ザ・グレート・チヨマックスの宣言は、プロジェクトの属性ではなく場と手札のヒーローの属性で決める。ヒューマンスキル星人のパワーは、+30で倒せるようになるときだけ払う。「強い」「チャンピオン」の先読みもこの判断で進む","AI「強い」「チャンピオン」が、同時に発動した自分の効果の順番も先読みで比べて選ぶようにした(これまではいつも先頭の効果から処理していた)"]},
  {v:"2026.12.02u",d:"2026-12-02",l:["フレンド対戦・観戦の通信を暗号にした。中継サーバーは誰でも使える公開のものなので、これまでは知識のある人なら他人の部屋の対戦(手札を含む)をのぞけた。部屋コードから鍵を作り、宛先の名前も中身も、部屋コードを知っている人(対戦相手と観戦者)にしか読めないようにした。前の版とはつながらない"]},
@@ -3299,7 +3329,7 @@ function tBanner(pi){const D=fxDur(950);if(!D)return;const me=rsMe();let w=docum
  const t=G.tut?(pi===0?"きみのターン":"相手のターン"):me==null?`${lab(pi)}のターン`:pi===me?"あなたのターン":"相手のターン";w.innerHTML=`<div class="${me!=null&&pi!==me||G.tut&&pi!==0?"op":""}" style="--tbd:${D}ms">${esc(t)}</div>`;clearTimeout(tBanner.t);tBanner.t=setTimeout(()=>{w.innerHTML=""},D)}
 {const F=fxFlush;fxFlush=function(){const q=FXQ.slice();F.apply(this,arguments);try{if(!G||!fxDur(1))return;const D=fxDur(650);
  const matOf=pi=>{const m=document.querySelector(`.mat .slot.pj[data-pi="${pi}"]`);return m&&m.closest(".pside")};
- const handOf=pi=>{const hz=document.querySelector(".handz.on");const vw=hz&&G.p[G.a]&&G.a===pi?hz:null;const ps=matOf(pi);return vw||(ps&&ps.querySelector(".phead"))};
+ const handOf=pi=>{const hz=document.querySelector(".handz.on");const vw=hz&&G.p[G.a]&&G.a===pi?hz:null;const ps=matOf(pi);const oh=pi!==G.a&&document.querySelector("#app.th-h.lay-pc .thoh .f");return vw||oh||(ps&&ps.querySelector(".phead"))};
  q.forEach(o=>{if(o.k==="turn"&&!(G&&G.pz))tBanner(o.pi);
   else if(o.k==="out"){const ps=matOf(o.pi);fxGhost(o._r,o._bg,ps&&ps.querySelector(".zone.dc"),D)}
   else if(o.k==="life"||o.k==="draw")fxGhost(o._r,null,handOf(o.pi),D);
@@ -3432,6 +3462,26 @@ UI.th=(()=>{try{return localStorage.getItem("sano_th")!=="0"}catch(e){return tru
  }catch(e){}return r}}
 if(typeof document!=="undefined")document.addEventListener("click",e=>{const b=e.target&&e.target.closest&&e.target.closest("[data-thb],[data-thopt]");if(!b)return;e.preventDefault();e.stopPropagation();
  if(b.dataset.thb!==undefined){UI.th=!UI.th;try{localStorage.setItem("sano_th",UI.th?"1":"0")}catch(x){}}else UI.thOpt=!UI.thOpt;render()},true);
+
+// 新しい対戦画面:説明欄にボタン、ログの引き出し、手札の扇、相手の番、カードの拡大、登場の光
+UI.thLog=false;
+{const _r=render;render=function(){const r=_r.apply(this,arguments);try{
+ const AP=document.getElementById("app");if(!AP||!G||!UI.th)return r;const pc=AP.classList.contains("lay-pc");
+ AP.classList.toggle("thlog",pc&&UI.thLog);
+ const q=G.pend[0],ctl=q?owner(q):G.a;AP.classList.toggle("thwait",!G.over&&!G.tut&&!(isAI(0)&&isAI(1))&&!(G.net&&G.net.spec)&&isAI(ctl));
+ const ti=AP.querySelector(".tinfo");if(ti&&pc&&!ti.querySelector("[data-thlog]"))ti.insertAdjacentHTML("beforeend",`<button data-thlog>${UI.thLog?"ログを閉じる":"ログ"}</button>`);
+ if(pc&&!G.tut){const dp=AP.querySelector(".detp"),db=dp&&dp.querySelector("#det-body");if(dp&&db){const tb=AP.querySelector(".boardc .tgband");if(tb)dp.insertBefore(tb,db);const ab=AP.querySelector(".game>.actb");if(ab)dp.insertBefore(ab,db)}}
+ if(pc){const cs=[...AP.querySelectorAll(".handz .row>.card.hc")],n=cs.length;cs.forEach((c,i)=>{const k=n>1?i-(n-1)/2:0;c.style.setProperty("--hr",(k*4)+"deg");c.style.setProperty("--hy",(Math.abs(k)*k*0+Math.abs(k)*6)+"px")})}
+ }catch(e){}return r}}
+{const F=fxFlush;fxFlush=function(){const q=FXQ.slice();const r=F.apply(this,arguments);try{if(UI.th&&G&&fxDur(1))q.forEach(o=>{if(o.k==="in"){const el=fxEl(o);if(el){el.classList.remove("ring-in");void el.offsetWidth;el.classList.add("ring-in")}}})}catch(e){}return r}}
+function thZoom(n){const d=CB[n];if(!d)return;const u=imgUrl(n);let z=document.querySelector(".thzoom");if(z)z.remove();
+ const sv=UI.det;UI.det={n,pi:null,s:null};let body="";try{body=detBody()}catch(e){}UI.det=sv;
+ z=document.createElement("div");z.className="thzoom";z.setAttribute("role","dialog");z.innerHTML=`<div class="zt">${body}<div style="margin-top:12px"><button data-thzx style="min-height:44px;padding:0 24px">閉じる</button></div></div>`;document.body.appendChild(z)}
+if(typeof document!=="undefined"){
+ document.addEventListener("click",e=>{const z=e.target&&e.target.closest&&e.target.closest(".thzoom");if(z){e.preventDefault();e.stopPropagation();z.remove();return}
+  const b=e.target&&e.target.closest&&e.target.closest("[data-thlog]");if(b){e.preventDefault();e.stopPropagation();UI.thLog=!UI.thLog;render()}},true);
+ document.addEventListener("contextmenu",e=>{if(!UI.th||!G)return;const t=e.target&&e.target.closest&&e.target.closest("#app.th-h .game [data-n]");if(!t||t.closest(".cpan"))return;e.preventDefault();thZoom(+t.dataset.n)});
+ document.addEventListener("keydown",e=>{if(e.key==="Escape"){const z=document.querySelector(".thzoom");if(z)z.remove()}})}
 
 render();
 </script></body></html>
