@@ -4,6 +4,7 @@
 //    最後まで対戦して、作った人・入った人・観戦者の操作数と盤面ハッシュが一致するか
 // 3) バージョンが違う相手は入る前に断られ、古い側に「ページを再読み込み」が出るか
 // 使い方: node tools/net_resume_test.js test.html
+// 3) は https の偽の場所で開く(フレンド対戦の暗号 crypto.subtle は https か file でしか使えないため)
 const {chromium}=require('playwright'),path=require('path'),fs=require('fs');
 (async()=>{const F=path.resolve(process.argv[2]||'test.html');const b=await chromium.launch();let ok=true;const errs=[];
 const st=p=>p.evaluate(()=>({acts:G&&G.acts.length,over:!!(G&&G.over),h:G&&G.net?netHash():null,st:NET.st,msg:NET.msg}));
@@ -38,9 +39,9 @@ const toNet=async p=>{if(!await p.$('[data-net="reopen"],[data-net="create"],[da
 // ---- 3) バージョン違い ----
 {const html=fs.readFileSync(F,'utf8'),html2=html.replace(/const APP_VER="[^"]*"/,'const APP_VER="2099.01.01"');
  const ctx=await b.newContext({viewport:{width:1280,height:800}});
- await ctx.route('**/*',r=>{const u=r.request().url();if(u.startsWith('http://sano.test/a.html'))return r.fulfill({status:200,contentType:'text/html',body:html});
-  if(u.startsWith('http://sano.test/b.html'))return r.fulfill({status:200,contentType:'text/html',body:html2});return r.fulfill({status:404,body:''})});
- const mk=async(n,f)=>{const p=await ctx.newPage();p.on('pageerror',e=>errs.push(n+': '+e.message));await p.goto('http://sano.test/'+f+'#netlocal');await p.waitForTimeout(600);await toNet(p);return p};
+ await ctx.route('**/*',r=>{const u=r.request().url();if(u.startsWith('https://sano.test/a.html'))return r.fulfill({status:200,contentType:'text/html',body:html});
+  if(u.startsWith('https://sano.test/b.html'))return r.fulfill({status:200,contentType:'text/html',body:html2});return r.fulfill({status:404,body:''})});
+ const mk=async(n,f)=>{const p=await ctx.newPage();p.on('pageerror',e=>errs.push(n+': '+e.message));await p.goto('https://sano.test/'+f+'#netlocal');await p.waitForTimeout(600);await toNet(p);return p};
  const A=await mk('古い版','a.html'),B=await mk('新しい版','b.html');
  await A.click('button[data-net="create"]');await A.waitForSelector('.netcode',{timeout:30000});const code=await A.$eval('.netcode',e=>e.textContent.trim());
  await B.fill('#netcode',code);await B.click('button[data-net="join"]');await B.waitForTimeout(2500);

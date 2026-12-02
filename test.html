@@ -1977,28 +1977,48 @@ function netMsg(m){NET.msg=m;render()}
 // --- 通信路 ---
 // 無料の公開MQTTサーバーを中継に使う(どちらの端末も外向きにつなぐだけなので、回線の種類に左右されにくい)。
 // 作った人はつながる中継サーバーすべてで待ち、入る人は順に試す(どちらかの回線で使えないサーバーがあってもつながるように)。
-const MQB=["wss://mqtt.eclipseprojects.io:443/mqtt","wss://broker.emqx.io:8084/mqtt","wss://broker.hivemq.com:8884/mqtt"],MQT="sanoheroes/v1/";
+const MQB=["wss://mqtt.eclipseprojects.io:443/mqtt","wss://broker.emqx.io:8084/mqtt","wss://broker.hivemq.com:8884/mqtt"],MQT="sanoheroes/v1/",MQT2="sanoheroes/v2/";
+// 部屋の暗号(2026-12-02):中継サーバーは誰でも読めるので、部屋コードから鍵と宛先の名前を作り、宛先も中身も部屋コードを知っている人にしか分からないようにする。
+// 部屋コード → PBKDF2(SHA-256・15万回)→ 前半16バイトが宛先の名前(MQT2+16進)、後半32バイトが AES-GCM の鍵。中身は「IV 12バイト+暗号文」の base64
+const roomSecC=new Map();
+function roomSec(code){if(roomSecC.has(code))return roomSecC.get(code);
+ const P=(async()=>{const cs=window.crypto&&crypto.subtle;if(!cs)throw Error("crypto");const te=new TextEncoder();
+  const bk=await cs.importKey("raw",te.encode("sano-room:"+code),"PBKDF2",false,["deriveBits"]);
+  const bits=new Uint8Array(await cs.deriveBits({name:"PBKDF2",hash:"SHA-256",salt:te.encode("sanoheroes/v2/room"),iterations:150000},bk,384));
+  const tag=Array.from(bits.slice(0,16),b=>b.toString(16).padStart(2,"0")).join("");
+  const key=await cs.importKey("raw",bits.slice(16),"AES-GCM",false,["encrypt","decrypt"]);
+  const plain=MQT+code,hid=MQT2+tag;
+  return{tw:t=>t.startsWith(plain)?hid+t.slice(plain.length):t,tr:t=>t.startsWith(hid)?plain+t.slice(hid.length):t,
+   async enc(m){const iv=crypto.getRandomValues(new Uint8Array(12));const c=new Uint8Array(await cs.encrypt({name:"AES-GCM",iv},key,te.encode(JSON.stringify(m))));
+    const a=new Uint8Array(12+c.length);a.set(iv);a.set(c,12);let b="";for(let i=0;i<a.length;i+=8192)b+=String.fromCharCode(...a.subarray(i,i+8192));return btoa(b)},
+   async dec(x){const a=Uint8Array.from(atob(String(x)),ch=>ch.charCodeAt(0));if(a.length<29)throw Error("short");
+    return JSON.parse(new TextDecoder().decode(await cs.decrypt({name:"AES-GCM",iv:a.subarray(0,12)},key,a.subarray(12))))}}})();
+ P.catch(()=>roomSecC.delete(code));roomSecC.set(code,P);return P}
 const netLocal=()=>location.hash.includes("netlocal");
 const mqList=()=>{const m=location.hash.match(/mqtt=([^&]+)/);return m?decodeURIComponent(m[1]).split("|"):MQB},mqUrl=bi=>mqList()[bi];
 function netLib(){if(netLocal()||window.mqtt)return Promise.resolve();if(NET.lib)return NET.lib;
  NET.lib=new Promise((ok,ng)=>{const s=document.createElement("script");s.src="https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js";s.onload=ok;s.onerror=()=>{NET.lib=null;ng(Error("lib"))};document.head.appendChild(s)});return NET.lib}
 const rid8=()=>Math.random().toString(36).slice(2,10);
 // 中継(トピックごとの送受信)。#netlocal のときは同じブラウザのタブ同士(BroadcastChannel)
-function mkBus(bi,will,cb){return new Promise((ok,ng)=>{
+// code:部屋コード。宛先の名前と中身は roomSec で暗号にしてから中継に流す(送る順・受け取る順は保つ)
+function mkBus(bi,will,cb,code){return roomSec(code).then(K=>new Promise(async(ok,ng)=>{
+ let qo=Promise.resolve(),qi=Promise.resolve();
+ const rcv=(t,x)=>{qi=qi.then(()=>K.dec(x)).then(m=>cb(K.tr(t),m),()=>{})};
  if(netLocal()){const S={},P={},ch=t=>P[t]||(P[t]=new BroadcastChannel("sanomq:"+t));
-  const B={sub(t){if(S[t])return;const c=new BroadcastChannel("sanomq:"+t);c.onmessage=e=>cb(t,e.data);S[t]=c},pub(t,m){ch(t).postMessage(m)},
-   end(){if(will)B.pub(will.t,will.m);setTimeout(()=>{Object.values(S).forEach(c=>c.close());Object.values(P).forEach(c=>c.close())},100)}};
+  const B={sub(t){t=K.tw(t);if(S[t])return;const c=new BroadcastChannel("sanomq:"+t);c.onmessage=e=>rcv(t,e.data);S[t]=c},pub(t,m){t=K.tw(t);qo=qo.then(()=>K.enc(m)).then(x=>ch(t).postMessage(x),()=>{})},
+   end(){if(will)B.pub(will.t,will.m);qo.then(()=>setTimeout(()=>{Object.values(S).forEach(c=>c.close());Object.values(P).forEach(c=>c.close())},100))}};
   return setTimeout(()=>ok(B),0)}
- let done=false;const subs=new Set();let cl;
+ let done=false;const subs=new Set();let cl,wp;
+ try{wp=will?await K.enc(will.m):null}catch(e){return ng(e)}
  try{cl=mqtt.connect(mqUrl(bi),{clientId:"sano_"+rid8(),clean:true,keepalive:20,connectTimeout:8000,reconnectPeriod:3000,
-  will:will?{topic:will.t,payload:JSON.stringify(will.m),qos:1,retain:false}:undefined})}catch(e){return ng(e)}
- const B={sub(t){subs.add(t);cl.subscribe(t,{qos:1})},pub(t,m){cl.publish(t,JSON.stringify(m),{qos:1})},
-  end(){try{if(will)cl.publish(will.t,JSON.stringify(will.m),{qos:1})}catch(e){}setTimeout(()=>{try{cl.end()}catch(e){}},300)},cl};
+  will:will?{topic:K.tw(will.t),payload:wp,qos:1,retain:false}:undefined})}catch(e){return ng(e)}
+ const B={sub(t){t=K.tw(t);subs.add(t);cl.subscribe(t,{qos:1})},pub(t,m){t=K.tw(t);qo=qo.then(()=>K.enc(m)).then(x=>cl.publish(t,x,{qos:1}),()=>{})},
+  end(){try{if(will)B.pub(will.t,will.m)}catch(e){}qo.then(()=>setTimeout(()=>{try{cl.end()}catch(e){}},300))},cl};
  cl.on("connect",()=>{subs.forEach(t=>cl.subscribe(t,{qos:1}));if(!done){done=true;ok(B)}});
- cl.on("message",(t,p)=>{let m;try{m=JSON.parse(p.toString())}catch(e){return}cb(t,m)});
+ cl.on("message",(t,p)=>rcv(t,p.toString()));
  const fail=e=>{if(!done){done=true;try{cl.end(true)}catch(x){}ng(e)}};
  cl.on("error",fail);cl.on("close",()=>fail(Error("close")));
- setTimeout(()=>fail(Error("timeout")),7000)})}
+ setTimeout(()=>fail(Error("timeout")),7000)}))}
 // 1対1の接続(on("open"/"data"/"close")、send、close を持つ)
 // 受け取る側の準備(on("data"))より先に届いたデータは取っておき、準備ができたら渡す(部屋に入った直後のあいさつが失われて、対戦開始が押せないままになるのを防ぐ)
 function mkConn(send,peer){const H={},Q0=[],c={open:false,peer,on:(k,f)=>{(H[k]=H[k]||[]).push(f);if(k==="data")while(Q0.length)f(...Q0.shift())},_e:(k,...a)=>{if(k==="data"&&!(H.data&&H.data.length)){Q0.push(a);return}(H[k]||[]).forEach(f=>f(...a))},
@@ -2016,12 +2036,12 @@ function roomHost(code){const base=MQT+code,me="h";let cur=null;const R={on:{}},
   // もう切れている相手(こちらが切れたと判断した・別の人に替わった)からのデータには「切れています」と返す(相手がつながったつもりのまま止まらないように)
   else if(m.k==="m")bus.pub(base+"/g/"+m.from,{k:"x",from:me})};
  R.ready=new Promise((ok,ng)=>{let left=brokers().length,done=false;
-  brokers().forEach(bi=>{const box={};mkBus(bi,{t:base+"/x",m:{k:"x",from:me}},(t,m)=>box.f&&box.f(t,m)).then(b=>{box.f=onMsg(b);b.sub(base+"/h");buses.push(b);if(!done){done=true;ok(R)}},()=>{if(--left===0&&!done){done=true;ng(Error("nobroker"))}})})});
+  brokers().forEach(bi=>{const box={};mkBus(bi,{t:base+"/x",m:{k:"x",from:me}},(t,m)=>box.f&&box.f(t,m),code).then(b=>{box.f=onMsg(b);b.sub(base+"/h");buses.push(b);if(!done){done=true;ok(R)}},()=>{if(--left===0&&!done){done=true;ng(Error("nobroker"))}})})});
  R.end=()=>{if(cur&&cur.open)cur.close();buses.forEach(b=>b.end())};return R}
 // 部屋に入る。中継サーバーを順に試す。見つからなければ "notfound"、どこにもつながらなければ "nobroker"
 async function roomJoin(code){const base=MQT+code,me=rid8();let any=false;
  for(const bi of brokers()){const box={};let bus;
-  try{bus=await mkBus(bi,{t:base+"/h",m:{k:"x",from:me}},(t,m)=>box.f&&box.f(t,m))}catch(e){continue}
+  try{bus=await mkBus(bi,{t:base+"/h",m:{k:"x",from:me}},(t,m)=>box.f&&box.f(t,m),code)}catch(e){continue}
   any=true;const c=mkConn(x=>bus.pub(base+"/h",{...x,from:me}),"h");
   const r=await new Promise(res=>{let okd=false;
    box.f=(t,m)=>{if(!m||m.from!=="h")return;if(m.k==="ok"&&!okd){okd=true;c.open=true;res("ok");setTimeout(()=>c._e("open"),0)}
@@ -2196,7 +2216,7 @@ function specWatch(code){code=String(code||"").toUpperCase().replace(/[^A-Z0-9]/
  const tok={},me="w"+rid8(),base=MQT+code;NET.peer=tok;SPEC.me=me;SPEC.base=base;SPEC.bus=null;
  netLib().then(async()=>{let any=false;
   for(const bi of brokers()){if(NET.peer!==tok)return;const box={};let bus;
-   try{bus=await mkBus(bi,{t:base+"/h",m:{k:"wbye",from:me}},(t,m)=>box.f&&box.f(t,m))}catch(e){continue}
+   try{bus=await mkBus(bi,{t:base+"/h",m:{k:"wbye",from:me}},(t,m)=>box.f&&box.f(t,m),code)}catch(e){continue}
    any=true;SPEC.bus=bus;
    const r=await new Promise(res=>{let done=false;
     box.f=(t,m)=>{if(!m||NET.peer!==tok)return;if(t===base+"/x"){if(m.from==="h")specRecv({t:"gone"});return}
@@ -2644,8 +2664,9 @@ TUT.push({t:"便利な機能",d:"ルール早見・攻撃力の内訳・効果�
 
 
 // ===== 第3回の追加(2026-11-20):バージョン表示・効果の順番・ターン終了の確認・キー操作・ログ・管理機能 =====
-const APP_VER="2026.12.02t";
+const APP_VER="2026.12.02u";
 const CHG=[
+ {v:"2026.12.02u",d:"2026-12-02",l:["フレンド対戦・観戦の通信を暗号にした。中継サーバーは誰でも使える公開のものなので、これまでは知識のある人なら他人の部屋の対戦(手札を含む)をのぞけた。部屋コードから鍵を作り、宛先の名前も中身も、部屋コードを知っている人(対戦相手と観戦者)にしか読めないようにした。前の版とはつながらない"]},
  {v:"2026.12.02t",d:"2026-12-02",l:["オプション「ライフを失うとき自分で選ぶ」を追加した(対戦画面のオプション。次の試合から。オフのときはこれまでどおり自動でランダム)。オンにすると、ライフを失うときと、政策マスターよーいちでライフを捨てるときに、どのライフにするかを選べる。フレンド対戦では、それぞれが部屋を作った・入ったときの設定を使う","アジャスターなど、自分の効果で自分が選んでライフに加えたカードは、自分だけが後から確認できるようにした(自分のライフ置き場を押すと、そのカードだけ表向きで表示。ライフを選ぶときも表向き)"]},
  {v:"2026.12.02s",d:"2026-12-02",l:["よなよなビアライズ(No.110)・ホスピタリティの人(No.102)の「元々の攻撃力の2倍」が、財務管理監トシちゃん(No.58)が出たターンにも効くようにした(トシちゃんで変わった元々の攻撃力を2倍にする。これまでは2倍が消えていた)","カステラおじさん(No.56)が公開した山札の上の3枚を、画面で確認できるようにした(これまではログに名前が出るだけだった)。手札に加えるアイテムを選ぶパネルに3枚を全部並べ、アイテム以外は押せない形で見せる。アイテムが1枚だけでも自動では選ばない。アイテムがないときも、公開した札を見せるパネルを出す(閉じるで消える)","ゆるナキン人形(No.88):登場させられるのを、文言どおりコスト4か5のヒーローだけにした(これまではコスト6の市長のヒーローも出せた)","人工無能がんちゃん(No.43):コストなしで使えるアイテムに、よなよなビアライズ(No.110)は、自分のライフが相手より少ないときだけ含めるようにした(これまでは条件を無視して使えた)"]},
  {v:"2026.12.02r",d:"2026-12-02",l:["AI「強い」「チャンピオン」:次の相手のターンに倒されそうなヒーローでも、出すことで属性がそろうなどして、まだ攻撃していない味方と合わせて相手のヒーローを倒せる(またはプロジェクトに届く)ようになるなら、出す候補から外さないようにした(例:ルリビタキの保護で、前衛の牛丼つゆだくオジサンにグロービーを足して、強化込みHP140のふるさと納税キングを70+90=160で倒す)"]},
