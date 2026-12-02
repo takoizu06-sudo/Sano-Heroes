@@ -1,4 +1,4 @@
-// カードバランスの自動分析:その晩の試合(tools/balance_run.js の出力)を結果のリポジトリに積み増し、報告を作る(docs/balance-plan.md)
+// カードバランスの自動分析:その晩の試合(tools/balance_run.js の出力)を結果のリポジトリに積み増し、報告を作る(計画は非公開リポジトリ sano-heroes-docs の docs/balance-plan.md)
 // 使い方: node tools/balance_report.js --run <balance_run.js の出力先> --repo <結果のリポジトリ(sano-heroes-balance)のフォルダ>
 // 作るもの(結果のリポジトリの中):
 //   data/<版>/games.jsonl.gz  試合ごとの記録(同じ版のあいだは積み増す)
@@ -143,4 +143,4 @@ P('');P(`(作成:tools/balance_report.js。試合ごとの記録は data/${key}/
 const md=L.join('\n')+'\n';
 wr(path.join(repo,'reports',M.night+'.md'),md);
 wr(path.join(repo,'README.md'),md.replace('# SANOヒーローズ カードバランスの自動分析',`# SANOヒーローズ カードバランスの自動分析(最新:${M.night})\n\n過去の報告は [reports/](reports/) にあります。`));
-console.log(`報告を作成:reports/${M.night}.md(版 ${key}、${all.length}試合)`);
+if(!process.argv.includes('--quiet'))console.log(`報告を作成:reports/${M.night}.md(版 ${key}、${all.length}試合)`);

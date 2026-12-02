@@ -1,4 +1,4 @@
-// カードバランスの自動分析:AI同士の対戦をたくさん回して、試合ごとの記録を作る(docs/balance-plan.md)
+// カードバランスの自動分析:AI同士の対戦をたくさん回して、試合ごとの記録を作る(計画は非公開リポジトリ sano-heroes-docs の docs/balance-plan.md)
 // ブラウザは使わず、ページのゲーム処理(連続対戦の Web Worker と同じもの)を node の vm で読み込み、コアの数だけ並列に回す。
 // 使い方: node tools/balance_run.js test.html [--minutes 120] [--workers コア数] [--out 出力先フォルダ] [--level strong] [--rand 4] [--games 上限]
 //   出力:<出力先>/games.jsonl(1行1試合)と <出力先>/meta.json(版・デッキの集まり・試合数など)
@@ -37,6 +37,10 @@ if(!isMainThread){
 const A=process.argv.slice(2),opt=(k,d)=>{const i=A.indexOf('--'+k);return i>=0?A[i+1]:d};
 const file=path.resolve(A[0]&&!A[0].startsWith('--')?A[0]:'test.html');
 const minutes=+opt('minutes',120),nw=Math.max(1,+opt('workers',os.cpus().length)),level=opt('level','strong'),nRand=+opt('rand',4),maxGames=+opt('games',1e9);
+// --quiet:画面(GitHub Actions の記録は誰でも見られる)には何も出さない。結果は --out のファイルだけ
+// --research <md>:デッキ研究の記録(非公開リポジトリ sano-heroes-docs の docs/deck-research.md)。無ければ研究のデッキは使わない
+const quiet=process.argv.includes('--quiet');if(quiet)console.log=()=>{};
+const research=opt('research','');
 const out=path.resolve(opt('out','balance-out'));fs.mkdirSync(out,{recursive:true});
 const html=fs.readFileSync(file,'utf8');
 const ctx=load(html);
@@ -50,7 +54,7 @@ function add(code,name,src){const d=fromCode(code);if(!d)return console.log(`読
  const e=validate(d.pj,d.cards);if(e&&e.length)return console.log(`ルールに合わないので除外(${name}): ${e.join(' / ')}`);
  const c=toCode(d);if(seen.has(c))return;seen.add(c);decks.push({code:c,name,src,pj:d.pj,cards:[...d.cards]})}
 info.recd.forEach(r=>add(r.code,r.name,'rec'));
-{const md=path.join(path.dirname(file),'docs/deck-research.md');
+{const md=research?path.resolve(research):path.join(path.dirname(file),'docs/deck-research.md');
  if(fs.existsSync(md)){let bold='';for(const ln of fs.readFileSync(md,'utf8').split('\n')){const b=[...ln.matchAll(/\*\*(.+?)\*\*/g)].map(x=>x[1]);
   for(const m of ln.matchAll(/SH1-\d+-[\d.]+/g)){let nm;if(ln.startsWith('|'))nm=ln.split('|')[1].trim();else nm=(b[0]||bold).replace(/^.*=\s*/,'').trim();add(m[0].replace(/\.$/,''),'研究:'+nm,'res')}
   if(b.length)bold=b[b.length-1]}}}

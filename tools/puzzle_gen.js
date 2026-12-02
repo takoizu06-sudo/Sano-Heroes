@@ -1,4 +1,4 @@
-// 詰めトレカの問題を自動で作る(docs/puzzle-plan.md)。ページには入れない道具
+// 詰めトレカの問題を自動で作る(計画は非公開リポジトリ sano-heroes-docs の docs/puzzle-plan.md)。ページには入れない道具
 // 使い方: node tools/puzzle_gen.js test.html [分数=20] [--write]
 //   AI「強い」同士の対戦をたくさん回し、各ターンのメインフェイズの始めの盤面から「このターンのうちに勝つ手順」を総当たりで探す。
 //   良い問題だけを選んで難しさで初級・中級・上級に分け、--write を付けると test.html の PUZ_BEGIN〜PUZ_END を置き換える。
