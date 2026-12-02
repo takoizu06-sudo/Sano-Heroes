@@ -2899,7 +2899,7 @@ TUT.push({t:"便利な機能",d:"ルール早見・攻撃力の内訳・効果�
 // ===== 第3回の追加(2026-11-20):バージョン表示・効果の順番・ターン終了の確認・キー操作・ログ・管理機能 =====
 const APP_VER="2026.12.02zb";
 const CHG=[
- {v:"2026.12.02zb",d:"2026-12-02",l:["デッキ構築(新しい画面):プロジェクトは文字のボタンで選ぶ形にし、カードは絵の一覧から押して入れる形にした(ステップ1・ステップ2)","対戦画面(新):捨て札などの一覧が手札の下に隠れて「閉じる」が押せなかったのを直した(一覧は盤面の上に出す)","対戦画面(新):PCで画面の幅が狭いとき、盤面が右の欄にはみ出していたのを直した(幅に合わせて盤面を小さくする)","新しい画面の暗いところと明るいところの差をやわらげた(白い枠線を少し落ち着いた色に、黒い面を少し明るく)"]},
+ {v:"2026.12.02zb",d:"2026-12-02",l:["デッキ構築(新しい画面):プロジェクトは文字のボタンで選ぶ形にし、カードは絵の一覧から押して入れる形にした(ステップ1・ステップ2)","対戦画面(新):捨て札などの一覧が手札の下に隠れて「閉じる」が押せなかったのを直した(一覧は盤面の上に出す)","対戦画面(新):PCで画面の幅が狭いとき、盤面が右の欄にはみ出していたのを直した(幅に合わせて盤面を小さくする)","自分のライフが減ったとき、カードが相手の手札へ飛ぶ動きになっていたのを直した(自分の手札へ飛ぶ)","新しい画面の暗いところと明るいところの差をやわらげた(白い枠線を少し落ち着いた色に、黒い面を少し明るく)"]},
  {v:"2026.12.02za",d:"2026-12-02",l:["ホーム・CPU対戦・フレンド対戦のカードの絵を、切り抜きではなくカード全体で出すようにした","フレンド対戦とCPU対戦で、デッキの絵のすぐ横・下でデッキを選べるようにした","外部版では使えない「カード画像」の項目をメニューから外した(画像を登録できる人にだけ出す)"]},
  {v:"2026.12.02z",d:"2026-12-02",l:["ホーム画面を新しく追加し、メニューの各ページも対戦画面と同じ色合いにした","「対戦の準備」を「CPU対戦」に名前を変えた。フレンド対戦は使うデッキを大きく表示、デッキ構築はプロジェクトを絵で選べるようにし、属性ごとの枚数を表示","カード図鑑は今までのデザインのまま(上のメニューだけ新しい色)"]},
  {v:"2026.12.02y",d:"2026-12-02",l:["チュートリアルも新しい画面の配置(操作のボタンは左の欄、ターン終了は右の欄)で進むようにし、ボタンの場所や設定の開き方の説明を画面に合わせた","スマホのチュートリアルの説明を実際の画面に合わせた(ボタンは「手札の下の帯」、カードの説明は「タップ」で下の詳細欄)"]},
@@ -3433,7 +3433,7 @@ function tBanner(pi){const D=fxDur(950);if(!D)return;const me=rsMe();let w=docum
  const t=G.tut?(pi===0?"きみのターン":"相手のターン"):me==null?`${lab(pi)}のターン`:pi===me?"あなたのターン":"相手のターン";w.innerHTML=`<div class="${me!=null&&pi!==me||G.tut&&pi!==0?"op":""}" style="--tbd:${D}ms">${esc(t)}</div>`;clearTimeout(tBanner.t);tBanner.t=setTimeout(()=>{w.innerHTML=""},D)}
 {const F=fxFlush;fxFlush=function(){const q=FXQ.slice();F.apply(this,arguments);try{if(!G||!fxDur(1))return;const D=fxDur(650);
  const matOf=pi=>{const m=document.querySelector(`.mat .slot.pj[data-pi="${pi}"]`);return m&&m.closest(".pside")};
- const handOf=pi=>{const hz=document.querySelector(".handz.on");const vw=hz&&G.p[G.a]&&G.a===pi?hz:null;const ps=matOf(pi);const oh=pi!==G.a&&document.querySelector("#app.th-h.lay-pc .thoh .f");return vw||oh||(ps&&ps.querySelector(".phead"))};
+ const handOf=pi=>{/* 下の手札は「見ている人」の手札。攻撃している側ではない */const me=G.tut?0:G.net&&G.net.spec?(UI.spv|0):isAI(0)&&isAI(1)?0:isAI(1)?0:isAI(0)?1:G.a;const hz=document.querySelector(".handz");const vw=hz&&pi===me?hz:null;const ps=matOf(pi);const oh=pi!==me&&document.querySelector("#app.th-h.lay-pc .thoh .f");return vw||oh||(ps&&ps.querySelector(".phead"))};
  q.forEach(o=>{if(o.k==="turn"&&!(G&&G.pz))tBanner(o.pi);
   else if(o.k==="out"){const ps=matOf(o.pi);fxGhost(o._r,o._bg,ps&&ps.querySelector(".zone.dc"),D)}
   else if(o.k==="life"||o.k==="draw")fxGhost(o._r,null,handOf(o.pi),D);
