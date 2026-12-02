@@ -2797,8 +2797,9 @@ TUT.push({t:"便利な機能",d:"ルール早見・攻撃力の内訳・効果�
 
 
 // ===== 第3回の追加(2026-11-20):バージョン表示・効果の順番・ターン終了の確認・キー操作・ログ・管理機能 =====
-const APP_VER="2026.12.02x";
+const APP_VER="2026.12.02y";
 const CHG=[
+ {v:"2026.12.02y",d:"2026-12-02",l:["チュートリアルも新しい画面の配置(操作のボタンは左の欄、ターン終了は右の欄)で進むようにし、ボタンの場所や設定の開き方の説明を画面に合わせた","スマホのチュートリアルの説明を実際の画面に合わせた(ボタンは「手札の下の帯」、カードの説明は「タップ」で下の詳細欄)"]},
  {v:"2026.12.02x",d:"2026-12-02",l:["新しい対戦画面の続き:PCでは、操作のボタン(登場させる・攻撃先を選ぶ・効果の「使わない」など)を左のカードの説明の欄にまとめた。ログは右の欄の「ログ」で左から開く。手札は盤面の下に扇形に並べる。相手の番の間は自分の側を少し暗くする","ターンの始まりのバナーを新しい見た目に(金色のふちの大きな文字)。ヒーローが登場したときに金色の光が広がる","カードを右クリック(スマホは長押し)すると、大きな絵と説明を画面の中央に出す(押すかEscで閉じる)","スマホでも盤面を少し傾けた","PCで相手のライフが減ったとき、カードが右上の相手の手札へ飛ぶようにした"]},
  {v:"2026.12.02w",d:"2026-12-02",l:["対戦画面の新しいデザインを試験的に入れた(公式プレイシートの色と線、盤面を少し傾けた立体の台、台の外側に地図の模様、ターン終了は右側の金色のボタン、勝ち負けは「勝利」「敗北」の文字)。PCでは左右のプレイヤー表示をなくし、相手の手札の枚数だけ右上に出す。設定は「設定」ボタンで開く。「画面:新/旧」で、これまでの画面に戻せる"]},
  {v:"2026.12.02v",d:"2026-12-02",l:["ヴァリアントケン(No.11)で手札のコスト1のヒーローを登場させるとき、後衛が2つとも空いていれば、どちらの後衛に置くか選べるようにした(これまでは左の後衛に自動で置いていた)","AI「普通」が、サステナブラー・ピンチヒッター・ショウジDX・メディカルケアのひでやん・泉州タオル・ガリガリビッグベリーの入れ替えを、使うと得なときに使うようにした(これまでは一度も使わなかった)。ザ・グレート・チヨマックスの宣言は、プロジェクトの属性ではなく場と手札のヒーローの属性で決める。ヒューマンスキル星人のパワーは、+30で倒せるようになるときだけ払う。「強い」「チャンピオン」の先読みもこの判断で進む","AI「強い」「チャンピオン」が、同時に発動した自分の効果の順番も先読みで比べて選ぶようにした(これまではいつも先頭の効果から処理していた)"]},
@@ -3457,7 +3458,7 @@ UI.th=(()=>{try{return localStorage.getItem("sano_th")!=="0"}catch(e){return tru
  AP.classList.toggle("th-h",on);AP.classList.toggle("thopt",on&&UI.thOpt);document.body.classList.toggle("th-h",on);
  if(!G)return r;
  const ti=AP.querySelector(".tinfo");if(ti&&!ti.querySelector("[data-thb]"))ti.insertAdjacentHTML("beforeend",`<button data-thb title="対戦画面のデザインの切り替え(試験中)">画面:${UI.th?"新":"旧"}</button>${UI.th&&!G.tut?`<button data-thopt>${UI.thOpt?"設定を閉じる":"設定"}</button>`:""}`);
- if(on&&!G.tut&&AP.classList.contains("lay-pc")){const en=AP.querySelector(".actb #end"),ti2=AP.querySelector(".sidec .tinfo");if(en&&ti2)ti2.after(en)}
+ if(on&&AP.classList.contains("lay-pc")){const en=AP.querySelector(".actb #end"),ti2=AP.querySelector(".sidec .tinfo");if(en&&ti2)ti2.after(en)}
  if(on){AP.querySelectorAll(".boardc .thoh").forEach(x=>AP.appendChild(x));const bc=AP.querySelector(".boardc");if(bc&&!bc.querySelector(".thplane")){const ps=[...bc.querySelectorAll(":scope>.pside")];if(ps.length){const pl=document.createElement("div");pl.className="thplane";ps[0].before(pl);ps.forEach(x=>pl.appendChild(x))}}}
  }catch(e){}return r}}
 if(typeof document!=="undefined")document.addEventListener("click",e=>{const b=e.target&&e.target.closest&&e.target.closest("[data-thb],[data-thopt]");if(!b)return;e.preventDefault();e.stopPropagation();
@@ -3470,7 +3471,7 @@ UI.thLog=false;
  AP.classList.toggle("thlog",pc&&UI.thLog);
  const q=G.pend[0],ctl=q?owner(q):G.a;AP.classList.toggle("thwait",!G.over&&!G.tut&&!(isAI(0)&&isAI(1))&&!(G.net&&G.net.spec)&&isAI(ctl));
  const ti=AP.querySelector(".tinfo");if(ti&&pc&&!ti.querySelector("[data-thlog]"))ti.insertAdjacentHTML("beforeend",`<button data-thlog>${UI.thLog?"ログを閉じる":"ログ"}</button>`);
- if(pc&&!G.tut){const dp=AP.querySelector(".detp"),db=dp&&dp.querySelector("#det-body");if(dp&&db){const tb=AP.querySelector(".boardc .tgband");if(tb)dp.insertBefore(tb,db);const ab=AP.querySelector(".game>.actb");if(ab)dp.insertBefore(ab,db)}}
+ if(pc){const dp=AP.querySelector(".detp"),db=dp&&dp.querySelector("#det-body");if(dp&&db){const tb=AP.querySelector(".boardc .tgband");if(tb)dp.insertBefore(tb,db);const ab=AP.querySelector(".game>.actb");if(ab)dp.insertBefore(ab,db)}}
  if(pc){const cs=[...AP.querySelectorAll(".handz .row>.card.hc")],n=cs.length;cs.forEach((c,i)=>{const k=n>1?i-(n-1)/2:0;c.style.setProperty("--hr",(k*4)+"deg");c.style.setProperty("--hy",(Math.abs(k)*k*0+Math.abs(k)*6)+"px")})}
  }catch(e){}return r}}
 {const F=fxFlush;fxFlush=function(){const q=FXQ.slice();const r=F.apply(this,arguments);try{if(UI.th&&G&&fxDur(1))q.forEach(o=>{if(o.k==="in"){const el=fxEl(o);if(el){el.classList.remove("ring-in");void el.offsetWidth;el.classList.add("ring-in")}}})}catch(e){}return r}}
@@ -3482,6 +3483,15 @@ if(typeof document!=="undefined"){
   const b=e.target&&e.target.closest&&e.target.closest("[data-thlog]");if(b){e.preventDefault();e.stopPropagation();UI.thLog=!UI.thLog;render()}},true);
  document.addEventListener("contextmenu",e=>{if(!UI.th||!G)return;const t=e.target&&e.target.closest&&e.target.closest("#app.th-h .game [data-n]");if(!t||t.closest(".cpan"))return;e.preventDefault();thZoom(+t.dataset.n)});
  document.addEventListener("keydown",e=>{if(e.key==="Escape"){const z=document.querySelector(".thzoom");if(z)z.remove()}})}
+
+// チュートリアルの文を、画面の作り(新しい画面・PC/スマホ)に合わせる
+{const pcNew=()=>UI.th&&typeof layMode==="function"&&layMode()==="pc",sp=()=>typeof layMode==="function"&&layMode()==="sp";
+ const fix=(old,f)=>{for(const ch of TUT)for(const st of ch.steps)if(st.s===old){Object.defineProperty(st,"s",{get:()=>f(old),configurable:true,enumerable:true})}};
+ fix("盤面と手札の間の帯には、そのとき押せるボタンが出るよ。迷ったらここを見てね。",o=>pcNew()?"左の欄のいちばん上に、そのとき押せるボタンが出るよ。迷ったらここを見てね。":sp()?"手札の下の帯には、そのとき押せるボタンが出るよ。迷ったらここを見てね。":o);
+ fix("そうそう!帯に出た「パワーに置く」を押してね。",o=>pcNew()?"そうそう!左の欄に出た「パワーに置く」を押してね。":o);
+ fix("カードにマウスを乗せると、左の欄にカードの画像と効果が大きく出るよ。わからないカードがあったら、いつでも見てみてね。",o=>sp()?"カードをタップすると、画面の下のほうの詳細欄にカードの画像と効果が大きく出るよ(長押しすると画面の中央に大きく出るよ)。わからないカードがあったら、いつでも見てみてね。":o);
+ fix("カードには、それぞれ「効果」があるよ。効果は左の詳細欄で読めるんだ。後衛の「チェンリー」にマウスを乗せてみてね。",o=>sp()?"カードには、それぞれ「効果」があるよ。効果は詳細欄で読めるんだ。後衛の「チェンリー」をタップしてみてね。":o);
+ fix("ふつうの対戦では、画面の設定欄で「効果音」のオン・オフと音量を変えられるよ。攻撃やダメージのときに、派手な音が鳴るんだ。",o=>pcNew()?"ふつうの対戦では、右の欄の「設定」を押すと、「効果音」のオン・オフと音量を変えられるよ。攻撃やダメージのときに、派手な音が鳴るんだ。":o)}
 
 render();
 </script></body></html>
