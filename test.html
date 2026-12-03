@@ -1043,6 +1043,25 @@ body.spbars #netbar>*{flex:none}
 #app.thm .thpp{cursor:pointer}
 #app.thm .thpp:hover{border-color:rgba(245,197,66,.8)}
 @media (max-width:760px){#app.thm .throw>.thfirst{order:1}#app.thm .throw>.thplay{order:2}#app.thm .throw>.thtiles{order:3}#app.thm .throw>.threc:not(.thfirst){order:4}}
+/* ===== 動作を軽く(2026-12-03j) ===== */
+/* 点滅は影(box-shadow)を毎フレーム描き直さず、影を持つ薄い層の透明度だけを動かす(盤面の描き直しが起きない) */
+.mat.pinch{animation:none;box-shadow:0 0 0 3px #ff3b30}
+.mat.pinch::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:0;box-shadow:0 0 0 4px #ff3b30,0 0 26px 8px rgba(255,59,48,.7);opacity:0;will-change:opacity;animation:lgtO 1.4s ease-in-out infinite}
+#end.endpulse,#app.th-h #end.endpulse{animation:none;position:relative}
+#end.endpulse::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:0 0 0 6px rgba(31,95,191,.25);opacity:0;will-change:opacity;animation:lgtO 1.3s ease-in-out infinite}
+#app.th-h #end.endpulse::after{box-shadow:0 0 0 9px rgba(245,197,66,.35)}
+.tgmode .mat .tg{animation:none;box-shadow:0 0 10px 2px rgba(255,90,74,.55)}
+.tgmode .mat .tg::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:0 0 0 4px rgba(255,90,74,.35),0 0 22px 8px rgba(255,90,74,.75);opacity:0;will-change:opacity;animation:lgtO 1.1s ease-in-out infinite}
+@keyframes lgtO{50%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.mat.pinch::after,#end.endpulse::after,.tgmode .mat .tg::after{animation:none;opacity:.6}}
+/* 背景のぼかし(backdrop-filter)は下が動くたびに描き直しになるのでやめ、背景を少し濃くする */
+.zkm,.cpan,.tgband,.rsov{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.cpan,.tgband{background:color-mix(in srgb,var(--panel) 97%,transparent)}
+/* PCのドラッグ&ドロップ:マウスに付いて動くカード */
+body.pdrag,body.pdrag *{-webkit-user-select:none!important;user-select:none!important;cursor:grabbing!important}
+.dghost{position:fixed;left:0;top:0;z-index:9999;pointer-events:none;will-change:transform;margin:0!important;border-radius:8px;background-size:cover;background-position:center;box-shadow:0 12px 26px rgba(0,0,0,.55);opacity:.93;overflow:hidden;transition:none!important;animation:none!important}
+.dsrc{opacity:.35!important}
+.dhov{outline:3px solid #f5c542!important;outline-offset:2px!important}
 </style></head><body><div id="app"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script>
@@ -3185,8 +3204,9 @@ TUT.push({t:"便利な機能",d:"ルール早見・攻撃力の内訳・効果�
 
 
 // ===== 第3回の追加(2026-11-20):バージョン表示・効果の順番・ターン終了の確認・キー操作・ログ・管理機能 =====
-const APP_VER="2026.12.03j";
+const APP_VER="2026.12.03k";
 const CHG=[
+ {v:"2026.12.03k",d:"2026-12-03",l:["動作を軽くした:PCでカードをドラッグ&ドロップするとき、ブラウザ標準のドラッグをやめ、カードがマウスに付いてなめらかに動くようにした。置ける場所はカードを重ねると黄色の枠で示す","ピンチ・ターン終了・攻撃先の点滅で、盤面全体を毎回描き直さないようにした(見た目はほぼ同じ)","画面の一部で使っていた背景のぼかしをやめた(重くなる原因のため)"]},
  {v:"2026.12.03j",d:"2026-12-03",l:["後衛の呼び方を「後衛1・後衛2」から「後衛左・後衛右」に変えた(ボタン・ログ・チュートリアル。持ち主から見た左右)","攻+20 などのアイコンや用語の説明が、マウスを離しても残ることがあったのを直した","PC:パワーが多いとき、パワー置き場から後衛のヒーローにはみ出していたのを、重ねて収めるようにした"]},
  {v:"2026.12.03i",d:"2026-12-03",l:["デッキ構築:「画像を表示」をオフにしてもカードを入れられるようにした(名前・効果と「+」「−」を出す)。画像ありでもカードの右下に「+」を出す","デッキ構築(スマホ):カードの絵を押すと、まず効果を表示し、そこから入れる・抜くようにした。「−」ボタンを大きく","デッキ構築:保存していない変更があるとき、「← デッキの一覧へ」やページを閉じる前に確認する。重なっていた「閉じる」をなくした","スマホの対戦画面:フレンド対戦・リプレイ・詰めトレカの答えの帯が、操作ボタンに重ならないようにした","スマホの対戦画面:盤面のカードを大きく、相手の場が上で切れないようにした。手札の枚数と、横にまだあることを表示。カードの長押しで拡大(iPhoneでも)、相手のカードはタップでも拡大","スマホ:チュートリアルも実戦と同じ画面にした","PC:左の欄の操作ボタンを横に並べて、カード詳細が下に押し出されないようにした。手札が多いときは重ねて左右の欄にかからないように、持ち上げたときのガタつきも直した","盤面の傾きを緩めた。設定で「盤面を平らに表示」も選べる","フレンド対戦:「ターン終了」は2回押しで確定(取り消しができないため)","スタンバイ中に手札を選んでも、スイッチのボタンが消えないようにした","詰めトレカ:1手進めたらヒントの光を消す(別のカードが光り続けていた)","フレンド対戦:部屋コードのコピー(スマホは共有)ボタン。「対戦する」と「観戦する」の欄を分けた","ホーム:CPU対戦・フレンド対戦は画像を含めて枠全体を押せる。スマホでは「はじめての方へ」をいちばん上に","ページのHTMLが二重になっていたのを1つにまとめた"]},
  {v:"2026.12.03h",d:"2026-12-03",l:["スマホの対戦画面:盤面・手札・操作ボタンが1画面に収まるようにした。ログ・設定・降参・ルール早見などは「メニュー」の中に、カードの説明は「詳細」で開く","スマホ:カードを選んでいる間は「ターン終了」の代わりに「選ぶのをやめる」を出す(押し間違い防止)","出せないボタンに理由を出すようにした(例:パワー不足 0/3)","PC:手札がもっと見えるようにした。高さの低い画面では左の欄を詰める","CPU対戦の「AI同士の連続対戦(検証用)」をたたんだ","スマホのホームのロゴの帯を小さくし、「はじめての方へ」を上に。部屋コードの入力欄の説明が切れないように。おすすめデッキの並びの空きをなくした"]},
@@ -4202,6 +4222,41 @@ if(typeof document!=="undefined"){
  document.addEventListener("click",e=>{const b=e.target&&e.target.closest&&e.target.closest("[data-netcopy],[data-netshare]");if(!b)return;e.preventDefault();e.stopPropagation();const c=b.dataset.netcopy||b.dataset.netshare;
   if(b.dataset.netshare!==undefined){try{navigator.share({text:`SANOヒーローズ シミュレーターのフレンド対戦の部屋コード:${c}`}).catch(()=>{})}catch(x){}return}
   copyText(c).then(ok=>{const m=document.getElementById("netcpm");if(m)m.textContent=ok?"コピーしました":"コピーできませんでした。コードを長押ししてコピーしてください"})},true);
+}
+
+// ===== 動作を軽く(2026-12-03j):PCのドラッグ&ドロップ =====
+// ブラウザ標準のドラッグ(半透明の絵を作る・OSのドラッグ処理を通る)をやめ、マウスの動きでカードを動かす。
+// 置ける場所の判定(dropAt)と置いたあとの処理(doDrop)は今までと同じ。スマホ(指)は今まで通り
+if(typeof document!=="undefined"){
+ let P=null,raf=0,hov=null,noClick=false;
+ const can=()=>G&&!G.tut&&!G.over&&!G.pend.length&&(G.ph==="main"||G.ph==="standby")&&!isAI(G.a)&&!(G.net&&G.net.spec);
+ const hovEl=el=>el&&el.closest&&(el.closest(".mat.own .zone.pwz")||el.closest(".slot")||el.closest(".mat"));
+ const setHov=el=>{if(hov===el)return;if(hov)hov.classList.remove("dhov");hov=el;if(el)el.classList.add("dhov")};
+ const end=()=>{if(raf)cancelAnimationFrame(raf);raf=0;setHov(null);if(P){if(P.g)P.g.remove();if(P.el)P.el.classList.remove("dsrc")}P=null;DRG=null;document.body.classList.remove("drag-hand","drag-hero","pdrag")};
+ const hit=()=>{const el=document.elementFromPoint(P.x,P.y);return{el,t:el?dropAt(el):null}};
+ const frame=()=>{raf=0;if(!P||!P.g)return;P.g.style.transform=`translate3d(${P.x-P.w/2}px,${P.y-P.h/2}px,0) rotate(-4deg) scale(${P.sc})`;const r=hit();setHov(r.t?hovEl(r.el):null)};
+ const start=()=>{const el=P.el,r=el.getBoundingClientRect(),cs=getComputedStyle(el);
+  DRG=P.drg;document.body.classList.add(DRG.k==="hand"?"drag-hand":"drag-hero","pdrag");
+  const g=document.createElement("div");g.className="dghost";const w=el.offsetWidth||r.width,h=el.offsetHeight||r.height;P.w=w;P.h=h;P.sc=DRG.k==="hand"?1:Math.min(1,110/Math.max(1,w));
+  g.style.width=w+"px";g.style.height=h+"px";g.style.backgroundImage=cs.backgroundImage;g.style.backgroundColor=cs.backgroundImage&&cs.backgroundImage!=="none"?"#1b2738":(cs.backgroundColor||"#1b2738");
+  if(!cs.backgroundImage||cs.backgroundImage==="none"){g.innerHTML=el.innerHTML;g.style.color=cs.color;g.style.fontSize=cs.fontSize;g.style.padding=cs.padding;g.style.border=cs.border}
+  document.body.appendChild(g);P.g=g;el.classList.add("dsrc");frame()};
+ document.addEventListener("pointerdown",e=>{if(P)end();if(e.pointerType==="touch"||e.button!==0||!can())return;const t=e.target;if(!t||!t.closest||!t.closest("#app"))return;
+  const h=t.closest("[data-h][draggable]"),s=t.closest(".mat.own .slot[data-n][draggable]");let drg=null,el=null;
+  if(h){drg={k:"hand",i:+h.dataset.h};el=h}else if(s&&s.dataset.s!=="p"){drg={k:"hero",s:s.dataset.s==="f"?"f":+s.dataset.s};el=s}
+  if(!drg)return;P={el,drg,sx:e.clientX,sy:e.clientY,x:e.clientX,y:e.clientY,g:null}},true);
+ // 標準のドラッグは始めない(マウスのときだけ。指のときは今まで通り)
+ document.addEventListener("dragstart",e=>{if(P){e.preventDefault();e.stopPropagation()}},true);
+ document.addEventListener("pointermove",e=>{if(!P)return;P.x=e.clientX;P.y=e.clientY;
+  if(!P.g){if(Math.hypot(P.x-P.sx,P.y-P.sy)<6)return;if(!can()){end();return}start()}
+  if(!raf)raf=requestAnimationFrame(frame)},true);
+ document.addEventListener("pointerup",e=>{if(!P)return;if(!P.g){P=null;return}P.x=e.clientX;P.y=e.clientY;const d=P.drg,r=hit();end();
+  try{if(r.t&&can())doDrop(d,r.t)}finally{noClick=true;setTimeout(()=>{noClick=false},0)}},true);
+ document.addEventListener("pointercancel",()=>{if(P)end()},true);
+ window.addEventListener("blur",()=>{if(P)end()});
+ document.addEventListener("keydown",e=>{if(P&&e.key==="Escape")end()},true);
+ // ドラッグのあとに続けて来る click で、カードを選んだことにしない
+ document.addEventListener("click",e=>{if(noClick&&e.isTrusted){noClick=false;e.preventDefault();e.stopPropagation()}},true);
 }
 
 render();
