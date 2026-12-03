@@ -1,11 +1,3 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
-.netp .netrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
-.netp #netcode{font-size:18px;letter-spacing:.2em;text-transform:uppercase;width:10em;padding:6px 8px}
-.netp .netcode{font-size:34px;font-weight:800;letter-spacing:.25em;margin:4px 0 8px}
-#netbar{position:fixed;left:8px;bottom:8px;z-index:60;display:flex;flex-wrap:wrap;gap:8px;align-items:center;max-width:calc(100vw - 16px);padding:6px 10px;border-radius:10px;background:var(--dp,#121a26);color:var(--dpfg,#eef3fa);font-size:12.5px;box-shadow:0 2px 10px rgba(0,0,0,.35)}
-#netbar button{font-size:12px;padding:3px 8px}
-#netbar .okc{color:#7ee2a0}#netbar .ngc{color:#ff8a8a}#netbar .mut{color:var(--dpmut,#93a4bb)}
-</style></head><body>
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8"><title>【テスト】SANOヒーローズ シミュレーター</title>
 <!-- アクセス数(GoatCounter、外部版だけ。https://sanoheros.goatcounter.com で見られる) -->
@@ -17,6 +9,15 @@ document.addEventListener("click",e=>{const b=e.target&&e.target.closest&&e.targ
  if(n)try{goatcounter.count({path:"event/"+n,title:n,event:true})}catch(_){}},true);
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>/* 基本の設定(以前はページの外側にもう1つ html/head があったので、中へまとめた) */
+:root{color-scheme:light}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+.netp .netrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.netp #netcode{font-size:18px;letter-spacing:.2em;text-transform:uppercase;width:10em;padding:6px 8px}
+.netp .netcode{font-size:34px;font-weight:800;letter-spacing:.25em;margin:4px 0 8px}
+#netbar{position:fixed;left:8px;bottom:8px;z-index:60;display:flex;flex-wrap:wrap;gap:8px;align-items:center;max-width:calc(100vw - 16px);padding:6px 10px;border-radius:10px;background:var(--dp,#121a26);color:var(--dpfg,#eef3fa);font-size:12.5px;box-shadow:0 2px 10px rgba(0,0,0,.35)}
+#netbar button{font-size:12px;padding:3px 8px}
+#netbar .okc{color:#7ee2a0}#netbar .ngc{color:#ff8a8a}#netbar .mut{color:var(--dpmut,#93a4bb)}
+</style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@500;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f4f5f7;--fg:#1c1e22;--card:#fff;--bd:#c9cdd4;--ac:#1f5fbf;--mut:#6b7280;--hi:#fff3bf;--bad:#c0392b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -948,6 +949,100 @@ body:has(#app.spg){padding-bottom:0 !important}
 .netp #netcode::placeholder{letter-spacing:0;font-size:14px;text-transform:none}
 /* スマホのホーム:ロゴの帯を小さく、はじめての方へを上に */
 @media (max-width:760px){#app.thm .thkv{height:auto;padding:12px 0}#app.thm .thkv>img{position:static;width:min(240px,62%)}#app.thm .throw>.thfirst{order:1}#app.thm .throw>.thtiles{order:2}}
+/* ===== 操作性の見直し(2026-12-03i) ===== */
+/* デッキ構築:画像を出さない設定でも、カードの名前・効果と「+」「−」を出す */
+#app.thm .bl .pc:not(:has(>.th)){padding:8px 8px 6px;border:2px solid rgba(205,215,226,.4);border-radius:8px;background:#29425c;min-height:120px;display:flex;flex-direction:column;gap:3px}
+#app.thm .bl .pc:not(:has(>.th))>div:not(.row){display:block}
+#app.thm .bl .pc:not(:has(>.th)) .nm{font-weight:900;font-size:12px}
+#app.thm .bl .pc:not(:has(>.th)) .x{font-size:10.5px;line-height:1.45;max-height:7.4em;overflow:hidden;opacity:.85}
+#app.thm .bl .pc:not(:has(>.th)) .row{position:static;flex-direction:row;flex-wrap:nowrap;align-items:center;pointer-events:auto;margin-top:auto !important}
+#app.thm .bl .pc:not(:has(>.th)) .row span{order:0}
+#app.thm .bl .pc:not(:has(>.th)) .row button{display:flex;align-items:center;justify-content:center;width:38px;height:34px;min-height:0;padding:0 !important;font-size:18px}
+#app.thm .bl .pc.in:not(:has(>.th)){border-color:#4fc3ff}
+/* 画像ありのとき:右下に小さな「+」(押すと1枚入る)。右上は枚数と「−」 */
+#app.thm .bl .pc:has(>.th) .row{position:static}
+#app.thm .bl .pc:has(>.th) .row span:not(:empty){position:absolute;right:-6px;top:-6px}
+#app.thm .bl .pc.in:has(>.th) .row button[data-act="rem"]{position:absolute;right:-6px;top:26px;pointer-events:auto}
+#app.thm .bl .pc:has(>.th) .row button[data-act="add"]{display:flex;position:absolute;right:4px;bottom:4px;width:30px;height:30px;min-height:0;padding:0 !important;align-items:center;justify-content:center;border-radius:50%;font-size:19px;font-weight:900;line-height:1;background:#f5c542 !important;color:#111c29 !important;border:2px solid #111c29 !important;box-shadow:0 2px 6px rgba(0,0,0,.4);pointer-events:auto}
+#app.thm .bl .pc:has(>.th) .row button[data-act="add"]:disabled{opacity:.35;background:#b9c4d0 !important}
+@media (hover:hover) and (min-width:761px){#app.thm .bl .pc:has(>.th) .row button[data-act="add"]{opacity:0;transition:opacity .12s}#app.thm .bl .pc:has(>.th):hover .row button[data-act="add"]:not(:disabled){opacity:1}}
+@media (hover:none),(max-width:760px){
+ #app.thm .bl .pc:has(>.th) .row button[data-act="add"]{width:36px;height:36px;font-size:22px}
+ #app.thm .bl .pc.in:has(>.th) .row button[data-act="rem"]{width:40px;height:34px;top:28px;font-size:20px}}
+/* デッキ構築:カードの詳細(スマホでカードを押したとき)・閉じる前の確認 */
+body.thm .thzoom{position:fixed;inset:0;z-index:90;background:rgba(9,13,20,.85);display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box;color:#e6ecf3}
+body.thm .thzoom .zt{width:min(520px,94vw);max-height:88vh;overflow:auto;background:#111c29;border:3px solid #b9c4d0;border-radius:10px;padding:14px;font-size:15px}
+.bdzb{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center;position:sticky;bottom:-14px;background:#111c29;padding:10px 0 12px;border-top:1px solid rgba(205,215,226,.3)}
+.bdzb button{min-height:44px;padding:0 16px}
+.bdzb .mut{flex-basis:100%;font-size:13px}
+.bdz .dimgw{max-width:min(220px,52vw);margin:0 auto}
+.bdzb button,.edcf button{background:#29425c;color:#e6ecf3;border:2px solid #b9c4d0;border-radius:8px;font-weight:900;font-size:15px;cursor:pointer}
+.bdzb button.p,.edcf button.p{background:#f5c542;color:#111c29;border-color:#f5c542}
+.bdzb button:disabled{opacity:.4;cursor:default}
+.bdzb .mut{color:#b9c4d0}
+.edcf{position:fixed;inset:0;z-index:95;background:rgba(9,13,20,.7);display:flex;align-items:center;justify-content:center;padding:16px}
+.edcf>div{width:min(420px,94vw);background:#1b2b3d;color:#e6ecf3;border:3px solid #b9c4d0;border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.edcf b{font-size:16px}.edcf button{min-height:44px}
+/* スマホの対戦画面:フレンド対戦・リプレイ・詰めトレカの帯は、操作の帯の下に並べる(重ねない) */
+body.spbars #netbar,body.spbars .rpbar,body.spbars .pzans{left:0;right:0;transform:none;width:auto;max-width:none;border-radius:12px 12px 0 0;margin:0;justify-content:flex-start;box-sizing:border-box;padding-bottom:calc(6px + env(safe-area-inset-bottom,0px))}
+body.spbars #app.spg .actb{bottom:var(--spbb,0px)}
+body.spbars #app.spg{padding-bottom:var(--spbb,0px)}
+body.spbars #app.spg .spsheet,body.spbars .lay-sp .cpan{bottom:var(--spbb,0px)}
+/* 盤面の傾きを緩める(設定で「盤面を平らに」もできる) */
+#app.th-h.lay-pc .thplane{--thtilt:12deg}
+#app.th-h.lay-sp .thplane{transform:rotateX(8deg)}
+#app.th-h.thflat .thplane{transform:none !important}
+#app.th-h.lay-pc.thflat .thplane{transform:scale(.92) !important}
+/* PC:左の欄の操作ボタンを横に並べて、カード詳細が下に押し出されないようにする */
+#app.th-h.lay-pc .detp .actb{flex-direction:row;flex-wrap:wrap;align-items:center;gap:6px;line-height:1.45}
+#app.th-h.lay-pc .detp .actb>button{flex:1 1 calc(50% - 6px);min-height:40px;font-size:14px;padding:4px 6px}
+#app.th-h.lay-pc .detp .actb>button[data-pl]{flex:1 1 calc(33.3% - 6px);font-size:13px}
+#app.th-h.lay-pc .detp .actb>button[data-pw]{flex-basis:100%}
+#app.th-h.lay-pc .detp .actb>b{flex:1 1 auto}
+#app.th-h.lay-pc .detp .actb .whyl{font-size:11.5px;line-height:1.45}
+#app.th-h.lay-pc .detp #det-body{flex:1 1 auto;min-height:180px}
+#app.th-h.lay-pc .detp .actb .swrow{flex-basis:100%}
+/* PC:手札が多いときは重ねて、左右の欄にかからないようにする。持ち上げたときに指の下から逃げないよう、下に当たり判定を残す */
+#app.th-h.lay-pc .handz .card.hc{position:relative}
+#app.th-h.lay-pc .handz .card.hc:hover::after,#app.th-h.lay-pc .handz .card.hc.sel::after{content:"";position:absolute;left:0;right:0;top:100%;height:60px}
+/* スタンバイ中のスイッチの行 */
+.actb .swrow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;flex-basis:100%;padding:6px 0 2px;border-top:1px dashed rgba(255,255,255,.25)}
+.actb .swrow small{flex-basis:100%;font-size:11.5px;opacity:.85}
+/* フレンド対戦:ターン終了の確認 */
+#end.armed{background:#e2574c !important;color:#fff !important;border-color:#e2574c !important;white-space:normal !important;font-size:13.5px !important;line-height:1.25}
+body.spbars #netbar{flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;padding-top:5px}
+body.spbars #netbar>*{flex:none}
+/* スマホの対戦画面:カードを大きく、相手の場が上で切れないように */
+#app.spg .mat{--cw:max(48px,min(100px,calc((100vw - 70px)/5.4),calc((100svh - 440px - var(--tuth,0px))/5.2)))}
+#app.spg .thplane{margin-top:-6px;padding:6px}
+#app.spg .mat .zone.pwz{min-height:30px;padding:2px 4px}
+#app.spg .handz .card.hc{flex:0 0 56px;width:56px}
+#app.spg .handz .card.hc.im{height:78px;min-height:0}
+#app.spg .handz .row{margin:2px 0 0;padding-bottom:2px}
+#app.spg .actb .sprow{margin-top:0;padding-top:4px}
+#app.spg .game [data-n]{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+#app.spg .handz .zl2 b{color:#f5c542}
+@media (max-width:374px){#app.spg .phead{flex-wrap:nowrap}#app.spg .phead .ph-st{flex-wrap:nowrap}#app.spg .phead .ph-st span{font-size:9.5px;padding:0 3px}#app.spg .phead .ph-n b{font-size:11.5px}}
+#app.spg .handz.more .row{-webkit-mask-image:linear-gradient(to right,#000 82%,transparent);mask-image:linear-gradient(to right,#000 82%,transparent)}
+#app.spg .handz .zl2 .sch{font-weight:700;opacity:.8;margin-left:4px}
+#app.spg .handz .zl2{display:flex;gap:4px;align-items:baseline}#app.spg .handz .zl2 .lph{margin-left:auto;font-size:10.5px;opacity:.7}
+/* スマホ:チュートリアルも実戦と同じ画面。説明の箱は盤面の上に置く */
+#app.spg .game>.tutb{position:sticky;top:0;z-index:7;order:0;margin:0 0 4px;padding:6px 10px}
+#app.spg .game>.tutb .tut-s{font-size:13px;margin:4px 0}
+#app.spg .game>.tutb .tut-hd img{width:34px;height:34px}
+/* フレンド対戦:部屋コードのコピー、「対戦する」と「観戦する」を分ける */
+.netbox{border:2px solid rgba(127,140,160,.35);border-radius:12px;padding:10px 12px;margin:10px 0}
+.netbox>h3{margin:0 0 6px;font-size:15px}
+.netbox>p.mut{margin:4px 0}
+#app.thm .netbox{border-color:rgba(205,215,226,.35);background:rgba(17,28,41,.35)}
+.netcopy{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 8px}
+.netcopy button{min-height:40px;padding:0 14px}
+.netp #netcodew{font-size:18px;letter-spacing:.2em;text-transform:uppercase;width:10em;padding:6px 8px}
+.netp #netcodew::placeholder{letter-spacing:0;font-size:14px;text-transform:none}
+/* ホーム:画像を含めて枠全体を押せる。スマホでは「はじめての方へ」をいちばん上に */
+#app.thm .thpp{cursor:pointer}
+#app.thm .thpp:hover{border-color:rgba(245,197,66,.8)}
+@media (max-width:760px){#app.thm .throw>.thfirst{order:1}#app.thm .throw>.thplay{order:2}#app.thm .throw>.thtiles{order:3}#app.thm .throw>.threc:not(.thfirst){order:4}}
 </style></head><body><div id="app"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script>
@@ -3090,8 +3185,9 @@ TUT.push({t:"便利な機能",d:"ルール早見・攻撃力の内訳・効果�
 
 
 // ===== 第3回の追加(2026-11-20):バージョン表示・効果の順番・ターン終了の確認・キー操作・ログ・管理機能 =====
-const APP_VER="2026.12.03h";
+const APP_VER="2026.12.03i";
 const CHG=[
+ {v:"2026.12.03i",d:"2026-12-03",l:["デッキ構築:「画像を表示」をオフにしてもカードを入れられるようにした(名前・効果と「+」「−」を出す)。画像ありでもカードの右下に「+」を出す","デッキ構築(スマホ):カードの絵を押すと、まず効果を表示し、そこから入れる・抜くようにした。「−」ボタンを大きく","デッキ構築:保存していない変更があるとき、「← デッキの一覧へ」やページを閉じる前に確認する。重なっていた「閉じる」をなくした","スマホの対戦画面:フレンド対戦・リプレイ・詰めトレカの答えの帯が、操作ボタンに重ならないようにした","スマホの対戦画面:盤面のカードを大きく、相手の場が上で切れないようにした。手札の枚数と、横にまだあることを表示。カードの長押しで拡大(iPhoneでも)、相手のカードはタップでも拡大","スマホ:チュートリアルも実戦と同じ画面にした","PC:左の欄の操作ボタンを横に並べて、カード詳細が下に押し出されないようにした。手札が多いときは重ねて左右の欄にかからないように、持ち上げたときのガタつきも直した","盤面の傾きを緩めた。設定で「盤面を平らに表示」も選べる","フレンド対戦:「ターン終了」は2回押しで確定(取り消しができないため)","スタンバイ中に手札を選んでも、スイッチのボタンが消えないようにした","詰めトレカ:1手進めたらヒントの光を消す(別のカードが光り続けていた)","フレンド対戦:部屋コードのコピー(スマホは共有)ボタン。「対戦する」と「観戦する」の欄を分けた","ホーム:CPU対戦・フレンド対戦は画像を含めて枠全体を押せる。スマホでは「はじめての方へ」をいちばん上に","ページのHTMLが二重になっていたのを1つにまとめた"]},
  {v:"2026.12.03h",d:"2026-12-03",l:["スマホの対戦画面:盤面・手札・操作ボタンが1画面に収まるようにした。ログ・設定・降参・ルール早見などは「メニュー」の中に、カードの説明は「詳細」で開く","スマホ:カードを選んでいる間は「ターン終了」の代わりに「選ぶのをやめる」を出す(押し間違い防止)","出せないボタンに理由を出すようにした(例:パワー不足 0/3)","PC:手札がもっと見えるようにした。高さの低い画面では左の欄を詰める","CPU対戦の「AI同士の連続対戦(検証用)」をたたんだ","スマホのホームのロゴの帯を小さくし、「はじめての方へ」を上に。部屋コードの入力欄の説明が切れないように。おすすめデッキの並びの空きをなくした"]},
  {v:"2026.12.03g",d:"2026-12-03",l:["試合の途中で「ライフを失うとき自分で選ぶ」を切り替えたとき、ログに出さないようにした"]},
  {v:"2026.12.03f",d:"2026-12-03",l:["「ライフを失うとき自分で選ぶ」を試合の途中で切り替えても、その試合からすぐ効くようにした","スタンバイフェイズのスイッチを、ヒーローのドラッグ&ドロップでもできるようにした(前衛を後衛の枠へ、または後衛を前衛の枠へ)"]},
@@ -3909,7 +4005,7 @@ function spDetN(){try{if(sel&&sel.k==="hand"){const n=G.p[G.a].hand[sel.i];if(CB
 if(typeof document!=="undefined")document.addEventListener("mouseover",e=>{if(!e.target||!e.target.closest||!e.target.closest("#app.spg [data-n]"))return;setTimeout(()=>{const row=document.querySelector("#app.spg .actb .sprow");if(row&&!row.querySelector("[data-spdet]")&&spDetN()!=null){const m=row.querySelector("[data-spmore]");if(m)m.insertAdjacentHTML("afterend",`<button data-spdet>詳細</button>`)}},160)});
 {const _r=render;render=function(){const r=_r.apply(this,arguments);try{
  const AP=document.getElementById("app");if(!AP)return r;
- const on=!!(G&&UI.th&&!G.tut&&AP.classList.contains("lay-sp"));AP.classList.toggle("spg",on);
+ const on=!!(G&&UI.th&&AP.classList.contains("lay-sp"));AP.classList.toggle("spg",on);
  if(!on){UI.spMore=false;return r}
  // 試合が始まったら、いちばん上(盤面)から見せる
  if(UI.spG!==G){UI.spG=G;UI.spMore=false;try{window.scrollTo(0,0)}catch(e){}}
@@ -3935,6 +4031,161 @@ if(typeof document!=="undefined")document.addEventListener("click",e=>{const t=e
  return`<details class="thbtd" ${open?"open":""}><summary>AI同士の連続対戦(検証用)</summary>${h}</details>`}}
 if(typeof document!=="undefined")document.addEventListener("toggle",e=>{const d=e.target;if(d&&d.classList&&d.classList.contains("thbtd"))UI.btOpen=d.open},true);
 
+// ===== 操作性の見直し(2026-12-03i):押せない・重なる・誤操作しやすいところ =====
+// 見た目と操作だけ。ルール・RECF・通信の中身には手を入れない
+UI.flat=(()=>{try{return localStorage.getItem("sano_flat")==="1"}catch(e){return false}})();
+// 画面の手前側にいるプレイヤー(render と同じ決め方)
+const thVw=()=>G.tut?0:G.net&&G.net.spec?(UI.spv|0):isAI(0)&&isAI(1)?0:isAI(1)?0:isAI(0)?1:G.a;
+// 設定:盤面を平らに表示する
+{const F=optsHTML;optsHTML=function(){const h=F.apply(this,arguments);if(!UI.th)return h;return h.replace('<div class="opts">',`<div class="opts"><label><input type="checkbox" data-opt="flat" ${UI.flat?"checked":""}> 盤面を平らに表示<small>(傾けない)</small></label>`)}}
+{const F=gameOpt;gameOpt=function(e){const t=e&&e.target;if(t&&t.dataset&&t.dataset.opt==="flat"){UI.flat=t.checked;try{localStorage.setItem("sano_flat",t.checked?"1":"0")}catch(x){}render();return}return F.apply(this,arguments)}}
+
+// --- スマホの対戦画面:下の帯(フレンド対戦・リプレイ・詰めトレカの答え)を操作の帯の下に並べる ---
+function spBars(){if(typeof document==="undefined")return;const B=document.body;if(!B)return;const sp=!!document.querySelector("#app.spg");
+ const bars=sp?[document.getElementById("netbar"),...document.querySelectorAll("#app .rpbar,#app .pzans")].filter(e=>e&&e.getClientRects().length):[];
+ B.classList.toggle("spbars",bars.length>0);
+ if(!bars.length){B.style.removeProperty("--spbb");document.querySelectorAll("#netbar,.rpbar,.pzans").forEach(e=>e.style.removeProperty("bottom"));return}
+ let y=0;bars.forEach(e=>{e.style.bottom=y+"px";y+=e.getBoundingClientRect().height});B.style.setProperty("--spbb",Math.ceil(y)+"px")}
+{const F=netBar;netBar=function(){const r=F.apply(this,arguments);try{spBars()}catch(e){}return r}}
+
+{const _r=render;render=function(){const r=_r.apply(this,arguments);try{
+ if(typeof document==="undefined")return r;const AP=document.getElementById("app");if(!AP)return r;
+ if(!G){spBars();return r}
+ AP.classList.toggle("thflat",!!(UI.th&&UI.flat));
+ const q=G.pend[0],spg=AP.classList.contains("spg"),pc=AP.classList.contains("lay-pc")&&AP.classList.contains("th-h");
+ // 詰めトレカ:1手進めたらヒントの光を消す(手札の並びが変わって別のカードを光らせないように)
+ if(G.pz&&UI.pz&&UI.pz.hint&&(G.acts||[]).length){UI.pz.hint=false;AP.querySelectorAll(".pzhl").forEach(e=>e.classList.remove("pzhl"))}
+ const ab=AP.querySelector(".actb");
+ const myTurn=!q&&!G.over&&!G.replay&&!(G.net&&G.net.spec)&&!isAI(G.a);
+ // スタンバイ中は、手札やヒーローを選んでいてもスイッチのボタンを出す
+ if(ab&&myTurn&&G.ph==="standby"&&sel&&!G.sw&&!ab.querySelector("[data-sw]")){const d=document.createElement("div");d.className="swrow";
+  d.innerHTML=`スイッチ:${[...Array(R.back).keys()].map(k=>`<button data-sw="${k}">前衛⇔後衛${k+1}</button>`).join("")}${spg?"":"<small>スイッチ(前衛と後衛の入れ替え)は、ヒーローを前衛へドラッグしてもできます</small>"}`;
+  const tn=[...ab.childNodes].find(x=>x.nodeType===3&&x.nodeValue.indexOf("メイン:")===0);if(tn)tn.nodeValue=tn.nodeValue.replace("メイン:","スタンバイ:");
+  const row=ab.querySelector(".sprow");if(row)ab.insertBefore(d,row);else ab.appendChild(d)}
+ if(ab&&myTurn&&G.ph==="standby"&&!sel&&!G.sw&&!G.tut&&!spg&&!ab.querySelector(".swdh")){const m=ab.querySelector(".mut");if(m)m.insertAdjacentHTML("afterend",`<span class="mut swdh" style="font-size:12px">(ヒーローを前衛へドラッグしても入れ替えられます)</span>`)}
+ // フレンド対戦:ターン終了は2回押しで確定(取り消しができないため)
+ {const k=G.t+":"+G.a;if(UI._endK!==k||UI._endG!==G){UI._endK=k;UI._endG=G;UI.endArm=false}}
+ if(UI.endArm&&G.net&&!G.net.spec)AP.querySelectorAll("#end").forEach(b=>{b.textContent="もう一度押すと終了";b.classList.add("armed")});
+ // PC:手札が多いときは重ねて、左右の欄にかからないようにする
+ if(pc){const hz=AP.querySelector(".handz"),cs=[...AP.querySelectorAll(".handz .row>.card.hc")],n=cs.length;
+  if(hz&&n){const dp=AP.querySelector(".detp"),sc=AP.querySelector(".sidec");const L=dp?dp.getBoundingClientRect().right:0,Rr=sc?sc.getBoundingClientRect().left:innerWidth;
+   const hr=hz.getBoundingClientRect(),cx=hr.left+hr.width/2,avail=Math.max(200,2*Math.min(cx-L,Rr-cx)-64),w=cs[0].offsetWidth||100,gap=8;let m=-6;
+   if(n*(w-12)+(n-1)*gap>avail)m=Math.max(-w*.38,((avail-(n-1)*gap)/n-w)/2);
+   const f=Math.min(1,7/n);
+   cs.forEach((c,i)=>{c.style.marginLeft=c.style.marginRight=m.toFixed(1)+"px";const k=n>1?i-(n-1)/2:0;c.style.setProperty("--hr",(k*4*f)+"deg");c.style.setProperty("--hy",(Math.abs(k)*6*f)+"px")})}}
+ if(spg){const gm=AP.querySelector(".game");
+  // チュートリアルの説明の箱を盤面の上へ(右の欄はスマホでは隠れているため)
+  const tb=AP.querySelector("#tutb");if(tb&&gm&&tb.parentElement!==gm)gm.prepend(tb);
+  if(G.tut){AP.style.paddingTop="";try{const st=TUTS&&tutStep(),hq=st&&(st.hl||st.allow);if(hq)AP.querySelectorAll(hq).forEach(e=>e.classList.add("tut-hl"));
+   // 段階が変わったら、光っている場所が説明の箱と操作の帯の間に見えるようにスクロールする
+   const key=TUTS.ch+":"+TUTS.step,el=AP.querySelector(".tut-hl");if(el&&UI._tutSc!==key){UI._tutSc=key;const top=tb?tb.getBoundingClientRect().bottom:0,ab2=AP.querySelector(".actb"),bot=ab2?ab2.getBoundingClientRect().top:innerHeight,r2=el.getBoundingClientRect();
+    if(r2.top<top||r2.bottom>bot)window.scrollBy(0,(r2.top+r2.height/2)-(top+bot)/2)}}catch(e){}}
+  AP.style.setProperty("--tuth",tb?Math.ceil(tb.getBoundingClientRect().height+4)+"px":"0px");
+  // 手札:枚数と、横にまだあることがわかる印
+  const hz=AP.querySelector(".handz"),zl=hz&&hz.querySelector(".zl2"),row=hz&&hz.querySelector(".row");
+  if(zl&&!(G.net&&G.net.spec)){const n=G.p[thVw()].hand.length;if(!zl.querySelector("b"))zl.insertAdjacentHTML("beforeend",` <b>${n}枚</b><span class="sch"></span><span class="lph">長押しで拡大</span>`)}
+  spHandMore(hz);
+  // 長押しのじゃまにならないよう、スマホでは手札のドラッグを止める
+  AP.querySelectorAll(".handz [draggable]").forEach(e=>e.removeAttribute("draggable"));
+}
+ spBars();
+}catch(e){}return r}}
+function spHandMore(hz){if(!hz)return;const row=hz.querySelector(".row"),s=hz.querySelector(".zl2 .sch");if(!row)return;const more=row.scrollWidth-row.clientWidth-row.scrollLeft>4;hz.classList.toggle("more",more);if(s)s.textContent=row.scrollWidth>row.clientWidth+4?"(横にスクロール)":""}
+if(typeof document!=="undefined"){
+ document.addEventListener("scroll",e=>{const t=e.target;if(t&&t.closest&&t.closest("#app.spg .handz .row"))spHandMore(t.closest(".handz"))},true);
+ window.addEventListener("resize",()=>{try{spBars()}catch(e){}});
+ // フレンド対戦:ターン終了は2回押し(1回目で「もう一度押すと終了」)
+ window.addEventListener("click",e=>{const b=e.target&&e.target.closest&&e.target.closest("#end");if(!b||!G||!G.net||G.net.spec||G.over||G.replay)return;
+  if(!UI.endArm){e.preventDefault();e.stopPropagation();UI.endArm=true;render()}},true);
+ // スマホの対戦画面:何も起きないカードのタップ(相手のカード・相手の番など)は、詳細を大きく出す
+ window.addEventListener("click",e=>{if(!G)return;const t=e.target&&e.target.closest&&e.target.closest("#app.spg .boardc [data-s][data-n]");if(!t)return;
+  if(G.pend[0])return;const pi=+t.dataset.pi;
+  const idle=G.replay||G.over||(G.net&&G.net.spec)||isAI(G.a)||(pi!==G.a&&!(sel&&sel.k==="hero"));
+  if(!idle)return;e.preventDefault();e.stopPropagation();thZoom(+t.dataset.n)},true);
+ // 対戦画面のカードを長押し(指・ペン)すると詳細を大きく出す。iOS では contextmenu が来ないことが多いため
+ let lt=null,lx=0,ly=0,fired=false;
+ document.addEventListener("pointerdown",e=>{clearTimeout(lt);fired=false;if(e.pointerType==="mouse"||!G||!UI.th)return;const c=e.target&&e.target.closest&&e.target.closest("#app.th-h .game [data-n]");if(!c||c.closest(".cpan"))return;
+  lx=e.clientX;ly=e.clientY;lt=setTimeout(()=>{fired=true;thZoom(+c.dataset.n)},450)},true);
+ const cancel=()=>clearTimeout(lt);document.addEventListener("pointerup",cancel,true);document.addEventListener("pointercancel",cancel,true);
+ document.addEventListener("pointermove",e=>{if(Math.hypot(e.clientX-lx,e.clientY-ly)>10)cancel()},true);
+ // 長押しのあとに指を離したときの click で、選択したり拡大を閉じたりしない
+ window.addEventListener("click",e=>{if(fired){fired=false;e.preventDefault();e.stopPropagation()}},true);
+}
+
+// --- チュートリアルもスマホは実戦と同じ画面(spg)にする:文と光らせる場所を合わせる ---
+{const spgT=()=>!!(typeof document!=="undefined"&&UI.th&&typeof layMode==="function"&&layMode()==="sp");
+ for(const ch of TUT)for(const st of ch.steps){const d=Object.getOwnPropertyDescriptor(st,"s");if(!d)continue;const g=d.get||(()=>d.value);
+  const v0=g();
+  if(v0.indexOf("カードにマウスを乗せると、左の欄に")===0||v0.indexOf("カードをタップすると、画面の下のほうの詳細欄に")===0){
+   Object.defineProperty(st,"s",{get:()=>spgT()?"カードを長押しすると、カードの画像と効果が大きく出るよ(手札のカードは、タップして選んでから下の「詳細」を押してもいいよ)。わからないカードがあったら、いつでも見てみてね。":g(),configurable:true,enumerable:true});
+   const h0=st.hl;Object.defineProperty(st,"hl",{get:()=>spgT()?".handz":h0,configurable:true,enumerable:true})}
+  else if(v0.indexOf("ふつうの対戦では、ここに「不具合を報告」")===0){
+   Object.defineProperty(st,"s",{get:()=>spgT()?"ふつうの対戦では、下の「メニュー」の中に「不具合を報告」ボタンも出るよ。おかしな動きに気づいたら、その場の盤面ごと送ってね。":g(),configurable:true,enumerable:true});
+   const h0=st.hl;Object.defineProperty(st,"hl",{get:()=>spgT()?"[data-spmore]":h0,configurable:true,enumerable:true})}}}
+
+// --- デッキ構築(新しい画面) ---
+// スマホ(ホバーがない画面・幅の狭い画面)か
+const bdTouch=()=>typeof matchMedia==="function"&&(matchMedia("(hover: none)").matches||matchMedia("(max-width: 760px)").matches);
+// 保存していない変更があるか(保存済みのデッキと比べる。新しいデッキはカードを入れたら変更あり)
+const edSig=d=>JSON.stringify([(String(d.name||"").trim()||"無題").slice(0,30),d.pj,[...d.cards].sort((a,b)=>a-b),!!d.pub]);
+function edDirty(){const E=UI.ed;if(!E)return false;const s=ST.mine.find(x=>x.id===E.id);if(!s)return E.cards.length>0||String(E.name||"").trim()!=="新しいデッキ";return edSig(E)!==edSig(s)}
+// 重なった「閉じる」は消して、上の「← デッキの一覧へ」にまとめる
+{const F=buildHTML;buildHTML=function(){let h=F.apply(this,arguments);if(UI.th&&UI.ed&&UI.tab==="build"){h=h.replace('<button data-act="close">閉じる</button>',"");h=h.split("「閉じる」で変更を破棄できます").join("「← デッキの一覧へ」で変更を破棄できます");if(bdTouch())h=h.replace("カードの絵を押すと1枚入ります。","カードの絵を押すと効果が出ます。「+」で1枚入ります。").replace("左のカードの絵を押して入れましょう","カードの「+」で入れましょう")}return h}}
+// スマホ(ホバーがない画面):カードの絵を押すと、まず詳細を出す。そこから入れる・抜く
+function bdZoom(n){const c=CB[n];if(!c||!UI.ed)return;let z=document.querySelector(".thzoom");if(z)z.remove();
+ const sv=UI.det;UI.det={n,pi:null,s:null};let body="";try{body=detBody()}catch(e){}UI.det=sv;
+ const pcEl=document.querySelector(`#app .pool .pc[data-n="${n}"]`),ad=pcEl&&pcEl.querySelector('button[data-act="add"]'),k=UI.ed.cards.filter(x=>x===n).length;
+ z=document.createElement("div");z.className="thzoom bdz";z.setAttribute("role","dialog");
+ z.innerHTML=`<div class="zt">${body}<div class="bdzb"><button class="p" data-bdz="add" data-n="${n}" ${ad&&!ad.disabled?"":"disabled"}>デッキに入れる(+1)</button><button data-bdz="rem" data-n="${n}" ${k?"":"disabled"}>1枚抜く</button><button data-bdz="x">閉じる</button><span class="mut">いまデッキに${k}枚${ad&&ad.disabled&&!k?"(このデッキには入れられません)":""}</span></div></div>`;document.body.appendChild(z)}
+// 保存していないときの確認
+function edConfirm(go){let z=document.querySelector(".edcf");if(z)z.remove();z=document.createElement("div");z.className="edcf";z.setAttribute("role","dialog");
+ z.innerHTML=`<div><b>保存していない変更があります</b><span>デッキの一覧へ戻ると、この変更はなくなります。</span><button class="p" data-edcf="save">保存して一覧へ</button><button data-edcf="drop">保存せずに一覧へ</button><button data-edcf="stay">編集を続ける</button></div>`;
+ z._go=go;document.body.appendChild(z)}
+if(typeof document!=="undefined"){
+ window.addEventListener("click",e=>{const t=e.target;if(!t||!t.closest)return;
+  // カードの詳細から入れる・抜く
+  const bz=t.closest("[data-bdz]");if(bz){e.preventDefault();e.stopPropagation();const a=bz.dataset.bdz,n=+bz.dataset.n;
+   if(a==="x"){const z=document.querySelector(".thzoom");if(z)z.remove();return}
+   const b=document.querySelector(`#app .pool .pc[data-n="${n}"] button[data-act="${a}"]`)||(a==="rem"?document.querySelector(`#app .dlist button[data-act="rem"][data-n="${n}"]`):null);if(b&&!b.disabled)b.click();bdZoom(n);return}
+  if(t.closest(".bdz .zt")){e.stopPropagation();return}
+  // 確認の答え
+  const cf=t.closest("[data-edcf]");if(cf){e.preventDefault();e.stopPropagation();const z=t.closest(".edcf"),a=cf.dataset.edcf;if(z)z.remove();
+   if(a==="save"){const sb=document.querySelector('#app [data-act="save"]');if(sb)sb.click();const E=UI.ed;if(E&&ST.mine.some(x=>x.id===E.id)&&!edDirty()){UI.ed=null;UI.msg="";render()}}
+   else if(a==="drop"){UI.ed=null;UI.msg="";render()}return}
+  if(t.classList&&t.classList.contains("edcf")){t.remove();return}
+  if(G||!UI.th)return;
+  // スマホ:カードの絵を押したら詳細
+  const im=t.closest("#app.thm .bl .pc .th");if(im&&bdTouch()){e.preventDefault();e.stopPropagation();bdZoom(+im.closest(".pc").dataset.n);return}
+  // 保存していない変更があるときは、一覧へ戻る前に確かめる
+  const cl=t.closest('#app [data-act="close"]');if(cl&&UI.tab==="build"&&edDirty()){e.preventDefault();e.stopPropagation();edConfirm();return}},true);
+ // ページを閉じる・再読み込みするとき
+ window.addEventListener("beforeunload",e=>{try{if(edDirty()){e.preventDefault();e.returnValue=""}}catch(x){}});
+ // ホーム:CPU対戦・フレンド対戦の枠は、画像を含めて全体を押せる
+ window.addEventListener("click",e=>{const p=e.target&&e.target.closest&&e.target.closest("#app.thm .thpp");if(!p||e.target.closest("button"))return;const b=p.querySelector("button[data-act]");if(b){e.preventDefault();b.click()}},true);
+}
+
+// --- フレンド対戦:部屋コードのコピー、「対戦する」と「観戦する」を分ける ---
+{const F=netHTML;netHTML=function(){let h=F.apply(this,arguments);try{
+ if(NET.st==="idle"){const a=h.indexOf('<div class="netrow"><button class="p" data-net="create">'),i1=h.indexOf("</p>")+4;
+  if(a>0&&i1>4&&i1<a){const deck=h.slice(i1,a);let rest=h.slice(a);
+   rest=rest.replace('<button data-net="watch">観戦する</button>',"");
+   const wn=/<p class="mut">「観戦する」[\s\S]*?<\/p>/;rest=rest.replace(wn,"");
+   const k=rest.indexOf("</div>",rest.indexOf('id="netcode"'))+6;
+   const play=rest.slice(0,k),tail=rest.slice(k);
+   h=h.slice(0,i1)+`<div class="netbox netplay"><h3>対戦する</h3>${deck}${play}</div><div class="netbox netwatch"><h3>観戦する</h3><p class="mut">部屋コードを入れると、その部屋の対戦を見られます。デッキはいりません(操作はできません。手札は見えません)</p><div class="netrow"><input id="netcodew" maxlength="7" placeholder="部屋コード(5文字)" value="${esc(NET.inCode)}" autocomplete="off"><button data-net="watch">観戦する</button></div></div>`+tail}}
+ if(NET.code)h=h.replace(/<div class="netcode">([\s\S]*?)<\/div>/,(m,c)=>`<div class="netcode">${c}</div><div class="netcopy"><button data-netcopy="${esc(NET.code)}">コードをコピー</button>${typeof navigator!=="undefined"&&navigator.share?`<button data-netshare="${esc(NET.code)}">LINEなどで送る</button>`:""}<span class="mut" id="netcpm"></span></div>`);
+ // 部屋を作ったときは、部屋コードを上(デッキより前)に出す
+ {const m=/<p>部屋コード<\/p><div class="netcode">[\s\S]*?<span class="mut" id="netcpm"><\/span><\/div>/.exec(h),i1=h.indexOf("</p>")+4;if(m&&i1>4&&m.index>i1)h=h.slice(0,i1)+`<div class="netbox">${m[0]}</div>`+h.slice(i1,m.index)+h.slice(m.index+m[0].length)}
+}catch(e){}return h}}
+function copyText(s){try{if(navigator.clipboard&&navigator.clipboard.writeText)return navigator.clipboard.writeText(s).then(()=>true,()=>copyText2(s))}catch(e){}return Promise.resolve(copyText2(s))}
+function copyText2(s){try{const t=document.createElement("textarea");t.value=s;t.style.position="fixed";t.style.opacity="0";document.body.appendChild(t);t.select();const ok=document.execCommand("copy");t.remove();return ok}catch(e){return false}}
+if(typeof document!=="undefined"){
+ // 観戦の欄に入れたコードは、観戦ボタンが読む欄(netcode)にも入れる
+ document.addEventListener("input",e=>{const t=e.target;if(!t)return;if(t.id==="netcodew"){NET.inCode=t.value;const m=document.getElementById("netcode");if(m)m.value=t.value}else if(t.id==="netcode"){const w=document.getElementById("netcodew");if(w)w.value=t.value}},true);
+ document.addEventListener("click",e=>{const b=e.target&&e.target.closest&&e.target.closest("[data-netcopy],[data-netshare]");if(!b)return;e.preventDefault();e.stopPropagation();const c=b.dataset.netcopy||b.dataset.netshare;
+  if(b.dataset.netshare!==undefined){try{navigator.share({text:`SANOヒーローズ シミュレーターのフレンド対戦の部屋コード:${c}`}).catch(()=>{})}catch(x){}return}
+  copyText(c).then(ok=>{const m=document.getElementById("netcpm");if(m)m.textContent=ok?"コピーしました":"コピーできませんでした。コードを長押ししてコピーしてください"})},true);
+}
+
 render();
 </script></body></html>
-</body></html>
