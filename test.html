@@ -310,7 +310,7 @@ button.go:not(:disabled):hover{box-shadow:0 10px 26px rgba(226,113,26,.45);filte
 .dt-b i.ok{background:color-mix(in srgb,#2e8b57 20%,transparent);color:#2e8b57}.dt-b i.ng{background:color-mix(in srgb,var(--bad) 15%,transparent);color:var(--bad)}
 .imp{margin-top:12px}.imp textarea{flex:1}
 .rcwrap>summary{cursor:pointer;display:flex;align-items:center;gap:10px;flex-wrap:wrap}.rcwrap>summary b{font-size:15px}.rcwrap[open]>summary{margin-bottom:10px}
-.rcgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.rcgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
 .rcd{display:flex;flex-direction:column;gap:5px;padding:12px;border-radius:12px;border:1px solid var(--pbd);border-left:5px solid var(--ac2);background:var(--card)}
 .rc-hd{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}.rc-hd img{width:88px;height:58px;object-fit:cover;object-position:center 30%;border-radius:7px;flex:none;box-shadow:0 1px 4px rgba(0,0,0,.25)}
 .rcd .rc-nm{font-weight:700;font-size:14.5px}.rcd .rc-sub{font-size:11.5px;color:var(--mut);display:flex;align-items:center;gap:4px;flex-wrap:wrap}
@@ -909,6 +909,45 @@ body.thm::before,body.thm::after,body.th-h::before,body.th-h::after{display:none
 #app.thm .thnetd small{display:block;font-size:12px;opacity:.8;font-weight:900;letter-spacing:.15em}
 #app.th-h .ring-in{animation:thring .9s ease-out}
 @keyframes thring{0%{box-shadow:0 0 0 0 rgba(245,197,66,.9)}100%{box-shadow:0 0 0 22px rgba(245,197,66,0)}}
+/* ===== UIの見直し(2026-12-03) ===== */
+/* 出せない理由 */
+.actb button small.why{display:block;font-size:10.5px;font-weight:700;line-height:1.2;opacity:.9;margin-top:1px}
+.actb .whyl{flex-basis:100%;font-size:12px;line-height:1.5;color:#ffd27a}
+/* スマホの対戦画面:盤面・手札・操作を1画面に。ログ・設定・詳細は「メニュー」の中 */
+#app.spg .game{gap:4px}
+body:has(#app.spg){padding-bottom:0 !important}
+#app.spg .game>.sidec,#app.spg .game>.detp{display:none}
+#app.spg .handz{padding:4px 6px}
+#app.spg .handz .zl2{font-size:11px;margin:0 0 2px}
+#app.spg .card.hc{flex:0 0 60px;width:60px}
+#app.spg .card.hc.im{height:84px}
+#app.spg .mat{--cw:max(40px,min(100px,calc((100vw - 76px)/5.5),calc((100svh - 430px)/5)))}
+#app.spg .thplane{margin-top:-30px}
+#app.spg .actb .sprow button{white-space:nowrap}
+#app.spg .actb{padding:6px 8px;gap:6px;font-size:13px;line-height:1.45}
+#app.spg .actb button{min-height:40px}
+#app.spg .actb .sprow{flex-basis:100%;display:flex;gap:6px;align-items:center;margin-top:2px;padding-top:6px;border-top:1px solid rgba(255,255,255,.14)}
+#app.spg .actb .sprow .sp1{flex:1}
+#app.spg .actb .sprow #end{min-width:120px;min-height:44px;font-size:15px}
+#app.spg .actb .sprow button{padding:0 10px}
+#app.spg .spsheet{position:fixed;left:0;right:0;bottom:0;z-index:45;max-height:82vh;overflow:auto;background:#1b2b3d;border-top:3px solid #b9c4d0;border-radius:16px 16px 0 0;padding:10px 10px calc(14px + env(safe-area-inset-bottom,0px));box-shadow:0 -10px 30px rgba(0,0,0,.5);display:flex;flex-direction:column;gap:8px;animation:cpup .2s ease-out}
+#app.spg .spsheet .sph{display:flex;justify-content:space-between;align-items:center;font-weight:900}
+#app.spg .spsheet .sph button{min-height:40px;padding:0 18px}
+#app.spg .spsheet>.sidec,#app.spg .spsheet>.detp{display:flex;flex-direction:column;gap:6px}
+#app.spg .spsheet .detp #log{height:180px}
+#app.spg .spbg{position:fixed;inset:0;z-index:44;background:rgba(0,0,0,.45)}
+/* PC:手札がもう少し見えるように。高さが低い画面では左の欄を詰める */
+#app.th-h.lay-pc .handz .card.hc{transform:translateY(calc(var(--hh)*.14 + var(--hy,0px))) rotate(var(--hr,0deg))}
+#app.th-h.lay-pc .handz .card.hc:hover,#app.th-h.lay-pc .handz .card.hc.sel{transform:translateY(-6px) rotate(0deg)}
+@media (max-height:860px){#app.th-h.lay-pc .detp .actb button{min-height:38px;font-size:14px}#app.th-h.lay-pc .detp .dimgw{max-width:150px;margin-left:auto;margin-right:auto}}
+/* CPU対戦:AI同士の連続対戦はたたむ */
+#app.thm details.thbtd{margin-top:12px}
+#app.thm details.thbtd>summary{cursor:pointer;font-weight:900;padding:12px 14px;border:2px solid rgba(205,215,226,.4);border-radius:10px;background:#29425c}
+#app.thm details.thbtd[open]>summary{margin-bottom:8px}
+/* 部屋コードの入力欄:説明の文字は詰める */
+.netp #netcode::placeholder{letter-spacing:0;font-size:14px;text-transform:none}
+/* スマホのホーム:ロゴの帯を小さく、はじめての方へを上に */
+@media (max-width:760px){#app.thm .thkv{height:auto;padding:12px 0}#app.thm .thkv>img{position:static;width:min(240px,62%)}#app.thm .throw>.thfirst{order:1}#app.thm .throw>.thtiles{order:2}}
 </style></head><body><div id="app"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script>
@@ -1438,6 +1477,8 @@ function promptHTML(q){
  if(q.k==="yn")return`<b>P${q.pi+1}</b> ${q.msg}:パワー1を支払い攻撃力+30しますか? <button class="p" data-yes>はい</button><button data-skip>いいえ</button>`;
  if(q.k==="play22"){const p=G.p[q.pi];return`<b>P${q.pi+1}</b> いまに~を手札からコストなしで登場させますか? `+["f",0,1].filter(s=>!hh(q.pi,s)).map(s=>`<button data-p22="${s}">${s==="f"?"前衛":"後衛"+(s+1)}</button>`).join("")+`<button data-skip>出さない</button>`}
  if(q.k==="redir")return`<b>P${q.who+1}</b> 攻撃対象を変更できます: `+q.opts.map((o,k)=>`<button data-rd="${k}">${nm(hh(q.who,o.s).c)}に変更(${o.why})</button>`).join("")+`<button data-rd="-1">変更しない</button>`;return""}
+// 出せないときの説明(パワー不足)。表示だけ
+function pwWhy(fr,cost){return`<span class="whyl">パワーが足りません(使えるパワー ${fr} / コスト ${cost})。${G.added?"パワーはこのターンもう置いたので、次のターンに増やせます":`手札を「パワーに置く」で増やせます(1ターンに${R.pwN||1}枚)`}</span>`}
 function render(){if(SIM||BATCH)return;const AP=$("#app");
  if(!G)return renderMenu(AP);
  AP.oninput=null;AP.onchange=gameOpt;dndInit(AP);
@@ -1452,9 +1493,9 @@ function render(){if(SIM||BATCH)return;const AP=$("#app");
  else if(G.ph==="standby"&&!sel)bar=`スタンバイ:`+(G.sw?"スイッチ済み":[...Array(R.back).keys()].map(k=>`<button data-sw="${k}">前衛⇔後衛${k+1}</button>`).join(""))+`<span class="mut" style="font-size:12px">手札を使う・パワーを置く・攻撃するとメインフェイズに進みます</span><button class="p" id="end">ターン終了</button>`;
  else{bar=`メイン:`;
   if(selH){const c=CB[selH];
-   if(c.t==="ITEM"){const blk=hs(1-G.a).some(x=>x.s==="f"&&x.h.c===24);bar+=`<b>${c.name}</b>(コスト${c.cost}) `+`<button data-use ${free(me)<c.cost||blk||!canUse(selH)?"disabled":""}>${blk?"使用不可(相手のアイテム禁止)":"使用"}</button><button data-pw ${G.added?"disabled":""}>パワーに置く</button>`}
-   else{const cost=costOf(G.a,selH),ok=free(me)>=cost;bar+=`<b>${c.name}</b>(コスト${cost}) <button data-pw ${G.added?"disabled":""}>パワーに置く</button>`;
-    [["f","前衛"],[0,"後衛1"],[1,"後衛2"]].forEach(([s,l])=>bar+=`<button data-pl="${s}" ${(!ok||hh(G.a,s)||(selH===61&&s!=="f"))?"disabled":""}>${l}に登場</button>`)}}
+   if(c.t==="ITEM"){const blk=hs(1-G.a).some(x=>x.s==="f"&&x.h.c===24),fr=free(me),why=blk?"":fr<c.cost?`パワー不足 ${fr}/${c.cost}`:!canUse(selH)?"使える条件を満たしていません":"";bar+=`<b>${c.name}</b>(コスト${c.cost}) `+`<button data-use ${why||blk?"disabled":""}>${blk?"使用不可(相手のアイテム禁止)":"使用"}${why?`<small class="why">${why}</small>`:""}</button><button data-pw ${G.added?"disabled":""}>パワーに置く${G.added?'<small class="why">このターンは置き済み</small>':""}</button>`+(fr<c.cost&&!blk?pwWhy(fr,c.cost):"")}
+   else{const cost=costOf(G.a,selH),fr=free(me),ok=fr>=cost;bar+=`<b>${c.name}</b>(コスト${cost}) <button data-pw ${G.added?"disabled":""}>パワーに置く${G.added?'<small class="why">このターンは置き済み</small>':""}</button>`;
+    [["f","前衛"],[0,"後衛1"],[1,"後衛2"]].forEach(([s,l])=>{const why=!ok?`パワー不足 ${fr}/${cost}`:hh(G.a,s)?"ヒーローがいます":(selH===61&&s!=="f")?"前衛にだけ出せます":"";bar+=`<button data-pl="${s}" ${why?"disabled":""}>${l}に登場${why?`<small class="why">${why}</small>`:""}</button>`});if(!ok)bar+=pwWhy(fr,cost)}}
   else if(sel){const h=hh(G.a,sel.s);bar+=h.at?(m42ok(G.a,sel.s)?`続けて攻撃する相手のヒーローを選んでください(まだ攻撃していないヒーローのみ) `:`2回目の攻撃:相手の前衛を選んでください `):h.c===42&&sel.s==="f"?`攻撃対象を選んでください(ヒーローを攻撃すると、まだ攻撃していない相手のヒーローに続けて攻撃できます) `:`攻撃対象を相手の盤面から選んでください `;if(h.c===70&&sel.s==="f"&&!h.u70&&me.life.length)bar+=`<button data-u70>ライフ1枚を捨てて攻撃力+80</button>`;if(h.c===9&&sel.s==="f"&&!h.u9&&G.p[1-G.a].f&&hs(1-G.a).some(x=>x.s!=="f"))bar+=`<button data-s9>相手の前衛を後衛と入れ替える</button>`}
   else bar+=`手札のカードか自分のヒーローを選んでください`;
   bar+=`<button class="p ${!q&&!anyAct(G.a)?"endpulse":""}" id="end">${UI.endArm?"まだ行動できます。もう一度押すと終了":"ターン終了"}</button>`}
@@ -3049,8 +3090,9 @@ TUT.push({t:"便利な機能",d:"ルール早見・攻撃力の内訳・効果�
 
 
 // ===== 第3回の追加(2026-11-20):バージョン表示・効果の順番・ターン終了の確認・キー操作・ログ・管理機能 =====
-const APP_VER="2026.12.03g";
+const APP_VER="2026.12.03h";
 const CHG=[
+ {v:"2026.12.03h",d:"2026-12-03",l:["スマホの対戦画面:盤面・手札・操作ボタンが1画面に収まるようにした。ログ・設定・降参・ルール早見などは「メニュー」の中に、カードの説明は「詳細」で開く","スマホ:カードを選んでいる間は「ターン終了」の代わりに「選ぶのをやめる」を出す(押し間違い防止)","出せないボタンに理由を出すようにした(例:パワー不足 0/3)","PC:手札がもっと見えるようにした。高さの低い画面では左の欄を詰める","CPU対戦の「AI同士の連続対戦(検証用)」をたたんだ","スマホのホームのロゴの帯を小さくし、「はじめての方へ」を上に。部屋コードの入力欄の説明が切れないように。おすすめデッキの並びの空きをなくした"]},
  {v:"2026.12.03g",d:"2026-12-03",l:["試合の途中で「ライフを失うとき自分で選ぶ」を切り替えたとき、ログに出さないようにした"]},
  {v:"2026.12.03f",d:"2026-12-03",l:["「ライフを失うとき自分で選ぶ」を試合の途中で切り替えても、その試合からすぐ効くようにした","スタンバイフェイズのスイッチを、ヒーローのドラッグ&ドロップでもできるようにした(前衛を後衛の枠へ、または後衛を前衛の枠へ)"]},
  {v:"2026.12.03e",d:"2026-12-03",l:["ターン終了は1回押すだけで終わるようにした(まだ行動できるときの確認をなくした)","スタンバイフェイズ:手札を使う・パワーを置く・攻撃する前ならスイッチができ、それらをすると自動でメインフェイズに進むようにした(スタンバイの自動スキップの設定はなくした)"]},
@@ -3857,6 +3899,41 @@ UI.thBs=false;
 if(typeof document!=="undefined")document.addEventListener("click",e=>{if(G||!UI.th)return;const t=e.target&&e.target.closest?e.target:null;if(!t)return;
  if(t.closest("[data-thbs]")){e.preventDefault();e.stopPropagation();UI.thBs=!UI.thBs;render();return}
  if(UI.thBs&&!t.closest(".thbsheet"))UI.thBs=false;else if(UI.thBs&&t.closest(".thbsheet [data-act]"))UI.thBs=false},true);
+
+// ===== UIの見直し(2026-12-03):スマホの対戦画面・連続対戦をたたむ =====
+// 見た目と操作だけ。ルール・RECF・通信には手を入れない
+UI.spMore=false;UI.spG=null;
+// 詳細を出すカード:選んでいる手札、なければ最後に触ったカード
+function spDetN(){try{if(sel&&sel.k==="hand"){const n=G.p[G.a].hand[sel.i];if(CB[n])return n}if(UI.det&&UI.det.n!=null&&CB[UI.det.n])return UI.det.n}catch(e){}return null}
+// カードに触れたあと(詳細の更新は少し遅れる)に「カード詳細」ボタンを足す
+if(typeof document!=="undefined")document.addEventListener("mouseover",e=>{if(!e.target||!e.target.closest||!e.target.closest("#app.spg [data-n]"))return;setTimeout(()=>{const row=document.querySelector("#app.spg .actb .sprow");if(row&&!row.querySelector("[data-spdet]")&&spDetN()!=null){const m=row.querySelector("[data-spmore]");if(m)m.insertAdjacentHTML("afterend",`<button data-spdet>詳細</button>`)}},160)});
+{const _r=render;render=function(){const r=_r.apply(this,arguments);try{
+ const AP=document.getElementById("app");if(!AP)return r;
+ const on=!!(G&&UI.th&&!G.tut&&AP.classList.contains("lay-sp"));AP.classList.toggle("spg",on);
+ if(!on){UI.spMore=false;return r}
+ // 試合が始まったら、いちばん上(盤面)から見せる
+ if(UI.spG!==G){UI.spG=G;UI.spMore=false;try{window.scrollTo(0,0)}catch(e){}}
+ const gm=AP.querySelector(".game"),ab=AP.querySelector(".game>.actb");if(!gm||!ab)return r;
+ if(!ab.querySelector(".sprow")){const row=document.createElement("div");row.className="sprow";
+  row.insertAdjacentHTML("beforeend",`<button data-spmore>メニュー</button>`+(spDetN()!=null?`<button data-spdet>詳細</button>`:""));
+  const un=ab.querySelector("#undo");if(un)row.appendChild(un);
+  const sp=document.createElement("span");sp.className="sp1";row.appendChild(sp);
+  const en=ab.querySelector("#end");
+  // カードを選んでいる間は「ターン終了」を出さない(押し間違い防止)。代わりに選ぶのをやめるボタン
+  if(en){if(sel&&!G.pend[0]){en.remove();row.insertAdjacentHTML("beforeend",`<button data-spdesel>選ぶのをやめる</button>`)}else row.appendChild(en)}
+  ab.appendChild(row)}
+ if(UI.spMore){const sh=document.createElement("div");sh.className="spsheet";sh.setAttribute("role","dialog");sh.innerHTML=`<div class="sph"><span>メニュー・ログ</span><button data-spclose>閉じる</button></div>`;
+  const sc=gm.querySelector(":scope>.sidec"),dp=gm.querySelector(":scope>.detp");if(sc)sh.appendChild(sc);if(dp)sh.appendChild(dp);
+  const bg=document.createElement("div");bg.className="spbg";bg.dataset.spclose="";gm.appendChild(bg);gm.appendChild(sh)}
+}catch(e){}return r}}
+if(typeof document!=="undefined")document.addEventListener("click",e=>{const t=e.target&&e.target.closest&&e.target.closest("[data-spmore],[data-spclose],[data-spdet],[data-spdesel]");if(!t||!G)return;
+ e.preventDefault();e.stopPropagation();const d=t.dataset;
+ if(d.spmore!==undefined)UI.spMore=true;else if(d.spclose!==undefined)UI.spMore=false;else if(d.spdesel!==undefined)sel=null;else if(d.spdet!==undefined){const n=spDetN();if(n!=null)thZoom(n);return}
+ render()},true);
+// CPU対戦:AI同士の連続対戦(検証用)は、ふだんはたたんでおく(動いているとき・結果があるときは開く)
+{const F=btHTML;btHTML=function(){const h=F.apply(this,arguments);if(!UI.th)return h;const B=UI.bt||{};const open=UI.btOpen||B.run||(B.res&&B.res.length);
+ return`<details class="thbtd" ${open?"open":""}><summary>AI同士の連続対戦(検証用)</summary>${h}</details>`}}
+if(typeof document!=="undefined")document.addEventListener("toggle",e=>{const d=e.target;if(d&&d.classList&&d.classList.contains("thbtd"))UI.btOpen=d.open},true);
 
 render();
 </script></body></html>
