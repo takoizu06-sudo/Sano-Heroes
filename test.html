@@ -1019,10 +1019,43 @@ body.spbars #netbar>*{flex:none}
 #app.spg .handz .card.hc{flex:0 0 56px;width:56px}
 #app.spg .handz .card.hc.im{height:78px;min-height:0}
 #app.spg .handz .row{margin:2px 0 0;padding-bottom:2px}
+/* 手札を大きく(2026-12-03l):PCは盤面のカードより大きく、下に少し隠して並べる。スマホは高さに余裕があれば大きく */
+#app.th-h.lay-pc .game{--hh:clamp(124px,22vh,220px)}
+#app.th-h.lay-pc .handz .card.hc{transform:translateY(calc(var(--hh)*.36 + var(--hy,0px))) rotate(var(--hr,0deg))}
+#app.th-h.lay-pc .handz .card.hc:hover,#app.th-h.lay-pc .handz .card.hc.sel{transform:translateY(-6px) rotate(0deg)}
+@media (min-height:740px){#app.spg .handz .card.hc{flex:0 0 68px;width:68px}#app.spg .handz .card.hc.im{height:95px}}
+@media (max-height:739px){#app.spg .handz .card.hc{flex:0 0 60px;width:60px}#app.spg .handz .card.hc.im{height:84px}}
+/* たためる欄(おすすめデッキなど)に、開く・閉じるがわかる矢印 */
+.rcwrap>summary,#app.thm details.thbtd>summary,#app.thm details.thmore>summary{list-style:none}
+.rcwrap>summary::-webkit-details-marker,#app.thm details.thbtd>summary::-webkit-details-marker,#app.thm details.thmore>summary::-webkit-details-marker{display:none}
+.rcwrap>summary::before,#app.thm details.thbtd>summary::before,#app.thm details.thmore>summary::before{content:"";display:inline-block;flex:none;width:0;height:0;border-style:solid;border-width:6px 0 6px 9px;border-color:transparent transparent transparent currentColor;margin-right:8px;vertical-align:middle;transition:transform .15s}
+.rcwrap[open]>summary::before,#app.thm details.thbtd[open]>summary::before,#app.thm details.thmore[open]>summary::before{transform:rotate(90deg)}
+.rcwrap>summary::after{content:"開く";margin-left:auto;font-size:12px;font-weight:800;opacity:.75}
+.rcwrap[open]>summary::after{content:"閉じる"}
+/* 盤面のカード:守・注などのアイコンはカードの外(上の縁の外側)に出して、絵に重ねない */
+#app.th-h .mat .slot:has(>.sti),#app.th-h .mat .slot:has(.sti){overflow:visible}
+#app.th-h .mat .slot .sti{top:auto;bottom:calc(100% + 2px);left:50%;transform:translateX(-50%);flex-direction:row;flex-wrap:nowrap;gap:2px;z-index:4;pointer-events:auto}
+#app.th-h .mat .slot .sti i{font-size:9.5px;line-height:13px;padding:0 3px;border-radius:6px}
+#app.th-h.lay-pc .mat .slot .sti i{font-size:clamp(9px,calc(var(--k)*24),12px);line-height:1.35}
+#app.th-h .mat.opp .slot .sti{bottom:auto;top:calc(100% + 2px)}
+/* スマホは上に余白がないので、カードの左の外側に縦に並べる */
+#app.spg .mat .slot .sti,#app.th-h.lay-sp .mat .slot .sti{top:2px;bottom:auto;left:auto;right:calc(100% + 1px);transform:none;flex-direction:column;align-items:flex-end}
+#app.th-h.lay-sp .mat .slot .sti i{font-size:8.5px;line-height:12px;padding:0 2px}
+/* 攻撃済みのヒーロー:文字を重ねず、少し暗くして右上に小さな印 */
+#app.th-h .mat .slot.done{opacity:1;filter:grayscale(.55) brightness(.72)}
+#app.th-h .mat .slot.done::after{content:"攻撃済";position:absolute;top:3px;right:3px;z-index:3;font:800 9px/1 system-ui,sans-serif;padding:2px 4px;border-radius:5px;background:rgba(10,16,28,.9);color:#fff;border:1px solid rgba(255,255,255,.4);pointer-events:none}
+#app.th-h.lay-pc .mat .slot.done::after{font-size:11px;padding:3px 6px;top:5px;right:5px}
+/* スマホ:下の操作ボタンが画面の幅に収まるように(狭い画面では縮める) */
+#app.spg .actb{box-sizing:border-box;max-width:100%;min-width:0}
+#app.spg .actb .sprow{flex-wrap:nowrap;min-width:0;max-width:100%;box-sizing:border-box}
+#app.spg .actb .sprow>button{flex:0 0 auto;padding:0 8px}
+#app.spg .actb .sprow .sp1{flex:0 1 4px}
+#app.spg .actb .sprow #end,#app.spg .actb .sprow [data-spdesel]{flex:1 1 0;min-width:0;white-space:normal !important;line-height:1.2}
+@media (max-width:380px){#app.spg .actb .sprow>button{font-size:13px;padding:0 6px}#app.spg .actb .sprow #end{font-size:14px}}
 #app.spg .actb .sprow{margin-top:0;padding-top:4px}
 #app.spg .game [data-n]{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 #app.spg .handz .zl2 b{color:#f5c542}
-@media (max-width:374px){#app.spg .phead{flex-wrap:nowrap}#app.spg .phead .ph-st{flex-wrap:nowrap}#app.spg .phead .ph-st span{font-size:9.5px;padding:0 3px}#app.spg .phead .ph-n b{font-size:11.5px}}
+@media (max-width:389px){#app.spg .phead .ph-st{flex-wrap:nowrap}#app.spg .phead .ph-st span{font-size:9.5px;padding:0 3px}#app.spg .phead .ph-n b{font-size:11.5px}}
 #app.spg .handz.more .row{-webkit-mask-image:linear-gradient(to right,#000 82%,transparent);mask-image:linear-gradient(to right,#000 82%,transparent)}
 #app.spg .handz .zl2 .sch{font-weight:700;opacity:.8;margin-left:4px}
 #app.spg .handz .zl2{display:flex;gap:4px;align-items:baseline}#app.spg .handz .zl2 .lph{margin-left:auto;font-size:10.5px;opacity:.7}
@@ -1916,7 +1949,7 @@ function zoomInit(){if(typeof document==="undefined")return;let tm=null,last="";
 function heroHTML(pi,s,cls){const h=hh(pi,s),lb=s==="f"?"前衛<br><b>FRONT</b>":"後衛<br><b>BACK</b>";
  if(!h)return`<div class="slot empty ${cls||""}" data-pi="${pi}" data-s="${s}" style="grid-area:${s==="f"?"fr":"b"+s}">${lb}</div>`;
  const c=CB[h.c],u=imgUrl(h.c),st=`HP ${hpOf(pi,s)-h.d}/${hpOf(pi,s)}・攻${atkOf(pi,s)}`,ga=`grid-area:${s==="f"?"fr":"b"+s}`;
- if(u)return`<div class="slot im ${h.at?"done":""} ${cls||""}" ${pi===G.a&&!G.tut?'draggable="true"':""} data-pi="${pi}" data-s="${s}" data-n="${h.c}" style="${ga};background-image:url('${u}')"><div class="ov2">${ao(h)!==c.a?bdg(ao(h)):""}${st}${h.at?"<br>攻撃済み":""}</div></div>`;
+ if(u)return`<div class="slot im ${h.at?"done":""} ${cls||""}" ${pi===G.a&&!G.tut?'draggable="true"':""} data-pi="${pi}" data-s="${s}" data-n="${h.c}" style="${ga};background-image:url('${u}')"><div class="ov2">${ao(h)!==c.a?bdg(ao(h)):""}${st}${h.at&&!UI.th?"<br>攻撃済み":""}</div></div>`;
  return`<div class="slot ${h.at?"done":""} ${cls||""}" ${pi===G.a&&!G.tut?'draggable="true"':""} data-pi="${pi}" data-s="${s}" data-n="${h.c}" style="${ga}">${bdg(ao(h))}<span class="nm">${c.name}</span><div>コスト${c.cost}</div><div>${st}</div>${h.at?'<div class="lb">攻撃済み</div>':""}</div>`}
 function matHTML(pi,opp,cl,pjTg){const p=G.p[pi],u=imgUrl(p.pj),pj=CB[p.pj],act=pi===G.a,top=p.disc[p.disc.length-1];
  const pjInfo=`HP ${pjHp(pi)-p.pd}/${pjHp(pi)}${pjOn(pi)?"":"・効果無効"}`;
@@ -3204,8 +3237,9 @@ TUT.push({t:"便利な機能",d:"ルール早見・攻撃力の内訳・効果�
 
 
 // ===== 第3回の追加(2026-11-20):バージョン表示・効果の順番・ターン終了の確認・キー操作・ログ・管理機能 =====
-const APP_VER="2026.12.03k";
+const APP_VER="2026.12.03l";
 const CHG=[
+ {v:"2026.12.03l",d:"2026-12-03",l:["手札のカードを大きくした(PCは盤面のカードより大きく、下を少し隠して並べる。スマホは画面の高さに余裕があれば大きく)","スマホ:幅の狭い画面で「ターン終了」「選ぶのをやめる」などの下のボタンが画面からはみ出していたのを直した","盤面のカードの「守」「注」「攻+20」などのアイコンを、カードの外に出した(PCは上か下、スマホは左)","攻撃済みのヒーローは、文字を重ねずに少し暗くして、右上に小さく「攻撃済」と出すようにした","おすすめデッキなどのたためる欄に、開く・閉じるがわかる矢印を付けた"]},
  {v:"2026.12.03k",d:"2026-12-03",l:["動作を軽くした:PCでカードをドラッグ&ドロップするとき、ブラウザ標準のドラッグをやめ、カードがマウスに付いてなめらかに動くようにした。置ける場所はカードを重ねると黄色の枠で示す","ピンチ・ターン終了・攻撃先の点滅で、盤面全体を毎回描き直さないようにした(見た目はほぼ同じ)","画面の一部で使っていた背景のぼかしをやめた(重くなる原因のため)"]},
  {v:"2026.12.03j",d:"2026-12-03",l:["後衛の呼び方を「後衛1・後衛2」から「後衛左・後衛右」に変えた(ボタン・ログ・チュートリアル。持ち主から見た左右)","攻+20 などのアイコンや用語の説明が、マウスを離しても残ることがあったのを直した","PC:パワーが多いとき、パワー置き場から後衛のヒーローにはみ出していたのを、重ねて収めるようにした"]},
  {v:"2026.12.03i",d:"2026-12-03",l:["デッキ構築:「画像を表示」をオフにしてもカードを入れられるようにした(名前・効果と「+」「−」を出す)。画像ありでもカードの右下に「+」を出す","デッキ構築(スマホ):カードの絵を押すと、まず効果を表示し、そこから入れる・抜くようにした。「−」ボタンを大きく","デッキ構築:保存していない変更があるとき、「← デッキの一覧へ」やページを閉じる前に確認する。重なっていた「閉じる」をなくした","スマホの対戦画面:フレンド対戦・リプレイ・詰めトレカの答えの帯が、操作ボタンに重ならないようにした","スマホの対戦画面:盤面のカードを大きく、相手の場が上で切れないようにした。手札の枚数と、横にまだあることを表示。カードの長押しで拡大(iPhoneでも)、相手のカードはタップでも拡大","スマホ:チュートリアルも実戦と同じ画面にした","PC:左の欄の操作ボタンを横に並べて、カード詳細が下に押し出されないようにした。手札が多いときは重ねて左右の欄にかからないように、持ち上げたときのガタつきも直した","盤面の傾きを緩めた。設定で「盤面を平らに表示」も選べる","フレンド対戦:「ターン終了」は2回押しで確定(取り消しができないため)","スタンバイ中に手札を選んでも、スイッチのボタンが消えないようにした","詰めトレカ:1手進めたらヒントの光を消す(別のカードが光り続けていた)","フレンド対戦:部屋コードのコピー(スマホは共有)ボタン。「対戦する」と「観戦する」の欄を分けた","ホーム:CPU対戦・フレンド対戦は画像を含めて枠全体を押せる。スマホでは「はじめての方へ」をいちばん上に","ページのHTMLが二重になっていたのを1つにまとめた"]},
