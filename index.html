@@ -1105,6 +1105,10 @@ function toMain(m){snap();G.ph="main";if(m)log(m);render()}
 function surrender(w){snap();win(w,"降参");render()}
 function setAsb(v){G.asb=!!v;if(v&&G.ph==="standby"&&G.ctl[G.a]==="human"&&!G.pend.length){snap();G.ph="main";log("スタンバイを自動でスキップ")}render()}
 function sw(k){snap();const p=G.p[G.a];[p.f,p.b[k]]=[p.b[k],p.f];G.sw=true;log(`P${G.a+1}がスイッチ(前衛と後衛${k+1})`);render()}
+// スタンバイ中に、メインでしかできない行動(パワーを置く・登場・アイテム・攻撃・起動効果)をしたら、その前に自動でメインフェイズへ進む(以後スイッチはできない)
+function stbW(F,skip){return function(){if(!G||G.ph!=="standby"||G.pend.length||(skip&&skip.apply(this,arguments)))return F.apply(this,arguments);
+ const h0=hist.length;G.ph="main";log(`P${G.a+1}のメインフェイズ`);try{return F.apply(this,arguments)}finally{if(hist.length>h0){try{const o=JSON.parse(hist[h0]);o.ph="standby";if(o.log&&o.log.length)o.log.pop();hist[h0]=JSON.stringify(o)}catch(e){}}}}}
+addPower=stbW(addPower);play=stbW(play);useItem=stbW(useItem,()=>hs(1-G.a).some(x=>x.s==="f"&&x.h.c===24));attack=stbW(attack);u70=stbW(u70);s9=stbW(s9);
 function promptHTML(q){
  if(q.k==="ord")return ordHTML(q);
  if(q.k==="y52")return`<b>${lab(q.pi)}</b> ライフを失います。道路守護神ヒロを捨てて、失うライフを1枚減らしますか? <button class="p" data-y52="1">捨てる</button><button data-y52="0">捨てない</button>`;
@@ -1119,7 +1123,7 @@ function promptHTML(q){
 function render(){if(SIM||BATCH)return;const AP=$("#app");
  if(!G)return renderMenu(AP);
  AP.oninput=null;AP.onchange=gameOpt;dndInit(AP);
- const vw=G.tut?0:G.net&&G.net.spec?(UI.spv|0):isAI(0)&&isAI(1)?0:isAI(1)?0:isAI(0)?1:G.a,me=G.p[G.a],q=G.pend[0],ctl=q?owner(q):G.a,main=G.ph==="main"&&!q,selH=sel&&sel.k==="hand"?me.hand[sel.i]:null;
+ const vw=G.tut?0:G.net&&G.net.spec?(UI.spv|0):isAI(0)&&isAI(1)?0:isAI(1)?0:isAI(0)?1:G.a,me=G.p[G.a],q=G.pend[0],ctl=q?owner(q):G.a,main=(G.ph==="main"||G.ph==="standby")&&!q,selH=sel&&sel.k==="hand"?me.hand[sel.i]:null;
  const cs=q&&q.k==="tgt"?cands(q).map(x=>x.join()):qSlots(q);
  const side=pi=>{const act=pi===G.a,tg=sel&&sel.k==="hero"&&!act&&main,sec=tg&&hh(G.a,sel.s).at,
   cl=s=>(act&&sel&&sel.k==="hero"&&sel.s===s&&!q?"sel":"")+((tg&&hh(pi,s)&&(!sec||s==="f"))||cs.includes(pi+","+s)?" tg":"");
@@ -1127,7 +1131,7 @@ function render(){if(SIM||BATCH)return;const AP=$("#app");
  let bar="";
  if(G.net&&G.net.spec)bar=G.over?"観戦中:試合が終わりました":`観戦中:${lab(ctl)}が${q?"選んでいます"+qWait(q):"操作しています"}…`;else if(G.net&&isAI(ctl))bar=q?`${lab(ctl)}が選んでいます${qWait(q)}…`:`${lab(ctl)}の操作を待っています…`;else if(isAI(ctl))bar=q?`${lab(ctl)}が選んでいます${qWait(q)}…`:`${lab(ctl)}が考えています…`;
  else if(q)bar=qBar(q);
- else if(G.ph==="standby")bar=`スタンバイ:`+(G.sw?"スイッチ済み":[...Array(R.back).keys()].map(k=>`<button data-sw="${k}">前衛⇔後衛${k+1}</button>`).join(""))+`<button class="p" id="tomain">メインフェイズへ</button>`;
+ else if(G.ph==="standby"&&!sel)bar=`スタンバイ:`+(G.sw?"スイッチ済み":[...Array(R.back).keys()].map(k=>`<button data-sw="${k}">前衛⇔後衛${k+1}</button>`).join(""))+`<span class="mut" style="font-size:12px">手札を使う・パワーを置く・攻撃するとメインフェイズに進みます</span><button class="p" id="end">ターン終了</button>`;
  else{bar=`メイン:`;
   if(selH){const c=CB[selH];
    if(c.t==="ITEM"){const blk=hs(1-G.a).some(x=>x.s==="f"&&x.h.c===24);bar+=`<b>${c.name}</b>(コスト${c.cost}) `+`<button data-use ${free(me)<c.cost||blk||!canUse(selH)?"disabled":""}>${blk?"使用不可(相手のアイテム禁止)":"使用"}</button><button data-pw ${G.added?"disabled":""}>パワーに置く</button>`}
@@ -1156,7 +1160,7 @@ function render(){if(SIM||BATCH)return;const AP=$("#app");
    if((q.k==="slot"||q.k==="play22")&&d.s!==undefined&&d.s!=="p"&&+d.pi===q.pi){const s=d.s==="f"?"f":+d.s;if(q.k==="slot")return pSlot(s);if(!hh(q.pi,s))return p22(s);return}
    if(q.k==="tgt"&&d.s!==undefined){const pi=+d.pi,s=d.s==="f"?"f":+d.s;if(cands(q).some(x=>x[0]===pi&&x[1]===s))pTgt(pi,s)}return}
   if(t.id==="tomain")return toMain();
-  if(t.id==="end"){if(UI.cfe&&!G.tut&&!UI.endArm&&!q&&anyAct(G.a)){UI.endArm=true;render();return}UI.endArm=false;return endTurn()}
+  if(t.id==="end"){UI.endArm=false;return endTurn()}
   if(d.sw!==undefined)return sw(+d.sw);
   if(d.pw!==undefined)return addPower(sel.i);
   if(d.use!==undefined)return useItem(sel.i);
@@ -1569,10 +1573,9 @@ const TUT=[
 {t:"アイテムとスイッチ",d:"前衛と後衛を入れ替えるスイッチと、アイテムの使い方を覚えよう",
  setup:()=>tset({p0:{f:5,b:[16,null],pw:1,hand:[37,34],ph:"standby"},p1:{f:41,b:[null,25]},ph:"standby"}),
  steps:[
- {s:"ターンのはじめは「スタンバイフェイズ」だよ。ここでは1回だけ、前衛と後衛を入れ替える「スイッチ」ができるんだ。",hl:".actb"},
+ {s:"ターンのはじめは「スタンバイフェイズ」だよ。手札を使ったり攻撃したりする前なら、1回だけ、前衛と後衛を入れ替える「スイッチ」ができるんだ。",hl:".actb"},
  {s:"前衛の「牛丼つゆだくオジサン」(HP60)より、HPが高い「守り神たっくん」(HP100)を前衛に出そう。「前衛⇔後衛1」を押してね。",allow:'[data-sw="0"]',done:()=>G.p[0].f&&G.p[0].f.c===16},
- {s:"入れ替わったね!次は「メインフェイズへ」を押してね。",allow:"#tomain",done:()=>G.ph==="main"},
- {s:"手札の「キックスビール」はアイテムだよ。アイテムは使うと効果が出て、捨て札に行くんだ。クリックしてね。",allow:hand(37),done:()=>selH(37)},
+  {s:"入れ替わったね!手札を使ったり攻撃したりすると、自動でメインフェイズに進むよ。手札の「キックスビール」はアイテムだよ。アイテムは使うと効果が出て、捨て札に行くんだ。クリックしてね。",allow:hand(37),done:()=>selH(37)},
  {s:"「使用」を押してね。コストは1だから、パワーを1枚使うよ。",allow:"[data-use]",done:()=>!G.p[1].f&&!G.pend.length},
  {s:"相手の前衛に50ダメージ!りんくう賑わいの使者(HP40)を倒したよ。",hl:".mat.opp .zone.life"},
  {s:"「泉州野菜セット」はコスト0のアイテムだよ。このターンだけ、前衛の攻撃力が+30されるんだ。クリックしてね。",allow:hand(34),done:()=>selH(34)},
@@ -1630,8 +1633,8 @@ function tutMenuHTML(){const done=tutDone();let h="";
 try{if(localStorage.getItem("sano_tb"))UI.tb=true}catch(e){}
 // ===== クリック削減:自動スキップ・自動選択・ドラッグ&ドロップ・ターン終了の強調 =====
 UI.lifeSel=false;try{UI.lifeSel=localStorage.getItem("sano_lsel")==="1"}catch(e){}
-try{UI.autoSb=localStorage.getItem("sano_autosb")==="1";UI.auto1=localStorage.getItem("sano_auto1")!=="0"}catch(e){UI.autoSb=false;UI.auto1=true}
-function optsHTML(){return`<div class="opts"><label><input type="checkbox" data-opt="autoSb" ${UI.autoSb?"checked":""}> スタンバイを自動スキップ<small>(スイッチは使えなくなります)</small></label><label><input type="checkbox" data-opt="auto1" ${UI.auto1?"checked":""}> 選択肢が1つなら自動で選ぶ</label><label><input type="checkbox" data-opt="lifeSel" ${UI.lifeSel?"checked":""}> ライフを失うとき自分で選ぶ<small>(オフは自動でランダム。次の試合から)</small></label><label><input type="checkbox" data-opt="cfe" ${UI.cfe?"checked":""}> ターン終了を確認<small>(行動が残っているとき)</small></label><label><input type="checkbox" data-opt="pv" ${UI.pv?"checked":""}> 攻撃の結果を予告<small>(KO・-40 などの印)</small></label><span class="kbh7" title="キーボード操作">キー操作:E ターン終了・Z 取り消し・M メインへ・1〜9 効果の選択・Esc 選択解除</span>${seHTML()}</div>`}
+try{UI.autoSb=false;UI.auto1=localStorage.getItem("sano_auto1")!=="0"}catch(e){UI.autoSb=false;UI.auto1=true}
+function optsHTML(){return`<div class="opts"><label><input type="checkbox" data-opt="auto1" ${UI.auto1?"checked":""}> 選択肢が1つなら自動で選ぶ</label><label><input type="checkbox" data-opt="lifeSel" ${UI.lifeSel?"checked":""}> ライフを失うとき自分で選ぶ<small>(オフは自動でランダム。次の試合から)</small></label><label><input type="checkbox" data-opt="pv" ${UI.pv?"checked":""}> 攻撃の結果を予告<small>(KO・-40 などの印)</small></label><span class="kbh7" title="キーボード操作">キー操作:E ターン終了・Z 取り消し・M メインへ・1〜9 効果の選択・Esc 選択解除</span>${seHTML()}</div>`}
 function gameOpt(e){const t=e.target;if(!t||!t.dataset||!t.dataset.opt)return;const k=t.dataset.opt;UI[k]=t.checked;
  try{localStorage.setItem(k==="autoSb"?"sano_autosb":k==="cfe"?"sano_cfe":k==="pv"?"sano_pv":k==="lifeSel"?"sano_lsel":"sano_auto1",t.checked?"1":"0")}catch(x){}if(k==="pv"&&G)render();
  if(k==="autoSb"&&G&&!G.tut&&!G.over&&!G.replay)setAsb(t.checked)
@@ -1648,7 +1651,7 @@ function anyAct(pi){const p=G.p[pi],op=1-pi;if(!G.added&&p.hand.length)return tr
  return["f",0,1].some(s=>{const h=hh(pi,s);if(!h||h.c===94)return false;if(h.at)return m42ok(pi,s)||(h.x65&&!h.x65u&&!!G.p[op].f);return hs(op).length>0||!noPj(pi)})}
 let DRG=null;
 function dndInit(AP){
- AP.ondragstart=e=>{const ok=G&&!G.tut&&!G.over&&!G.pend.length&&G.ph==="main"&&!isAI(G.a);const el=e.target&&e.target.closest?e.target:null;
+ AP.ondragstart=e=>{const ok=G&&!G.tut&&!G.over&&!G.pend.length&&(G.ph==="main"||G.ph==="standby")&&!isAI(G.a);const el=e.target&&e.target.closest?e.target:null;
   const h=ok&&el&&el.closest("[data-h]"),s=ok&&el&&el.closest(".mat.own .slot[data-n]");
   if(h)DRG={k:"hand",i:+h.dataset.h};else if(s&&s.dataset.s!=="p")DRG={k:"hero",s:s.dataset.s==="f"?"f":+s.dataset.s};else{e.preventDefault();return}
   try{e.dataTransfer.setData("text/plain","sano");e.dataTransfer.effectAllowed="move"}catch(x){}
@@ -2725,8 +2728,9 @@ TUT.push({t:"便利な機能",d:"ルール早見・攻撃力の内訳・効果�
 
 
 // ===== 第3回の追加(2026-11-20):バージョン表示・効果の順番・ターン終了の確認・キー操作・ログ・管理機能 =====
-const APP_VER="2026.12.02v";
+const APP_VER="2026.12.03";
 const CHG=[
+ {v:"2026.12.03",d:"2026-12-03",l:["ターン終了は1回押すだけで終わるようにした(まだ行動できるときの確認をなくした)","スタンバイフェイズ:手札を使う・パワーを置く・攻撃する前ならスイッチができ、それらをすると自動でメインフェイズに進むようにした(スタンバイの自動スキップの設定はなくした)"]},
  {v:"2026.12.02v",d:"2026-12-02",l:["ヴァリアントケン(No.11)で手札のコスト1のヒーローを登場させるとき、後衛が2つとも空いていれば、どちらの後衛に置くか選べるようにした(これまでは左の後衛に自動で置いていた)","AI「普通」が、サステナブラー・ピンチヒッター・ショウジDX・メディカルケアのひでやん・泉州タオル・ガリガリビッグベリーの入れ替えを、使うと得なときに使うようにした(これまでは一度も使わなかった)。ザ・グレート・チヨマックスの宣言は、プロジェクトの属性ではなく場と手札のヒーローの属性で決める。ヒューマンスキル星人のパワーは、+30で倒せるようになるときだけ払う。「強い」「チャンピオン」の先読みもこの判断で進む","AI「強い」「チャンピオン」が、同時に発動した自分の効果の順番も先読みで比べて選ぶようにした(これまではいつも先頭の効果から処理していた)"]},
  {v:"2026.12.02u",d:"2026-12-02",l:["フレンド対戦・観戦の通信を暗号にした。中継サーバーは誰でも使える公開のものなので、これまでは知識のある人なら他人の部屋の対戦(手札を含む)をのぞけた。部屋コードから鍵を作り、宛先の名前も中身も、部屋コードを知っている人(対戦相手と観戦者)にしか読めないようにした。前の版とはつながらない"]},
  {v:"2026.12.02t",d:"2026-12-02",l:["オプション「ライフを失うとき自分で選ぶ」を追加した(対戦画面のオプション。次の試合から。オフのときはこれまでどおり自動でランダム)。オンにすると、ライフを失うときと、政策マスターよーいちでライフを捨てるときに、どのライフにするかを選べる。フレンド対戦では、それぞれが部屋を作った・入ったときの設定を使う","アジャスターなど、自分の効果で自分が選んでライフに加えたカードは、自分だけが後から確認できるようにした(自分のライフ置き場を押すと、そのカードだけ表向きで表示。ライフを選ぶときも表向き)"]},
@@ -3112,7 +3116,7 @@ const PVL={};UI.pv=true;try{if(localStorage.getItem("sano_pv")==="0")UI.pv=false
 function pvCalc(){Object.keys(PVL).forEach(k=>delete PVL[k]);if(!UI.pv||!G||G.over||G.replay||G.tut||(G.net&&G.net.spec)||typeof document==="undefined")return;
  const q=G.pend[0];let mk=null,atk=false,th=null;
  if(q&&tgOn(q)){th=q.then;mk=(pi,s)=>pvRun(()=>pTgt(pi,s))}
- else if(!q&&G.ph==="main"&&sel&&sel.k==="hero"&&!isAI(G.a)){const H=hh(G.a,sel.s),op=1-G.a;if(!H)return;atk=true;
+ else if(!q&&(G.ph==="main"||G.ph==="standby")&&sel&&sel.k==="hero"&&!isAI(G.a)){const H=hh(G.a,sel.s),op=1-G.a;if(!H)return;atk=true;
   mk=(pi,s)=>{if(pi!==op)return null;if(m42ok(G.a,sel.s)){if(s==="p"||!hh(op,s)||(H.m42||[]).includes(hh(op,s).id))return null}else if(H.at&&s!=="f")return null;
    if(s==="p"){if(noPj(G.a)||(G.p[op].f&&!(sel.s==="f"&&H.c===64)))return null}else if(!hh(op,s))return null;const a=sel.s;return pvRun(()=>attack(G.a,a,s))}}
  if(!mk)return;
