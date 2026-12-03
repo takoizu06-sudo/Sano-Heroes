@@ -1952,10 +1952,11 @@ try{if(localStorage.getItem("sano_tb"))UI.tb=true}catch(e){}
 // ===== クリック削減:自動スキップ・自動選択・ドラッグ&ドロップ・ターン終了の強調 =====
 UI.lifeSel=false;try{UI.lifeSel=localStorage.getItem("sano_lsel")==="1"}catch(e){}
 try{UI.autoSb=false;UI.auto1=localStorage.getItem("sano_auto1")!=="0"}catch(e){UI.autoSb=false;UI.auto1=true}
-function optsHTML(){return`<div class="opts"><label><input type="checkbox" data-opt="auto1" ${UI.auto1?"checked":""}> 選択肢が1つなら自動で選ぶ</label><label><input type="checkbox" data-opt="lifeSel" ${UI.lifeSel?"checked":""}> ライフを失うとき自分で選ぶ<small>(オフは自動でランダム。次の試合から)</small></label><label><input type="checkbox" data-opt="pv" ${UI.pv?"checked":""}> 攻撃の結果を予告<small>(KO・-40 などの印)</small></label><span class="kbh7" title="キーボード操作">キー操作:E ターン終了・Z 取り消し・M メインへ・1〜9 効果の選択・Esc 選択解除</span>${seHTML()}</div>`}
+function optsHTML(){return`<div class="opts"><label><input type="checkbox" data-opt="auto1" ${UI.auto1?"checked":""}> 選択肢が1つなら自動で選ぶ</label><label><input type="checkbox" data-opt="lifeSel" ${UI.lifeSel?"checked":""}> ライフを失うとき自分で選ぶ<small>(オフは自動でランダム)</small></label><label><input type="checkbox" data-opt="pv" ${UI.pv?"checked":""}> 攻撃の結果を予告<small>(KO・-40 などの印)</small></label><span class="kbh7" title="キーボード操作">キー操作:E ターン終了・Z 取り消し・M メインへ・1〜9 効果の選択・Esc 選択解除</span>${seHTML()}</div>`}
 function gameOpt(e){const t=e.target;if(!t||!t.dataset||!t.dataset.opt)return;const k=t.dataset.opt;UI[k]=t.checked;
  try{localStorage.setItem(k==="autoSb"?"sano_autosb":k==="cfe"?"sano_cfe":k==="pv"?"sano_pv":k==="lifeSel"?"sano_lsel":"sano_auto1",t.checked?"1":"0")}catch(x){}if(k==="pv"&&G)render();
  if(k==="autoSb"&&G&&!G.tut&&!G.over&&!G.replay)setAsb(t.checked)
+ if(k==="lifeSel"&&G&&!G.tut&&!G.over&&!G.replay&&!(G.net&&G.net.spec)){const ct=G.ctl||(G.init&&G.init.ctl)||["human","human"];(G.net?[G.net.me]:[0,1].filter(i=>ct[i]==="human")).forEach(i=>{if(!!(G.ls&&G.ls[i])!==!!t.checked)setLs(i,t.checked)})}
  render()}
 function humanAuto(){if(!G||G.over||G.tut||G.replay||!UI.auto1||SIM)return;const q=G.pend[0];if(!q||isAI(owner(q))||humanAuto.t)return;let f=null;
  if(q.k==="tgt"&&!q.opt){const c=cands(q);if(c.length===1)f=()=>pTgt(...c[0])}
@@ -1982,8 +1983,10 @@ function dropAt(el){if(!el||!el.closest||!DRG)return null;
   if(el.closest(".mat.own .zone.pwz"))return{z:"pw"};
   const sl=el.closest(".mat.own .slot");if(sl&&c.t==="HERO"&&sl.classList.contains("empty"))return{z:"slot",s:sl.dataset.s};
   if(c.t==="ITEM"&&el.closest(".mat"))return{z:"use"};return null}
+ {const os=el.closest(".mat.own .slot[data-s]");if(os&&G.ph==="standby"&&!G.sw){const v=os.dataset.s,ts=v==="f"?"f":/^[0-9]$/.test(v)?+v:null;
+  if(ts!==null&&DRG.s==="f"&&ts!=="f"&&ts<R.back)return{z:"sw",k:ts};if(ts==="f"&&DRG.s!=="f")return{z:"sw",k:DRG.s}}}
  const tg=el.closest(".mat.opp [data-s]");return tg?{z:"atk",s:tg.dataset.s}:null}
-function doDrop(d,t){const q=s=>document.querySelector(s);
+function doDrop(d,t){const q=s=>document.querySelector(s);if(t.z==="sw"){sel=null;return sw(t.k)}
  if(d.k==="hand"){sel={k:"hand",i:d.i};render();const b=t.z==="pw"?q("[data-pw]"):t.z==="use"?q("[data-use]"):q(`[data-pl="${t.s}"]`);if(b&&!b.disabled)b.click()}
  else{sel={k:"hero",s:d.s};render();const el=q(`.mat.opp [data-s="${t.s}"]`);if(el)el.click()}}
 
@@ -2325,9 +2328,9 @@ function netCanDeck(){const S=NET.st,host=NET.role==="host";return S==="idle"||(
 function netDeckChanged(){if(NET.role!=="guest"||NET.st!=="joined"||!NET.conn)return;const r=resolveDeck(2);netSend({t:"deck",deck:r.err?null:{pj:r.pj,cards:r.cards}});NET.msg=r.err?"使うデッキ:"+r.err+"(直すまで対戦を始められません)":"デッキを変更しました。相手にも伝わっています";render()}
 function netEnsureSel(){try{if(UI.sel[2]==null){UI.sel[2]=UI.sel[0];UI.pc[2]=UI.pc[0]||""}}catch(e){}}
 // 自分が行ってよい操作か(相手の番の操作・相手の選択は送らない)
-function netMine(n,a){if(n==="setAsb")return false;if(n==="surrender")return a[0]===1-G.net.me;const q=G.pend[0];return(q?owner(q):G.a)===G.net.me}
+function netMine(n,a){if(n==="setAsb")return false;if(n==="setLs")return a[0]===G.net.me;if(n==="surrender")return a[0]===1-G.net.me;const q=G.pend[0];return(q?owner(q):G.a)===G.net.me}
 // 相手から届いた操作を行ってよいか(相手の番の操作・相手の選択だけ。こちらの番の操作が届いたら実行しない)
-function netTheirs(n,a){if(n==="setAsb"||!NF(n))return false;if(n==="surrender")return a[0]===G.net.me;const q=G.pend[0];return(q?owner(q):G.a)===1-G.net.me}
+function netTheirs(n,a){if(n==="setAsb"||!NF(n))return false;if(n==="setLs")return a[0]===1-G.net.me;if(n==="surrender")return a[0]===G.net.me;const q=G.pend[0];return(q?owner(q):G.a)===1-G.net.me}
 // 相手のデッキが使えるか(改造したページなどから届いた、ルールに合わないデッキで対戦を始めない)。cards が null のときは自動作成
 function netDeckOk(d){try{if(!d||typeof d!=="object")return false;const P=CB[+d.pj];if(!P||P.t!=="PROJECT")return false;if(d.cards==null)return true;
  return Array.isArray(d.cards)&&d.cards.every(c=>Number.isInteger(c)&&CB[c])&&!validate(+d.pj,d.cards).length}catch(e){return false}}
@@ -2880,7 +2883,7 @@ tc("R9",[],"第16条4:HPが変わってもすぐには退場せず、次のダ�
 tc("R10",[],"第26条:山札0枚でのドローは引けずに続行/山札が足りなければある分だけ見る",()=>{TS({p0:{hand:[21],pw:3,deck:[]}});P(21,"f");eq(G.p[0].hand.length,0,"手札");ok(!G.over,"ゲームが終わった");TS({p0:{hand:[62],pw:4,deck:[34]}});P(62,"f");K(34);ok(G.p[0].hand.includes(34),"手札にない")});
 tc("R11",[42,22],"Q3:まちゴンの攻撃中にNo.22で出た新しい前衛にも攻撃できる",()=>{TS({p0:{f:42,b:[4]},p1:{f:41,hand:[22]}});A("f","f");PQ("play22");p22("f");eq(slot_(1,"f"),22,"相手の新しい前衛");ok(m42ok(0,"f"),"新しい前衛に攻撃できない");A("f","f");eq(G.p[1].f.d,50,"新しい前衛へのダメージ")});
 tc("R12",[],"第13条:HPちょうどのダメージでもライフが減る/ヒーローもHPちょうどで退場",()=>{TS({p0:{f:29}});A("f","p");eq(life_(1),4,"HP90にダメージ90");TS({p0:{f:21},p1:{f:21}});A("f","f");eq(slot_(1,"f"),null,"HP80に攻撃力80")});
-tc("S1",[],"操作の記録の番号(RECF)の並びが変わっていない/フレンド対戦で全部の操作を受け取れる(RECF には末尾にだけ追加する。足したらここにも足す)",()=>{eq(RECF.join(","),"addPower,play,useItem,attack,sw,endTurn,u70,pTgt,pPick,pSkip,pYes,p22,pRedir,pAttr,pSlot,pPw,p52,s9,toMain,surrender,setAsb,pOrd,pLife","RECF の並び");RECF.forEach(n=>ok(typeof NF(n)==="function"&&NF(n)===globalThis[n],"フレンド対戦で受け取れない操作:"+n));ok(NF("render")===null,"RECF にない関数を引けてしまう")});
+tc("S1",[],"操作の記録の番号(RECF)の並びが変わっていない/フレンド対戦で全部の操作を受け取れる(RECF には末尾にだけ追加する。足したらここにも足す)",()=>{eq(RECF.join(","),"addPower,play,useItem,attack,sw,endTurn,u70,pTgt,pPick,pSkip,pYes,p22,pRedir,pAttr,pSlot,pPw,p52,s9,toMain,surrender,setAsb,pOrd,pLife,setLs","RECF の並び");RECF.forEach(n=>ok(typeof NF(n)==="function"&&NF(n)===globalThis[n],"フレンド対戦で受け取れない操作:"+n));ok(NF("render")===null,"RECF にない関数を引けてしまう")});
 tc("S3",[7,22,31],"フレンド対戦:相手の番に発動する効果の選択(のりザエモンの攻撃の変更・No.22の登場・No.31の退場時の効果)を相手から受け取れる",()=>{const kS=netSend,kN={...NET},sent=[];netSend=m=>sent.push(m);
  const net=(me,role)=>{G.acts=G.acts||[];G.net={me,n:1,sent:0};NET.role=role},rcv=(n,...a)=>netRecv({t:"acts",n:1,k:G.acts.length,a:[[RECF.indexOf(n),...a]]});
  try{TS({p0:{f:21},p1:{f:16,b:[7,25]}});net(0,"host");A("f",1);PQ("redir");rcv("pRedir",0);eq(slot_(1,0),null,"のりザエモンの攻撃の変更を受け取れない");eq(G.p[1].b[1].d,0,"元の対象にダメージ");
@@ -3046,8 +3049,9 @@ TUT.push({t:"便利な機能",d:"ルール早見・攻撃力の内訳・効果�
 
 
 // ===== 第3回の追加(2026-11-20):バージョン表示・効果の順番・ターン終了の確認・キー操作・ログ・管理機能 =====
-const APP_VER="2026.12.03e";
+const APP_VER="2026.12.03f";
 const CHG=[
+ {v:"2026.12.03f",d:"2026-12-03",l:["「ライフを失うとき自分で選ぶ」を試合の途中で切り替えても、その試合からすぐ効くようにした(フレンド対戦では相手にも伝わる)","スタンバイフェイズのスイッチを、ヒーローのドラッグ&ドロップでもできるようにした(前衛を後衛の枠へ、または後衛を前衛の枠へ)"]},
  {v:"2026.12.03e",d:"2026-12-03",l:["ターン終了は1回押すだけで終わるようにした(まだ行動できるときの確認をなくした)","スタンバイフェイズ:手札を使う・パワーを置く・攻撃する前ならスイッチができ、それらをすると自動でメインフェイズに進むようにした(スタンバイの自動スキップの設定はなくした)"]},
  {v:"2026.12.03d",d:"2026-12-03",l:["デッキ構築:デッキを作る・編集するときは編集の画面だけを出す(「← デッキの一覧へ」で戻る)","メニューの各ページの枠・角・ボタンの線をそろえ、左の説明欄はデッキ編集のときだけ出すようにした。各ページの主なボタンは金色(ゲーム開始・新規作成・保存)","スマホ:メニューを画面の下のタブバー(ホーム・CPU対戦・フレンド・デッキ・その他)にした"]},
  {v:"2026.12.03c",d:"2026-12-03",l:["ホーム:対戦の記録がまだないときは、「はじめての方へ」(チュートリアルとおすすめデッキ)を出すようにした","上のバー:対戦画面の切り替え・画像の表示・保存先の説明を、右上の歯車(設定)の中にまとめた","CPU対戦:「ゲーム開始」を大きく真ん中に。AIの速さ・ドロー・効果音・ルール早見は「細かい設定」にたたんだ","詰めトレカ(新しい対戦画面):問題文が読みにくかったのを直し、PCでは問題とボタンを左の欄のいちばん上に出すようにした","対戦画面(PC・新):手札をもう少し上まで見えるようにした"]},
@@ -3125,6 +3129,9 @@ function pOrd(k){const q=G.pend[0];if(!q||q.k!=="ord")return;snap();const g=ordG
 function ordHTML(q){const s=ordSrcs(ordGrp(q));return`<b>P${q.pi+1}</b> 自分の効果が同時に発動しました。先に処理する効果を選んでください: `+s.map((x,i)=>`<button data-od="${i}">${esc(x)}</button>`).join("")}
 RECF.push("pOrd");pOrd=recWrap("pOrd",pOrd);
 RECF.push("pLife");pLife=recWrap("pLife",pLife);
+// 試合の途中で「ライフを失うとき自分で選ぶ」を切り替える(pi の席の設定)
+function setLs(pi,v){if(!G)return;G.ls=G.ls?[...G.ls]:[false,false];G.ls[pi]=!!v;log(`P${pi+1}:ライフを失うとき自分で選ぶ ${v?"オン":"オフ"}`);render()}
+RECF.push("setLs");setLs=recWrap("setLs",setLs);
 
 // --- ログの色分けとコピー ---
 function logLine(s){const t=String(s),c=/勝利/.test(t)?"lgw":/ライフ/.test(t)?"lgl":/退場/.test(t)?"lgo":/ダメージ/.test(t)?"lgd":/不発|できない|使えな|上限|切れ/.test(t)?"lgx":/ターン開始|エンドフェイズ/.test(t)?"lgt":"";
