@@ -1095,6 +1095,77 @@ body.pdrag,body.pdrag *{-webkit-user-select:none!important;user-select:none!impo
 .dghost{position:fixed;left:0;top:0;z-index:9999;pointer-events:none;will-change:transform;margin:0!important;border-radius:8px;background-size:cover;background-position:center;box-shadow:0 12px 26px rgba(0,0,0,.55);opacity:.93;overflow:hidden;transition:none!important;animation:none!important}
 .dsrc{opacity:.35!important}
 .dhov{outline:3px solid #f5c542!important;outline-offset:2px!important}
+
+/* ===== スマホのデッキ構築(2026-12-03m) ===== */
+body.bdsp #app.thm .thbnav,body.bdsp .thbsheet{display:none !important}
+#app.bdsp .detp{display:none !important}
+#app.bdsp .wrap{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+body.bddk{overflow:hidden}
+/* 上の帯 */
+#app.bdsp .thedh.bdtop{position:sticky;top:0;z-index:22;margin:0 -10px 8px;padding:6px 10px;gap:8px;background:#1d3247;border-bottom:2px solid rgba(205,215,226,.35);box-shadow:0 4px 10px rgba(0,0,0,.25)}
+#app.bdsp .bdtop>button{min-height:42px;padding:0 12px;flex:none}
+#app.bdsp .bdtop>button[data-act="close"]{width:44px;padding:0;font-size:20px}
+#app.bdsp .bdnm{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.2}
+#app.bdsp .bdnm small{font-size:10.5px;color:#9fb4c2}
+#app.bdsp .bdnm b{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#app.bdsp .bdct{flex:none;font-size:13px;font-weight:800;color:#c9d4de;padding:4px 8px;border-radius:8px;background:#29425c;border:2px solid rgba(205,215,226,.4)}
+#app.bdsp .bdct b{font-size:18px;color:#fff}
+#app.bdsp .bdct.ok{border-color:#5fd38a}#app.bdsp .bdct.ok b{color:#7fe3a2}
+#app.bdsp .bdct.ng{border-color:#ff6b6b}#app.bdsp .bdct.ng b{color:#ff8a8a}
+#app.bdsp .bdtop .bdsv{font-weight:900;min-width:64px}
+#app.thm.bdsp .wrap:not(.zkw) .mainc .bdtop button.bdsv.sv{background:#29425c !important;color:#9fb4c2 !important;border-color:rgba(205,215,226,.4) !important}
+/* ステップ1:プロジェクト */
+#app.bdsp .bdpjt{display:block;width:100%;min-height:42px;margin:2px 0 6px;text-align:left;padding:0 12px !important;font-size:13.5px}
+#app.bdsp .thpjs.bdhide{display:none}
+#app.bdsp .thpjs{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:2px 0 8px}
+#app.bdsp .thpjs button{min-width:0;padding:7px 8px !important}
+#app.bdsp .thpjs button b{font-size:12.5px}
+#app.bdsp .thpjs button span{flex-wrap:wrap}
+#app.bdsp .pjbox{flex-direction:row;gap:10px;padding:8px;margin:4px 0}
+#app.bdsp .pjbox img{width:84px;max-height:none}
+#app.bdsp .pjbox .pjb-x{font-size:12px;margin:4px 0}
+#app.bdsp .pjbox .pjb-fl{display:none}
+#app.bdsp .pjbox .pjb-n{font-size:11px}
+/* ステップ2:絞り込み */
+#app.bdsp .bdfrow{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+#app.bdsp .bdfrow>*{display:none}
+#app.bdsp .bdfrow>#fq{display:block;order:-2;flex:1 1 0;min-width:0;min-height:42px;font-size:16px}
+#app.bdsp .bdfrow>.bdfb{display:block;order:-1;flex:none;min-height:42px;padding:0 12px !important}
+#app.bdsp .bdfrow>.bdfb.on{border-color:#4fc3ff !important;color:#4fc3ff !important}
+#app.bdsp .bdfrow.open>*{display:flex}
+#app.bdsp .bdfrow.open>#fq{flex:1 1 55%}
+#app.bdsp .bdfrow.open>select{display:block;flex:1 1 calc(50% - 6px);min-height:40px;font-size:15px}
+#app.bdsp .bdfrow.open>.srt7{flex:1 1 100%;gap:6px;align-items:center}
+#app.bdsp .bdfrow.open>.srt7 select{flex:1;min-height:40px;font-size:15px}
+#app.bdsp .bdfrow.open>label{flex:1 1 100%;min-height:36px;align-items:center;gap:6px}
+#app.bdsp .bdact{margin:6px 0 2px;font-size:12.5px;color:#4fc3ff;display:flex;align-items:center;gap:8px}
+#app.bdsp .bdact button{min-height:32px;padding:0 10px !important}
+/* カードの一覧:ページごと動かす。カードの下に −・枚数・+ */
+#app.thm.bdsp .bl .pool{max-height:none;overflow:visible;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 8px;padding:8px 0}
+@media (min-width:560px){#app.thm.bdsp .bl .pool{grid-template-columns:repeat(4,minmax(0,1fr))}}
+#app.thm.bdsp .bl .pc:has(>.th) .row{position:static;display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:4px;margin-top:5px !important;pointer-events:auto}
+#app.thm.bdsp .bl .pc:has(>.th) .row span{order:0;position:static !important;flex:1;text-align:center;font-size:13px;font-weight:900;min-width:0;height:auto;padding:0;border:0;background:none;color:#4fc3ff}
+#app.thm.bdsp .bl .pc:has(>.th) .row span:empty::before{content:"0枚";color:#9fb4c2;font-weight:700}
+#app.thm.bdsp .bl .pc:has(>.th) .row button[data-act]{display:flex !important;position:static !important;opacity:1 !important;width:40px;height:36px;min-height:0;padding:0 !important;align-items:center;justify-content:center;border-radius:8px !important;font-size:20px;font-weight:900}
+#app.thm.bdsp .bl .pc:has(>.th) .row button[data-act="add"]{order:1}
+@media (max-width:400px){#app.thm.bdsp .bl .pc:has(>.th) .row{gap:2px}#app.thm.bdsp .bl .pc:has(>.th) .row button[data-act]{width:34px;height:34px;font-size:18px}#app.thm.bdsp .bl .pc:has(>.th) .row span{font-size:12px;letter-spacing:-.02em}}
+#app.bdsp .bdfrow.open>.srt7{white-space:nowrap}
+#app.bdsp .bl>div{min-width:0}#app.bdsp .bdfrow select{min-width:0;max-width:100%}#app.bdsp .bdfrow.open>.srt7 select{min-width:0;width:0;flex:1 1 0}
+#app.thm.bdsp .bl .pc:has(>.th) .row button[data-act="rem"]{order:-1;background:#29425c !important;border:2px solid #b9c4d0 !important;color:#e6ecf3 !important}
+#app.thm.bdsp .bl .pc:has(>.th) .row button:disabled{opacity:.3 !important}
+#app.thm.bdsp .bl .pc.in .th{box-shadow:0 0 0 3px #4fc3ff}
+/* デッキの中身:画面の下に固定。見出しを押すと開く */
+#app.bdsp .dpane{position:fixed;left:0;right:0;top:auto;bottom:0;z-index:24;margin:0;border-radius:14px 14px 0 0;max-height:calc(64px + env(safe-area-inset-bottom));overflow:hidden;padding:0 12px calc(8px + env(safe-area-inset-bottom));background:#1d3247 !important;border:2px solid rgba(205,215,226,.4) !important;border-bottom:0 !important;box-shadow:0 -6px 18px rgba(0,0,0,.35)}
+#app.bdsp .dpane{display:flex;flex-direction:column}#app.bdsp .dpane>*{flex:none;order:2}#app.bdsp .dpane>.dp-h{order:0}#app.bdsp .dpane>.dlist{order:1;margin-bottom:10px}
+#app.bdsp .dpane.open{max-height:78svh;overflow:auto;overscroll-behavior:contain}
+#app.bdsp .dpane .dp-h{position:sticky;top:0;z-index:1;display:flex;align-items:center;gap:8px;min-height:56px;margin:0 -12px;padding:4px 12px 0;background:#1d3247;cursor:pointer}
+#app.bdsp .dpane .dp-h .bdar{font-style:normal;color:#4fc3ff;font-size:14px}
+#app.bdsp .dpane .dp-h .bdhint{margin-left:auto;font-size:13px;font-weight:800;color:#4fc3ff;padding:6px 10px;border:2px solid #4fc3ff;border-radius:8px}
+#app.bdsp .dpane .dp-bar{margin-top:0}
+#app.bdsp .dpane .dlist{max-height:none}
+#app.bdsp .dpane .dl{min-height:44px}
+#app.bdsp .dpane .dl button{width:40px;height:36px;min-height:0;padding:0 !important;font-size:19px;font-weight:900;flex:none}
+#app.bdsp .dpane .dl button[data-act="add"]{margin-left:0}
 </style></head><body><div id="app"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script>
@@ -3237,8 +3308,9 @@ TUT.push({t:"便利な機能",d:"ルール早見・攻撃力の内訳・効果�
 
 
 // ===== 第3回の追加(2026-11-20):バージョン表示・効果の順番・ターン終了の確認・キー操作・ログ・管理機能 =====
-const APP_VER="2026.12.03m";
+const APP_VER="2026.12.03n";
 const CHG=[
+ {v:"2026.12.03n",d:"2026-12-03",l:["スマホのデッキ構築を作り直した:上の帯に「←」・デッキ名・枚数(20枚で緑)・保存(保存済みかもわかる)をいつも出す","スマホ:デッキの中身を画面の下にいつも出し、押すと一覧が開く(一覧でも −・+ で枚数を変えられる)","スマホ:カードの下に「−」「枚数」「+」を大きく並べた。カードの絵を押すと効果が出るだけで、入らない","スマホ:プロジェクトは選んだら一覧を閉じ、「プロジェクトを変える」で開く。絞り込みは検索のとなりの「絞り込み」で開く(絞り込み中は表示と解除ボタン)","スマホ:カードの一覧は枠の中で動かさず、ページごと動かす。デッキ編集中は下のタブバーとPC用の詳細欄を出さない"]},
  {v:"2026.12.03m",d:"2026-12-03",l:["デッキ構築などのメニュー画面で、押すたびに画面全体を2回描き直していたのを1回にした(プロジェクトを選んだときの引っかかりがPCで約4分の1、スマホで約3分の1に)"]},
  {v:"2026.12.03l",d:"2026-12-03",l:["手札のカードを大きくした(PCは盤面のカードより大きく、下を少し隠して並べる。スマホは画面の高さに余裕があれば大きく)","スマホ:幅の狭い画面で「ターン終了」「選ぶのをやめる」などの下のボタンが画面からはみ出していたのを直した","盤面のカードの「守」「注」「攻+20」などのアイコンを、カードの外に出した(PCは上か下、スマホは左)","攻撃済みのヒーローは、文字を重ねずに少し暗くして、右上に小さく「攻撃済」と出すようにした","おすすめデッキなどのたためる欄に、開く・閉じるがわかる矢印を付けた"]},
  {v:"2026.12.03k",d:"2026-12-03",l:["動作を軽くした:PCでカードをドラッグ&ドロップするとき、ブラウザ標準のドラッグをやめ、カードがマウスに付いてなめらかに動くようにした。置ける場所はカードを重ねると黄色の枠で示す","ピンチ・ターン終了・攻撃先の点滅で、盤面全体を毎回描き直さないようにした(見た目はほぼ同じ)","画面の一部で使っていた背景のぼかしをやめた(重くなる原因のため)"]},
@@ -4293,6 +4365,48 @@ if(typeof document!=="undefined"){
  // ドラッグのあとに続けて来る click で、カードを選んだことにしない
  document.addEventListener("click",e=>{if(noClick&&e.isTrusted){noClick=false;e.preventDefault();e.stopPropagation()}},true);
 }
+
+// ===== スマホのデッキ構築(2026-12-03m):上に戻る・枚数・保存、下にデッキの中身、カードごとに −/+ =====
+UI.bdF=false;UI.bdDk=false;UI.bdPj=null;
+// スマホでデッキを編集しているか
+const bdSp=()=>!!(UI.th&&!G&&UI.tab==="build"&&UI.ed&&bdTouch());
+// プロジェクトの一覧を開いているか(新しい空のデッキは最初から開く)
+const bdPjOpen=E=>UI.bdPj&&UI.bdPj.id===E.id?UI.bdPj.o:!!(E.isNew&&!E.cards.length);
+{const F=buildHTML;buildHTML=function(){let h=F.apply(this,arguments);const E=UI.ed;if(!bdSp())return h;try{
+ const n=E.cards.length,errs=validate(E.pj,E.cards),dirty=edDirty(),P=CB[E.pj],FL=UI.f;
+ // 上の帯:戻る・名前・枚数・保存
+ h=h.replace(/<div class="thedh">[\s\S]*?<\/b><\/div>/,`<div class="thedh bdtop"><button data-act="close" aria-label="デッキの一覧へ">←</button><span class="bdnm"><small>${E.isNew?"新しいデッキ":"デッキを編集"}</small><b>${esc(E.name||"無題")}</b></span><span class="bdct ${n===R.deck&&!errs.length?"ok":n>R.deck?"ng":""}"><b>${n}</b>/${R.deck}</span><button data-act="save" class="bdsv ${dirty?"":"sv"}">${dirty?"保存":"保存済み"}</button></div>`);
+ // ステップ1:いまのプロジェクトを1行で出し、一覧は「変える」で開く
+ const op=bdPjOpen(E);
+ h=h.replace('<div class="thstep"><small>ステップ1</small>',`<div class="thstep bdpjh"><small>ステップ1</small>`);
+ h=h.replace('<div class="thpjs"',`<button class="bdpjt" data-bdpj>${op?"▲ プロジェクトの一覧を閉じる":"▼ プロジェクトを変える"}</button><div class="thpjs ${op?"":"bdhide"}"`);
+ h=h.replace("カードの絵を押すと効果が出ます。「+」で1枚入ります。右上の数字が入れた枚数です","カードの絵を押すと効果が出ます。カードの下の「+」「−」で枚数を変えます");
+ // ステップ2:検索のとなりに「絞り込み」。選ぶ欄はそこで開く
+ const act=[FL.set?"第"+FL.set+"弾":"",FL.type?(FL.type==="HERO"?"ヒーロー":"アイテム"):"",FL.attr||"",FL.cost!==""?"コスト"+FL.cost:""].filter(Boolean);
+ h=h.replace(/(<small>ステップ2<\/small>[\s\S]*?<\/div>)<div class="row ai">/,`$1<div class="row ai bdfrow ${UI.bdF?"open":""}"><button class="bdfb ${act.length?"on":""}" data-bdf>${UI.bdF?"▲ 閉じる":"▼ 絞り込み"}${act.length?`(${act.length})`:""}</button>`);
+ if(act.length&&!UI.bdF)h=h.replace('<div class="pool"',`<div class="bdact">${act.map(esc).join("・")}で絞り込み中 <button data-bdfx>解除</button></div><div class="pool"`);
+ // デッキの中身(画面の下):見出しを押すと開く
+ h=h.replace('<div class="dpane"><div class="dp-h">',`<div class="dpane ${UI.bdDk?"open":""}"><div class="dp-h" data-bddk role="button" aria-expanded="${UI.bdDk}"><i class="bdar">${UI.bdDk?"▼":"▲"}</i>`);
+ h=h.replace(/(<div class="dp-h"[^>]*>[\s\S]*?)(<\/div>)/,`$1<span class="bdhint">${UI.bdDk?"閉じる":"中身を見る"}</span>$2`);
+ // 中身の一覧にも「+」(入れられないときは押せない)
+ const cnt={};let my=0;E.cards.forEach(x=>{cnt[CB[x].name]=(cnt[CB[x].name]||0)+1;if(isMayor(x))my++});
+ h=h.replace(/<button data-act="rem" data-n="(\d+)">−<\/button><\/div>/g,(m,s)=>{const c=CB[+s],dis=!c||n>=DMAX||(cnt[c.name]||0)>=R.copies||!legal(E.pj,c)||(isMayor(c.n)&&my>=R.mayor);return`<button data-act="rem" data-n="${s}">−</button><button data-act="add" data-n="${s}" ${dis?"disabled":""}>+</button></div>`});
+ h=h.replace("カードの「+」で入れましょう","上のカードの「+」で入れましょう");
+}catch(e){}return h}}
+// 画面の印(スマホのデッキ構築のときだけ)
+{const _r=render;render=function(){const r=_r.apply(this,arguments);try{if(typeof document!=="undefined"){const on=bdSp(),ap=document.getElementById("app");if(ap)ap.classList.toggle("bdsp",on);document.body.classList.toggle("bdsp",on);document.body.classList.toggle("bddk",on&&!!UI.bdDk)}}catch(e){}return r}}
+if(typeof document!=="undefined")window.addEventListener("click",e=>{const t=e.target;if(!t||!t.closest||!bdSp())return;
+ const k=t.closest("[data-bdpj],[data-bdf],[data-bdfx],[data-bddk]");
+ if(k){e.preventDefault();e.stopPropagation();const E=UI.ed;
+  if(k.hasAttribute("data-bdpj"))UI.bdPj={id:E.id,o:!bdPjOpen(E)};
+  else if(k.hasAttribute("data-bdf"))UI.bdF=!UI.bdF;
+  else if(k.hasAttribute("data-bdfx")){Object.assign(UI.f,{set:"",type:"",attr:"",cost:""});}
+  else UI.bdDk=!UI.bdDk;
+  render();return}
+ // プロジェクトを選んだら一覧を閉じる(選ぶ処理はもとのまま)
+ if(t.closest("[data-thpj]")&&UI.ed)UI.bdPj={id:UI.ed.id,o:false};
+ // 開いたデッキの外を押したら閉じる
+ if(UI.bdDk&&!t.closest(".dpane")&&!t.closest(".thzoom")){UI.bdDk=false;render()}},true);
 
 render();
 </script></body></html>
