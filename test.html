@@ -768,7 +768,6 @@ body.thm::before,body.thm::after,body.th-h::before,body.th-h::after{display:none
 #app.thm .hero-opt{font-size:12px;opacity:.8}
 #app.thm nav.tabs{gap:22px;flex-wrap:wrap}
 #app.thm nav.tabs button{background:transparent !important;border:0 !important;border-radius:0 !important;box-shadow:none !important;color:#9fb4c2;font-weight:900;font-size:15px;padding:12px 2px 10px;border-bottom:4px solid transparent !important}
-#app.thm nav.tabs button[data-v="play"],#app.thm nav.tabs button[data-v="build"],#app.thm nav.tabs button[data-v="tut"]{margin-left:14px}
 #app.thm nav.tabs button.on{color:#e6ecf3;border-bottom-color:#fff !important}
 #app.thm nav.tabs button svg{display:none}
 #app.thm .stline{color:#9fb4c2}
@@ -2991,8 +2990,9 @@ TUT.push({t:"便利な機能",d:"ルール早見・攻撃力の内訳・効果�
 
 
 // ===== 第3回の追加(2026-11-20):バージョン表示・効果の順番・ターン終了の確認・キー操作・ログ・管理機能 =====
-const APP_VER="2026.12.03a";
+const APP_VER="2026.12.03b";
 const CHG=[
+ {v:"2026.12.03b",d:"2026-12-03",l:["メニューの区切りの間をなくし、カード図鑑をいちばん右に移した(ホームのタイルも同じ順)"]},
  {v:"2026.12.03a",d:"2026-12-03",l:["メニューの並びを「ホーム|CPU対戦・フレンド対戦|デッキ構築・カード図鑑|チュートリアル・詰めトレカ」(遊ぶ→準備→練習)にした","メニューの各ページの背景を明るくした","ホームの更新情報の表示をなくした"]},
  {v:"2026.12.02zc",d:"2026-12-02",l:["PCの新しい対戦画面を見本(案H)どおりに作り直した:公式プレイシートのヒーローエリアの絵の上にカードを置き、カードを大きく表示。ライフとパワーは左、デッキと捨て札は右に置いた","左上に設定(歯車)とログ、右にターン数とフェイズ(スタンバイ・メイン・エンド)とターン終了。表示の切り替え・降参・ルール早見・不具合の報告は設定の中に移した","手札は画面の下に重ねて表示し、カードに乗せると持ち上がる"]},
  {v:"2026.12.02zb",d:"2026-12-02",l:["デッキ構築(新しい画面):プロジェクトは文字のボタンで選ぶ形にし、カードは絵の一覧から押して入れる形にした(ステップ1・ステップ2)","対戦画面(新):捨て札などの一覧が手札の下に隠れて「閉じる」が押せなかったのを直した(一覧は盤面の上に出す)","対戦画面(新):PCで画面の幅が狭いとき、盤面が右の欄にはみ出していたのを直した(幅に合わせて盤面を小さくする)","自分のライフが減ったとき、カードが相手の手札へ飛ぶ動きになっていたのを直した(自分の手札へ飛ぶ)","新しい画面の暗いところと明るいところの差をやわらげた(白い枠線を少し落ち着いた色に、黒い面を少し明るく)"]},
@@ -3701,7 +3701,7 @@ let THIMG=null;
 function thTabs(){{const k=TABS.findIndex(t=>t[0]==="img");if(k>=0&&!THIMG)THIMG=TABS[k];const ok=!!ST.assets;if(!ok&&k>=0)TABS.splice(k,1);if(ok&&k<0&&THIMG)TABS.push(THIMG);if(!ok&&UI.tab==="img")UI.tab=UI.th?"home":"play"}
  const h=TABS.findIndex(t=>t[0]==="home");if(UI.th&&h<0)TABS.unshift(["home","ホーム",THHI]);if(!UI.th&&h>=0)TABS.splice(h,1);const p=TABS.find(t=>t[0]==="play");if(p)p[1]=UI.th?"CPU対戦":"対戦の準備";if(!UI.th&&UI.tab==="home")UI.tab="play";
  if(!THORD0)THORD0=TABS.map(t=>t[0]).filter(k=>k!=="home");
- const ord=UI.th?["home","play","net","build","zk","tut","pz"]:["home",...THORD0];const ix=k=>{const i=ord.indexOf(k);return i<0?99:i};
+ const ord=UI.th?["home","play","net","build","tut","pz","zk"]:["home",...THORD0];const ix=k=>{const i=ord.indexOf(k);return i<0?99:i};
  TABS.sort((a,b)=>ix(a[0])-ix(b[0]))}
 let THORD0=null;
 function thHome(){const fan=[31,105,29,33,104,56].filter(n=>CB[n]);const n=fan.length;
@@ -3714,7 +3714,7 @@ function thHome(){const fan=[31,105,29,33,104,56].filter(n=>CB[n]);const n=fan.l
  const ch=CHG&&CHG[0];
  return`<div class="thhome"><div class="thkv"><img src="img/d5819826053159af2efe1c308eebd539.jpg" alt="SANOヒーローズトレカ"><div class="fan">${f}</div></div>
  <div class="throw"><div class="thplay"><div class="thpp"><i class="thc p" style="${u0?`--u:url('${u0}')`:""}"></i><div><button class="gold" data-act="tab" data-v="play">CPU対戦</button></div></div><div class="thpp"><i class="thc p" style="${u1?`--u:url('${u1}')`:""}"></i><div><button data-act="tab" data-v="net">フレンド対戦</button></div></div></div>
- <div class="thtiles">${tile("tut","チュートリアル",`${td} / ${TUT.length} 章クリア`,41)}${tile("build","デッキ構築",`保存したデッキ ${ST.mine.length}`,29)}${tile("zk","カード図鑑",`使ったカード ${got} / ${C.length}`,33)}${tile("pz","詰めトレカ",`${pzs} / ${PUZ.length} 問`,104)}</div>
+ <div class="thtiles">${tile("build","デッキ構築",`保存したデッキ ${ST.mine.length}`,29)}${tile("tut","チュートリアル",`${td} / ${TUT.length} 章クリア`,41)}${tile("pz","詰めトレカ",`${pzs} / ${PUZ.length} 問`,104)}${tile("zk","カード図鑑",`使ったカード ${got} / ${C.length}`,33)}</div>
  <div class="threc"><div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px"><b style="font-size:17px">最近の対戦</b><span class="mut" style="font-size:12px">戦績 ${st.w}勝 ${st.l}敗</span></div>${rec}</div></div></div>`}
 {const F=renderMenu;renderMenu=function(AP){thTabs();const r=F.apply(this,arguments);try{AP.classList.toggle("thm",!!UI.th);AP.classList.toggle("thhomep",!!UI.th&&UI.tab==="home");document.body.classList.toggle("thm",!!UI.th);document.body.classList.remove("th-h")}catch(e){}return r}}
 {const F=buildHTML;buildHTML=function(){if(UI.th&&UI.tab==="home")return thHome();let h=F.apply(this,arguments);const E=UI.ed;
