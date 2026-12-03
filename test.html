@@ -1409,8 +1409,10 @@ function simRun(fn,k){const saved=G,mr=Math.random;SIM++;if(k!=null&&AW.fix)Math
  // 相手の手札は見えない前提:手札を山札に戻して同じ枚数を引き直したことにする(チャンピオンだけは相手の手札を見てよい)
  if(!AW.peek&&SIM===1&&AIPI!=null){const o=G.p[1-AIPI],n=o.hand.length;if(n){o.deck.push(...o.hand);o.hand=[];shuffle(o.deck);o.hand=o.deck.splice(0,n)}}
  let r;try{r=fn()}catch(e){r=-1e9}finally{G=saved;SIM--;Math.random=mr}return r}
-function rollout(){let n=0;while(!G.over&&n++<200){if(G.pend.length){const q=G.pend[0];AIL.normal.pend(q,owner(q));continue}
- if(G.ph==="standby"){G.ph="main";continue}const a=AIL.normal.main(G.a);if(!a)break;a()}}
+// 先読みの中の動き:ふだんは「普通」で進める。AW.rsf があれば、先読みしている側(AIPI)の行動を、その確率で「強い」の軽い版(1手ずつ先読み)で選ぶ(「強い」だけ)
+function rollout(){const rp=AW.rsf&&SIM===1?AW.rsf:0;let n=0;while(!G.over&&n++<200){if(G.pend.length){const q=G.pend[0];AIL.normal.pend(q,owner(q));continue}
+ if(G.ph==="standby"){G.ph="main";continue}const use=rp&&G.a===AIPI&&Math.random()<rp;let a=use?withAW(RSL,AIL.strong.main)(G.a):AIL.normal.main(G.a);if(!a&&use)a=AIL.normal.main(G.a);if(!a)break;a()}}
+const RSL={nest:0,ply2:0,n:1,top:0,p3:0,rsf:0};
 function threat(pi){const op=1-pi,me=G.p[pi],at=hs(op).filter(x=>x.h.c!==94).map(x=>atkOf(op,x.s));if(!at.length)return 0;
  const sum=at.reduce((a,b)=>a+b,0);let t=0;
  if(me.f){if(sum>=hpOf(pi,"f")){t+=40+val(me.f.c)*0.4;if(![27,50].includes(me.f.c))t+=90}}
@@ -1498,7 +1500,7 @@ AIL.strong={
   if(!o.length)return pSkip();if(o.length===1)return o[0]();
   return(bestOf(pi,o)||o[0])()}};
 
-const AWS={...AW},AWC={...AW,n:6,top:3,n2:24,...{"life":187.522,"pw":43.521,"hand":8.962,"hero":46.502,"atk":0.709,"hp":0.622,"front":4.564,"empty":32.658,"dk":10.807,"hc":1.994},peek:1,nest:1};
+AW.rsf=0.25;const AWS={...AW},AWC={...AW,rsf:0,n:6,top:3,n2:24,...{"life":187.522,"pw":43.521,"hand":8.962,"hero":46.502,"atk":0.709,"hp":0.622,"front":4.564,"empty":32.658,"dk":10.807,"hc":1.994},peek:1,nest:1};
 const withAW=(w,f)=>function(...x){const o={...AW};Object.assign(AW,w);try{return f.apply(this,x)}finally{Object.assign(AW,o)}};
 // チャンピオン:「強い」と同じ先読みに、自己対戦で自動調整した評価の重み(相手の手札の中身も評価)を使う
 // プロジェクトごとの戦い方:自己対戦で、プロジェクトごと(AWP)・対面ごと(AWM、"自分-相手")に評価の重みを調整した
@@ -3308,8 +3310,9 @@ TUT.push({t:"便利な機能",d:"ルール早見・攻撃力の内訳・効果�
 
 
 // ===== 第3回の追加(2026-11-20):バージョン表示・効果の順番・ターン終了の確認・キー操作・ログ・管理機能 =====
-const APP_VER="2026.12.03n";
+const APP_VER="2026.12.03o";
 const CHG=[
+ {v:"2026.12.03o",d:"2026-12-03",l:["AI「強い」の先読みを見直した(先読みの中の自分の動きを、ときどき「強い」の判断で進める)"]},
  {v:"2026.12.03n",d:"2026-12-03",l:["スマホのデッキ構築を作り直した:上の帯に「←」・デッキ名・枚数(20枚で緑)・保存(保存済みかもわかる)をいつも出す","スマホ:デッキの中身を画面の下にいつも出し、押すと一覧が開く(一覧でも −・+ で枚数を変えられる)","スマホ:カードの下に「−」「枚数」「+」を大きく並べた。カードの絵を押すと効果が出るだけで、入らない","スマホ:プロジェクトは選んだら一覧を閉じ、「プロジェクトを変える」で開く。絞り込みは検索のとなりの「絞り込み」で開く(絞り込み中は表示と解除ボタン)","スマホ:カードの一覧は枠の中で動かさず、ページごと動かす。デッキ編集中は下のタブバーとPC用の詳細欄を出さない"]},
  {v:"2026.12.03m",d:"2026-12-03",l:["デッキ構築などのメニュー画面で、押すたびに画面全体を2回描き直していたのを1回にした(プロジェクトを選んだときの引っかかりがPCで約4分の1、スマホで約3分の1に)"]},
  {v:"2026.12.03l",d:"2026-12-03",l:["手札のカードを大きくした(PCは盤面のカードより大きく、下を少し隠して並べる。スマホは画面の高さに余裕があれば大きく)","スマホ:幅の狭い画面で「ターン終了」「選ぶのをやめる」などの下のボタンが画面からはみ出していたのを直した","盤面のカードの「守」「注」「攻+20」などのアイコンを、カードの外に出した(PCは上か下、スマホは左)","攻撃済みのヒーローは、文字を重ねずに少し暗くして、右上に小さく「攻撃済」と出すようにした","おすすめデッキなどのたためる欄に、開く・閉じるがわかる矢印を付けた"]},
