@@ -1025,6 +1025,13 @@ body.spbars #netbar>*{flex:none}
 #app.th-h.lay-pc .handz .card.hc:hover,#app.th-h.lay-pc .handz .card.hc.sel{transform:translateY(-6px) rotate(0deg)}
 @media (min-height:740px){#app.spg .handz .card.hc{flex:0 0 68px;width:68px}#app.spg .handz .card.hc.im{height:95px}}
 @media (max-height:739px){#app.spg .handz .card.hc{flex:0 0 60px;width:60px}#app.spg .handz .card.hc.im{height:84px}}
+/* たためる欄(おすすめデッキなど)に、開く・閉じるがわかる矢印 */
+.rcwrap>summary,#app.thm details.thbtd>summary,#app.thm details.thmore>summary{list-style:none}
+.rcwrap>summary::-webkit-details-marker,#app.thm details.thbtd>summary::-webkit-details-marker,#app.thm details.thmore>summary::-webkit-details-marker{display:none}
+.rcwrap>summary::before,#app.thm details.thbtd>summary::before,#app.thm details.thmore>summary::before{content:"";display:inline-block;flex:none;width:0;height:0;border-style:solid;border-width:6px 0 6px 9px;border-color:transparent transparent transparent currentColor;margin-right:8px;vertical-align:middle;transition:transform .15s}
+.rcwrap[open]>summary::before,#app.thm details.thbtd[open]>summary::before,#app.thm details.thmore[open]>summary::before{transform:rotate(90deg)}
+.rcwrap>summary::after{content:"開く";margin-left:auto;font-size:12px;font-weight:800;opacity:.75}
+.rcwrap[open]>summary::after{content:"閉じる"}
 /* 盤面のカード:守・注などのアイコンはカードの外(上の縁の外側)に出して、絵に重ねない */
 #app.th-h .mat .slot:has(>.sti),#app.th-h .mat .slot:has(.sti){overflow:visible}
 #app.th-h .mat .slot .sti{top:auto;bottom:calc(100% + 2px);left:50%;transform:translateX(-50%);flex-direction:row;flex-wrap:nowrap;gap:2px;z-index:4;pointer-events:auto}
@@ -3232,7 +3239,7 @@ TUT.push({t:"便利な機能",d:"ルール早見・攻撃力の内訳・効果�
 // ===== 第3回の追加(2026-11-20):バージョン表示・効果の順番・ターン終了の確認・キー操作・ログ・管理機能 =====
 const APP_VER="2026.12.03l";
 const CHG=[
- {v:"2026.12.03l",d:"2026-12-03",l:["手札のカードを大きくした(PCは盤面のカードより大きく、下を少し隠して並べる。スマホは画面の高さに余裕があれば大きく)","スマホ:幅の狭い画面で「ターン終了」「選ぶのをやめる」などの下のボタンが画面からはみ出していたのを直した","盤面のカードの「守」「注」「攻+20」などのアイコンを、カードの外に出した(PCは上か下、スマホは左)","攻撃済みのヒーローは、文字を重ねずに少し暗くして、右上に小さく「攻撃済」と出すようにした"]},
+ {v:"2026.12.03l",d:"2026-12-03",l:["手札のカードを大きくした(PCは盤面のカードより大きく、下を少し隠して並べる。スマホは画面の高さに余裕があれば大きく)","スマホ:幅の狭い画面で「ターン終了」「選ぶのをやめる」などの下のボタンが画面からはみ出していたのを直した","盤面のカードの「守」「注」「攻+20」などのアイコンを、カードの外に出した(PCは上か下、スマホは左)","攻撃済みのヒーローは、文字を重ねずに少し暗くして、右上に小さく「攻撃済」と出すようにした","おすすめデッキなどのたためる欄に、開く・閉じるがわかる矢印を付けた"]},
  {v:"2026.12.03k",d:"2026-12-03",l:["動作を軽くした:PCでカードをドラッグ&ドロップするとき、ブラウザ標準のドラッグをやめ、カードがマウスに付いてなめらかに動くようにした。置ける場所はカードを重ねると黄色の枠で示す","ピンチ・ターン終了・攻撃先の点滅で、盤面全体を毎回描き直さないようにした(見た目はほぼ同じ)","画面の一部で使っていた背景のぼかしをやめた(重くなる原因のため)"]},
  {v:"2026.12.03j",d:"2026-12-03",l:["後衛の呼び方を「後衛1・後衛2」から「後衛左・後衛右」に変えた(ボタン・ログ・チュートリアル。持ち主から見た左右)","攻+20 などのアイコンや用語の説明が、マウスを離しても残ることがあったのを直した","PC:パワーが多いとき、パワー置き場から後衛のヒーローにはみ出していたのを、重ねて収めるようにした"]},
  {v:"2026.12.03i",d:"2026-12-03",l:["デッキ構築:「画像を表示」をオフにしてもカードを入れられるようにした(名前・効果と「+」「−」を出す)。画像ありでもカードの右下に「+」を出す","デッキ構築(スマホ):カードの絵を押すと、まず効果を表示し、そこから入れる・抜くようにした。「−」ボタンを大きく","デッキ構築:保存していない変更があるとき、「← デッキの一覧へ」やページを閉じる前に確認する。重なっていた「閉じる」をなくした","スマホの対戦画面:フレンド対戦・リプレイ・詰めトレカの答えの帯が、操作ボタンに重ならないようにした","スマホの対戦画面:盤面のカードを大きく、相手の場が上で切れないようにした。手札の枚数と、横にまだあることを表示。カードの長押しで拡大(iPhoneでも)、相手のカードはタップでも拡大","スマホ:チュートリアルも実戦と同じ画面にした","PC:左の欄の操作ボタンを横に並べて、カード詳細が下に押し出されないようにした。手札が多いときは重ねて左右の欄にかからないように、持ち上げたときのガタつきも直した","盤面の傾きを緩めた。設定で「盤面を平らに表示」も選べる","フレンド対戦:「ターン終了」は2回押しで確定(取り消しができないため)","スタンバイ中に手札を選んでも、スイッチのボタンが消えないようにした","詰めトレカ:1手進めたらヒントの光を消す(別のカードが光り続けていた)","フレンド対戦:部屋コードのコピー(スマホは共有)ボタン。「対戦する」と「観戦する」の欄を分けた","ホーム:CPU対戦・フレンド対戦は画像を含めて枠全体を押せる。スマホでは「はじめての方へ」をいちばん上に","ページのHTMLが二重になっていたのを1つにまとめた"]},
