@@ -750,14 +750,46 @@ body.th-h .thzoom .zt{width:min(520px,92vw);max-height:92vh;overflow:auto;backgr
 #app.th-h.lay-pc.thopt .sidec .opts{position:fixed;left:286px;top:60px;z-index:45;width:380px;max-height:calc(100vh - 80px);overflow:auto;flex-direction:column;gap:6px;padding:14px;background:#111c29;border:2px solid #b9c4d0;border-radius:14px;box-shadow:0 20px 50px rgba(0,0,0,.6)}
 #app.th-h.lay-pc .handz{position:fixed;left:50%;bottom:0;transform:translateX(-50%);z-index:6;margin:0;padding:0;width:auto;max-width:calc(100vw - 480px)}
 #app.th-h.lay-pc .handz .row{padding-top:0}
-#app.th-h.lay-pc .handz .card.hc{transform:translateY(calc(var(--hh)*.46 + var(--hy,0px))) rotate(var(--hr,0deg))}
+#app.th-h.lay-pc .handz .card.hc{transform:translateY(calc(var(--hh)*.32 + var(--hy,0px))) rotate(var(--hr,0deg))}
 #app.th-h.lay-pc .handz .card.hc:hover,#app.th-h.lay-pc .handz .card.hc.sel{transform:translateY(-6px) rotate(0deg)}
 #app.th-h.lay-pc .thoh{right:calc(184px + 30px)}
+#app.th-h .pzbox{background:#29425c !important;border:2px solid #f5c542 !important;border-radius:12px !important;color:#e6ecf3 !important;padding:12px !important;box-shadow:none !important;display:flex;flex-direction:column;gap:8px}
+#app.th-h .pzbox .pzt{color:#f5c542 !important;font-weight:900;font-size:13px}
+#app.th-h .pzbox .pzq{color:#fff !important;font-size:15px;line-height:1.65;font-weight:700}
+#app.th-h .pzbox .pzu{color:#c9d5de !important;font-size:12.5px}
+#app.th-h .pzbox .pzbt{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#app.th-h .pzbox .pzbt button{min-height:40px;margin:0;font-size:13.5px}
+#app.th-h.lay-pc .detp .pzbox{flex:none}
 #app.th-h.lay-pc .mat .slot .ov2{font-size:clamp(9px,calc(var(--k)*25),13px);white-space:nowrap;letter-spacing:-.02em}
 #app.th-h.lay-pc .mat .slot .sti i{font-size:clamp(9px,calc(var(--k)*28),13px)}
 @media (max-width:1250px){#app.th-h.lay-pc .game{grid-template-columns:210px minmax(0,1fr) 150px}#app.th-h.lay-pc{--thH:max(150px,min(calc((100dvh - 96px)/2.2),calc((100vw - 210px - 150px - 90px)/2.06)))}#app.th-h.lay-pc .thoh{right:180px}#app.th-h.lay-pc .handz{max-width:calc(100vw - 380px)}#app.th-h.lay-pc .sidec #end{font-size:17px;padding:12px 6px}#app.th-h.lay-pc.thopt .sidec .opts{left:230px}}
 
 /* ===== 新しいデザイン:対戦以外のページ(#app.thm のとき) ===== */
+#app.thm .thfirst{display:flex;flex-direction:column;gap:8px}
+#app.thm .thfirst>button.p{min-height:44px;font-size:15px}
+#app.thm .threcd{display:flex;align-items:center;gap:10px;padding:6px !important;text-align:left;border:2px solid rgba(205,215,226,.4) !important;border-radius:8px !important;background:#23394f !important;min-height:0}
+#app.thm .threcd i{width:74px;flex:none;border-radius:4px}
+#app.thm .threcd span{display:flex;flex-direction:column;gap:2px;min-width:0}
+#app.thm .threcd b{font-size:14px}#app.thm .threcd small{font-size:11.5px;opacity:.75}
+/* 上のバー:設定は歯車の中へ */
+#app.thm .hero-opt,#app.thm .stline{display:none}
+#app.thm .stline.thmsg{display:flex}
+#app.thm .hero-top{position:relative}
+#app.thm .hero{overflow:visible !important;position:relative;z-index:20}
+#app.thm .thtop{display:flex;align-items:center;gap:10px;margin-left:auto}
+#app.thm .thtop .ver{margin:0}
+#app.thm .thtop button.thgear{width:40px;height:40px;padding:0 !important;display:flex;align-items:center;justify-content:center;border:2px solid rgba(205,215,226,.5) !important;border-radius:10px !important;background:transparent !important;color:#e6ecf3}
+#app.thm .thsetp{position:absolute;right:0;top:calc(100% + 6px);z-index:30;width:min(360px,90vw);display:flex;flex-direction:column;gap:10px;padding:14px;background:#29425c;border:2px solid #b9c4d0;border-radius:12px;box-shadow:0 16px 40px rgba(0,0,0,.45);font-size:13px}
+#app.thm .thsetp .hero-opt{display:flex;flex-direction:column;align-items:flex-start;gap:10px;opacity:1;font-size:13px}
+#app.thm .thsetp p{margin:0;opacity:.85;line-height:1.6}
+/* CPU対戦:始めるボタンを大きく、細かい設定はたたむ */
+#app.thm .thstart{display:flex;align-items:flex-end;justify-content:center;gap:16px;flex-wrap:wrap;margin:14px 0 6px}
+#app.thm .thstart>*{flex:none}
+#app.thm .thstart .fld{min-width:160px;width:auto;margin:0}
+#app.thm .thstart .go{margin:0 !important;min-width:260px;min-height:58px;font-size:20px !important;letter-spacing:.08em}
+#app.thm details.thmore{margin:4px 0 12px;border:2px solid rgba(205,215,226,.35);border-radius:10px;padding:0 12px;background:#29425c}
+#app.thm details.thmore summary{cursor:pointer;padding:10px 0;font-weight:800;font-size:14px}
+#app.thm details.thmore .startbar{border:0;background:none;box-shadow:none;padding:0 0 12px;margin:0}
 html:has(body.thm),body.thm{background:#3d5b78 !important;background-image:none !important}
 body.thm::before,body.thm::after,body.th-h::before,body.th-h::after{display:none !important}
 #app.thm{max-width:1280px;color:#eef3fa}
@@ -2990,8 +3022,9 @@ TUT.push({t:"便利な機能",d:"ルール早見・攻撃力の内訳・効果�
 
 
 // ===== 第3回の追加(2026-11-20):バージョン表示・効果の順番・ターン終了の確認・キー操作・ログ・管理機能 =====
-const APP_VER="2026.12.03b";
+const APP_VER="2026.12.03c";
 const CHG=[
+ {v:"2026.12.03c",d:"2026-12-03",l:["ホーム:対戦の記録がまだないときは、「はじめての方へ」(チュートリアルとおすすめデッキ)を出すようにした","上のバー:対戦画面の切り替え・画像の表示・保存先の説明を、右上の歯車(設定)の中にまとめた","CPU対戦:「ゲーム開始」を大きく真ん中に。AIの速さ・ドロー・効果音・ルール早見は「細かい設定」にたたんだ","詰めトレカ(新しい対戦画面):問題文が読みにくかったのを直し、PCでは問題とボタンを左の欄のいちばん上に出すようにした","対戦画面(PC・新):手札をもう少し上まで見えるようにした"]},
  {v:"2026.12.03b",d:"2026-12-03",l:["メニューの区切りの間をなくし、カード図鑑をいちばん右に移した(ホームのタイルも同じ順)"]},
  {v:"2026.12.03a",d:"2026-12-03",l:["メニューの並びを「ホーム|CPU対戦・フレンド対戦|デッキ構築・カード図鑑|チュートリアル・詰めトレカ」(遊ぶ→準備→練習)にした","メニューの各ページの背景を明るくした","ホームの更新情報の表示をなくした"]},
  {v:"2026.12.02zc",d:"2026-12-02",l:["PCの新しい対戦画面を見本(案H)どおりに作り直した:公式プレイシートのヒーローエリアの絵の上にカードを置き、カードを大きく表示。ライフとパワーは左、デッキと捨て札は右に置いた","左上に設定(歯車)とログ、右にターン数とフェイズ(スタンバイ・メイン・エンド)とターン終了。表示の切り替え・降参・ルール早見・不具合の報告は設定の中に移した","手札は画面の下に重ねて表示し、カードに乗せると持ち上がる"]},
@@ -3715,8 +3748,9 @@ function thHome(){const fan=[31,105,29,33,104,56].filter(n=>CB[n]);const n=fan.l
  return`<div class="thhome"><div class="thkv"><img src="img/d5819826053159af2efe1c308eebd539.jpg" alt="SANOヒーローズトレカ"><div class="fan">${f}</div></div>
  <div class="throw"><div class="thplay"><div class="thpp"><i class="thc p" style="${u0?`--u:url('${u0}')`:""}"></i><div><button class="gold" data-act="tab" data-v="play">CPU対戦</button></div></div><div class="thpp"><i class="thc p" style="${u1?`--u:url('${u1}')`:""}"></i><div><button data-act="tab" data-v="net">フレンド対戦</button></div></div></div>
  <div class="thtiles">${tile("build","デッキ構築",`保存したデッキ ${ST.mine.length}`,29)}${tile("tut","チュートリアル",`${td} / ${TUT.length} 章クリア`,41)}${tile("pz","詰めトレカ",`${pzs} / ${PUZ.length} 問`,104)}${tile("zk","カード図鑑",`使ったカード ${got} / ${C.length}`,33)}</div>
- <div class="threc"><div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px"><b style="font-size:17px">最近の対戦</b><span class="mut" style="font-size:12px">戦績 ${st.w}勝 ${st.l}敗</span></div>${rec}</div></div></div>`}
-{const F=renderMenu;renderMenu=function(AP){thTabs();const r=F.apply(this,arguments);try{AP.classList.toggle("thm",!!UI.th);AP.classList.toggle("thhomep",!!UI.th&&UI.tab==="home");document.body.classList.toggle("thm",!!UI.th);document.body.classList.remove("th-h")}catch(e){}return r}}
+ ${RPS.length?`<div class="threc"><div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px"><b style="font-size:17px">最近の対戦</b><span class="mut" style="font-size:12px">戦績 ${st.w}勝 ${st.l}敗</span></div>${rec}</div>`:
+ `<div class="threc thfirst"><b style="font-size:17px">はじめての方へ</b>${td<TUT.length?`<button class="p" data-act="tab" data-v="tut">チュートリアルで遊び方を覚える</button>`:""}<span class="mut" style="font-size:12.5px;margin-top:4px">おすすめデッキでCPUと対戦してみましょう</span>${RECD.slice(0,4).map((r,k)=>{const d=fromCode(r.code),u=d&&imgUrl(d.pj);return`<button class="threcd" data-threcd="${k}"><i class="thc p" style="${u?`--u:url('${u}')`:""}"></i><span><b>${esc(r.name)}</b><small>${esc(r.lv||"")}</small></span></button>`}).join("")}</div>`}</div></div>`}
+{const F=renderMenu;renderMenu=function(AP){thTabs();const r=F.apply(this,arguments);try{AP.classList.toggle("thm",!!UI.th);AP.classList.toggle("thhomep",!!UI.th&&/^(home|play|net)$/.test(UI.tab));document.body.classList.toggle("thm",!!UI.th);document.body.classList.remove("th-h")}catch(e){}return r}}
 {const F=buildHTML;buildHTML=function(){if(UI.th&&UI.tab==="home")return thHome();let h=F.apply(this,arguments);const E=UI.ed;
  if(UI.th&&E&&UI.tab==="build"){
   h=h.replace('左の一覧の「+」でカードを入れましょう','左のカードの絵を押して入れましょう');
@@ -3744,6 +3778,7 @@ try{if(UI.th&&UI.tab==="play"&&!G&&!/deck=|#net|#pz/.test(location.hash||""))UI.
 // 案H(見本どおり):左上に設定・ログ・表示の切り替え、右にターンとフェイズ
 {const _r=render;render=function(){const r=_r.apply(this,arguments);try{
  const AP=document.getElementById("app");if(!AP||!G||!UI.th||!AP.classList.contains("lay-pc"))return r;const gm=AP.querySelector(".game");if(!gm)return r;
+ {const pb=AP.querySelector(".pzbox"),dp=AP.querySelector(".detp");if(pb&&dp&&pb.parentElement!==dp)dp.prepend(pb)}
  const ti=AP.querySelector(".sidec .tinfo");
  if(ti&&!AP.querySelector(".thbar")){const bar=document.createElement("div");bar.className="thbar";
   const op=ti.querySelector("[data-thopt]");if(op){op.classList.add("gear");op.title=op.textContent;op.setAttribute("aria-label",op.textContent);op.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>';bar.appendChild(op)}
@@ -3756,6 +3791,25 @@ try{if(UI.th&&UI.tab==="play"&&!G&&!/deck=|#net|#pz/.test(location.hash||""))UI.
   ti.innerHTML=`<div class="thturn"><small>ターン</small><b>${n}</b></div><div class="thph">${["スタンバイ","メイン","エンド"].map((t,i)=>`<span class="${i===cur?"on":""}">${t}</span>`).join("")}</div>`;
   if(ph&&!/スタンバイ|メイン|エンド/.test(ph.textContent))ti.insertAdjacentHTML("beforeend",`<span class="mut" style="font-size:12px;text-align:center">${esc(ph.textContent)}</span>`)}
  }catch(e){}return r}}
+
+// メニュー(新):上のバーの設定を歯車にまとめる/CPU対戦の始めるボタン/ホームのおすすめデッキ
+UI.thSet=false;
+{const F=playHTML;playHTML=function(){let h=F.apply(this,arguments);if(!UI.th)return h;try{
+ const m=/<div class="startbar">([\s\S]*?)<button class="p go" data-act="go">ゲーム開始<\/button><\/div>/.exec(h);if(!m)return h;
+ let inner=m[1];const fm=/<label class="fld"><span>先攻<\/span><select data-act="first">[\s\S]*?<\/select><\/label>/.exec(inner);const first=fm?fm[0]:"";if(fm)inner=inner.replace(first,"");
+ h=h.replace(m[0],`<div class="thstart">${first}<button class="p go" data-act="go">ゲーム開始</button></div><details class="thmore" ${UI.thMore?"open":""}><summary>細かい設定(AIの速さ・ドロー・効果音・ルール早見)</summary><div class="startbar">${inner}</div></details>`)}catch(e){}return h}}
+{const F=renderMenu;renderMenu=function(AP){const r=F.apply(this,arguments);try{if(!UI.th)return r;
+ const top=AP.querySelector(".hero-top"),opt=AP.querySelector(".hero-opt"),sl=AP.querySelector("p.stline");if(!top||!opt)return r;
+ const ver=sl&&sl.querySelector(".ver7");const w=document.createElement("div");w.className="thtop";if(ver)w.appendChild(ver);
+ const g=document.createElement("button");g.className="thgear";g.dataset.thset="";g.title="設定";g.setAttribute("aria-label","設定");g.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>';w.appendChild(g);top.appendChild(w);
+ if(UI.thSet){const p=document.createElement("div");p.className="thsetp";p.appendChild(opt);const t=sl&&sl.querySelector("span");if(t){const q=document.createElement("p");q.textContent=t.textContent;p.appendChild(q)}top.appendChild(p)}
+ if(sl&&ST.msg)sl.classList.add("thmsg");
+ const dm=AP.querySelector("details.thmore");if(dm)dm.addEventListener("toggle",()=>{UI.thMore=dm.open});
+}catch(e){}return r}}
+if(typeof document!=="undefined"){document.addEventListener("click",e=>{if(G||!UI.th)return;const t=e.target&&e.target.closest?e.target:null;if(!t)return;
+ const g=t.closest("[data-thset]");if(g){e.preventDefault();e.stopPropagation();UI.thSet=!UI.thSet;render();return}
+ if(UI.thSet&&!t.closest(".thsetp")){UI.thSet=false;render()}
+ const rc=t.closest("[data-threcd]");if(rc){e.preventDefault();e.stopPropagation();UI.sel[0]="rec:"+rc.dataset.threcd;UI.tab="play";UI._top=1;window.scrollTo(0,0);render()}},true)}
 
 render();
 </script></body></html>
