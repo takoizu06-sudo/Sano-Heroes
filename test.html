@@ -580,6 +580,20 @@ html[data-fs="l"] .cpan,html[data-fs="l"] .pvtip,html[data-fs="l"] .sttip,html[d
 .pzb{display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:8px 10px;border-radius:12px;border:1px solid var(--pbd);background:var(--panel);text-align:left;cursor:pointer;min-height:64px}
 .pzb b{font-size:14px}.pzb small{font-size:11px;color:var(--mut);line-height:1.4}.pzb .pzm{font-size:11px;font-weight:800;color:#1f9d55}.pzb .pzm.h{color:#b7791f}.pzb .pzm.a{color:#6b7280}
 .pzb.ok{border-color:color-mix(in srgb,#1f9d55 55%,transparent);background:color-mix(in srgb,#1f9d55 8%,var(--panel))}
+.pze .pzetop,.pze .pzepick,.pze .pzebt{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:8px 0}
+.pze .pzetop input[type=number]{width:4.5em}.pze .pzeq{flex:1 1 320px;display:flex;gap:6px;align-items:center}.pze .pzeq input{flex:1;min-width:0}
+.pze .pzepick select{max-width:100%;flex:1 1 260px}.pze .pzepick input{width:12em}
+.pze .pzecols{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pze .pzecol{border:1px solid var(--pbd,var(--bd));border-radius:12px;padding:8px 10px;min-width:0}
+.pze .pzecol h3{margin:0 0 6px;font-size:15px}.pze .pzeh{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;padding:5px 0;border-bottom:1px dashed var(--pbd,var(--bd))}
+.pze .pzeh>b{min-width:4.5em;font-size:13px}.pze .pzeh select{max-width:100%;min-width:0}.pze .pzehx{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;font-size:12.5px;width:100%;padding-left:4.5em}
+.pze .pzehx input[type=number]{width:4.5em}.pze .pzez{padding:5px 0;border-bottom:1px dashed var(--pbd,var(--bd))}.pze .pzezh{display:flex;gap:8px;align-items:center;font-size:13px}.pze .pzezh small{color:var(--mut)}
+.pze .pzezh button{font-size:12px;padding:2px 8px}.pze .pzezh .pzex{margin-left:auto}.pze .pzecs{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.pze .pzec{display:inline-flex;align-items:center;gap:3px;font-size:12px;border:1px solid var(--pbd,var(--bd));border-radius:8px;padding:1px 2px 1px 6px;background:color-mix(in srgb,currentColor 9%,transparent);color:inherit}
+.pze .pzec.yoko{opacity:.7}.pze .pzec button{font-size:11px;padding:0 5px;min-height:0;line-height:1.5}
+.pze .pzechk,.pze .pzeans{border:1px solid var(--pbd,var(--bd));border-radius:10px;padding:8px 10px;margin:8px 0;font-size:13.5px}.pze ol,.pze ul{margin:4px 0 6px;padding-left:1.6em}
+.pze .pzel{display:flex;gap:6px;align-items:center;padding:4px 0;border-bottom:1px dashed var(--pbd,var(--bd));font-size:13px}.pze .pzel>span{flex:1;min-width:0}.pze .pzel small{display:block;color:var(--mut)}.pze .pzel.on{font-weight:700}
+.pze .pzepub{font-style:normal;font-size:11px;background:#1f8f4e;color:#fff;border-radius:6px;padding:0 5px}.pze .pzecode textarea{width:100%;box-sizing:border-box;font-size:12px}.pze .bad{color:#c62828;border-color:#c62828}
+@media (max-width:760px){.pze .pzecols{grid-template-columns:1fr}.pze .pzehx{padding-left:0}}
 .pzbox{background:var(--panel);border:2px solid color-mix(in srgb,var(--gold) 70%,transparent);border-radius:14px;padding:10px 12px;box-shadow:var(--shd);display:flex;flex-direction:column;gap:6px;color:var(--fg)}
 .pzbox .pzt{font-size:12px;font-weight:800;color:var(--mut)}.pzbox .pzq{font-size:15px;font-weight:800;line-height:1.5}.pzbox .pzu{font-size:12px;color:var(--mut)}
 .pzbox .pzbt{display:flex;gap:6px;flex-wrap:wrap}.pzbox .pzbt button{font-size:12.5px;padding:4px 10px}
@@ -3596,8 +3610,9 @@ TUT.push({t:"便利な機能",d:"ルール早見・攻撃力の内訳・効果�
 
 
 // ===== 第3回の追加(2026-11-20):バージョン表示・効果の順番・ターン終了の確認・キー操作・ログ・管理機能 =====
-const APP_VER="2026.12.04n";
+const APP_VER="2026.12.04o";
 const CHG=[
+ {v:"2026.12.04o",d:"2026-12-04",l:["詰めトレカの盤面エディタ(管理者用。Claude 版は管理タブ「詰めトレカを作る」、どの版でも URL の末尾に #pzedit):両方の前衛・後衛(ダメージ・属性・攻撃済み)・手札・パワー(縦/横)・ライフ・山札・捨て札・プロジェクトのダメージを自由に組める","作った盤面は「試しに解く」で遊べ、勝った手順をそのまま答えにできる。「答えを探す」で最少の手順・攻撃だけで勝てるか・最初の一手で勝ちにつながる数を自動で調べる","問題はブラウザに保存し、Claude 版では「公開する」で全員の詰めトレカの一覧に出る。書き出したコードを渡せば外部版にも入れられる"]},
  {v:"2026.12.04n",d:"2026-12-04",l:["盤面のカードのまわりに出していた、攻撃力・HPの増減のアイコン(攻+20・HP−10 など)と「今だけ」のアイコンを出さないようにした(増減はカードの数字の色と、カードの詳細の「攻撃力・HPの内訳」で見られる)"]},
  {v:"2026.12.04l",d:"2026-12-04",l:["スマホの対戦画面:盤面が1画面に入らないときは盤面を奥へ傾けて、相手の盤面までスクロールなしで見えるようにした","PC の対戦画面:ログを開くと閉じるボタンが隠れて閉じられなかったのを直した(ログの見出しの「✕ 閉じる」か Esc で閉じる)","ドラッグで手札をパワーに置くとき、パワーの欄のまわりで離しても置けるようにした(当たり判定を広げた)"]},
  {v:"2026.12.04k",d:"2026-12-04",l:["詰めトレカ「山札切れ」に第6問を追加(手札を減らしてからグリーンマスターを出し、山札を引き切る)"]},
@@ -3837,11 +3852,11 @@ function ciStore(o,msg){UI.ciMsg="保存中…";UI.ciOk=true;render();ST.db.doc(
 if(typeof document!=="undefined"){document.addEventListener("change",e=>{const t=e.target;if(!t||!t.dataset)return;if(t.dataset.ci==="file"&&t.files&&t.files[0]){ciFile(t.files[0]);t.value=""}else if(t.dataset.cik&&UI.ci)UI.ci.on[t.dataset.cik]=t.checked},true)}
 
 // ===== 管理タブ:タブを追加 =====
-adminHTML=function(){const t=UI.adm,T=[["test","自動テスト"],["ct","盤面テスト"],["rpt","不具合報告"],["check","確認チェックリスト"],["rules","ルール設定"],["cards","カードリスト取り込み"],["book","ルールブック照合"]];
+adminHTML=function(){const t=UI.adm,T=[["test","自動テスト"],["ct","盤面テスト"],["rpt","不具合報告"],["check","確認チェックリスト"],["rules","ルール設定"],["cards","カードリスト取り込み"],["book","ルールブック照合"],["pze","詰めトレカを作る"]];
  const nOpen=UI.rpt.list?UI.rpt.list.filter(x=>!ST.rdone[x.key]).length:0;rptLoad();
  return`<div class="side adm"><div class="sec-h"><b>管理</b><span class="cnt">このタブはシミュレーターの持ち主にだけ表示されます</span></div>
  <nav class="row admtab">${T.map(([k,l])=>`<button data-ed="amtab" data-k="${k}" class="${t===k?"on":""}">${l}${k==="rpt"&&nOpen?` <i class="nw7">${nOpen}</i>`:""}</button>`).join("")}</nav>
- ${t==="test"?adTestHTML():t==="ct"?ctHTML():t==="rpt"?rptHTML():t==="check"?adCheckHTML():t==="rules"?adRulesHTML():t==="cards"?ciHTML():adBookHTML()}</div>`};
+ ${t==="test"?adTestHTML():t==="ct"?ctHTML():t==="rpt"?rptHTML():t==="check"?adCheckHTML():t==="rules"?adRulesHTML():t==="cards"?ciHTML():t==="pze"?pzedHTML():adBookHTML()}</div>`};
 
 // 第17条の自動テスト
 tc("R17",[2,87],"第17条:自分の効果が同時に発動したら、処理する順番を選べる(No.2+No.87)",()=>{TS({p0:{b:[2],f:21,hand:[87],pw:2},p1:{f:41}});const a0=at_(0,"f");U(87);PQ("ord");pOrd(1);PQ("tgt");ok(String(G.pend[0].msg).startsWith("にゅーさつ"),"選んだ効果が先に処理されていない");T(1,"f");T(0,"f");eq(G.p[1].f.d,20,"相手の前衛のダメージ");eq(at_(0,"f"),a0+50,"前衛の攻撃力");eq(G.pend.length,0,"残りの処理");
@@ -4228,13 +4243,15 @@ const PUZ=/*PUZ_BEGIN*/[{"id":"p1lizt","lv":0,"q":"このターンのうちに�
 // 本人の依頼で手作り(2026-12-04):健推サポーターで にっしゃん のHPを10に。にっしゃんが退場すると後衛が1体退場させられる(中級)
 PUZ.push({"id":"pkenpo1","lv":1,"q":"このターンのうちに勝て。相手のライフは残り1枚。","n":6,"sp":{"t":10,"seed":306,"p0":{"pj":39,"f":null,"b":[51,null],"hand":[80,34],"pw":[47,73,7],"disc":[28,9],"life":[100,64],"deck":[53,6,23,42]},"p1":{"pj":89,"f":31,"b":[null,null],"hand":[16,50,59],"pw":[44,97,25,59,27],"disc":[24,12],"life":[77],"deck":[16,59,25,97,24,50]}},"sol":[[1,0,"f"],[7,1,"f"],[3,0,0,"f"],[7,0,0],[2,0],[3,0,"f","p"]]});
 PUZ.push(...[{"id":"pdz1","lv":3,"q":"相手の山札は残り1枚。山札切れの判定で勝て。","n":3,"sp":{"t":9,"seed":301,"p0":{"pj":40,"f":21,"b":[null,null],"hand":[15],"pw":[34,35,87],"disc":[44],"life":[25,49],"deck":[45,47,95,5,1]},"p1":{"pj":89,"f":25,"b":[null,null],"hand":[12,77,24],"pw":[97,25,51,44],"disc":[16,59],"life":[16,27],"deck":[102]}},"sol":[[3,0,"f","f"],[1,0,0],[5]]},{"id":"pdz2","lv":3,"q":"自分の山札は残り1枚。山札切れの判定で勝て。","n":3,"sp":{"t":9,"seed":302,"p0":{"pj":38,"f":16,"b":[null,null],"hand":[36],"pw":[25],"disc":[59],"life":[44,97],"deck":[27]},"p1":{"pj":89,"f":54,"b":[null,null],"hand":[21,62],"pw":[78,96,8,45],"disc":[5],"life":[8,45],"deck":[62,96,21,78,5,45,8]}},"sol":[[3,0,"f","f"],[2,0],[5]]},{"id":"pdz3","lv":3,"q":"相手の山札は残り1枚。ライフは自分2枚・相手3枚。山札切れの判定で勝て。","n":4,"sp":{"t":11,"seed":303,"p0":{"pj":39,"f":null,"b":[21,null],"hand":[48,15],"pw":[35,97,25,44,34],"disc":[1,4],"life":[45,95],"deck":[5,47,1,44]},"p1":{"pj":90,"f":25,"b":[13,null],"hand":[16,24],"pw":[59,77,50,12,44],"disc":[1,27],"life":[8,16,59],"deck":[50]}},"sol":[[1,0,"f"],[3,0,0,"f"],[1,0,1],[5]]},{"id":"pdz4","lv":3,"q":"自分の山札は残り1枚。相手の前衛は倒せない。山札切れの判定で勝て。","n":4,"sp":{"t":12,"seed":304,"p0":{"pj":39,"f":null,"b":[null,null],"hand":[20,21],"pw":[34,35,87,5,45,99],"disc":[15,41],"life":[71,10],"deck":[44]},"p1":{"pj":38,"f":31,"b":[null,null],"hand":[12,50],"pw":[44,97,25,59,16],"disc":[27],"life":[77,24],"deck":[16,59,25,97,24,50]}},"sol":[[1,1,"f"],[1,0,0],[8,0],[5]]},{"id":"pdz5","lv":3,"q":"相手の山札は残り1枚。ライフは自分1枚・相手2枚。山札切れの判定で勝て。","n":6,"sp":{"t":13,"seed":305,"p0":{"pj":39,"f":null,"b":[null,null],"hand":[48,20,15,62,104],"pw":[34,35,87,5,45,99,10],"disc":[41,71],"life":[26],"deck":[54,96,21]},"p1":{"pj":39,"f":31,"b":[8,null],"hand":[12,50,24],"pw":[44,97,25,59,16,8],"disc":[27,62],"life":[69,45],"deck":[89]}},"sol":[[1,0,"f"],[1,0,0],[8,1],[0,1],[1,0,1],[5]]},{"id":"pdz6","lv":3,"q":"自分の山札は残り1枚。相手の前衛は倒せない。山札切れの判定で勝て。","n":5,"sp":{"t":12,"seed":307,"p0":{"pj":39,"f":null,"b":[null,null],"hand":[97,20,104,30],"pw":[34,35,87],"disc":[15,41],"life":[71,10],"deck":[44]},"p1":{"pj":38,"f":31,"b":[null,null],"hand":[12,50],"pw":[44,97,25,59,16],"disc":[27],"life":[77,24],"deck":[16,59,25,97,24,50]}},"sol":[[1,1,"f"],[8,1],[0,1],[1,0,0],[5]]}]);
+// 盤面エディタで作り、外部版にも入れた問題(tools/pz_add.py で足す)
+PUZ.push(.../*PUZ_ADD_BEGIN*/[]/*PUZ_ADD_END*/);
 const PZLV=["初級","中級","上級","山札切れ"];
 // 盤面から始める(自分=プレイヤー1のメインフェイズ。相手の選択はAI「普通」)
 function pzSet(sp){cfg={p0:sp.p0.pj,p1:sp.p1.pj,first:0,fdraw:1,ctl:["human","normal"],seed:(sp.seed>>>0)||1};newGame();
  G.t=sp.t||5;G.a=0;
  [0,1].forEach(i=>{const s=sp["p"+i],p=G.p[i];p.pj=s.pj;p.hand=[...(s.hand||[])];p.deck=[...(s.deck||[])];p.life=[...(s.life||[])];p.disc=[...(s.disc||[])];p.tmp=[];
-  p.pw=(s.pw||[]).map(c=>({c,u:false}));p.pd=0;const mk=x=>{if(!x)return null;const h=mkH(typeof x==="number"?x:x.c);h.en=G.t-1;if(x.ov)h.ov=x.ov;return h};p.f=mk(s.f);p.b=[mk(s.b&&s.b[0]),mk(s.b&&s.b[1])]});
- Object.assign(G,{ph:"main",added:false,addN:0,sw:true,pend:[],over:null,T:[{f:0,b:0,at:{}},{f:0,b:0,at:{}}],ld:0,ldT:G.t,dz:null,pz:true,noRep:true,rec:true,acts:[],aiN:0,rs:(sp.seed>>>0)||1,log:["[詰めトレカ] このターンのうちに勝ってください"]})}
+  p.pw=(s.pw||[]).map(c=>typeof c==="number"?{c,u:false}:{c:c.c,u:!!c.u});p.pd=Math.max(0,s.pd|0);const mk=x=>{if(!x)return null;const h=mkH(typeof x==="number"?x:x.c);h.en=G.t-1;if(x.ov)h.ov=x.ov;if(x.d>0)h.d=x.d|0;if(x.at)h.at=true;return h};p.f=mk(s.f);p.b=[mk(s.b&&s.b[0]),mk(s.b&&s.b[1])]});
+ Object.assign(G,{ph:"main",added:false,addN:0,sw:true,pend:[],over:null,T:[{f:0,b:0,at:{}},{f:0,b:0,at:{}}],ld:0,ldT:G.t,dz:null,pz:true,noRep:true,rec:true,acts:[],aiN:0,rs:(sp.seed>>>0)||1,log:["[詰めトレカ] このターンのうちに勝ってください"]});if(sp.added)G.added=true}
 // 正解の手順を k 手目まで進めた盤面(答えの再生・確認用。リプレイと同じく、記録される前の関数 ORIG で進める)
 function pzBuild(sp,acts,k){const keepCfg=cfg,keepG=G;REPLAYING++;UI.pzB=(UI.pzB||0)+1;let g=null,err=null;
  try{pzSet(sp);const n=Math.min(k??acts.length,acts.length);for(let i=0;i<n;i++){const[fi,...a]=acts[i];evBump();ORIG[RECF[fi]](...a)}g=G}catch(e){err=e}finally{REPLAYING--;UI.pzB--;cfg=keepCfg;G=keepG}
@@ -4253,10 +4270,12 @@ function pzMenuHTML(){pzLoad();const n=PUZ.length,ok=PUZ.filter(p=>UI.pzs[p.id]&
 TABS.splice(4,0,["pz","詰めトレカ",'<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/>']);
 {const B=buildHTML;buildHTML=function(){if(UI.tab==="pz")return pzMenuHTML();return B.apply(this,arguments)}}
 function pzStart(i){const p=PUZ[i];if(!p)return;UI.pz={i,fail:false,hint:false,ans:null};UI.rsHide=false;pzSet(p.sp);hist=[];sel=null;UI.view=null;UI.det=null;render()}
+const pzCur=()=>UI.pz&&(UI.pz.P||PUZ[UI.pz.i]);
 const pzNo=i=>{const p=PUZ[i];return PUZ.slice(0,i+1).filter(x=>x.lv===p.lv).length};
 if(typeof document!=="undefined")document.addEventListener("click",e=>{const b=e.target&&e.target.closest&&e.target.closest('[data-act="pz"],[data-pz]');if(!b)return;
  if(b.dataset.act==="pz"){e.preventDefault();e.stopPropagation();pzStart(+b.dataset.i);return}
- if(!G||!G.pz||!UI.pz)return;e.preventDefault();e.stopPropagation();const a=b.dataset.pz,P=PUZ[UI.pz.i],me=UI.pzs[P.id]||(UI.pzs[P.id]={});
+ if(!G||!G.pz||!UI.pz)return;e.preventDefault();e.stopPropagation();const a=b.dataset.pz,P=pzCur(),me=UI.pz.ed?{}:(UI.pzs[P.id]||(UI.pzs[P.id]={}));
+ if(UI.pz.ed&&pzeAct(a))return;
  if(a==="retry")pzStart(UI.pz.i);
  else if(a==="list"){UI.pz=null;G=null;UI.tab="pz";render()}
  else if(a==="next"){const j=PUZ.findIndex((p,k)=>k>UI.pz.i&&p.lv===P.lv);if(j>=0)pzStart(j);else{UI.pz=null;G=null;UI.tab="pz";render()}}
@@ -4265,7 +4284,7 @@ if(typeof document!=="undefined")document.addEventListener("click",e=>{const b=e
  else if(a==="af"||a==="ab"||a==="a0"||a==="a9"){const A=UI.pz.ans,n=P.sol.length;A.k=a==="af"?Math.min(n,A.k+1):a==="ab"?Math.max(0,A.k-1):a==="a0"?0:n;pzShow()}
  else if(a==="ax"){UI.pz.ans=null;pzStart(UI.pz.i)}},true);
 // 答えを k 手目まで進めて見せる(盤面はリプレイと同じく操作できない)
-function pzShow(){const P=PUZ[UI.pz.i],A=UI.pz.ans;try{G=pzBuild(P.sp,P.sol,A.k)}catch(e){UI.pz.ans=null;return}G.replay=true;G.pzAns=true;hist=[];sel=null;render()}
+function pzShow(){const P=pzCur(),A=UI.pz.ans;try{G=pzBuild(P.sp,P.sol,A.k)}catch(e){UI.pz.ans=null;return}G.replay=true;G.pzAns=true;hist=[];sel=null;render()}
 // 手の説明(答えの再生・ヒント用)
 function pzActTxt(a,g){const[fi,...x]=a,n=RECF[fi],c=i=>CB[g.p[0].hand[i]]?CB[g.p[0].hand[i]].name:"カード",sl=s=>s==="f"?"前衛":s==="p"?"プロジェクト":"後衛"+(s?"右":"左"),hn=(pi,s)=>{const h=s==="p"?null:(s==="f"?g.p[pi].f:g.p[pi].b[s]);return h?CB[h.c].name:sl(s)};
  if(n==="addPower")return`「${c(x[0])}」をパワーに置く`;if(n==="play")return`「${c(x[0])}」を${sl(x[1])}に登場させる`;if(n==="useItem")return`「${c(x[0])}」を使う`;
@@ -4280,16 +4299,184 @@ function pzHintSel(a){const[fi,...x]=a,n=RECF[fi];if(n==="addPower"||n==="play"|
 // 詰めトレカ:ターン終了で山札切れの判定が決まるか(どちらかの山札が0枚で、このターンに誰かが引いた/相手の山札が0枚)
 function pzDzNow(){return G.dz==null&&(!G.p[0].deck.length||!G.p[1].deck.length)&&(G.ldT===G.t||!G.p[1].deck.length)}
 {const RH=resHTML;resHTML=function(){if(!G||!G.pz||!UI.pz)return RH.apply(this,arguments);if(G.pzAns)return"";const ok=G.over.w===0;
+ if(UI.pz.ed)return pzeResHTML(ok);
  return`<div class="pzov"><div><div class="big ${ok?"ok":"ng"}">${ok?"正解!":"不正解"}</div><div>${ok?"このターンで勝ちました。":esc(G.over.why||"")}</div><div class="bt">${ok?`<button class="p" data-pz="next">次の問題</button>`:`<button class="p" data-pz="retry">やり直す</button><button data-pz="ans">答えを見る</button>`}<button data-pz="retry">${ok?"もう一度":""}</button><button data-pz="list">問題の一覧へ</button></div></div></div>`.replace('<button data-pz="retry"></button>',"")}}
-{const R8=render;render=function(){if(UI.pzB)return;if(G&&G.pz&&G.over&&G.over.w===0&&UI.pz&&!G.pzAns&&!G.pzDone){G.pzDone=true;const P=PUZ[UI.pz.i];if(P){const s=UI.pzs[P.id]||(UI.pzs[P.id]={});s.s=true;pzSave()}}
- const r=R8.apply(this,arguments);try{if(G&&G.pz&&UI.pz&&!SIM&&typeof document!=="undefined"){const P=PUZ[UI.pz.i],AP=$("#app"),A=UI.pz.ans;
-  const box=`<div class="pzbox"><div class="pzt">詰めトレカ ${PZLV[P.lv]} 第${pzNo(UI.pz.i)}問</div><div class="pzq">${esc(P.q)}</div>${P.lv===3?`<div class="pzu">山札切れの判定:どちらかの山札が0枚のままターンを終えると、ライフが多いほうの勝ち。同じなら最後にカードを引いた側の負け(このターンのはじめに引いたのは自分)。</div>`:""}<div class="pzu">使えるもの:手札${G.p[0].hand.length}枚・パワー${G.p[0].pw.length}枚(最少${P.n}手)</div><div class="pzbt"><button data-pz="hint">ヒント</button><button data-pz="ans">答えを見る</button><button data-pz="retry">やり直す</button><button data-pz="list">一覧へ</button></div></div>`;
+{const R8=render;render=function(){if(UI.pzB)return;if(G&&G.pz&&G.over&&G.over.w===0&&UI.pz&&!UI.pz.ed&&!G.pzAns&&!G.pzDone){G.pzDone=true;const P=PUZ[UI.pz.i];if(P){const s=UI.pzs[P.id]||(UI.pzs[P.id]={});s.s=true;pzSave()}}
+ const r=R8.apply(this,arguments);try{if(G&&G.pz&&UI.pz&&!SIM&&typeof document!=="undefined"){const P=pzCur(),AP=$("#app"),A=UI.pz.ans;
+  const box=`<div class="pzbox"><div class="pzt">${UI.pz.ed?"作成中の問題(試しに解く)":`詰めトレカ ${PZLV[P.lv]} 第${pzNo(UI.pz.i)}問`}</div><div class="pzq">${esc(P.q)}</div>${P.lv===3?`<div class="pzu">山札切れの判定:どちらかの山札が0枚のままターンを終えると、ライフが多いほうの勝ち。同じなら最後にカードを引いた側の負け(このターンのはじめに引いたのは自分)。</div>`:""}<div class="pzu">使えるもの:手札${G.p[0].hand.length}枚・パワー${G.p[0].pw.length}枚${P.n?`(最少${P.n}手)`:""}</div><div class="pzbt">${P.sol&&P.sol.length?`<button data-pz="hint">ヒント</button><button data-pz="ans">答えを見る</button>`:""}<button data-pz="retry">やり直す</button><button data-pz="list">${UI.pz.ed?"エディタへ":"一覧へ"}</button></div></div>`;
   // 描画しなおしで盤面の一部が残ったときに、問題の枠が重ならないよう、前の枠を消してから入れる
   const olds=[...AP.querySelectorAll(".pzbox")],old=olds.shift();olds.forEach(e=>e.remove());
   if(AP.classList.contains("lay-pc")){const lg=AP.querySelector(".sidec .logos");if(lg){if(old)old.remove();lg.outerHTML=box}else if(old)old.outerHTML=box}else{if(old)old.remove();const bc=AP.querySelector(".boardc");if(bc)bc.insertAdjacentHTML("afterbegin",box)}
   if(UI.pz.hint&&!A&&!G.over&&P.sol[0]){const s=pzHintSel(P.sol[0]);if(s)AP.querySelectorAll(s).forEach(e=>e.classList.add("pzhl"))}
-  if(UI.pz.fail&&!G.over)AP.insertAdjacentHTML("beforeend",`<div class="pzov"><div><div class="big ng">このターンでは勝てませんでした</div><div class="bt"><button class="p" data-pz="retry">やり直す</button><button data-pz="hint">ヒント</button><button data-pz="ans">答えを見る</button><button data-pz="list">問題の一覧へ</button></div></div></div>`);
+  if(UI.pz.fail&&!G.over)AP.insertAdjacentHTML("beforeend",`<div class="pzov"><div><div class="big ng">このターンでは勝てませんでした</div><div class="bt"><button class="p" data-pz="retry">やり直す</button>${P.sol&&P.sol.length?`<button data-pz="hint">ヒント</button><button data-pz="ans">答えを見る</button>`:""}<button data-pz="list">${UI.pz.ed?"エディタへ戻る":"問題の一覧へ"}</button></div></div></div>`);
   if(A){const g0=pzBuild(P.sp,P.sol,Math.max(0,A.k-1));AP.insertAdjacentHTML("beforeend",`<div class="pzans"><span>答え ${A.k} / ${P.sol.length}手:${A.k?esc(pzActTxt(P.sol[A.k-1],g0)):"最初の盤面"}</span><button data-pz="a0">最初</button><button data-pz="ab">前へ</button><button class="p" data-pz="af">次へ</button><button data-pz="ax">閉じる</button></div>`)}}}catch(e){}return r}}
+
+// ===== 詰めトレカの盤面エディタ(管理者用。Claude 版は管理タブ「詰めトレカを作る」、どの版でも URL の末尾に #pzedit で開く) =====
+// 両方の前衛・後衛(ダメージ・属性・攻撃済み)・手札・パワー(縦/横)・ライフ・山札・捨て札・プロジェクトのダメージを自由に組み、
+// 試しに解く(勝った手順を答えにできる)・答えを探す(総当たり)・保存(ブラウザ)・公開(Claude 版の管理者:config/puzzles)ができる。
+// 外部版にも入れるときは「コード」を書き出して tools/pz_add.py で test.html の PUZ_ADD に足す
+const PZE_K="sano_pzed",PZE_AT=["活","光","絆","緑","守"],PZE_Z=[["hand","手札"],["pw","パワー"],["life","ライフ"],["deck","山札(左が上)"],["disc","捨て札"]];
+function pzeValid(x){return!!(x&&typeof x.id==="string"&&x.sp&&x.sp.p0&&x.sp.p1&&CB[x.sp.p0.pj]&&CB[x.sp.p1.pj]&&Array.isArray(x.sol))}
+const pzeSide=()=>({pj:38,f:null,b:[null,null],hand:[],pw:[],disc:[],life:[],deck:[]});
+const pzeBlank=()=>({id:"u"+Date.now().toString(36),lv:1,q:"",n:0,sol:[],sp:{t:7,seed:(Math.random()*4294967295>>>0)||1,p0:pzeSide(),p1:pzeSide()}});
+UI.pze={d:pzeBlank(),cq:"",c:1,msg:"",ok:true,chk:null,code:"",from:"",del:null,op:{}};
+UI.pzeL=(()=>{try{const v=JSON.parse(localStorage.getItem(PZE_K)||"[]");return Array.isArray(v)?v.filter(pzeValid):[]}catch(e){return[]}})();
+ST.pzPub=[];
+const pzeQ=d=>d.q||`このターンのうちに勝て。相手のライフは残り${d.sp.p1.life.length}枚。`;
+const pzeN=acts=>acts.filter(a=>!["pRedir","p52"].includes(RECF[a[0]])).length;
+const pzeOut=d=>({id:d.id,lv:d.lv,q:pzeQ(d),n:d.n||pzeN(d.sol||[]),sp:JSON.parse(JSON.stringify(d.sp)),sol:JSON.parse(JSON.stringify(d.sol||[]))});
+const pzeH=x=>x==null?null:typeof x==="number"?{c:x}:{...x};
+const pzeHc=h=>!h?null:(h.ov||h.d>0||h.at)?{c:h.c,...(h.ov?{ov:h.ov}:{}),...(h.d>0?{d:h.d}:{}),...(h.at?{at:true}:{})}:h.c;
+function pzeMsg(m,ok){UI.pze.msg=m;UI.pze.ok=ok!==0}
+function pzeTouch(){const d=UI.pze.d;if(d.sol&&d.sol.length)pzeMsg("盤面を変えたので、登録した答えを消しました。もう一度「答えを探す」か「試しに解く」で答えを登録してください",0);d.sol=[];d.n=0;UI.pze.chk=null}
+// 公開した問題(config/puzzles)を問題一覧の後ろに足す(サイトに入っている問題と同じ id のものは足さない)
+function pzPubApply(){for(let i=PUZ.length-1;i>=0;i--)if(PUZ[i].u)PUZ.splice(i,1);const have=new Set(PUZ.map(p=>p.id));(ST.pzPub||[]).filter(pzeValid).forEach(x=>{if(!have.has(x.id)){have.add(x.id);PUZ.push({...x,lv:Math.min(3,Math.max(0,x.lv|0)),u:1})}})}
+if(typeof window!=="undefined")(async()=>{try{if(!window.claude||!window.claude.use)return;const db=await window.claude.use("db");if(!db)return;
+ db.doc("config/puzzles").onSnapshot(s=>{const d=s.exists?s.data():null;ST.pzPub=d&&Array.isArray(d.list)?d.list.filter(pzeValid):[];if(!(G&&G.pz))pzPubApply();if(!G)render()},()=>{})}catch(e){}})();
+
+// --- 答えを探す(総当たり。tools/puzzle_gen.js と同じ考え方。山札切れの判定が決まるときは「ターン終了」も手に入れる) ---
+function pzMv(onlyAtk){const q=G.pend[0],me=G.a,M=[];
+ if(q){if(q.k==="tgt")cands(q).forEach(([a,s])=>M.push(["pTgt",a,s]));
+  else if(q.k==="pick"){const seen=new Set();plist(q).forEach(([c,i])=>{if(!seen.has(c)){seen.add(c);M.push(["pPick",i])}})}
+  else if(q.k==="pickpw"){const seen=new Set();G.p[q.ow].pw.forEach((x,i)=>{const k=x.c+"|"+x.u;if(!seen.has(k)){seen.add(k);M.push(["pPw",i])}})}
+  else if(q.k==="attr")PZE_AT.forEach(a=>M.push(["pAttr",a]));
+  else if(q.k==="slot")fs(q.pi,q.only,q.c).forEach(s=>M.push(["pSlot",s]));
+  else if(q.k==="yn")M.push(["pYes"]);
+  else if(q.k==="y52"){M.push(["p52",true]);M.push(["p52",false])}
+  else if(q.k==="play22")["f",0,1].filter(s=>!hh(q.pi,s)).forEach(s=>M.push(["p22",s]));
+  else if(q.k==="redir"){M.push(["pRedir",-1]);q.opts.forEach((o,k)=>M.push(["pRedir",k]))}
+  else if(q.k==="ord")ordSrcs(ordGrp(q)).forEach((x,k)=>M.push(["pOrd",k]));
+  if((q.opt||q.k==="yn"||q.k==="play22")&&q.k!=="redir"&&q.k!=="y52")M.push(["pSkip"]);
+  return M}
+ if(G.ph!=="main"||G.over)return M;const p=G.p[me],op=1-me,blk=hs(op).some(x=>x.s==="f"&&x.h.c===24);
+ ["f",0,1].forEach(s=>{const H=hh(me,s);if(!H||!canAtk(me,s))return;const tg=[];
+  if(m42ok(me,s)){hs(op).forEach(x=>{if(!(H.m42||[]).includes(x.h.id))tg.push(x.s)})}
+  else if(H.at)tg.push("f");
+  else{hs(op).forEach(x=>tg.push(x.s));if(!noPj(me)&&(!G.p[op].f||(s==="f"&&H.c===64)))tg.push("p")}
+  tg.forEach(t=>{if(t==="p"||hh(op,t))M.push(["attack",me,s,t])})});
+ if(onlyAtk)return M;
+ const seen=new Set();p.hand.forEach((c,i)=>{if(seen.has(c))return;seen.add(c);const d=CB[c];
+  if(!G.added)M.push(["addPower",i]);
+  if(d.t==="HERO"){if(free(p)>=costOf(me,c))slotsFor(me,c).forEach(s=>M.push(["play",i,s]))}
+  else if(d.t==="ITEM"&&!blk&&free(p)>=d.cost&&canUse(c))M.push(["useItem",i])});
+ const F=hh(me,"f");if(F&&F.c===70&&!F.u70&&p.life.length)M.push(["u70"]);
+ if(F&&F.c===9&&!F.u9&&G.p[op].f&&hs(op).some(x=>x.s!=="f"))M.push(["s9","f"]);
+ if(pzDzNow())M.push(["endTurn"]);
+ return M}
+// 深さ d までで勝つ手順を探す(相手の選択は、どれを選ばれても勝てること)。見つからなければ sol:null
+function pzSv(d,onlyAtk,lim){const ME=G.a;let nodes=0;const seen=new Map(),key=()=>JSON.stringify([G.p,G.pend,G.T,G.added,G.addN,G.ph,G.over]);
+ function step(m){G=JSON.parse(JSON.stringify(G));globalThis[m[0]](...m.slice(1))}
+ function rec(d){if(G.over)return G.over.w===ME?[]:null;if(d<=0||nodes++>lim)return null;const k=key();if((seen.get(k)??-1)>=d)return null;seen.set(k,d);
+  const M=pzMv(onlyAtk);if(!M.length)return null;const q=G.pend[0],opp=q&&owner(q)!==ME,save=G;
+  if(opp){let first=null;for(const m of M){let r=null;try{step(m);r=rec(d-1)}catch(e){r=null}G=save;if(!r)return null;if(!first)first=[m,...r]}return first}
+  for(const m of M){let r=null;try{step(m);r=m[0]==="endTurn"?(G.over&&G.over.w===ME?[]:null):rec(d-1)}catch(e){r=null}G=save;if(r)return[m,...r]}return null}
+ SIM++;try{for(let dd=1;dd<=d;dd++){const r=rec(dd);if(r)return{sol:r,nodes};if(nodes>lim)break}return{sol:null,nodes,over:nodes>lim}}finally{SIM--}}
+// 盤面を調べる:最少の手順・攻撃だけで勝てるか・最初の一手で勝ちにつながる数・運に左右されるか
+function pzeCheck(sp){const keepG=G,keepC=cfg,o={};try{
+ pzSet(sp);const base=JSON.stringify(G),T0=Date.now();
+ const r=pzSv(12,false,60000);
+ if(!r.sol){o.ng=r.over?"探しきれませんでした(手順が長いか、選べる手が多すぎます)。「試しに解く」で勝った手順を答えにできます":"このターンのうちに勝つ手順は見つかりませんでした(12手まで)";return o}
+ o.sol=r.sol.map(m=>[RECF.indexOf(m[0]),...m.slice(1)]);o.n=pzeN(o.sol);
+ G=JSON.parse(base);o.atk=!!pzSv(12,true,4000).sol;
+ G=JSON.parse(base);const M=pzMv(false);let win=0;
+ for(const m of M){if(Date.now()-T0>25000){o.part=true;break}G=JSON.parse(base);SIM++;try{globalThis[m[0]](...m.slice(1))}catch(e){}finally{SIM--}if((G.over&&G.over.w===0)||(!G.over&&pzSv(r.sol.length,false,5000).sol))win++}
+ o.M=M.length;o.win=win;
+ for(const s2 of[7,99,12345]){const sp2=JSON.parse(JSON.stringify(sp));sp2.seed=s2;[0,1].forEach(i=>{const d=sp2["p"+i].deck;for(let j=d.length-1;j>0;j--){const k=(s2*(j+3)*2654435761>>>0)%(j+1);[d[j],d[k]]=[d[k],d[j]]}});
+  let g=null;try{g=pzBuild(sp2,o.sol)}catch(e){}if(!g||!g.over||g.over.w!==0){o.luck=true;break}}
+ return o}catch(e){return{ng:"調べている途中でエラーになりました:"+String(e&&e.message||e).slice(0,80)}}finally{G=keepG;cfg=keepC}}
+const pzeSteps=(sp,sol)=>sol.map((a,k)=>{try{return pzActTxt(a,pzBuild(sp,sol,k))}catch(e){return"(この手を再生できません)"}});
+function pzeWin(sp,sol){try{const g=pzBuild(sp,sol);return!!(g&&g.over&&g.over.w===0)}catch(e){return false}}
+
+// --- 画面 ---
+function pzeOpts(kind,v,none){const L=C.filter(c=>kind==="pj"?c.t==="PROJECT"&&PJ.some(p=>p.n===c.n):kind==="hero"?c.t==="HERO":c.t!=="PROJECT").sort((a,b)=>a.n-b.n);
+ return(none?`<option value="">(なし)</option>`:"")+L.map(c=>`<option value="${c.n}" ${+v===c.n?"selected":""}>No.${c.n} ${esc(c.name)}</option>`).join("")}
+function pzeCardOpts(){const q=UI.pze.cq.trim();return C.filter(c=>c.t!=="PROJECT"&&(!q||String(c.n)===q||c.name.includes(q))).sort((a,b)=>a.n-b.n).map(c=>`<option value="${c.n}" ${+UI.pze.c===c.n?"selected":""}>No.${c.n} ${esc(c.name)}(${c.t==="HERO"?"ヒーロー":"アイテム"}・コスト${c.cost})</option>`).join("")}
+function pzeSideHTML(pi){const d=UI.pze.d,s=d.sp["p"+pi],pj=CB[s.pj];
+ const slot=(k,l)=>{const h=pzeH(k==="f"?s.f:s.b[k]),hp=h&&CB[h.c]?CB[h.c].hp:0;
+  return`<div class="pzeh"><b>${l}</b><select data-pzf="h" data-pi="${pi}" data-s="${k}">${pzeOpts("hero",h&&h.c,true)}</select>${h?`<span class="pzehx"><label>ダメージ<input type="number" step="10" min="0" data-pzf="hd" data-pi="${pi}" data-s="${k}" value="${h.d|0}"></label><small>残りHP ${Math.max(0,hp-(h.d|0))}/${hp}</small><label>属性<select data-pzf="ho" data-pi="${pi}" data-s="${k}"><option value="">元のまま(${esc(CB[h.c].a)})</option>${PZE_AT.map(a=>`<option ${h.ov===a?"selected":""}>${a}</option>`).join("")}</select></label><label><input type="checkbox" data-pzf="ha" data-pi="${pi}" data-s="${k}" ${h.at?"checked":""}>攻撃済み</label></span>`:""}</div>`};
+ const zone=([z,l])=>{const L=s[z]||[];return`<div class="pzez"><div class="pzezh"><b>${l}</b><small>${L.length}枚</small><button data-pze="add" data-pi="${pi}" data-z="${z}" title="上で選んだカードを入れる">+ 入れる</button>${L.length?`<button data-pze="clr" data-pi="${pi}" data-z="${z}" class="pzex">全部消す</button>`:""}</div><div class="pzecs">${L.map((x,i)=>{const c=typeof x==="number"?x:x.c,u=typeof x==="object"&&x.u;
+  return`<span class="pzec ${u?"yoko":""}">${z==="pw"?`<button data-pze="pwu" data-pi="${pi}" data-i="${i}" title="縦(使える)と横(使用済み)を切り替える">${u?"横":"縦"}</button>`:""}No.${c} ${esc(CB[c]?CB[c].name:"?")}<button data-pze="rm" data-pi="${pi}" data-z="${z}" data-i="${i}" title="取り除く">×</button></span>`}).join("")||`<span class="mut">なし</span>`}</div></div>`};
+ return`<div class="pzecol"><h3>${pi?"相手":"自分(解く側)"}</h3>
+ <div class="pzeh"><b>プロジェクト</b><select data-pzf="pj" data-pi="${pi}">${pzeOpts("pj",s.pj)}</select><span class="pzehx"><label>受けたダメージ<input type="number" step="10" min="0" data-pzf="pd" data-pi="${pi}" value="${s.pd|0}"></label><small>残りHP ${Math.max(0,(pj?pj.hp:0)-(s.pd|0))}/${pj?pj.hp:0}</small></span></div>
+ ${slot("f","前衛")}${slot(0,"後衛左")}${slot(1,"後衛右")}${PZE_Z.map(zone).join("")}</div>`}
+function pzedHTML(){const E=UI.pze,d=E.d,ch=E.chk,adm=!!(ST.db&&ST.admin),pub=new Set((ST.pzPub||[]).map(x=>x.id));
+ if(!E.stK||E.stK!==JSON.stringify([d.sp,d.sol])){E.stK=JSON.stringify([d.sp,d.sol]);E.stV=d.sol.length?pzeSteps(d.sp,d.sol):[]}
+ const list=UI.pzeL.map(x=>`<div class="pzel ${x.id===d.id?"on":""}"><span><b>${esc(PZLV[x.lv]||"")}</b> ${esc(CB[x.sp.p0.pj].name)} 対 ${esc(CB[x.sp.p1.pj].name)}・${x.sol.length?`${x.n}手`:"答えなし"}${pub.has(x.id)?` <i class="pzepub">公開中</i>`:""}<small>${esc(x.q||"")}</small></span><button data-pze="open" data-id="${esc(x.id)}">開く</button><button data-pze="del" data-id="${esc(x.id)}" class="${E.del===x.id?"bad":""}">${E.del===x.id?"もう一度押すと削除":"削除"}</button></div>`).join("");
+ const pubOnly=(ST.pzPub||[]).filter(x=>!UI.pzeL.some(y=>y.id===x.id));
+ return`<div class="side pze"><div class="sec-h"><b>詰めトレカを作る</b><span class="cnt">盤面を自由に組んで、問題として保存・公開します</span></div>
+ <p class="mut">盤面は「自分(解く側)」のメインフェイズの始めから始まります(このターンのドローは済み)。場のヒーローはすべて攻撃できる状態です。答えは「答えを探す」(自動)か、「試しに解く」で勝った手順で登録します。</p>
+ ${UI.pzeL.length||pubOnly.length?`<details class="pzels" data-pzd="list" ${E.op.list??UI.pzeL.length<=6?"open":""}><summary>保存した問題(${UI.pzeL.length}問)</summary>${list}${pubOnly.length?`<div class="mut">このブラウザに無い公開中の問題:${pubOnly.map(x=>`<button data-pze="opub" data-id="${esc(x.id)}">${esc(CB[x.sp.p0.pj].name)} 対 ${esc(CB[x.sp.p1.pj].name)}を開く</button>`).join("")}</div>`:""}</details>`:""}
+ <div class="pzetop"><label>難しさ<select data-pzf="lv">${PZLV.map((l,i)=>`<option value="${i}" ${d.lv===i?"selected":""}>${l}</option>`).join("")}</select></label>
+ <label>ターン<input type="number" min="1" data-pzf="t" value="${d.sp.t}"></label><label><input type="checkbox" data-pzf="added" ${d.sp.added?"checked":""}>パワーを置いた後(このターンはもう置けない)</label>
+ <label class="pzeq">問題文<input data-pzf="q" value="${esc(d.q)}" placeholder="${esc(pzeQ({...d,q:""}))}"></label></div>
+ <div class="pzepick"><b>入れるカード</b><input data-pzf="cq" value="${esc(E.cq)}" placeholder="名前かNo.で絞り込み"><select data-pzf="c">${pzeCardOpts()}</select><span class="mut">選んでから、各置き場の「+ 入れる」を押します</span></div>
+ <div class="pzecols">${pzeSideHTML(0)}${pzeSideHTML(1)}</div>
+ <div class="pzebt"><button class="p" data-pze="try">試しに解く</button><button class="p" data-pze="solve" ${ch&&ch.busy?"disabled":""}>答えを探す</button><button data-pze="save">保存</button>${adm?`<button data-pze="pub">${pub.has(d.id)?"公開を更新":"公開する"}</button>${pub.has(d.id)?`<button data-pze="unpub">公開をやめる</button>`:""}`:""}<button data-pze="swap">自分と相手を入れ替え</button><button data-pze="new">新しく作る</button></div>
+ ${E.msg?`<p class="${E.ok?"oktx":"badtx"}">${esc(E.msg)}</p>`:""}
+ ${ch?`<div class="pzechk">${ch.busy?`<b>答えを探しています…</b>(数秒〜30秒ほどかかります)`:ch.ng?`<b class="badtx">${esc(ch.ng)}</b>`:`<b>最少${ch.n}手で勝てます</b><ul>${ch.atk?"<li>攻撃だけで勝てます(やさしい問題です)</li>":""}<li>最初の一手:${ch.M}通りのうち${ch.win}通りが勝ちにつながります${ch.part?"(時間の都合で途中まで)":""}</li>${ch.luck?"<li class=\"badtx\">山札の順番などで結果が変わることがあります(山札を引く効果が答えにあるとき)</li>":""}</ul><ol>${pzeSteps(d.sp,ch.sol).map(x=>`<li>${esc(x)}</li>`).join("")}</ol>${JSON.stringify(ch.sol)!==JSON.stringify(d.sol)?`<button class="p" data-pze="usesol">この手順を答えにする</button>`:`<span class="oktx">この手順を答えにしています</span>`}`}</div>`:""}
+ <div class="pzeans"><b>登録した答え</b>${d.sol.length?`(${d.n||pzeN(d.sol)}手)<ol>${E.stV.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>`:`<span class="mut"> まだありません</span>`}</div>
+ <details class="pzecode" data-pzd="code" ${E.op.code?"open":""}><summary>コード(書き出し・読み込み)・いまの問題から作る</summary>
+ <p class="mut">「書き出す」で出るコードを Claude に渡すと、外部版(GitHub Pages)にも問題を入れられます。コードを貼って「読み込む」で、続きを編集できます。</p>
+ <textarea data-pzf="code" rows="4">${esc(E.code)}</textarea><div class="row"><button data-pze="exp">書き出す</button><button data-pze="imp">読み込む</button></div>
+ <div class="row"><select data-pzf="from"><option value="">いまの問題を選ぶ</option>${PUZ.map((p,i)=>`<option value="${i}" ${E.from===String(i)?"selected":""}>${PZLV[p.lv]} ${esc(CB[p.sp.p0.pj].name)} 対 ${esc(CB[p.sp.p1.pj].name)}(${p.n}手${p.u?"・公開した問題":""})</option>`).join("")}</select><button data-pze="from">この盤面から作る</button></div></details></div>`}
+{const B=buildHTML;buildHTML=function(){if(UI.tab==="pzed")return pzedHTML();return B.apply(this,arguments)}}
+try{if(typeof location!=="undefined"&&/pzedit/.test(location.hash||""))UI.tab="pzed"}catch(e){}
+
+// --- 操作 ---
+function pzeSet(d,m){UI.pze.d=d;UI.pze.chk=null;UI.pze.del=null;pzeMsg(m||"",1)}
+function pzeStore(){try{localStorage.setItem(PZE_K,JSON.stringify(UI.pzeL));return true}catch(e){return false}}
+function pzeTry(hint){const d=UI.pze.d;if(!(G&&G.pz&&UI.pz&&UI.pz.ed)){UI.pze.back=UI.tab;UI.pze.adm=UI.adm}
+ UI.pz={i:-1,P:pzeOut(d),ed:true,fail:false,hint:!!hint,ans:null};UI.rsHide=false;
+ try{pzSet(d.sp)}catch(e){UI.pz=null;G=null;pzeMsg("この盤面では始められませんでした:"+String(e&&e.message||e).slice(0,80),0);render();return}
+ G.noRep=false;G.saved=true;hist=[];sel=null;UI.view=null;UI.det=null;render()}
+function pzeBack(){UI.pz=null;G=null;UI.tab=UI.pze.back||"pzed";if(UI.pze.adm)UI.adm=UI.pze.adm;pzPubApply();render()}
+// 試しに解いている間のボタン(問題の箱・結果の画面)。処理したら true
+function pzeAct(a){if(a==="retry"||a==="ax"){pzeTry();return true}if(a==="list"||a==="next"){pzeBack();return true}if(a==="hint"){pzeTry(true);return true}
+ if(a==="use"){const d=UI.pze.d,acts=(G.acts||[]).map(x=>JSON.parse(JSON.stringify(x)));
+  if(!acts.length||!pzeWin(d.sp,acts))pzeMsg("この手順を最初から再生すると勝てませんでした(山札を引くなど、運で変わる手順かもしれません)。答えは登録していません",0);
+  else{d.sol=acts;d.n=pzeN(acts);UI.pze.chk=null;pzeMsg(`あなたの手順(${d.n}手)を答えにしました。「保存」を押すとブラウザに残ります`,1)}
+  pzeBack();return true}
+ return false}
+function pzeResHTML(ok){const n=pzeN(G.acts||[]);return`<div class="pzov"><div><div class="big ${ok?"ok":"ng"}">${ok?"勝てました":"負けました"}</div><div>${ok?`この手順(${n}手)を、この問題の答えにできます。`:esc(G.over.why||"")}</div><div class="bt">${ok?`<button class="p" data-pz="use">この手順を答えにする</button>`:""}<button data-pz="retry">やり直す</button><button data-pz="list">エディタへ戻る</button></div></div></div>`}
+function pzeClick(b){const E=UI.pze,d=E.d,a=b.dataset.pze,pi=+b.dataset.pi,s=d.sp["p"+pi],z=b.dataset.z,i=+b.dataset.i;if(a!=="del")E.del=null;
+ if(a==="add"){const c=+E.c;if(!CB[c]||CB[c].t==="PROJECT"){pzeMsg("入れるカードを選んでください",0)}else{s[z].push(c);pzeTouch();if(!d.sol.length&&!E.msg.startsWith("盤面"))pzeMsg("")}}
+ else if(a==="rm"){s[z].splice(i,1);pzeTouch()}
+ else if(a==="clr"){s[z]=[];pzeTouch()}
+ else if(a==="pwu"){const x=s.pw[i];s.pw[i]=typeof x==="number"?{c:x,u:true}:x.c;pzeTouch()}
+ else if(a==="try")return pzeTry();
+ else if(a==="solve"){E.chk={busy:true};pzeMsg("");render();setTimeout(()=>{const r=pzeCheck(d.sp);if(UI.pze.d!==d)return;E.chk=r;if(r.sol&&!d.sol.length){d.sol=r.sol;d.n=r.n;pzeMsg(`見つかった手順(${r.n}手)を答えにしました`,1)}render()},40);return}
+ else if(a==="usesol"){if(E.chk&&E.chk.sol){d.sol=E.chk.sol;d.n=E.chk.n;pzeMsg(`この手順(${d.n}手)を答えにしました`,1)}}
+ else if(a==="save"){const o=pzeOut(d),k=UI.pzeL.findIndex(x=>x.id===o.id);o.q=d.q;if(k>=0)UI.pzeL[k]=o;else UI.pzeL.push(o);const ok=pzeStore();pzeMsg(ok?"このブラウザに保存しました"+(o.sol.length?"":"(まだ答えがありません)"):"保存できませんでした(このブラウザでは保存領域が使えません。コードを書き出してください)",ok?1:0)}
+ else if(a==="open"||a==="opub"){const x=(a==="open"?UI.pzeL:ST.pzPub||[]).find(y=>y.id===b.dataset.id);if(x){const c=JSON.parse(JSON.stringify(x));delete c.u;if(a==="opub"&&c.q===pzeQ({...c,q:""}))c.q="";pzeSet(c,"開きました")}}
+ else if(a==="del"){const id=b.dataset.id;if(E.del!==id)E.del=id;else{UI.pzeL=UI.pzeL.filter(x=>x.id!==id);pzeStore();E.del=null;pzeMsg("削除しました(公開中の問題は、公開したままです)",1)}}
+ else if(a==="pub"||a==="unpub"){if(!ST.db||!ST.admin)return;const o=pzeOut(d);
+  if(a==="pub"&&(!o.sol.length||!pzeWin(o.sp,o.sol))){pzeMsg("答えを登録してから公開してください(登録した答えで勝てることを確かめます)",0);return render()}
+  const L=(ST.pzPub||[]).filter(x=>x.id!==o.id);if(a==="pub")L.push(o);pzeMsg(a==="pub"?"公開しています…":"公開をやめています…",1);render();
+  ST.db.doc("config/puzzles").set({list:L}).then(()=>{ST.pzPub=L;if(!(G&&G.pz))pzPubApply();pzeMsg(a==="pub"?"公開しました。Claude 版の詰めトレカの一覧(「"+PZLV[o.lv]+"」の最後)に出ます。外部版にも入れるときは、コードを書き出して Claude に渡してください":"公開をやめました",1);if(!G)render()},e=>{pzeMsg("公開できませんでした("+((e&&e.code)||"error")+")",0);if(!G)render()});return}
+ else if(a==="swap"){const t=d.sp.p0;d.sp.p0=d.sp.p1;d.sp.p1=t;pzeTouch()}
+ else if(a==="new")pzeSet(pzeBlank(),"新しい盤面にしました");
+ else if(a==="exp"){E.code=JSON.stringify(pzeOut(d));pzeMsg("書き出しました。下の欄のコードをコピーしてください",1)}
+ else if(a==="imp"){let x=null;try{x=JSON.parse(E.code)}catch(e){}if(Array.isArray(x))x=x[0];if(!pzeValid(x)){pzeMsg("コードを読み込めませんでした",0)}else{delete x.u;pzeSet({id:x.id,lv:x.lv|0,q:x.q===pzeQ({...x,q:""})?"":x.q||"",n:x.n|0,sol:x.sol,sp:x.sp},"読み込みました")}}
+ else if(a==="from"){const p=PUZ[+E.from];if(!p||E.from===""){pzeMsg("問題を選んでください",0)}else{const c=JSON.parse(JSON.stringify(p));pzeSet({id:"u"+Date.now().toString(36),lv:c.lv,q:c.q===pzeQ({...c,q:""})?"":c.q,n:c.n,sol:c.sol,sp:c.sp},"この盤面をもとに、新しい問題を作ります(元の問題は変わりません)")}}
+ render()}
+function pzeField(t){const E=UI.pze,d=E.d,f=t.dataset.pzf,pi=+t.dataset.pi,s=d.sp["p"+pi],k=t.dataset.s,v=t.type==="checkbox"?t.checked:t.value;
+ const get=()=>pzeH(k==="f"?s.f:s.b[+k]),put=h=>{const x=pzeHc(h);if(k==="f")s.f=x;else s.b[+k]=x};
+ if(f==="c"){E.c=+v;return}if(f==="code"){E.code=v;return}if(f==="from"){E.from=v;return}if(f==="cq")return;
+ if(f==="lv")d.lv=+v;else if(f==="q")d.q=String(v).trim().slice(0,200);
+ else{if(f==="t")d.sp.t=Math.max(1,Math.min(99,+v|0));else if(f==="added")d.sp.added=!!v||undefined;
+  else if(f==="pj")s.pj=+v;else if(f==="pd")s.pd=Math.max(0,+v|0);
+  else if(f==="h")put(v?{c:+v}:null);
+  else if(f==="hd"){const h=get();if(h){h.d=Math.max(0,+v|0);put(h)}}
+  else if(f==="ho"){const h=get();if(h){h.ov=v||undefined;put(h)}}
+  else if(f==="ha"){const h=get();if(h){h.at=!!v;put(h)}}
+  pzeTouch()}
+ render()}
+if(typeof document!=="undefined"){
+ document.addEventListener("click",e=>{const b=e.target&&e.target.closest&&e.target.closest("[data-pze]");if(!b||!b.closest(".pze"))return;e.preventDefault();e.stopPropagation();pzeClick(b)},true);
+ document.addEventListener("change",e=>{const t=e.target;if(!t||!t.dataset||!t.dataset.pzf||!t.closest(".pze"))return;e.stopPropagation();pzeField(t)},true);
+ document.addEventListener("toggle",e=>{const t=e.target;if(t&&t.dataset&&t.dataset.pzd&&t.closest(".pze"))UI.pze.op[t.dataset.pzd]=t.open},true);
+ // 絞り込みは打つたびに選択肢だけ入れ替える(描き直すと入力中の文字が消えるため)
+ document.addEventListener("input",e=>{const t=e.target;if(!t||!t.dataset||t.dataset.pzf!=="cq"||!t.closest(".pze"))return;UI.pze.cq=t.value;const s=t.closest(".pze").querySelector('select[data-pzf="c"]');if(s){s.innerHTML=pzeCardOpts();if(s.value)UI.pze.c=+s.value}},true)}
 
 // ===== 新しい対戦画面(案H・試験中) =====
 // 設定はブラウザに保存(sano_th: "1"=新しい画面、"0"=これまでの画面)。最初は新しい画面
