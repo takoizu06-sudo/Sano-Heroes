@@ -2575,7 +2575,7 @@ try{if(localStorage.getItem("sano_tb"))UI.tb=true}catch(e){}
 // ===== クリック削減:自動スキップ・自動選択・ドラッグ&ドロップ・ターン終了の強調 =====
 UI.lifeSel=false;try{UI.lifeSel=localStorage.getItem("sano_lsel")==="1"}catch(e){}
 try{UI.autoSb=false;UI.auto1=localStorage.getItem("sano_auto1")!=="0"}catch(e){UI.autoSb=false;UI.auto1=true}
-function optsHTML(){return`<div class="opts"><label><input type="checkbox" data-opt="auto1" ${UI.auto1?"checked":""}> 選択肢が1つなら自動で選ぶ</label><label><input type="checkbox" data-opt="lifeSel" ${UI.lifeSel?"checked":""}> ライフを失うとき自分で選ぶ<small>(オフは自動でランダム)</small></label><label><input type="checkbox" data-opt="pv" ${UI.pv?"checked":""}> 攻撃の結果を予告<small>(KO・-40 などの印)</small></label><span class="kbh7" title="キーボード操作">キー操作:E ターン終了・Z 取り消し・M メインへ・1〜9 効果の選択・Esc 選択解除</span>${seHTML()}</div>`}
+function optsHTML(){return`<div class="opts"><label class="thhsel">手札の見せ方(PC・新しい画面)<select data-thhand><option value="a" ${UI.thHand!=="c"?"selected":""}>A:いつも全部見せる(盤面を少し小さく)</option><option value="c" ${UI.thHand==="c"?"selected":""}>C:マウスを乗せると全部が上がる</option></select></label><label><input type="checkbox" data-opt="auto1" ${UI.auto1?"checked":""}> 選択肢が1つなら自動で選ぶ</label><label><input type="checkbox" data-opt="lifeSel" ${UI.lifeSel?"checked":""}> ライフを失うとき自分で選ぶ<small>(オフは自動でランダム)</small></label><label><input type="checkbox" data-opt="pv" ${UI.pv?"checked":""}> 攻撃の結果を予告<small>(KO・-40 などの印)</small></label><span class="kbh7" title="キーボード操作">キー操作:E ターン終了・Z 取り消し・M メインへ・1〜9 効果の選択・Esc 選択解除</span>${seHTML()}</div>`}
 function gameOpt(e){const t=e.target;if(!t||!t.dataset||!t.dataset.opt)return;const k=t.dataset.opt;UI[k]=t.checked;
  try{localStorage.setItem(k==="autoSb"?"sano_autosb":k==="cfe"?"sano_cfe":k==="pv"?"sano_pv":k==="lifeSel"?"sano_lsel":"sano_auto1",t.checked?"1":"0")}catch(x){}if(k==="pv"&&G)render();
  if(k==="autoSb"&&G&&!G.tut&&!G.over&&!G.replay)setAsb(t.checked)
@@ -3740,8 +3740,9 @@ TUT.push({t:"便利な機能",d:"ルール早見・攻撃力の内訳・効果�
 
 
 // ===== 第3回の追加(2026-11-20):バージョン表示・効果の順番・ターン終了の確認・キー操作・ログ・管理機能 =====
-const APP_VER="2026.12.04s";
+const APP_VER="2026.12.04t";
 const CHG=[
+ {v:"2026.12.04t",d:"2026-12-04",l:["対戦画面(PC・新):手札が見えにくいので、設定に「手札の見せ方」を追加。A=いつも全部見せる(盤面を少し小さく)/C=ふだんは名前まで見せ、手札にマウスを乗せると全部が上がる(比べるための試し)"]},
  {v:"2026.12.04s",d:"2026-12-04",l:["フレンド対戦・観戦で受け取るデータの確かめ方を強めた(ログは文字のまま表示)","「不具合を報告」の機能をなくした(対戦画面のボタン・管理タブの一覧・チュートリアルの説明)"]},
  {v:"2026.12.04r",d:"2026-12-04",l:["対戦画面(PC)の左の欄を広げ、文字を大きくした:案内(「メイン:手札のカードか…」など)とカードの詳細を、スクロールしなくても読めるように","カードの詳細は、画像の横に名前・コスト・HPを並べて縦を短くした","スマホでカードを拡大したとき、詳細が画面からはみ出すなら画像を少し小さくして全部見えるようにした"]},
  {v:"2026.12.04q",d:"2026-12-04",l:["サイト全体をデジタル庁デザインシステムに合わせた:色・文字・角丸・影は、デジタル庁のデザイントークン(MIT ライセンス)から取る。紺はキーカラーを水色の階調にして保った","文字を Noto Sans JP に。メニューの本文は16px・行間を広めにし、決めるボタンは白地に紺の文字・高さ48px。ボタンに乗せると下線が出る","キーボードで操作したとき、選んでいる所に黒い線と黄色の輪が出るように","ホームの光・グラデーション・金の飾りと英語の小見出しをやめ、ほかのページと同じ紺にそろえた。カードの絵・対戦の盤面・カード図鑑はそのまま"]},
@@ -5123,5 +5124,22 @@ if(BXON){let q=[],on=false;const BXOB=new MutationObserver(ms=>{for(const m of m
  for(let k=0;k<4;k++){const over=zt.scrollHeight-zt.clientHeight;if(over<=1)break;const cw=w.getBoundingClientRect().width,r=w.classList.contains("land")?88/63:63/88;w.style.maxWidth=Math.max(150,Math.floor(cw-over*r-2))+"px";w.style.width="100%"}
  if(zt.scrollHeight-zt.clientHeight>1&&!w.classList.contains("land")){w.style.cssText="float:left;width:42%;max-width:none;margin:0 12px 6px 0";const dc=zt.querySelector(".dcard");if(dc)dc.style.display="block"}};
  const F=thZoom;thZoom=function(n){F(n);const zt=document.querySelector(".thzoom .zt");if(!zt)return;const im=zt.querySelector(".dimg");if(im&&!im.complete)im.addEventListener("load",()=>fit(zt),{once:true});else fit(zt)}}
+// 手札の見せ方(PC・新しい画面):A=いつも全部見せる(盤面を少し小さく)/C=ふだんは名前まで見せ、手札に乗せると全部が上がる。比べるための切り替え
+UI.thHand="a";try{UI.thHand=localStorage.getItem("sano_hand")==="c"?"c":"a"}catch(e){}
+if(typeof document!=="undefined"){
+ const st=document.createElement("style");st.textContent=`
+#app.th-h.lay-pc.thhA{--thH:max(150px,min(calc((100dvh - 16vh - 70px)/2.2),calc((100vw - 260px - 184px - 110px)/2.06)))}
+#app.th-h.lay-pc.thhA.tutg{--thH:max(150px,min(calc((100dvh - 16vh - 70px)/2.2),calc((100vw - 240px - 320px - 110px)/2.06)))}
+@media (max-width:1250px){#app.th-h.lay-pc.thhA{--thH:max(150px,min(calc((100dvh - 16vh - 70px)/2.2),calc((100vw - 210px - 150px - 90px)/2.06)))}#app.th-h.lay-pc.thhA.tutg{--thH:max(150px,min(calc((100dvh - 16vh - 70px)/2.2),calc((100vw - 200px - 270px - 90px)/2.06)))}}
+#app.th-h.lay-pc.thhA .boardc{justify-content:flex-start;padding-bottom:calc(16vh + 6px)}
+#app.th-h.lay-pc.thhA .handz .card.hc:not(:hover):not(.sel){transform:translateY(calc(-4px + var(--hy,0px))) rotate(var(--hr,0deg))}
+#app.th-h.lay-pc.thhC .handz .card.hc{transition:transform .2s}
+#app.th-h.lay-pc.thhC .handz .card.hc:not(:hover):not(.sel){transform:translateY(calc(var(--hh)*.2 + var(--hy,0px))) rotate(var(--hr,0deg))}
+#app.th-h.lay-pc.thhC .handz:hover .card.hc:not(:hover):not(.sel){transform:translateY(calc(-4px + var(--hy,0px))) rotate(var(--hr,0deg))}
+.opts .thhsel{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+`;document.head.appendChild(st);
+ document.addEventListener("change",e=>{const t=e.target;if(!t||!t.matches||!t.matches("select[data-thhand]"))return;UI.thHand=t.value==="c"?"c":"a";try{localStorage.setItem("sano_hand",UI.thHand)}catch(x){}render()},true)}
+{const _r=render;render=function(){const r=_r.apply(this,arguments);try{const AP=document.getElementById("app");if(AP){AP.classList.toggle("thhA",UI.thHand!=="c");AP.classList.toggle("thhC",UI.thHand==="c")}}catch(e){}return r}}
+
 render();
 </script></body></html>
