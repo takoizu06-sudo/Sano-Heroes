@@ -1210,6 +1210,25 @@ body.spbars #netbar button{white-space:nowrap}
 #app.lay-pc .rsmini{bottom:72px}
 /* PC:手札がプロジェクトのHPの表示にかからないよう、休んでいるときは少し下げる */
 #app.th-h.lay-pc .handz .card.hc{transform:translateY(calc(var(--hh)*.43 + var(--hy,0px))) rotate(var(--hr,0deg))}
+/* チュートリアルの説明文を読みやすく(2026-12-04a) */
+.tutb .tut-s{margin:12px 2px 14px;font-size:15px;line-height:1.85;letter-spacing:.02em}
+.tutb .tut-s>span{display:block}.tutb .tut-s>span+span{margin-top:6px}
+.tutb .tut-s b{font-weight:800;color:#8a4b00}#app.th-h .sidec .tutb .tut-s b{color:#ffd66b}
+.tutb .tut-ch{font-size:14px}.tutb .tut-bt{gap:8px}.tutb .tut-bt button{min-height:40px;padding:8px 18px}
+.tutb{padding:14px 16px}
+#app.th-h.lay-pc.tutg .game{grid-template-columns:240px minmax(0,1fr) 320px}
+#app.th-h.lay-pc.tutg{--thH:max(150px,min(calc((100dvh - 96px)/2.2),calc((100vw - 240px - 320px - 110px)/2.06)))}
+#app.th-h.lay-pc.tutg .thoh{right:calc(320px + 30px)}
+#app.th-h.lay-pc.tutg .handz{max-width:calc(100vw - 680px)}
+#app.th-h.lay-pc.tutg .sidec{padding-top:64px}
+@media (max-width:1250px){#app.th-h.lay-pc.tutg .game{grid-template-columns:200px minmax(0,1fr) 270px}#app.th-h.lay-pc.tutg{--thH:max(150px,min(calc((100dvh - 96px)/2.2),calc((100vw - 200px - 270px - 90px)/2.06)))}#app.th-h.lay-pc.tutg .thoh{right:300px}#app.th-h.lay-pc.tutg .handz{max-width:calc(100vw - 580px)}.lay-pc .tutb .tut-s{font-size:14px}}
+.lay-pc:not(.th-h) .tutb .tut-s{font-size:14px}
+.lay-sp .tutb,#app.spg .game>.tutb{padding:10px 12px}
+.lay-sp .tutb .tut-s,#app.spg .game>.tutb .tut-s{font-size:14px;line-height:1.7;margin:8px 0 10px;letter-spacing:.01em}
+.lay-sp .tutb .tut-s>span+span,#app.spg .game>.tutb .tut-s>span+span{margin-top:3px}
+.lay-sp .tutb .tut-hd img,#app.spg .game>.tutb .tut-hd img{width:36px;height:36px}
+.lay-sp .tutb .tut-bt button,#app.spg .game>.tutb .tut-bt button{min-height:38px;padding:6px 16px}
+@media (max-width:370px){.lay-sp .tutb .tut-s,#app.spg .game>.tutb .tut-s{font-size:13.5px;line-height:1.65}}
 </style></head><body><div id="app"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script>
@@ -2122,8 +2141,9 @@ const TUT=[
  {s:"下の「パワー」は、カードを使うためのエネルギーだよ。くわしくは次の章で教えるね。",hl:".mat.own .zone.pwz"},
  {s:"右上が「デッキ(山札)」、その下が「捨て札」だよ。捨て札はクリックすると中身を見られるよ。",hl:".mat.own .zone.dk,.mat.own .zone.dc"},
  {s:"いちばん下がきみの「手札」だよ。ここからヒーローを出したり、アイテムを使ったりするんだ。",hl:".handz"},
- {s:"カードにマウスを乗せると、左の欄にカードの画像と効果が大きく出るよ。わからないカードがあったら、いつでも見てみてね。",hl:".detp"},
+ {s:"カードにマウスを乗せると、左の欄にカードの画像と効果が大きく出るよ。わからないカードがあったら、いつでも見てみてね。",sp:"カードを長押しすると、カードの画像と効果が大きく出るよ。わからないカードがあったら、いつでも見てみてね。",hl:".detp"},
  {s:"盤面と手札の間の帯には、そのとき押せるボタンが出るよ。迷ったらここを見てね。",hl:".actb"},
+ {s:"カードの動かし方は2通りあるよ。1つめは、カードをクリックして選んでから、帯のボタンを押すやり方。2つめは、カードをマウスでつかんで、置きたい場所まで動かして離すやり方だよ。これを「ドラッグ&ドロップ」というんだ。やりやすいほうを使ってね。第3章で、両方ためしてみよう!",sp:"カードの動かし方は2通りあるよ。1つめは、カードをタップして選んでから、帯のボタンを押すやり方。2つめは、指でカードを置きたい場所まで動かして離すやり方だよ。これを「ドラッグ&ドロップ」というんだ。手札のカードは、上へ引き出すように動かすとつかめるよ(横に動かすと手札のスクロールになるよ)。第3章で、両方ためしてみよう!",hl:".handz"},
  {s:"これで盤面の見方はばっちりだね!次の章では、パワーの置き方を覚えよう。",end:1}]},
 {t:"パワーを置く",d:"カードを使うためのパワーを、手札から置いてみよう",
  setup:()=>tset({p0:{hand:[16,25,8,41,34]},p1:{f:15}}),
@@ -2141,8 +2161,8 @@ const TUT=[
  {s:"「パーク大佐」(コスト2)を出してみよう。手札からクリックしてね。",allow:hand(8),done:()=>selH(8)},
  {s:"「前衛に登場」を押してね。",allow:'[data-pl="f"]',done:()=>G.p[0].f&&G.p[0].f.c===8},
  {s:"前衛にパーク大佐が出たね!パワーが2枚、横向き(使用済み)になったのがわかるかな?",hl:".mat.own .zone.pwz"},
- {s:"残りのパワーは1枚。コスト1の「みず職人」を後衛に出してみよう。手札からクリックしてね。",allow:hand(25),done:()=>selH(25)},
- {s:"「後衛左に登場」を押してね。",allow:'[data-pl="0"]',done:()=>G.p[0].b[0]&&G.p[0].b[0].c===25},
+ {s:"残りのパワーは1枚。こんどは、ドラッグ&ドロップで出してみよう!手札の「みず職人」(コスト1)をマウスでつかんで、光っている「後衛左」の枠まで動かして離してね。(クリックして「後衛左に登場」を押しても出せるよ)",sp:"残りのパワーは1枚。こんどは、ドラッグ&ドロップで出してみよう!手札の「みず職人」(コスト1)を指で上へ引き出して、光っている「後衛左」の枠まで動かして離してね。(タップしてから「後衛左に登場」を押しても出せるよ)",
+  drag:{from:hand(25),to:own(0)},hl:hand(25)+","+own(0),allow:hand(25)+',[data-pl="0"]',done:()=>G.p[0].b[0]&&G.p[0].b[0].c===25},
  {s:"ばっちり!パワーが足りないヒーローは出せないから、「守り神たっくん」(コスト3)は今は出せないんだ。手札でクリックしても、登場のボタンが押せないよ。"},
  {s:"ヒーローの出し方を覚えたね!次は、いよいよ攻撃だよ。",end:1}]},
 {t:"攻撃する",d:"攻撃力とHPのしくみと、ターンの終わりにダメージが回復することを覚えよう",
@@ -2152,6 +2172,7 @@ const TUT=[
  {s:"きみの前衛「ゼロカーボンゆたか」(攻撃力80)をクリックして、攻撃するヒーローに選んでね。",allow:own("f"),done:()=>selS("f")},
  {s:"赤い点線が、攻撃できる相手だよ。相手の前衛「守り神たっくん」をクリックしよう。",allow:opp("f"),done:()=>G.p[1].f&&G.p[1].f.d>0},
  {s:"80ダメージ!たっくんのHPは100だから、残りは20だね。HPが0にならなければ退場しないよ。",hl:opp("f")},
+ {s:"攻撃も、ドラッグ&ドロップでできるよ。自分のヒーローをつかんで、攻撃したい相手のヒーローの上で離すんだ。対戦のときに使ってみてね。",sp:"攻撃も、ドラッグ&ドロップでできるよ。自分のヒーローを指で動かして、攻撃したい相手のヒーローの上で離すんだ。対戦のときに使ってみてね。",hl:own("f")+","+opp("f")},
  {s:"「ターン終了」を押してみてね。",allow:"#end",done:()=>G.a===1},
  {s:"相手のターンだよ…。今回は、相手は何もせずにターンを終えるみたい。",auto:()=>endTurn(),done:()=>G.a===0},
  {s:"たっくんのHPが100に戻っているね!受けたダメージはターンの終わりに回復するから、1ターンのうちに倒しきるのが大事なんだ。",hl:opp("f")},
@@ -2225,17 +2246,26 @@ function tutStart(ch){if(ch>=TUT.length){TUTS=null;G=null;UI.tab="tut";render();
  TUTS={ch,step:0,busy:false};const c=TUT[ch];
  if(c.menu){G=null;UI.tab="tut";render();return}
  c.setup();render()}
-function tutGo(i){if(!TUTS)return;TUTS.step=i;const st=tutStep();if(!st)return;if(st.end)tutMark(TUTS.ch);
+function tutGo(i){if(!TUTS)return;TUTS.step=i;const st=tutStep();if(!st)return;if(st.pc&&tutSp())return tutGo(i+1);if(st.end)tutMark(TUTS.ch);
  if(st.auto){const a=st.auto;setTimeout(()=>{if(G&&G.tut&&tutStep()===st){a();render()}},900)}
  render()}
 // スマホ表示のチュートリアルでは吹き出しが画面上部に固定されるので、その高さぶん盤面を下げる(吹き出しの下の場所も押せるように)
-{const R0=render;render=function(){R0.apply(this,arguments);try{const AP=$("#app"),tb=AP&&AP.querySelector(".tutb");AP.style.paddingTop=G&&G.tut&&tb&&AP.classList.contains("lay-sp")?(tb.offsetHeight+16)+"px":""}catch(e){}}}
+{const R0=render;render=function(){R0.apply(this,arguments);try{const AP=$("#app"),tb=AP&&AP.querySelector(".tutb");AP.style.paddingTop=G&&G.tut&&tb&&AP.classList.contains("lay-sp")?(tb.offsetHeight+16)+"px":"";if(AP)AP.classList.toggle("tutg",!!(G&&G.tut))}catch(e){}}}
 function tutHTML(){const c=TUT[TUTS.ch],st=tutStep();if(!st)return"";const n=c.steps.length;
  const btns=st.end?(st.fin?`<button class="p" data-tbuild>デッキ構築を開く</button><button data-tplay>対戦の準備へ</button>`:`<button class="p" data-tch="${TUTS.ch+1}">次の章へ</button>`)+`<button data-texit>章の一覧へ</button>`
   :(st.allow||st.auto?`<span class="tut-hint">${st.auto?"相手が操作中…":"光っているところを操作してね"}</span>`:`<button class="p" data-tnext>次へ</button>`)+`<button class="tut-x" data-texit>中断</button>`;
  return`<div class="tutb" id="tutb"><div class="tut-hd"><img src="${GUIDE}" alt="ゆるナキン人形"><div><div class="tut-ch">第${TUTS.ch+1}章 ${c.t}</div><div class="tut-pg"><i style="width:${((TUTS.step+1)/n*100).toFixed(0)}%"></i></div></div></div>
- <p class="tut-s">${st.s}</p><div class="tut-bt">${btns}</div></div>`}
+ <div class="tut-s">${tutTx(tutSp()&&st.sp?st.sp:st.s)}</div><div class="tut-bt">${btns}</div></div>`}
+// スマホの画面(タップで操作)か
+function tutSp(){try{return typeof document!=="undefined"&&layMode()==="sp"}catch(e){return false}}
+// いまのステップでドラッグ&ドロップを使えるか(PC・スマホとも)
+function tutDrag(){const st=G&&G.tut&&tutStep();return!!(st&&st.drag)}
+// 説明文を読みやすく:文ごとに行を分け、「」の言葉を太字にする(「」や()の中では分けない)
+function tutTx(t){const out=[];let cur="",dp=0;for(let i=0;i<t.length;i++){const c=t[i];cur+=c;if("「((".includes(c))dp++;else if("」))".includes(c))dp=Math.max(0,dp-1);
+  else if(!dp&&"。!?!?".includes(c)&&!"」))!?!?".includes(t[i+1]||"")){out.push(cur);cur=""}}
+ if(cur.trim())out.push(cur);return out.map(x=>`<span>${x.trim().replace(/「([^」]+)」/g,"「<b>$1</b>」")}</span>`).join("")}
 function tutAfter(){if(!G||!G.tut||!TUTS||typeof document==="undefined")return;const st=tutStep();if(!st)return;
+ if(st.drag&&tutDrag())try{document.querySelectorAll(st.drag.from).forEach(e=>e.setAttribute("draggable","true"))}catch(e){}
  const q=st.hl||st.allow;if(q)try{document.querySelectorAll(q).forEach(e=>e.classList.add("tut-hl"))}catch(e){}
  if(st.done&&!TUTS.busy&&st.done()){TUTS.busy=true;setTimeout(()=>{TUTS.busy=false;if(tutStep()===st)tutGo(TUTS.step+1)},350)}}
 function tutNudge(){const b=document.getElementById("tutb");if(b){b.classList.remove("nudge");void b.offsetWidth;b.classList.add("nudge")}}
@@ -3355,8 +3385,9 @@ TUT.push({t:"便利な機能",d:"ルール早見・攻撃力の内訳・効果�
 
 
 // ===== 第3回の追加(2026-11-20):バージョン表示・効果の順番・ターン終了の確認・キー操作・ログ・管理機能 =====
-const APP_VER="2026.12.04d";
+const APP_VER="2026.12.04e";
 const CHG=[
+ {v:"2026.12.04e",d:"2026-12-04",l:["チュートリアルの説明文を読みやすくした:文ごとに行を分け、文字と行間を大きくし、「」の言葉を太字にした。PCでは説明の欄を広くした","チュートリアルに、カードをドラッグ&ドロップで操作できることの説明を足した(第1章)。第3章では、ヒーローを実際にドラッグして出してみる","チュートリアルのスマホの説明を、長押しやタップに合わせた言い方にした"]},
  {v:"2026.12.04d",d:"2026-12-04",l:["スマホ・タブレット(指)でも、ドラッグ&ドロップで操作できるようにした:手札のカードを上へ引き出して、パワーの欄・空いている枠・盤面(アイテム)へ。自分のヒーローを相手のカードへ(攻撃)、スタンバイフェイズは前衛と後衛の枠の間で動かしてスイッチ。長押しの拡大と、手札の横スクロールは今まで通り","スタンバイフェイズにヒーローをドラッグすると、入れ替えられる自分の枠に点線を出す","スイッチできないとき(メインフェイズ・もうスイッチしたあと)にヒーローを自分の枠へドラッグしたら、理由を短く表示する"]},
  {v:"2026.12.03p",d:"2026-12-03",l:["AI「強い」の先読みを見直した(先読みの中の自分の動きを、ときどき「強い」の判断で進める)"]},
  {v:"2026.12.03o",d:"2026-12-03",l:["フレンド対戦:「部屋が見つかりません」などのお知らせを、画面の下ではなく説明のすぐ下に出し、見える位置まで動かすようにした","対戦中のメニュー・設定から「ルール早見」を開くと、メニューの裏に隠れていたのを直した","詰めトレカ(スマホ):問題の箱を小さくし、「たたむ」で問題文を隠せるようにした(カードを選ぶと自動でたたむ)","効果で選ぶパネル(新しい対戦画面)が透けて読みにくかったのを直した","PC:効果の対象を選ぶとき、左の欄に同じ案内と「取り消し」が2つ並んでいたのを1つにした","試合のあと・リプレイ中は「考えています…」「ターン終了」を出さず、「試合が終わりました」「リプレイを再生しています」と出すようにした","フレンド対戦の下の帯:スマホで横にはみ出していたのを折り返すようにした","デッキ構築:デッキが完成していない(20枚ちょうどでないなど)ときは「デッキを共有」を押せないようにした。編集中に20枚を超えて入れるのは今までどおり","外部版ではデッキの「公開する」を出さないようにした(外部版では公開デッキを使えないため)","「画面:新」ボタンの名前を「前のデザインに戻す」にし、PCの右の列にボタンが残ることがあったのを直した","ホームの歯車に、効果音・文字の大きさ・盤面を平らに などの対戦の設定も出すようにした","結果の表の項目名、属性の札、幅の狭いスマホのいちばん上の帯が途中で折り返していたのを直した","PC:手札がプロジェクトのHPの表示にかからないよう少し下げた。「盤面を見る」のあとの「結果を見る」が「メニューに戻る」に重なっていたのを直した"]},
@@ -4392,7 +4423,7 @@ if(typeof document!=="undefined"){
  let P=null,raf=0,hov=null,noClick=false;
  // ドロップしても何も起きなかったときの短い説明
  const dTip=m=>{let d=document.querySelector(".dtip");if(!d){d=document.createElement("div");d.className="dtip";document.body.appendChild(d)}d.textContent=m;d.classList.add("on");clearTimeout(dTip.t);dTip.t=setTimeout(()=>d.classList.remove("on"),2600)};
- const can=()=>G&&!G.tut&&!G.over&&!G.pend.length&&(G.ph==="main"||G.ph==="standby")&&!isAI(G.a)&&!(G.net&&G.net.spec);
+ const can=()=>G&&(!G.tut||tutDrag())&&!G.over&&!G.pend.length&&(G.ph==="main"||G.ph==="standby")&&!isAI(G.a)&&!(G.net&&G.net.spec);
  const hovEl=el=>el&&el.closest&&(el.closest(".mat.own .zone.pwz")||el.closest(".slot")||el.closest(".mat"));
  const setHov=el=>{if(hov===el)return;if(hov)hov.classList.remove("dhov");hov=el;if(el)el.classList.add("dhov")};
  const end=()=>{if(raf)cancelAnimationFrame(raf);raf=0;setHov(null);if(P){if(P.g)P.g.remove();if(P.el)P.el.classList.remove("dsrc")}P=null;DRG=null;document.body.classList.remove("drag-hand","drag-hero","drag-sw","pdrag")};
@@ -4408,7 +4439,7 @@ if(typeof document!=="undefined"){
   // スマホの画面では手札の draggable を外しているので、指のときは手札の欄のカードを直接見る
   const h=t.closest("[data-h][draggable]")||(tc&&t.closest("#app .handz [data-h]")),s=t.closest(".mat.own .slot[data-n][draggable]");let drg=null,el=null;
   if(h){drg={k:"hand",i:+h.dataset.h};el=h}else if(s&&s.dataset.s!=="p"){drg={k:"hero",s:s.dataset.s==="f"?"f":+s.dataset.s};el=s}
-  if(!drg)return;P={el,drg,tc,t0:Date.now(),sx:e.clientX,sy:e.clientY,x:e.clientX,y:e.clientY,g:null}},true);
+  if(!drg)return;if(G.tut){const st=tutStep();if(!st||!st.drag||!el.matches(st.drag.from))return}P={el,drg,tc,t0:Date.now(),sx:e.clientX,sy:e.clientY,x:e.clientX,y:e.clientY,g:null}},true);
  // 標準のドラッグは始めない(マウスのときだけ。指のときは今まで通り)
  document.addEventListener("dragstart",e=>{if(P){e.preventDefault();e.stopPropagation()}},true);
  document.addEventListener("pointermove",e=>{if(!P)return;P.x=e.clientX;P.y=e.clientY;
