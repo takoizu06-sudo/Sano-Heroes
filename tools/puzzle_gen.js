@@ -94,7 +94,7 @@ function pageInit(){
  const n=uniq.length,lv=[[],[],[]];uniq.forEach((f,i)=>lv[Math.min(2,Math.floor(i*3/Math.max(1,n)))].push(f));
  const pick=L=>{if(L.length<=PER)return L;const o=[];for(let k=0;k<PER;k++)o.push(L[Math.floor(k*L.length/PER)]);return o};
  const PUZ=[];lv.forEach((L,l)=>pick(L).forEach(f=>{const op=f.sp.p1;PUZ.push({lv:l,f,F:op.f?(op.f.c??op.f):null})}));
- const out=await pages[0].evaluate(L=>L.map(({lv,f,F},i)=>{const op=f.sp.p1;const q=`このターンのうちに勝て。相手のライフは残り${op.life.length}枚、プロジェクト「${CB[op.pj].name}」のHPは${CB[op.pj].hp}。`+(F?`相手の前衛は「${CB[F].name}」。`:"相手の前衛はいない。");
+ const out=await pages[0].evaluate(L=>L.map(({lv,f,F},i)=>{const op=f.sp.p1;const q=`このターンのうちに勝て。相手のライフは残り${op.life.length}枚。`;// 2026-12-04 本人:プロジェクト以降の説明は不要
   return{id:"p"+(f.sp.seed>>>0).toString(36),lv,q,n:f.n,sp:f.sp,sol:f.acts}}),PUZ);
  console.log('問題の数:',out.length,'(初級',out.filter(x=>x.lv===0).length,'・中級',out.filter(x=>x.lv===1).length,'・上級',out.filter(x=>x.lv===2).length,')');
  fs.writeFileSync(path.join(path.dirname(file),'tools','puzzles.json'),JSON.stringify(out));
