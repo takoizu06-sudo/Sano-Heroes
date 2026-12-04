@@ -1210,6 +1210,129 @@ body.spbars #netbar button{white-space:nowrap}
 #app.lay-pc .rsmini{bottom:72px}
 /* PC:手札がプロジェクトのHPの表示にかからないよう、休んでいるときは少し下げる */
 #app.th-h.lay-pc .handz .card.hc{transform:translateY(calc(var(--hh)*.43 + var(--hy,0px))) rotate(var(--hr,0deg))}
+/* ===== ホームの作り直し(2026-12-04h):紺と金の落ち着いた配色、ロゴとカードの見せ場、メニューはカードの絵の札 ===== */
+html:has(body.thm.thhm),body.thm.thhm{background:#0b1526 !important}
+body.thm.thhm{background-image:radial-gradient(1100px 520px at 50% -8%,rgba(43,92,145,.55),transparent 62%),radial-gradient(800px 500px at 100% 100%,rgba(245,197,66,.07),transparent 60%) !important;background-repeat:no-repeat !important}
+/* 上の帯と下のナビ:紺に。選んでいるタブは金の線 */
+#app.thm .hero{background:linear-gradient(180deg,#13243b,#0f1d31) !important;border-bottom:1px solid rgba(255,255,255,.1) !important;box-shadow:0 1px 0 rgba(0,0,0,.4)}
+#app.thm nav.tabs button{color:#8fa6bd}
+#app.thm nav.tabs button:hover{color:#dfe8f2}
+#app.thm nav.tabs button.on{color:#fff;border-bottom-color:#f5c542 !important}
+#app.thm .thtop button.thgear{border:1px solid rgba(255,255,255,.22) !important;background:rgba(255,255,255,.05) !important}
+@media (max-width:760px){#app.thm .thbnav{background:rgba(12,22,38,.95);border-top:1px solid rgba(255,255,255,.12);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}#app.thm .thbnav button{color:#7f97ae}#app.thm .thbnav button.on{color:#f5c542;background:rgba(245,197,66,.1) !important}}
+#app.thm .wrap .mainc .thhome.thx{display:flex;flex-direction:column;gap:24px;margin-top:10px;color:#eef3fa}
+/* いちばん上の見せ場 */
+#app.thm .wrap .mainc .thx .thx-hero{position:relative;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);align-items:center;min-height:330px;padding:26px 40px;border-radius:18px;overflow:hidden;isolation:isolate;
+ background:radial-gradient(ellipse 60% 80% at 72% 55%,rgba(79,195,255,.28),transparent 70%),radial-gradient(ellipse 50% 60% at 15% 110%,rgba(245,197,66,.2),transparent 70%),linear-gradient(135deg,#0c1829 0%,#173556 55%,#0d1b2f 100%);
+ box-shadow:0 22px 50px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.09)}
+#app.thm .wrap .mainc .thx .thx-hero::before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-conic-gradient(from 0deg at 72% 120%,rgba(255,255,255,.055) 0 3deg,transparent 3deg 11deg);-webkit-mask:radial-gradient(ellipse 70% 90% at 72% 100%,#000 20%,transparent 75%);mask:radial-gradient(ellipse 70% 90% at 72% 100%,#000 20%,transparent 75%)}
+#app.thm .wrap .mainc .thx .thx-hero::after{content:"";position:absolute;left:8%;right:8%;bottom:0;height:2px;background:linear-gradient(90deg,transparent,#f5c542,transparent);opacity:.8}
+#app.thm .wrap .mainc .thx .thx-copy{position:relative;z-index:2;display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+#app.thm .wrap .mainc .thx .thx-logo{width:min(390px,100%);height:auto;margin-left:-8px;filter:drop-shadow(0 12px 22px rgba(0,0,0,.55))}
+#app.thm .wrap .mainc .thx .thx-tag{margin:-8px 0 4px 4px;font-size:12.5px;font-weight:700;letter-spacing:.32em;color:#9cc3e6}
+#app.thm .wrap .mainc .thx .thx-cta{display:flex;gap:12px;flex-wrap:wrap}
+#app.thm .wrap .mainc .thx .thx-cta button{display:flex;align-items:center;gap:12px;min-height:66px;padding:10px 24px 10px 18px;border-radius:12px;text-align:left;cursor:pointer;transition:transform .15s,box-shadow .15s,background .15s;font-weight:900}
+#app.thm .wrap .mainc .thx .thx-cta button svg{width:26px;height:26px;flex:none}
+#app.thm .wrap .mainc .thx .thx-cta button span{display:flex;flex-direction:column;gap:2px;line-height:1.2}
+#app.thm .wrap .mainc .thx .thx-cta button b{font-size:19px;letter-spacing:.06em}
+#app.thm .wrap .mainc .thx .thx-cta button small{font-size:11.5px;font-weight:700;opacity:.78}
+#app.thm .wrap .mainc .thx .thx-cta .thx-gold{border:0;color:#2a1b00;background:linear-gradient(180deg,#ffe594 0%,#f6c645 48%,#dda018 100%);box-shadow:0 10px 24px rgba(245,197,66,.32),inset 0 1px 0 rgba(255,255,255,.75),inset 0 -2px 0 rgba(120,70,0,.25)}
+#app.thm .wrap .mainc .thx .thx-cta .thx-gold svg{fill:currentColor}
+#app.thm .wrap .mainc .thx .thx-cta .thx-glass{border:1px solid rgba(255,255,255,.3);color:#fff;background:rgba(255,255,255,.08);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+#app.thm .wrap .mainc .thx .thx-cta button:hover{transform:translateY(-2px)}
+#app.thm .wrap .mainc .thx .thx-cta .thx-gold:hover{box-shadow:0 14px 30px rgba(245,197,66,.45),inset 0 1px 0 rgba(255,255,255,.75),inset 0 -2px 0 rgba(120,70,0,.25)}
+#app.thm .wrap .mainc .thx .thx-cta .thx-glass:hover{background:rgba(255,255,255,.15)}
+/* カードの扇 */
+#app.thm .wrap .mainc .thx .thx-fan{position:relative;height:290px}
+#app.thm .wrap .mainc .thx .thx-fan::before{content:"";position:absolute;left:50%;top:55%;width:70%;height:70%;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(255,226,140,.35),transparent);filter:blur(10px)}
+#app.thm .wrap .mainc .thx .thx-fan i{position:absolute;width:134px;left:calc(50% - 67px + var(--k)*88px);top:calc(34px + var(--a)*var(--a)*6px);transform:rotate(calc(var(--k)*7deg));transform-origin:50% 120%;border-radius:8px;box-shadow:0 0 0 1px rgba(255,255,255,.55),0 18px 30px rgba(0,0,0,.6);transition:transform .25s}
+#app.thm .wrap .mainc .thx .thx-hero:hover .thx-fan i{transform:rotate(calc(var(--k)*8.5deg)) translateY(-6px)}
+/* 見出し */
+#app.thm .wrap .mainc .thx .thx-h{display:flex;align-items:center;gap:12px;margin:0 0 12px}
+#app.thm .wrap .mainc .thx .thx-h small,#app.thm .wrap .mainc .thx .thx-sh small{font-size:10.5px;font-weight:900;letter-spacing:.28em;color:#f5c542}
+#app.thm .wrap .mainc .thx .thx-h b{font-size:18px;letter-spacing:.08em}
+#app.thm .wrap .mainc .thx .thx-h::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(255,255,255,.22),transparent)}
+#app.thm .wrap .mainc .thx .thx-body{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:24px;align-items:start}
+/* メニューの札 */
+#app.thm .wrap .mainc .thx .thx-menu{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+#app.thm .wrap .mainc .thx .thx-tile{position:relative;display:block;height:236px;padding:0;border:1px solid rgba(255,255,255,.12);border-radius:14px;overflow:hidden;background:#13243a;text-align:left;cursor:pointer;box-shadow:0 10px 24px rgba(0,0,0,.3);transition:border-color .2s,transform .2s,box-shadow .2s}
+#app.thm .wrap .mainc .thx .thx-art{position:absolute;inset:0;background:linear-gradient(160deg,#20446a,#13243a);background:var(--u,linear-gradient(160deg,#20446a,#13243a)) 50% 22%/170% auto no-repeat;transition:transform .35s}
+#app.thm .wrap .mainc .thx .thx-tile::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,21,38,0) 26%,rgba(11,21,38,.9) 58%,#0b1526 100%)}
+#app.thm .wrap .mainc .thx .thx-tx{position:absolute;left:16px;right:16px;bottom:16px;z-index:1;display:flex;flex-direction:column;gap:3px}
+#app.thm .wrap .mainc .thx .thx-tx small{font-size:10px;font-weight:900;letter-spacing:.25em;color:#f5c542}
+#app.thm .wrap .mainc .thx .thx-tx b{font-size:18px;color:#fff;letter-spacing:.04em;white-space:nowrap}
+#app.thm .wrap .mainc .thx .thx-tx em{font-style:normal;font-size:12px;font-weight:700;color:#a9c3dc}
+#app.thm .wrap .mainc .thx .thx-bar{display:block;height:4px;margin-top:5px;border-radius:2px;background:rgba(255,255,255,.14);overflow:hidden}
+#app.thm .wrap .mainc .thx .thx-bar i{display:block;height:100%;min-width:2px;border-radius:2px;background:linear-gradient(90deg,#f5c542,#ffe594)}
+#app.thm .wrap .mainc .thx .thx-tile:hover{border-color:rgba(245,197,66,.7);transform:translateY(-3px);box-shadow:0 16px 30px rgba(0,0,0,.4)}
+#app.thm .wrap .mainc .thx .thx-tile:hover .thx-art{transform:scale(1.06)}
+/* 右の欄(はじめての方へ・最近の対戦) */
+#app.thm .wrap .mainc .thx .thx-side{display:flex;flex-direction:column;gap:8px;padding:18px;border:1px solid rgba(255,255,255,.1);border-radius:16px;background:linear-gradient(180deg,#152a43,#0f1e32);box-shadow:0 12px 28px rgba(0,0,0,.3)}
+#app.thm .wrap .mainc .thx .thx-sh{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-bottom:6px}
+#app.thm .wrap .mainc .thx .thx-sh>div{display:flex;flex-direction:column;gap:2px}
+#app.thm .wrap .mainc .thx .thx-sh>div b{font-size:18px;letter-spacing:.06em}
+#app.thm .wrap .mainc .thx .thx-sh>span{font-size:12px;color:#a9c3dc}
+#app.thm .wrap .mainc .thx .thx-sh>span b{font-size:16px;color:#fff;margin:0 1px}
+#app.thm .wrap .mainc .thx .thx-tut{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;min-height:0;padding:12px 16px;border:0;border-radius:12px;text-align:left;color:#05121f;background:linear-gradient(135deg,#7fd6ff,#38aef0);box-shadow:0 8px 20px rgba(56,174,240,.3);cursor:pointer}
+#app.thm .wrap .mainc .thx .thx-tut b{font-size:15px}
+#app.thm .wrap .mainc .thx .thx-tut small{font-size:11.5px;font-weight:800;opacity:.75}
+#app.thm .wrap .mainc .thx .thx-tut:hover{filter:brightness(1.07)}
+#app.thm .wrap .mainc .thx .thx-note{margin-top:6px;font-size:12px;color:#8fa6bd}
+#app.thm .wrap .mainc .thx .threcd{gap:12px;padding:8px 12px 8px 8px !important;border:1px solid rgba(255,255,255,.1) !important;border-radius:12px !important;background:rgba(255,255,255,.04) !important;color:#eef3fa;transition:background .15s,border-color .15s}
+#app.thm .wrap .mainc .thx .threcd:hover{background:rgba(255,255,255,.09) !important;border-color:rgba(245,197,66,.5) !important}
+#app.thm .wrap .mainc .thx .threcd i{width:78px;border-radius:6px;box-shadow:0 0 0 1px rgba(255,255,255,.35)}
+#app.thm .wrap .mainc .thx .threcd small{color:#a9c3dc;opacity:1}
+#app.thm .wrap .mainc .thx .threcd>em{margin-left:auto;font-style:normal;font-size:24px;line-height:1;color:#f5c542}
+#app.thm .wrap .mainc .thx .threc .r{border-bottom:1px solid rgba(255,255,255,.08);padding:8px 0}
+#app.thm .wrap .mainc .thx .threc .r:last-child{border-bottom:0}
+#app.thm .wrap .mainc .thx .threc .r em{border:1px solid rgba(255,255,255,.25);border-radius:6px;color:#a9c3dc}
+#app.thm .wrap .mainc .thx .threc .r em.w{background:linear-gradient(180deg,#ffe594,#f0b92c);border-color:transparent;color:#2a1b00}
+#app.thm .wrap .mainc .thx .threc .r small{color:#8fa6bd;opacity:1}
+#app.thm .wrap .mainc .thx .threc .r button{border:1px solid rgba(255,255,255,.25);border-radius:8px;background:rgba(255,255,255,.05)}
+/* PC 幅が狭いとき */
+@media (max-width:1180px) and (min-width:761px){#app.thm .wrap .mainc .thx .thx-body{grid-template-columns:1fr}#app.thm .wrap .mainc .thx .thx-fan i{width:116px;left:calc(50% - 58px + var(--k)*68px)}}
+/* スマホ:ロゴ → カードの扇 → 大きなボタン2つ。メニューは2列 */
+@media (max-width:760px){
+#app.thm .wrap .mainc .thhome.thx{gap:18px;margin-top:8px}
+#app.thm .wrap .mainc .thx .thx-hero{display:flex;flex-direction:column;align-items:center;min-height:0;padding:16px 14px 18px;border-radius:16px}
+#app.thm .wrap .mainc .thx .thx-hero::before{background:repeating-conic-gradient(from 0deg at 50% 62%,rgba(255,255,255,.05) 0 3deg,transparent 3deg 11deg);-webkit-mask:radial-gradient(ellipse 80% 60% at 50% 62%,#000 20%,transparent 75%);mask:radial-gradient(ellipse 80% 60% at 50% 62%,#000 20%,transparent 75%)}
+#app.thm .wrap .mainc .thx .thx-copy{display:contents}
+#app.thm .wrap .mainc .thx .thx-logo{order:1;width:min(270px,76%);margin:0}
+#app.thm .wrap .mainc .thx .thx-tag{order:2;margin:-4px 0 0;font-size:11px;letter-spacing:.22em;text-align:center}
+#app.thm .wrap .mainc .thx .thx-fan{order:3;width:100%;height:150px;margin:4px 0 10px}
+#app.thm .wrap .mainc .thx .thx-fan i{width:72px;left:calc(50% - 36px + var(--k)*44px);top:calc(10px + var(--a)*var(--a)*3.5px);border-radius:5px;box-shadow:0 0 0 1px rgba(255,255,255,.5),0 10px 18px rgba(0,0,0,.55)}
+#app.thm .wrap .mainc .thx .thx-cta{order:4;display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}
+#app.thm .wrap .mainc .thx .thx-cta button{justify-content:center;gap:8px;min-height:56px;padding:8px 10px}
+#app.thm .wrap .mainc .thx .thx-cta button svg{width:22px;height:22px}
+#app.thm .wrap .mainc .thx .thx-cta button b{font-size:16px;letter-spacing:.02em;white-space:nowrap}
+#app.thm .wrap .mainc .thx .thx-cta button small{display:none}
+#app.thm .wrap .mainc .thx .thx-body{display:flex;flex-direction:column;align-items:stretch;gap:18px}
+#app.thm .wrap .mainc .thx .thx-side.thfirst{order:-1}
+#app.thm .wrap .mainc .thx .thx-side{padding:14px}
+#app.thm .wrap .mainc .thx .thx-menu{grid-template-columns:1fr 1fr;gap:10px}
+#app.thm .wrap .mainc .thx .thx-tile{height:156px;border-radius:12px}
+#app.thm .wrap .mainc .thx .thx-tx{left:12px;right:12px;bottom:12px}
+#app.thm .wrap .mainc .thx .thx-tx b{font-size:15.5px}
+#app.thm .wrap .mainc .thx .thx-tx em{font-size:11px}
+#app.thm .wrap .mainc .thx .threcd i{width:70px}
+}
+@media (max-width:370px){#app.thm .wrap .mainc .thx .thx-fan i{width:66px;left:calc(50% - 33px + var(--k)*38px)}#app.thm .wrap .mainc .thx .thx-cta button b{font-size:15px}#app.thm .wrap .mainc .thx .thx-cta button svg{width:19px;height:19px}#app.thm .wrap .mainc .thx .thx-tx b{font-size:14.5px}}
+@media (prefers-reduced-motion:reduce){#app.thm .wrap .mainc .thx *{transition:none !important}}
+/* 初めての人への案内(2026-12-04h) */
+#app.thm .thx-wel{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(5,10,20,.72);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);animation:thxwf .25s ease-out}
+#app.thm .thx-welc{position:relative;width:min(440px,100%);display:flex;flex-direction:column;align-items:center;gap:8px;padding:26px 24px 22px;border-radius:20px;text-align:center;color:#eef3fa;background:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(79,195,255,.25),transparent 70%),linear-gradient(180deg,#173556,#0f1e32);box-shadow:0 30px 70px rgba(0,0,0,.6),inset 0 0 0 1px rgba(255,255,255,.12);animation:thxwp .3s cubic-bezier(.2,.9,.3,1.2)}
+#app.thm .thx-welc::after{content:"";position:absolute;left:12%;right:12%;bottom:0;height:2px;background:linear-gradient(90deg,transparent,#f5c542,transparent)}
+#app.thm .thx-welc img{width:96px;height:96px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 3px #f5c542,0 10px 24px rgba(0,0,0,.5);margin-bottom:4px}
+#app.thm .thx-welc small{font-size:10.5px;font-weight:900;letter-spacing:.3em;color:#f5c542}
+#app.thm .thx-welc b{font-size:20px;letter-spacing:.04em}
+#app.thm .thx-welc p{margin:2px 0 8px;font-size:14px;line-height:1.75;color:#c4d6e8}
+#app.thm .wrap .mainc .thx-welb{display:flex;flex-direction:column;gap:10px;width:100%}
+#app.thm .wrap .mainc .thx-welb button{min-height:52px;border-radius:12px;font-size:16px;font-weight:900;cursor:pointer}
+#app.thm .wrap .mainc .thx-welb .thx-gold{border:0;color:#2a1b00;background:linear-gradient(180deg,#ffe594 0%,#f6c645 48%,#dda018 100%);box-shadow:0 10px 24px rgba(245,197,66,.32),inset 0 1px 0 rgba(255,255,255,.75)}
+#app.thm .wrap .mainc .thx-welb .thx-glass{border:1px solid rgba(255,255,255,.3);color:#fff;background:rgba(255,255,255,.06);font-size:14px;min-height:44px}
+#app.thm .wrap .mainc .thx-welb .thx-glass:hover{background:rgba(255,255,255,.12)}
+@keyframes thxwf{from{opacity:0}}@keyframes thxwp{from{opacity:0;transform:translateY(16px) scale(.96)}}
+@media (prefers-reduced-motion:reduce){#app.thm .thx-wel,#app.thm .thx-welc{animation:none}}
 /* チュートリアルの説明文を読みやすく(2026-12-04a) */
 .tutb .tut-s{margin:12px 2px 14px;font-size:15px;line-height:1.85;letter-spacing:.02em}
 .tutb .tut-s>span{display:block}.tutb .tut-s>span+span{margin-top:6px}
@@ -3467,8 +3590,9 @@ TUT.push({t:"便利な機能",d:"ルール早見・攻撃力の内訳・効果�
 
 
 // ===== 第3回の追加(2026-11-20):バージョン表示・効果の順番・ターン終了の確認・キー操作・ログ・管理機能 =====
-const APP_VER="2026.12.04g";
+const APP_VER="2026.12.04h";
 const CHG=[
+ {v:"2026.12.04h",d:"2026-12-04",l:["ホームのデザインを作り直した:紺と金の配色、ロゴとカードの扇の見せ場に「CPU対戦」「フレンド対戦」の大きなボタン、メニューはカードの絵の札(チュートリアル・詰めトレカ・図鑑は進み具合の帯つき)","上の帯と、スマホの下のナビを紺に。選んでいるタブは金の線","初めて開いた人には、チュートリアルの第1章をすすめる案内を1回だけ出す(「遊び方は知っている」で二度と出ない)"]},
  {v:"2026.12.04g",d:"2026-12-04",l:["フレンド対戦:のぞき見対策。部屋を作った人の画面が審判になって試合を進め、入った人と観戦者には、見てよいカードだけを送るようにした(相手の手札・山札・ライフの中身や、山札の並びを決める数は届かない)","入った人の操作は、部屋を作った人の画面で番・場面が合うかを確かめてから実行する","試合が終わったら記録全部を送るので、リプレイと保存はこれまでどおり使える","フレンド対戦・観戦:カステラおじさんで山札の上から公開した3枚を、相手と観戦者の画面にも出すようにした","アドミニオンマンで見た相手の手札は使った人の画面にだけ出し、ログには枚数だけを書くようにした(観戦者に手札が見えないように)","ミスター日本遺産で手札に加えた札の名前を、ログに書かないようにした","自動テストを1件追加(143件)"]},
  {v:"2026.12.04e",d:"2026-12-04",l:["チュートリアルの説明文を読みやすくした:文ごとに行を分け、文字と行間を大きくし、「」の言葉を太字にした。PCでは説明の欄を広くした","チュートリアルに、カードをドラッグ&ドロップで操作できることの説明を足した(第1章)。第3章では、ヒーローを実際にドラッグして出してみる","チュートリアルのスマホの説明を、長押しやタップに合わせた言い方にした"]},
  {v:"2026.12.04d",d:"2026-12-04",l:["スマホ・タブレット(指)でも、ドラッグ&ドロップで操作できるようにした:手札のカードを上へ引き出して、パワーの欄・空いている枠・盤面(アイテム)へ。自分のヒーローを相手のカードへ(攻撃)、スタンバイフェイズは前衛と後衛の枠の間で動かしてスイッチ。長押しの拡大と、手札の横スクロールは今まで通り","スタンバイフェイズにヒーローをドラッグすると、入れ替えられる自分の枠に点線を出す","スイッチできないとき(メインフェイズ・もうスイッチしたあと)にヒーローを自分の枠へドラッグしたら、理由を短く表示する"]},
@@ -4212,18 +4336,29 @@ function thTabs(){{const k=TABS.findIndex(t=>t[0]==="img");if(k>=0&&!THIMG)THIMG
  TABS.sort((a,b)=>ix(a[0])-ix(b[0]))}
 let THORD0=null;
 function thHome(){const fan=[31,105,29,33,104,56].filter(n=>CB[n]);const n=fan.length;
- const f=fan.map((c,i)=>{const u=imgUrl(c),k=i-(n-1)/2;return`<i class="thc h" style="left:${2+i*(84/n)}%;top:${24+Math.abs(k)*8}px;transform:rotate(${k*6}deg);z-index:${10-Math.round(Math.abs(k))};${u?`--u:url('${u}')`:""}"></i>`}).join("");
- const r0=resolveDeck(0),u0=r0.pj&&imgUrl(r0.pj),u1=imgUrl(92)||imgUrl(PJ[0].n);
+ const f=fan.map((c,i)=>{const u=imgUrl(c),k=i-(n-1)/2;return`<i class="thc h" style="--k:${k};--a:${Math.abs(k)};z-index:${10-Math.round(Math.abs(k))};${u?`--u:url('${u}')`:""}"></i>`}).join("");
  const td=tutDone().length,used=usedSet(),got=C.filter(c=>used.has(c.n)).length,pzs=Object.values(UI.pzs||{}).filter(x=>x&&x.s).length;
- const tile=(v,t,p,c)=>{const u=imgUrl(c);return`<button class="thtile" data-act="tab" data-v="${v}"><i class="thc h" style="${u?`--u:url('${u}')`:""}"></i><span><b>${t}</b><small>${p}</small></span></button>`};
+ const bg=c=>{const u=imgUrl(c);return u?`--u:url('${u}')`:""};
+ /* メニューの札:カードの絵を背景に、名前と進み具合 */
+ const tile=(v,t,en,p,c,a,b)=>`<button class="thx-tile" data-act="tab" data-v="${v}" style="${bg(c)}"><span class="thx-art"></span><span class="thx-tx"><small>${en}</small><b>${t}</b><em>${p}</em>${b?`<span class="thx-bar"><i style="width:${Math.round(100*a/b)}%"></i></span>`:`<span class="thx-bar" style="visibility:hidden"></span>`}</span></button>`;
  const me=r=>r.ctl[0]==="human"?0:1,st=Object.values(ST.stats||{}).reduce((a,x)=>({w:a.w+(x.w||0),l:a.l+(x.l||0)}),{w:0,l:0});
- const rec=RPS.slice(0,5).map((r,i)=>{const m=me(r),w=r.res&&r.res.w===m,dr=!r.res||r.res.w<0;return`<div class="r"><em class="${w?"w":""}">${dr?"引分":w?"勝利":"敗北"}</em><div><b>${esc(CB[r.pj[m]].name)}</b><small>あいて:${esc(r.ctl[1-m]==="human"?"人":"CPU "+(LV[r.ctl[1-m]]||""))}・${r.res?r.res.t:"-"}ターン</small></div><button data-ed="rpgo" data-i="${i}">リプレイ</button></div>`}).join("")||'<div class="mut" style="padding:10px 0">対戦が終わると、ここに直近の結果が出ます。</div>';
- const ch=CHG&&CHG[0];
- return`<div class="thhome"><div class="thkv"><img src="img/d5819826053159af2efe1c308eebd539.jpg" alt="SANOヒーローズトレカ"><div class="fan">${f}</div></div>
- <div class="throw"><div class="thplay"><div class="thpp"><i class="thc p" style="${u0?`--u:url('${u0}')`:""}"></i><div><button class="gold" data-act="tab" data-v="play">CPU対戦</button></div></div><div class="thpp"><i class="thc p" style="${u1?`--u:url('${u1}')`:""}"></i><div><button data-act="tab" data-v="net">フレンド対戦</button></div></div></div>
- <div class="thtiles">${tile("build","デッキ構築",`保存したデッキ ${ST.mine.length}`,29)}${tile("tut","チュートリアル",`${td} / ${TUT.length} 章クリア`,41)}${tile("pz","詰めトレカ",`${pzs} / ${PUZ.length} 問`,104)}${tile("zk","カード図鑑",`使ったカード ${got} / ${C.length}`,33)}</div>
- ${RPS.length?`<div class="threc"><div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px"><b style="font-size:17px">最近の対戦</b><span class="mut" style="font-size:12px">戦績 ${st.w}勝 ${st.l}敗</span></div>${rec}</div>`:
- `<div class="threc thfirst"><b style="font-size:17px">はじめての方へ</b>${td<TUT.length?`<button class="p" data-act="tab" data-v="tut">チュートリアルで遊び方を覚える</button>`:""}<span class="mut" style="font-size:12.5px;margin-top:4px">おすすめデッキでCPUと対戦してみましょう</span>${RECD.slice(0,4).map((r,k)=>{const d=fromCode(r.code),u=d&&imgUrl(d.pj);return`<button class="threcd" data-threcd="${k}"><i class="thc p" style="${u?`--u:url('${u}')`:""}"></i><span><b>${esc(r.name)}</b><small>${esc(r.lv||"")}</small></span></button>`}).join("")}</div>`}</div></div>`}
+ const rec=RPS.slice(0,5).map((r,i)=>{const m=me(r),w=r.res&&r.res.w===m,dr=!r.res||r.res.w<0;return`<div class="r"><em class="${w?"w":dr?"d":""}">${dr?"引分":w?"勝利":"敗北"}</em><div><b>${esc(CB[r.pj[m]].name)}</b><small>あいて:${esc(r.ctl[1-m]==="human"?"人":"CPU "+(LV[r.ctl[1-m]]||""))}・${r.res?r.res.t:"-"}ターン</small></div><button data-ed="rpgo" data-i="${i}">リプレイ</button></div>`}).join("")||'<div class="mut" style="padding:10px 0">対戦が終わると、ここに直近の結果が出ます。</div>';
+ const side=RPS.length?`<aside class="thx-side threc"><div class="thx-sh"><div><small>HISTORY</small><b>最近の対戦</b></div><span>戦績 <b>${st.w}</b>勝 <b>${st.l}</b>敗</span></div>${rec}</aside>`:
+  `<aside class="thx-side threc thfirst"><div class="thx-sh"><div><small>FOR BEGINNERS</small><b>はじめての方へ</b></div></div>${td<TUT.length?`<button class="thx-tut" data-act="tab" data-v="tut"><b>チュートリアルで遊び方を覚える</b><small>${td} / ${TUT.length} 章クリア</small></button>`:""}<span class="thx-note">おすすめデッキでCPUと対戦してみましょう</span>${RECD.slice(0,4).map((r,k)=>{const d=fromCode(r.code),u=d&&imgUrl(d.pj);return`<button class="threcd" data-threcd="${k}"><i class="thc p" style="${u?`--u:url('${u}')`:""}"></i><span><b>${esc(r.name)}</b><small>${esc(r.lv||"")}</small></span><em>›</em></button>`}).join("")}</aside>`;
+ return`<div class="thhome thx"><section class="thx-hero"><div class="thx-copy"><img class="thx-logo" src="img/d5819826053159af2efe1c308eebd539.jpg" alt="SANOヒーローズトレカ"><p class="thx-tag">ブラウザで遊べる 対戦シミュレーター</p>
+ <div class="thx-cta"><button class="thx-gold" data-act="tab" data-v="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg><span><b>CPU対戦</b><small>好きなデッキでAIと勝負</small></span></button><button class="thx-glass" data-act="tab" data-v="net"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 19c.6-3.3 3-5 6-5s5.4 1.7 6 5"/><circle cx="17" cy="9" r="2.6"/><path d="M16 14.2c2.6.1 4.4 1.6 5 4.3"/></svg><span><b>フレンド対戦</b><small>部屋コードで対戦・観戦</small></span></button></div></div>
+ <div class="thx-fan">${f}</div></section>
+ <div class="thx-body"><div class="thx-main"><div class="thx-h"><small>MENU</small><b>メニュー</b></div><div class="thx-menu">${tile("build","デッキ構築","DECK",`保存したデッキ ${ST.mine.length}`,29)}${tile("tut","チュートリアル","TUTORIAL",`${td} / ${TUT.length} 章クリア`,41,td,TUT.length)}${tile("pz","詰めトレカ","PUZZLE",`${pzs} / ${PUZ.length} 問`,104,pzs,PUZ.length)}${tile("zk","カード図鑑","CARD LIST",`使ったカード ${got} / ${C.length}`,33,got,C.length)}</div></div>
+ ${side}</div>${thWel(td)}</div>`}
+/* 初めての人への案内(2026-12-04h):チュートリアル未着手・対戦の記録なし・リンク(#…)から来ていないときに1回だけ出す。どちらかを押すと二度と出ない */
+try{if(localStorage.getItem("sano_wel"))UI.wel=true}catch(e){}
+function thWel(td){let h="";try{h=location.hash||""}catch(e){}if(td||RPS.length||UI.wel||h)return"";
+ return`<div class="thx-wel" role="dialog" aria-modal="true" aria-labelledby="thxwelt"><div class="thx-welc"><img src="${GUIDE}" alt=""><small>WELCOME</small><b id="thxwelt">ようこそ、<br>SANOヒーローズトレカへ!</b><p>はじめての方は、まずチュートリアルの第1章「${esc(TUT[0].t)}」から始めてみましょう。実際にカードを動かしながら、遊び方を覚えられます。</p><div class="thx-welb"><button class="thx-gold" data-thwel="go">チュートリアルを始める</button><button class="thx-glass" data-thwel="skip">遊び方は知っている</button></div></div></div>`}
+if(typeof document!=="undefined"){
+ const welDone=go=>{UI.wel=true;try{localStorage.setItem("sano_wel","1")}catch(x){}if(go){UI.tab="tut";tutStart(0)}else render()};
+ document.addEventListener("click",e=>{const b=e.target&&e.target.closest&&e.target.closest("[data-thwel]");if(!b)return;e.preventDefault();e.stopPropagation();welDone(b.dataset.thwel==="go")},true);
+ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&document.querySelector(".thx-wel"))welDone(false)});
+}
 {const F=renderMenu;renderMenu=function(AP){thTabs();const r=F.apply(this,arguments);try{AP.classList.toggle("thm",!!UI.th);AP.classList.toggle("thhomep",!!UI.th&&!(UI.tab==="build"&&UI.ed));document.body.classList.toggle("thm",!!UI.th);document.body.classList.remove("th-h")}catch(e){}return r}}
 {const F=buildHTML;buildHTML=function(){if(UI.th&&UI.tab==="home")return thHome();let h=F.apply(this,arguments);const E=UI.ed;
  if(UI.th&&E&&UI.tab==="build"){
@@ -4627,5 +4762,8 @@ if(typeof document!=="undefined"){
 
 // のぞき見対策:審判で起きた演出を、見え方と一緒に入った人・観戦者へ送る
 {const F=fx;fx=function(o){try{if(o&&G&&G.net&&NET.role==="host"&&!G.net.spec&&!G.replay&&!SIM&&!BATCH&&!REPLAYING)(NET.fxOut=NET.fxOut||[]).push(JSON.parse(JSON.stringify(o)))}catch(e){}return F.apply(this,arguments)}}
+// ホームの作り直し(2026-12-04h):ホームを出しているときだけ、ページの背景を紺にする
+{const _r=render;render=function(){const r=_r.apply(this,arguments);try{if(typeof document!=="undefined")document.body.classList.toggle("thhm",!!document.querySelector("#app .thx"))}catch(e){}return r}}
+
 render();
 </script></body></html>
