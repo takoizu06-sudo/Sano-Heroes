@@ -1095,6 +1095,9 @@ body.pdrag,body.pdrag *{-webkit-user-select:none!important;user-select:none!impo
 .dghost{position:fixed;left:0;top:0;z-index:9999;pointer-events:none;will-change:transform;margin:0!important;border-radius:8px;background-size:cover;background-position:center;box-shadow:0 12px 26px rgba(0,0,0,.55);opacity:.93;overflow:hidden;transition:none!important;animation:none!important}
 .dsrc{opacity:.35!important}
 .dhov{outline:3px solid #f5c542!important;outline-offset:2px!important}
+.drag-sw .mat.own .slot[data-s]:not(.pj):not(.dsrc){outline:2px dashed var(--selc);outline-offset:2px}
+.mat.own .slot[draggable="true"]{touch-action:none}#app .handz [data-h]{touch-action:pan-x}
+.dtip{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);z-index:10000;max-width:min(92vw,520px);background:#222c3c;color:#fff;border:1px solid #f5c542;border-radius:10px;padding:9px 14px;font-size:14px;line-height:1.5;box-shadow:0 6px 18px rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .2s}.dtip.on{opacity:1}
 
 /* ===== スマホのデッキ構築(2026-12-03m) ===== */
 body.bdsp #app.thm .thbnav,body.bdsp .thbsheet{display:none !important}
@@ -3434,9 +3437,10 @@ TUT.push({t:"便利な機能",d:"ルール早見・攻撃力の内訳・効果�
 
 
 // ===== 第3回の追加(2026-11-20):バージョン表示・効果の順番・ターン終了の確認・キー操作・ログ・管理機能 =====
-const APP_VER="2026.12.04a";
+const APP_VER="2026.12.04e";
 const CHG=[
- {v:"2026.12.04a",d:"2026-12-04",l:["フレンド対戦:のぞき見対策。部屋を作った人の画面が審判になって試合を進め、入った人と観戦者には、見てよいカードだけを送るようにした(相手の手札・山札・ライフの中身や、山札の並びを決める数は届かない)","入った人の操作は、部屋を作った人の画面で番・場面が合うかを確かめてから実行する","試合が終わったら記録全部を送るので、リプレイと保存はこれまでどおり使える","フレンド対戦・観戦:カステラおじさんで山札の上から公開した3枚を、相手と観戦者の画面にも出すようにした","アドミニオンマンで見た相手の手札は使った人の画面にだけ出し、ログには枚数だけを書くようにした(観戦者に手札が見えないように)","ミスター日本遺産で手札に加えた札の名前を、ログに書かないようにした","自動テストを1件追加(143件)"]},
+ {v:"2026.12.04e",d:"2026-12-04",l:["フレンド対戦:のぞき見対策。部屋を作った人の画面が審判になって試合を進め、入った人と観戦者には、見てよいカードだけを送るようにした(相手の手札・山札・ライフの中身や、山札の並びを決める数は届かない)","入った人の操作は、部屋を作った人の画面で番・場面が合うかを確かめてから実行する","試合が終わったら記録全部を送るので、リプレイと保存はこれまでどおり使える","フレンド対戦・観戦:カステラおじさんで山札の上から公開した3枚を、相手と観戦者の画面にも出すようにした","アドミニオンマンで見た相手の手札は使った人の画面にだけ出し、ログには枚数だけを書くようにした(観戦者に手札が見えないように)","ミスター日本遺産で手札に加えた札の名前を、ログに書かないようにした","自動テストを1件追加(143件)"]},
+ {v:"2026.12.04d",d:"2026-12-04",l:["スマホ・タブレット(指)でも、ドラッグ&ドロップで操作できるようにした:手札のカードを上へ引き出して、パワーの欄・空いている枠・盤面(アイテム)へ。自分のヒーローを相手のカードへ(攻撃)、スタンバイフェイズは前衛と後衛の枠の間で動かしてスイッチ。長押しの拡大と、手札の横スクロールは今まで通り","スタンバイフェイズにヒーローをドラッグすると、入れ替えられる自分の枠に点線を出す","スイッチできないとき(メインフェイズ・もうスイッチしたあと)にヒーローを自分の枠へドラッグしたら、理由を短く表示する"]},
  {v:"2026.12.03p",d:"2026-12-03",l:["AI「強い」の先読みを見直した(先読みの中の自分の動きを、ときどき「強い」の判断で進める)"]},
  {v:"2026.12.03o",d:"2026-12-03",l:["フレンド対戦:「部屋が見つかりません」などのお知らせを、画面の下ではなく説明のすぐ下に出し、見える位置まで動かすようにした","対戦中のメニュー・設定から「ルール早見」を開くと、メニューの裏に隠れていたのを直した","詰めトレカ(スマホ):問題の箱を小さくし、「たたむ」で問題文を隠せるようにした(カードを選ぶと自動でたたむ)","効果で選ぶパネル(新しい対戦画面)が透けて読みにくかったのを直した","PC:効果の対象を選ぶとき、左の欄に同じ案内と「取り消し」が2つ並んでいたのを1つにした","試合のあと・リプレイ中は「考えています…」「ターン終了」を出さず、「試合が終わりました」「リプレイを再生しています」と出すようにした","フレンド対戦の下の帯:スマホで横にはみ出していたのを折り返すようにした","デッキ構築:デッキが完成していない(20枚ちょうどでないなど)ときは「デッキを共有」を押せないようにした。編集中に20枚を超えて入れるのは今までどおり","外部版ではデッキの「公開する」を出さないようにした(外部版では公開デッキを使えないため)","「画面:新」ボタンの名前を「前のデザインに戻す」にし、PCの右の列にボタンが残ることがあったのを直した","ホームの歯車に、効果音・文字の大きさ・盤面を平らに などの対戦の設定も出すようにした","結果の表の項目名、属性の札、幅の狭いスマホのいちばん上の帯が途中で折り返していたのを直した","PC:手札がプロジェクトのHPの表示にかからないよう少し下げた。「盤面を見る」のあとの「結果を見る」が「メニューに戻る」に重なっていたのを直した"]},
  {v:"2026.12.03n",d:"2026-12-03",l:["スマホのデッキ構築を作り直した:上の帯に「←」・デッキ名・枚数(20枚で緑)・保存(保存済みかもわかる)をいつも出す","スマホ:デッキの中身を画面の下にいつも出し、押すと一覧が開く(一覧でも −・+ で枚数を変えられる)","スマホ:カードの下に「−」「枚数」「+」を大きく並べた。カードの絵を押すと効果が出るだけで、入らない","スマホ:プロジェクトは選んだら一覧を閉じ、「プロジェクトを変える」で開く。絞り込みは検索のとなりの「絞り込み」で開く(絞り込み中は表示と解除ボタン)","スマホ:カードの一覧は枠の中で動かさず、ページごと動かす。デッキ編集中は下のタブバーとPC用の詳細欄を出さない"]},
@@ -4358,7 +4362,7 @@ function spBars(){if(typeof document==="undefined")return;const B=document.body;
   const hz=AP.querySelector(".handz"),zl=hz&&hz.querySelector(".zl2"),row=hz&&hz.querySelector(".row");
   if(zl&&!(G.net&&G.net.spec)){const n=G.p[thVw()].hand.length;if(!zl.querySelector("b"))zl.insertAdjacentHTML("beforeend",` <b>${n}枚</b><span class="sch"></span><span class="lph">長押しで拡大</span>`)}
   spHandMore(hz);
-  // 長押しのじゃまにならないよう、スマホでは手札のドラッグを止める
+  // 長押しのじゃまにならないよう、スマホでは手札のブラウザ標準のドラッグを止める(指のドラッグは「PCのドラッグ&ドロップ」の部分で、上へ引き出したときだけ始める)
   AP.querySelectorAll(".handz [draggable]").forEach(e=>e.removeAttribute("draggable"));
 }
  spBars();
@@ -4474,33 +4478,46 @@ if(typeof document!=="undefined"){
 
 // ===== 動作を軽く(2026-12-03j):PCのドラッグ&ドロップ =====
 // ブラウザ標準のドラッグ(半透明の絵を作る・OSのドラッグ処理を通る)をやめ、マウスの動きでカードを動かす。
-// 置ける場所の判定(dropAt)と置いたあとの処理(doDrop)は今までと同じ。スマホ(指)は今まで通り
+// 置ける場所の判定(dropAt)と置いたあとの処理(doDrop)は今までと同じ。
+// 2026-12-04:指(スマホ・タブレット)でも同じしくみでドラッグできるようにした(ブラウザ標準のドラッグは指ではほとんど動かないため)。
+//  手札は上へ引き出すとドラッグ(横に動かすと今まで通り手札のスクロール)。盤面の自分のヒーローは動かすとすぐドラッグ。長押しは今まで通り拡大
 if(typeof document!=="undefined"){
  let P=null,raf=0,hov=null,noClick=false;
+ // ドロップしても何も起きなかったときの短い説明
+ const dTip=m=>{let d=document.querySelector(".dtip");if(!d){d=document.createElement("div");d.className="dtip";document.body.appendChild(d)}d.textContent=m;d.classList.add("on");clearTimeout(dTip.t);dTip.t=setTimeout(()=>d.classList.remove("on"),2600)};
  const can=()=>G&&!G.tut&&!G.over&&!G.pend.length&&(G.ph==="main"||G.ph==="standby")&&!isAI(G.a)&&!(G.net&&G.net.spec);
  const hovEl=el=>el&&el.closest&&(el.closest(".mat.own .zone.pwz")||el.closest(".slot")||el.closest(".mat"));
  const setHov=el=>{if(hov===el)return;if(hov)hov.classList.remove("dhov");hov=el;if(el)el.classList.add("dhov")};
- const end=()=>{if(raf)cancelAnimationFrame(raf);raf=0;setHov(null);if(P){if(P.g)P.g.remove();if(P.el)P.el.classList.remove("dsrc")}P=null;DRG=null;document.body.classList.remove("drag-hand","drag-hero","pdrag")};
+ const end=()=>{if(raf)cancelAnimationFrame(raf);raf=0;setHov(null);if(P){if(P.g)P.g.remove();if(P.el)P.el.classList.remove("dsrc")}P=null;DRG=null;document.body.classList.remove("drag-hand","drag-hero","drag-sw","pdrag")};
  const hit=()=>{const el=document.elementFromPoint(P.x,P.y);return{el,t:el?dropAt(el):null}};
  const frame=()=>{raf=0;if(!P||!P.g)return;P.g.style.transform=`translate3d(${P.x-P.w/2}px,${P.y-P.h/2}px,0) rotate(-4deg) scale(${P.sc})`;const r=hit();setHov(r.t?hovEl(r.el):null)};
  const start=()=>{const el=P.el,r=el.getBoundingClientRect(),cs=getComputedStyle(el);
-  DRG=P.drg;document.body.classList.add(DRG.k==="hand"?"drag-hand":"drag-hero","pdrag");
+  DRG=P.drg;document.body.classList.add(DRG.k==="hand"?"drag-hand":"drag-hero","pdrag");if(DRG.k==="hero"&&G.ph==="standby"&&!G.sw)document.body.classList.add("drag-sw");
   const g=document.createElement("div");g.className="dghost";const w=el.offsetWidth||r.width,h=el.offsetHeight||r.height;P.w=w;P.h=h;P.sc=DRG.k==="hand"?1:Math.min(1,110/Math.max(1,w));
   g.style.width=w+"px";g.style.height=h+"px";g.style.backgroundImage=cs.backgroundImage;g.style.backgroundColor=cs.backgroundImage&&cs.backgroundImage!=="none"?"#1b2738":(cs.backgroundColor||"#1b2738");
   if(!cs.backgroundImage||cs.backgroundImage==="none"){g.innerHTML=el.innerHTML;g.style.color=cs.color;g.style.fontSize=cs.fontSize;g.style.padding=cs.padding;g.style.border=cs.border}
   document.body.appendChild(g);P.g=g;el.classList.add("dsrc");frame()};
- document.addEventListener("pointerdown",e=>{if(P)end();if(e.pointerType==="touch"||e.button!==0||!can())return;const t=e.target;if(!t||!t.closest||!t.closest("#app"))return;
-  const h=t.closest("[data-h][draggable]"),s=t.closest(".mat.own .slot[data-n][draggable]");let drg=null,el=null;
+ document.addEventListener("pointerdown",e=>{if(P)end();const tc=e.pointerType==="touch"||e.pointerType==="pen";if(!e.isPrimary||(!tc&&e.button!==0)||!can())return;const t=e.target;if(!t||!t.closest||!t.closest("#app"))return;
+  // スマホの画面では手札の draggable を外しているので、指のときは手札の欄のカードを直接見る
+  const h=t.closest("[data-h][draggable]")||(tc&&t.closest("#app .handz [data-h]")),s=t.closest(".mat.own .slot[data-n][draggable]");let drg=null,el=null;
   if(h){drg={k:"hand",i:+h.dataset.h};el=h}else if(s&&s.dataset.s!=="p"){drg={k:"hero",s:s.dataset.s==="f"?"f":+s.dataset.s};el=s}
-  if(!drg)return;P={el,drg,sx:e.clientX,sy:e.clientY,x:e.clientX,y:e.clientY,g:null}},true);
+  if(!drg)return;P={el,drg,tc,t0:Date.now(),sx:e.clientX,sy:e.clientY,x:e.clientX,y:e.clientY,g:null}},true);
  // 標準のドラッグは始めない(マウスのときだけ。指のときは今まで通り)
  document.addEventListener("dragstart",e=>{if(P){e.preventDefault();e.stopPropagation()}},true);
  document.addEventListener("pointermove",e=>{if(!P)return;P.x=e.clientX;P.y=e.clientY;
-  if(!P.g){if(Math.hypot(P.x-P.sx,P.y-P.sy)<6)return;if(!can()){end();return}start()}
+  if(!P.g){const dx=P.x-P.sx,dy=P.y-P.sy;
+   if(P.tc){if(Date.now()-P.t0>430){P=null;return} // 長押し(拡大)のあと
+    if(P.drg.k==="hand"){if(Math.abs(dx)>12&&Math.abs(dx)>=Math.abs(dy)){P=null;return}if(dy>-12||Math.abs(dy)<Math.abs(dx))return} // 手札は上へ引き出したときだけ
+    else if(Math.hypot(dx,dy)<10)return}
+   else if(Math.hypot(dx,dy)<6)return;
+   if(!can()){end();return}start()}
   if(!raf)raf=requestAnimationFrame(frame)},true);
  document.addEventListener("pointerup",e=>{if(!P)return;if(!P.g){P=null;return}P.x=e.clientX;P.y=e.clientY;const d=P.drg,r=hit();end();
-  try{if(r.t&&can())doDrop(d,r.t)}finally{noClick=true;setTimeout(()=>{noClick=false},0)}},true);
+  try{if(r.t&&can())doDrop(d,r.t);else if(d.k==="hero"&&r.el&&r.el.closest&&r.el.closest(".mat.own .slot[data-s]")&&r.el.closest(".mat.own .slot[data-s]").dataset.s!=="p"&&G)
+   dTip(G.ph==="standby"&&G.sw?"スイッチはこのターンもうしました(1ターン1回)":"スイッチ(前衛と後衛の入れ替え)は、ターンのはじめのスタンバイフェイズにだけできます(手札を使う・パワーを置く・攻撃すると終わります)")}finally{noClick=true;setTimeout(()=>{noClick=false},0)}},true);
  document.addEventListener("pointercancel",()=>{if(P)end()},true);
+ // 指でドラッグしている間は画面をスクロールさせない
+ document.addEventListener("touchmove",e=>{if(P&&P.g&&e.cancelable)e.preventDefault()},{passive:false,capture:true});
  window.addEventListener("blur",()=>{if(P)end()});
  document.addEventListener("keydown",e=>{if(P&&e.key==="Escape")end()},true);
  // ドラッグのあとに続けて来る click で、カードを選んだことにしない
