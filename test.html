@@ -1315,6 +1315,22 @@ body.thm.thhm{background-image:radial-gradient(1100px 520px at 50% -8%,rgba(43,9
 }
 @media (max-width:370px){#app.thm .wrap .mainc .thx .thx-fan i{width:66px;left:calc(50% - 33px + var(--k)*38px)}#app.thm .wrap .mainc .thx .thx-cta button b{font-size:15px}#app.thm .wrap .mainc .thx .thx-cta button svg{width:19px;height:19px}#app.thm .wrap .mainc .thx .thx-tx b{font-size:14.5px}}
 @media (prefers-reduced-motion:reduce){#app.thm .wrap .mainc .thx *{transition:none !important}}
+/* 初めての人への案内とおすすめの印(2026-12-04b) */
+#app.thm .wrap .mainc .thx .thx-rib{position:absolute;top:12px;right:-30px;z-index:2;width:120px;padding:3px 0;transform:rotate(35deg);text-align:center;font-size:11px;font-weight:900;letter-spacing:.1em;color:#2a1b00;background:linear-gradient(180deg,#ffe594,#f0b92c);box-shadow:0 4px 10px rgba(0,0,0,.35)}
+#app.thm .thx-wel{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(5,10,20,.72);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);animation:thxwf .25s ease-out}
+#app.thm .thx-welc{position:relative;width:min(440px,100%);display:flex;flex-direction:column;align-items:center;gap:8px;padding:26px 24px 22px;border-radius:20px;text-align:center;color:#eef3fa;background:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(79,195,255,.25),transparent 70%),linear-gradient(180deg,#173556,#0f1e32);box-shadow:0 30px 70px rgba(0,0,0,.6),inset 0 0 0 1px rgba(255,255,255,.12);animation:thxwp .3s cubic-bezier(.2,.9,.3,1.2)}
+#app.thm .thx-welc::after{content:"";position:absolute;left:12%;right:12%;bottom:0;height:2px;background:linear-gradient(90deg,transparent,#f5c542,transparent)}
+#app.thm .thx-welc img{width:96px;height:96px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 3px #f5c542,0 10px 24px rgba(0,0,0,.5);margin-bottom:4px}
+#app.thm .thx-welc small{font-size:10.5px;font-weight:900;letter-spacing:.3em;color:#f5c542}
+#app.thm .thx-welc b{font-size:20px;letter-spacing:.04em}
+#app.thm .thx-welc p{margin:2px 0 8px;font-size:14px;line-height:1.75;color:#c4d6e8}
+#app.thm .wrap .mainc .thx-welb{display:flex;flex-direction:column;gap:10px;width:100%}
+#app.thm .wrap .mainc .thx-welb button{min-height:52px;border-radius:12px;font-size:16px;font-weight:900;cursor:pointer}
+#app.thm .wrap .mainc .thx-welb .thx-gold{border:0;color:#2a1b00;background:linear-gradient(180deg,#ffe594 0%,#f6c645 48%,#dda018 100%);box-shadow:0 10px 24px rgba(245,197,66,.32),inset 0 1px 0 rgba(255,255,255,.75)}
+#app.thm .wrap .mainc .thx-welb .thx-glass{border:1px solid rgba(255,255,255,.3);color:#fff;background:rgba(255,255,255,.06);font-size:14px;min-height:44px}
+#app.thm .wrap .mainc .thx-welb .thx-glass:hover{background:rgba(255,255,255,.12)}
+@keyframes thxwf{from{opacity:0}}@keyframes thxwp{from{opacity:0;transform:translateY(16px) scale(.96)}}
+@media (prefers-reduced-motion:reduce){#app.thm .thx-wel,#app.thm .thx-welc{animation:none}}
 </style></head><body><div id="app"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script>
@@ -3462,7 +3478,7 @@ TUT.push({t:"便利な機能",d:"ルール早見・攻撃力の内訳・効果�
 // ===== 第3回の追加(2026-11-20):バージョン表示・効果の順番・ターン終了の確認・キー操作・ログ・管理機能 =====
 const APP_VER="2026.12.04b";
 const CHG=[
- {v:"2026.12.04b",d:"2026-12-04",l:["ホームのデザインを作り直した:紺と金の配色、ロゴとカードの扇の見せ場に「CPU対戦」「フレンド対戦」の大きなボタン、メニューはカードの絵の札(チュートリアル・詰めトレカ・図鑑は進み具合の帯つき)","上の帯と、スマホの下のナビを紺に。選んでいるタブは金の線"]},
+ {v:"2026.12.04b",d:"2026-12-04",l:["ホームのデザインを作り直した:紺と金の配色、ロゴとカードの扇の見せ場に「CPU対戦」「フレンド対戦」の大きなボタン、メニューはカードの絵の札(チュートリアル・詰めトレカ・図鑑は進み具合の帯つき)","上の帯と、スマホの下のナビを紺に。選んでいるタブは金の線","初めて開いた人には、チュートリアルの第1章をすすめる案内を1回だけ出す(「遊び方は知っている」で二度と出ない)。チュートリアルの札に「おすすめ」の印"]},
  {v:"2026.12.03p",d:"2026-12-03",l:["AI「強い」の先読みを見直した(先読みの中の自分の動きを、ときどき「強い」の判断で進める)"]},
  {v:"2026.12.03o",d:"2026-12-03",l:["フレンド対戦:「部屋が見つかりません」などのお知らせを、画面の下ではなく説明のすぐ下に出し、見える位置まで動かすようにした","対戦中のメニュー・設定から「ルール早見」を開くと、メニューの裏に隠れていたのを直した","詰めトレカ(スマホ):問題の箱を小さくし、「たたむ」で問題文を隠せるようにした(カードを選ぶと自動でたたむ)","効果で選ぶパネル(新しい対戦画面)が透けて読みにくかったのを直した","PC:効果の対象を選ぶとき、左の欄に同じ案内と「取り消し」が2つ並んでいたのを1つにした","試合のあと・リプレイ中は「考えています…」「ターン終了」を出さず、「試合が終わりました」「リプレイを再生しています」と出すようにした","フレンド対戦の下の帯:スマホで横にはみ出していたのを折り返すようにした","デッキ構築:デッキが完成していない(20枚ちょうどでないなど)ときは「デッキを共有」を押せないようにした。編集中に20枚を超えて入れるのは今までどおり","外部版ではデッキの「公開する」を出さないようにした(外部版では公開デッキを使えないため)","「画面:新」ボタンの名前を「前のデザインに戻す」にし、PCの右の列にボタンが残ることがあったのを直した","ホームの歯車に、効果音・文字の大きさ・盤面を平らに などの対戦の設定も出すようにした","結果の表の項目名、属性の札、幅の狭いスマホのいちばん上の帯が途中で折り返していたのを直した","PC:手札がプロジェクトのHPの表示にかからないよう少し下げた。「盤面を見る」のあとの「結果を見る」が「メニューに戻る」に重なっていたのを直した"]},
  {v:"2026.12.03n",d:"2026-12-03",l:["スマホのデッキ構築を作り直した:上の帯に「←」・デッキ名・枚数(20枚で緑)・保存(保存済みかもわかる)をいつも出す","スマホ:デッキの中身を画面の下にいつも出し、押すと一覧が開く(一覧でも −・+ で枚数を変えられる)","スマホ:カードの下に「−」「枚数」「+」を大きく並べた。カードの絵を押すと効果が出るだけで、入らない","スマホ:プロジェクトは選んだら一覧を閉じ、「プロジェクトを変える」で開く。絞り込みは検索のとなりの「絞り込み」で開く(絞り込み中は表示と解除ボタン)","スマホ:カードの一覧は枠の中で動かさず、ページごと動かす。デッキ編集中は下のタブバーとPC用の詳細欄を出さない"]},
@@ -4197,7 +4213,7 @@ function thHome(){const fan=[31,105,29,33,104,56].filter(n=>CB[n]);const n=fan.l
  const td=tutDone().length,used=usedSet(),got=C.filter(c=>used.has(c.n)).length,pzs=Object.values(UI.pzs||{}).filter(x=>x&&x.s).length;
  const bg=c=>{const u=imgUrl(c);return u?`--u:url('${u}')`:""};
  /* メニューの札:カードの絵を背景に、名前と進み具合 */
- const tile=(v,t,en,p,c,a,b)=>`<button class="thx-tile" data-act="tab" data-v="${v}" style="${bg(c)}"><span class="thx-art"></span><span class="thx-tx"><small>${en}</small><b>${t}</b><em>${p}</em>${b?`<span class="thx-bar"><i style="width:${Math.round(100*a/b)}%"></i></span>`:`<span class="thx-bar" style="visibility:hidden"></span>`}</span></button>`;
+ const tile=(v,t,en,p,c,a,b)=>`<button class="thx-tile" data-act="tab" data-v="${v}" style="${bg(c)}"><span class="thx-art"></span>${v==="tut"&&!td?`<span class="thx-rib">おすすめ</span>`:""}<span class="thx-tx"><small>${en}</small><b>${t}</b><em>${p}</em>${b?`<span class="thx-bar"><i style="width:${Math.round(100*a/b)}%"></i></span>`:`<span class="thx-bar" style="visibility:hidden"></span>`}</span></button>`;
  const me=r=>r.ctl[0]==="human"?0:1,st=Object.values(ST.stats||{}).reduce((a,x)=>({w:a.w+(x.w||0),l:a.l+(x.l||0)}),{w:0,l:0});
  const rec=RPS.slice(0,5).map((r,i)=>{const m=me(r),w=r.res&&r.res.w===m,dr=!r.res||r.res.w<0;return`<div class="r"><em class="${w?"w":dr?"d":""}">${dr?"引分":w?"勝利":"敗北"}</em><div><b>${esc(CB[r.pj[m]].name)}</b><small>あいて:${esc(r.ctl[1-m]==="human"?"人":"CPU "+(LV[r.ctl[1-m]]||""))}・${r.res?r.res.t:"-"}ターン</small></div><button data-ed="rpgo" data-i="${i}">リプレイ</button></div>`}).join("")||'<div class="mut" style="padding:10px 0">対戦が終わると、ここに直近の結果が出ます。</div>';
  const side=RPS.length?`<aside class="thx-side threc"><div class="thx-sh"><div><small>HISTORY</small><b>最近の対戦</b></div><span>戦績 <b>${st.w}</b>勝 <b>${st.l}</b>敗</span></div>${rec}</aside>`:
@@ -4206,7 +4222,16 @@ function thHome(){const fan=[31,105,29,33,104,56].filter(n=>CB[n]);const n=fan.l
  <div class="thx-cta"><button class="thx-gold" data-act="tab" data-v="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg><span><b>CPU対戦</b><small>好きなデッキでAIと勝負</small></span></button><button class="thx-glass" data-act="tab" data-v="net"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 19c.6-3.3 3-5 6-5s5.4 1.7 6 5"/><circle cx="17" cy="9" r="2.6"/><path d="M16 14.2c2.6.1 4.4 1.6 5 4.3"/></svg><span><b>フレンド対戦</b><small>部屋コードで対戦・観戦</small></span></button></div></div>
  <div class="thx-fan">${f}</div></section>
  <div class="thx-body"><div class="thx-main"><div class="thx-h"><small>MENU</small><b>メニュー</b></div><div class="thx-menu">${tile("build","デッキ構築","DECK",`保存したデッキ ${ST.mine.length}`,29)}${tile("tut","チュートリアル","TUTORIAL",`${td} / ${TUT.length} 章クリア`,41,td,TUT.length)}${tile("pz","詰めトレカ","PUZZLE",`${pzs} / ${PUZ.length} 問`,104,pzs,PUZ.length)}${tile("zk","カード図鑑","CARD LIST",`使ったカード ${got} / ${C.length}`,33,got,C.length)}</div></div>
- ${side}</div></div>`}
+ ${side}</div>${thWel(td)}</div>`}
+/* 初めての人への案内(2026-12-04b):チュートリアル未着手・対戦の記録なし・リンク(#…)から来ていないときに1回だけ出す。どちらかを押すと二度と出ない */
+try{if(localStorage.getItem("sano_wel"))UI.wel=true}catch(e){}
+function thWel(td){let h="";try{h=location.hash||""}catch(e){}if(td||RPS.length||UI.wel||h)return"";
+ return`<div class="thx-wel" role="dialog" aria-modal="true" aria-labelledby="thxwelt"><div class="thx-welc"><img src="${GUIDE}" alt=""><small>WELCOME</small><b id="thxwelt">ようこそ、<br>SANOヒーローズトレカへ!</b><p>はじめての方は、まずチュートリアルの第1章「${esc(TUT[0].t)}」から始めてみましょう。実際にカードを動かしながら、遊び方を覚えられます。</p><div class="thx-welb"><button class="thx-gold" data-thwel="go">チュートリアルを始める</button><button class="thx-glass" data-thwel="skip">遊び方は知っている</button></div></div></div>`}
+if(typeof document!=="undefined"){
+ const welDone=go=>{UI.wel=true;try{localStorage.setItem("sano_wel","1")}catch(x){}if(go){UI.tab="tut";tutStart(0)}else render()};
+ document.addEventListener("click",e=>{const b=e.target&&e.target.closest&&e.target.closest("[data-thwel]");if(!b)return;e.preventDefault();e.stopPropagation();welDone(b.dataset.thwel==="go")},true);
+ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&document.querySelector(".thx-wel"))welDone(false)});
+}
 {const F=renderMenu;renderMenu=function(AP){thTabs();const r=F.apply(this,arguments);try{AP.classList.toggle("thm",!!UI.th);AP.classList.toggle("thhomep",!!UI.th&&!(UI.tab==="build"&&UI.ed));document.body.classList.toggle("thm",!!UI.th);document.body.classList.remove("th-h")}catch(e){}return r}}
 {const F=buildHTML;buildHTML=function(){if(UI.th&&UI.tab==="home")return thHome();let h=F.apply(this,arguments);const E=UI.ed;
  if(UI.th&&E&&UI.tab==="build"){
