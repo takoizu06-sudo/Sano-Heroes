@@ -1,0 +1,12 @@
+{
+  "name": "sano-heroes-simulator",
+  "private": true,
+  "description": "SANOヒーローズ シミュレーター(確認用の道具だけ。ページ自体は index.html / test.html の1ファイル)",
+  "scripts": {
+    "check": "sh tools/check_all.sh test.html",
+    "test": "node tools/run_tests.js test.html"
+  },
+  "devDependencies": {
+    "playwright": "1.63.0"
+  }
+}
