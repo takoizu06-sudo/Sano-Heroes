@@ -1210,6 +1210,148 @@ body.spbars #netbar button{white-space:nowrap}
 #app.lay-pc .rsmini{bottom:72px}
 /* PC:手札がプロジェクトのHPの表示にかからないよう、休んでいるときは少し下げる */
 #app.th-h.lay-pc .handz .card.hc{transform:translateY(calc(var(--hh)*.43 + var(--hy,0px))) rotate(var(--hr,0deg))}
+/* ===== ホームの作り直し(2026-12-04h):紺と金の落ち着いた配色、ロゴとカードの見せ場、メニューはカードの絵の札 ===== */
+html:has(body.thm.thhm),body.thm.thhm{background:#0b1526 !important}
+body.thm.thhm{background-image:radial-gradient(1100px 520px at 50% -8%,rgba(43,92,145,.55),transparent 62%),radial-gradient(800px 500px at 100% 100%,rgba(245,197,66,.07),transparent 60%) !important;background-repeat:no-repeat !important}
+/* 上の帯と下のナビ:紺に。選んでいるタブは金の線 */
+#app.thm .hero{background:linear-gradient(180deg,#13243b,#0f1d31) !important;border-bottom:1px solid rgba(255,255,255,.1) !important;box-shadow:0 1px 0 rgba(0,0,0,.4)}
+#app.thm nav.tabs button{color:#8fa6bd}
+#app.thm nav.tabs button:hover{color:#dfe8f2}
+#app.thm nav.tabs button.on{color:#fff;border-bottom-color:#f5c542 !important}
+#app.thm .thtop button.thgear{border:1px solid rgba(255,255,255,.22) !important;background:rgba(255,255,255,.05) !important}
+@media (max-width:760px){#app.thm .thbnav{background:rgba(12,22,38,.95);border-top:1px solid rgba(255,255,255,.12);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}#app.thm .thbnav button{color:#7f97ae}#app.thm .thbnav button.on{color:#f5c542;background:rgba(245,197,66,.1) !important}}
+#app.thm .wrap .mainc .thhome.thx{display:flex;flex-direction:column;gap:24px;margin-top:10px;color:#eef3fa}
+/* いちばん上の見せ場 */
+#app.thm .wrap .mainc .thx .thx-hero{position:relative;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);align-items:center;min-height:330px;padding:26px 40px;border-radius:18px;overflow:hidden;isolation:isolate;
+ background:radial-gradient(ellipse 60% 80% at 72% 55%,rgba(79,195,255,.28),transparent 70%),radial-gradient(ellipse 50% 60% at 15% 110%,rgba(245,197,66,.2),transparent 70%),linear-gradient(135deg,#0c1829 0%,#173556 55%,#0d1b2f 100%);
+ box-shadow:0 22px 50px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.09)}
+#app.thm .wrap .mainc .thx .thx-hero::before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-conic-gradient(from 0deg at 72% 120%,rgba(255,255,255,.055) 0 3deg,transparent 3deg 11deg);-webkit-mask:radial-gradient(ellipse 70% 90% at 72% 100%,#000 20%,transparent 75%);mask:radial-gradient(ellipse 70% 90% at 72% 100%,#000 20%,transparent 75%)}
+#app.thm .wrap .mainc .thx .thx-hero::after{content:"";position:absolute;left:8%;right:8%;bottom:0;height:2px;background:linear-gradient(90deg,transparent,#f5c542,transparent);opacity:.8}
+#app.thm .wrap .mainc .thx .thx-copy{position:relative;z-index:2;display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+#app.thm .wrap .mainc .thx .thx-logo{width:min(390px,100%);height:auto;margin-left:-8px;filter:drop-shadow(0 12px 22px rgba(0,0,0,.55))}
+#app.thm .wrap .mainc .thx .thx-tag{margin:-8px 0 4px 4px;font-size:12.5px;font-weight:700;letter-spacing:.32em;color:#9cc3e6}
+#app.thm .wrap .mainc .thx .thx-cta{display:flex;gap:12px;flex-wrap:wrap}
+#app.thm .wrap .mainc .thx .thx-cta button{display:flex;align-items:center;gap:12px;min-height:66px;padding:10px 24px 10px 18px;border-radius:12px;text-align:left;cursor:pointer;transition:transform .15s,box-shadow .15s,background .15s;font-weight:900}
+#app.thm .wrap .mainc .thx .thx-cta button svg{width:26px;height:26px;flex:none}
+#app.thm .wrap .mainc .thx .thx-cta button span{display:flex;flex-direction:column;gap:2px;line-height:1.2}
+#app.thm .wrap .mainc .thx .thx-cta button b{font-size:19px;letter-spacing:.06em}
+#app.thm .wrap .mainc .thx .thx-cta button small{font-size:11.5px;font-weight:700;opacity:.78}
+#app.thm .wrap .mainc .thx .thx-cta .thx-gold{border:0;color:#2a1b00;background:linear-gradient(180deg,#ffe594 0%,#f6c645 48%,#dda018 100%);box-shadow:0 10px 24px rgba(245,197,66,.32),inset 0 1px 0 rgba(255,255,255,.75),inset 0 -2px 0 rgba(120,70,0,.25)}
+#app.thm .wrap .mainc .thx .thx-cta .thx-gold svg{fill:currentColor}
+#app.thm .wrap .mainc .thx .thx-cta .thx-glass{border:1px solid rgba(255,255,255,.3);color:#fff;background:rgba(255,255,255,.08);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+#app.thm .wrap .mainc .thx .thx-cta button:hover{transform:translateY(-2px)}
+#app.thm .wrap .mainc .thx .thx-cta .thx-gold:hover{box-shadow:0 14px 30px rgba(245,197,66,.45),inset 0 1px 0 rgba(255,255,255,.75),inset 0 -2px 0 rgba(120,70,0,.25)}
+#app.thm .wrap .mainc .thx .thx-cta .thx-glass:hover{background:rgba(255,255,255,.15)}
+/* カードの扇 */
+#app.thm .wrap .mainc .thx .thx-fan{position:relative;height:290px}
+#app.thm .wrap .mainc .thx .thx-fan::before{content:"";position:absolute;left:50%;top:55%;width:70%;height:70%;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(255,226,140,.35),transparent);filter:blur(10px)}
+#app.thm .wrap .mainc .thx .thx-fan i{position:absolute;width:134px;left:calc(50% - 67px + var(--k)*88px);top:calc(34px + var(--a)*var(--a)*6px);transform:rotate(calc(var(--k)*7deg));transform-origin:50% 120%;border-radius:8px;box-shadow:0 0 0 1px rgba(255,255,255,.55),0 18px 30px rgba(0,0,0,.6);transition:transform .25s}
+#app.thm .wrap .mainc .thx .thx-hero:hover .thx-fan i{transform:rotate(calc(var(--k)*8.5deg)) translateY(-6px)}
+/* 見出し */
+#app.thm .wrap .mainc .thx .thx-h{display:flex;align-items:center;gap:12px;margin:0 0 12px}
+#app.thm .wrap .mainc .thx .thx-h small,#app.thm .wrap .mainc .thx .thx-sh small{font-size:10.5px;font-weight:900;letter-spacing:.28em;color:#f5c542}
+#app.thm .wrap .mainc .thx .thx-h b{font-size:18px;letter-spacing:.08em}
+#app.thm .wrap .mainc .thx .thx-h::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(255,255,255,.22),transparent)}
+#app.thm .wrap .mainc .thx .thx-body{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:24px;align-items:start}
+/* メニューの札 */
+#app.thm .wrap .mainc .thx .thx-menu{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+#app.thm .wrap .mainc .thx .thx-tile{position:relative;display:block;height:236px;padding:0;border:1px solid rgba(255,255,255,.12);border-radius:14px;overflow:hidden;background:#13243a;text-align:left;cursor:pointer;box-shadow:0 10px 24px rgba(0,0,0,.3);transition:border-color .2s,transform .2s,box-shadow .2s}
+#app.thm .wrap .mainc .thx .thx-art{position:absolute;inset:0;background:linear-gradient(160deg,#20446a,#13243a);background:var(--u,linear-gradient(160deg,#20446a,#13243a)) 50% 22%/170% auto no-repeat;transition:transform .35s}
+#app.thm .wrap .mainc .thx .thx-tile::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,21,38,0) 26%,rgba(11,21,38,.9) 58%,#0b1526 100%)}
+#app.thm .wrap .mainc .thx .thx-tx{position:absolute;left:16px;right:16px;bottom:16px;z-index:1;display:flex;flex-direction:column;gap:3px}
+#app.thm .wrap .mainc .thx .thx-tx small{font-size:10px;font-weight:900;letter-spacing:.25em;color:#f5c542}
+#app.thm .wrap .mainc .thx .thx-tx b{font-size:18px;color:#fff;letter-spacing:.04em;white-space:nowrap}
+#app.thm .wrap .mainc .thx .thx-tx em{font-style:normal;font-size:12px;font-weight:700;color:#a9c3dc}
+#app.thm .wrap .mainc .thx .thx-bar{display:block;height:4px;margin-top:5px;border-radius:2px;background:rgba(255,255,255,.14);overflow:hidden}
+#app.thm .wrap .mainc .thx .thx-bar i{display:block;height:100%;min-width:2px;border-radius:2px;background:linear-gradient(90deg,#f5c542,#ffe594)}
+#app.thm .wrap .mainc .thx .thx-tile:hover{border-color:rgba(245,197,66,.7);transform:translateY(-3px);box-shadow:0 16px 30px rgba(0,0,0,.4)}
+#app.thm .wrap .mainc .thx .thx-tile:hover .thx-art{transform:scale(1.06)}
+/* 右の欄(はじめての方へ・最近の対戦) */
+#app.thm .wrap .mainc .thx .thx-side{display:flex;flex-direction:column;gap:8px;padding:18px;border:1px solid rgba(255,255,255,.1);border-radius:16px;background:linear-gradient(180deg,#152a43,#0f1e32);box-shadow:0 12px 28px rgba(0,0,0,.3)}
+#app.thm .wrap .mainc .thx .thx-sh{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-bottom:6px}
+#app.thm .wrap .mainc .thx .thx-sh>div{display:flex;flex-direction:column;gap:2px}
+#app.thm .wrap .mainc .thx .thx-sh>div b{font-size:18px;letter-spacing:.06em}
+#app.thm .wrap .mainc .thx .thx-sh>span{font-size:12px;color:#a9c3dc}
+#app.thm .wrap .mainc .thx .thx-sh>span b{font-size:16px;color:#fff;margin:0 1px}
+#app.thm .wrap .mainc .thx .thx-tut{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;min-height:0;padding:12px 16px;border:0;border-radius:12px;text-align:left;color:#05121f;background:linear-gradient(135deg,#7fd6ff,#38aef0);box-shadow:0 8px 20px rgba(56,174,240,.3);cursor:pointer}
+#app.thm .wrap .mainc .thx .thx-tut b{font-size:15px}
+#app.thm .wrap .mainc .thx .thx-tut small{font-size:11.5px;font-weight:800;opacity:.75}
+#app.thm .wrap .mainc .thx .thx-tut:hover{filter:brightness(1.07)}
+#app.thm .wrap .mainc .thx .thx-note{margin-top:6px;font-size:12px;color:#8fa6bd}
+#app.thm .wrap .mainc .thx .threcd{gap:12px;padding:8px 12px 8px 8px !important;border:1px solid rgba(255,255,255,.1) !important;border-radius:12px !important;background:rgba(255,255,255,.04) !important;color:#eef3fa;transition:background .15s,border-color .15s}
+#app.thm .wrap .mainc .thx .threcd:hover{background:rgba(255,255,255,.09) !important;border-color:rgba(245,197,66,.5) !important}
+#app.thm .wrap .mainc .thx .threcd i{width:78px;border-radius:6px;box-shadow:0 0 0 1px rgba(255,255,255,.35)}
+#app.thm .wrap .mainc .thx .threcd small{color:#a9c3dc;opacity:1}
+#app.thm .wrap .mainc .thx .threcd>em{margin-left:auto;font-style:normal;font-size:24px;line-height:1;color:#f5c542}
+#app.thm .wrap .mainc .thx .threc .r{border-bottom:1px solid rgba(255,255,255,.08);padding:8px 0}
+#app.thm .wrap .mainc .thx .threc .r:last-child{border-bottom:0}
+#app.thm .wrap .mainc .thx .threc .r em{border:1px solid rgba(255,255,255,.25);border-radius:6px;color:#a9c3dc}
+#app.thm .wrap .mainc .thx .threc .r em.w{background:linear-gradient(180deg,#ffe594,#f0b92c);border-color:transparent;color:#2a1b00}
+#app.thm .wrap .mainc .thx .threc .r small{color:#8fa6bd;opacity:1}
+#app.thm .wrap .mainc .thx .threc .r button{border:1px solid rgba(255,255,255,.25);border-radius:8px;background:rgba(255,255,255,.05)}
+/* PC 幅が狭いとき */
+@media (max-width:1180px) and (min-width:761px){#app.thm .wrap .mainc .thx .thx-body{grid-template-columns:1fr}#app.thm .wrap .mainc .thx .thx-fan i{width:116px;left:calc(50% - 58px + var(--k)*68px)}}
+/* スマホ:ロゴ → カードの扇 → 大きなボタン2つ。メニューは2列 */
+@media (max-width:760px){
+#app.thm .wrap .mainc .thhome.thx{gap:18px;margin-top:8px}
+#app.thm .wrap .mainc .thx .thx-hero{display:flex;flex-direction:column;align-items:center;min-height:0;padding:16px 14px 18px;border-radius:16px}
+#app.thm .wrap .mainc .thx .thx-hero::before{background:repeating-conic-gradient(from 0deg at 50% 62%,rgba(255,255,255,.05) 0 3deg,transparent 3deg 11deg);-webkit-mask:radial-gradient(ellipse 80% 60% at 50% 62%,#000 20%,transparent 75%);mask:radial-gradient(ellipse 80% 60% at 50% 62%,#000 20%,transparent 75%)}
+#app.thm .wrap .mainc .thx .thx-copy{display:contents}
+#app.thm .wrap .mainc .thx .thx-logo{order:1;width:min(270px,76%);margin:0}
+#app.thm .wrap .mainc .thx .thx-tag{order:2;margin:-4px 0 0;font-size:11px;letter-spacing:.22em;text-align:center}
+#app.thm .wrap .mainc .thx .thx-fan{order:3;width:100%;height:150px;margin:4px 0 10px}
+#app.thm .wrap .mainc .thx .thx-fan i{width:72px;left:calc(50% - 36px + var(--k)*44px);top:calc(10px + var(--a)*var(--a)*3.5px);border-radius:5px;box-shadow:0 0 0 1px rgba(255,255,255,.5),0 10px 18px rgba(0,0,0,.55)}
+#app.thm .wrap .mainc .thx .thx-cta{order:4;display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}
+#app.thm .wrap .mainc .thx .thx-cta button{justify-content:center;gap:8px;min-height:56px;padding:8px 10px}
+#app.thm .wrap .mainc .thx .thx-cta button svg{width:22px;height:22px}
+#app.thm .wrap .mainc .thx .thx-cta button b{font-size:16px;letter-spacing:.02em;white-space:nowrap}
+#app.thm .wrap .mainc .thx .thx-cta button small{display:none}
+#app.thm .wrap .mainc .thx .thx-body{display:flex;flex-direction:column;align-items:stretch;gap:18px}
+#app.thm .wrap .mainc .thx .thx-side.thfirst{order:-1}
+#app.thm .wrap .mainc .thx .thx-side{padding:14px}
+#app.thm .wrap .mainc .thx .thx-menu{grid-template-columns:1fr 1fr;gap:10px}
+#app.thm .wrap .mainc .thx .thx-tile{height:156px;border-radius:12px}
+#app.thm .wrap .mainc .thx .thx-tx{left:12px;right:12px;bottom:12px}
+#app.thm .wrap .mainc .thx .thx-tx b{font-size:15.5px}
+#app.thm .wrap .mainc .thx .thx-tx em{font-size:11px}
+#app.thm .wrap .mainc .thx .threcd i{width:70px}
+}
+@media (max-width:370px){#app.thm .wrap .mainc .thx .thx-fan i{width:66px;left:calc(50% - 33px + var(--k)*38px)}#app.thm .wrap .mainc .thx .thx-cta button b{font-size:15px}#app.thm .wrap .mainc .thx .thx-cta button svg{width:19px;height:19px}#app.thm .wrap .mainc .thx .thx-tx b{font-size:14.5px}}
+@media (prefers-reduced-motion:reduce){#app.thm .wrap .mainc .thx *{transition:none !important}}
+/* 初めての人への案内(2026-12-04h) */
+#app.thm .thx-wel{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(5,10,20,.72);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);animation:thxwf .25s ease-out}
+#app.thm .thx-welc{position:relative;width:min(440px,100%);display:flex;flex-direction:column;align-items:center;gap:8px;padding:26px 24px 22px;border-radius:20px;text-align:center;color:#eef3fa;background:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(79,195,255,.25),transparent 70%),linear-gradient(180deg,#173556,#0f1e32);box-shadow:0 30px 70px rgba(0,0,0,.6),inset 0 0 0 1px rgba(255,255,255,.12);animation:thxwp .3s cubic-bezier(.2,.9,.3,1.2)}
+#app.thm .thx-welc::after{content:"";position:absolute;left:12%;right:12%;bottom:0;height:2px;background:linear-gradient(90deg,transparent,#f5c542,transparent)}
+#app.thm .thx-welc img{width:96px;height:96px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 3px #f5c542,0 10px 24px rgba(0,0,0,.5);margin-bottom:4px}
+#app.thm .thx-welc small{font-size:10.5px;font-weight:900;letter-spacing:.3em;color:#f5c542}
+#app.thm .thx-welc b{font-size:20px;letter-spacing:.04em}
+#app.thm .thx-welc p{margin:2px 0 8px;font-size:14px;line-height:1.75;color:#c4d6e8}
+#app.thm .wrap .mainc .thx-welb{display:flex;flex-direction:column;gap:10px;width:100%}
+#app.thm .wrap .mainc .thx-welb button{min-height:52px;border-radius:12px;font-size:16px;font-weight:900;cursor:pointer}
+#app.thm .wrap .mainc .thx-welb .thx-gold{border:0;color:#2a1b00;background:linear-gradient(180deg,#ffe594 0%,#f6c645 48%,#dda018 100%);box-shadow:0 10px 24px rgba(245,197,66,.32),inset 0 1px 0 rgba(255,255,255,.75)}
+#app.thm .wrap .mainc .thx-welb .thx-glass{border:1px solid rgba(255,255,255,.3);color:#fff;background:rgba(255,255,255,.06);font-size:14px;min-height:44px}
+#app.thm .wrap .mainc .thx-welb .thx-glass:hover{background:rgba(255,255,255,.12)}
+@keyframes thxwf{from{opacity:0}}@keyframes thxwp{from{opacity:0;transform:translateY(16px) scale(.96)}}
+@media (prefers-reduced-motion:reduce){#app.thm .thx-wel,#app.thm .thx-welc{animation:none}}
+/* チュートリアルの説明文を読みやすく(2026-12-04a) */
+.tutb .tut-s{margin:12px 2px 14px;font-size:15px;line-height:1.85;letter-spacing:.02em}
+.tutb .tut-s>span{display:block}.tutb .tut-s>span+span{margin-top:6px}
+.tutb .tut-s b{font-weight:800;color:#8a4b00}#app.th-h .sidec .tutb .tut-s b{color:#ffd66b}
+.tutb .tut-ch{font-size:14px}.tutb .tut-bt{gap:8px}.tutb .tut-bt button{min-height:40px;padding:8px 18px}
+.tutb{padding:14px 16px}
+#app.th-h.lay-pc.tutg .game{grid-template-columns:240px minmax(0,1fr) 320px}
+#app.th-h.lay-pc.tutg{--thH:max(150px,min(calc((100dvh - 96px)/2.2),calc((100vw - 240px - 320px - 110px)/2.06)))}
+#app.th-h.lay-pc.tutg .thoh{right:calc(320px + 30px)}
+#app.th-h.lay-pc.tutg .handz{max-width:calc(100vw - 680px)}
+#app.th-h.lay-pc.tutg .sidec{padding-top:64px}
+@media (max-width:1250px){#app.th-h.lay-pc.tutg .game{grid-template-columns:200px minmax(0,1fr) 270px}#app.th-h.lay-pc.tutg{--thH:max(150px,min(calc((100dvh - 96px)/2.2),calc((100vw - 200px - 270px - 90px)/2.06)))}#app.th-h.lay-pc.tutg .thoh{right:300px}#app.th-h.lay-pc.tutg .handz{max-width:calc(100vw - 580px)}.lay-pc .tutb .tut-s{font-size:14px}}
+.lay-pc:not(.th-h) .tutb .tut-s{font-size:14px}
+.lay-sp .tutb,#app.spg .game>.tutb{padding:10px 12px}
+.lay-sp .tutb .tut-s,#app.spg .game>.tutb .tut-s{font-size:14px;line-height:1.7;margin:8px 0 10px;letter-spacing:.01em}
+.lay-sp .tutb .tut-s>span+span,#app.spg .game>.tutb .tut-s>span+span{margin-top:3px}
+.lay-sp .tutb .tut-hd img,#app.spg .game>.tutb .tut-hd img{width:36px;height:36px}
+.lay-sp .tutb .tut-bt button,#app.spg .game>.tutb .tut-bt button{min-height:38px;padding:6px 16px}
+@media (max-width:370px){.lay-sp .tutb .tut-s,#app.spg .game>.tutb .tut-s{font-size:13.5px;line-height:1.65}}
 </style></head><body><div id="app"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script>
@@ -1596,7 +1738,7 @@ function enter(pi,s,h,eff){const f=s==="f",op=1-pi,n=h.c;
  if(n===5)Q({k:"pick",pi,ow:pi,z:"hand",filt:"any",then:"pow",opt:1,msg:"牛丼:手札1枚を縦向きでパワーに"});
  if(n===11&&G.p[pi].b.includes(null))Q({k:"pick",pi,ow:pi,z:"hand",filt:"c1",then:"back",opt:1,msg:"ケン:手札のコスト1ヒーローを後衛に登場"});
  if(n===12&&hs(op).length)Q({k:"tgt",pi,tz:"oppAll",then:"dmg",amt:hs(pi).length*20,msg:`ふーしゅん:相手ヒーロー1体に${hs(pi).length*20}ダメージ`});
- if(n===14){log(`P${op+1}の手札:${G.p[op].hand.map(nm).join("、")||"なし"}`);if(typeof pkPeek==="function")pkPeek(pi,op);Q({k:"pick",pi,ow:op,z:"hand",filt:"item",then:"discOpp",opt:0,msg:"アドミニオンマン:相手のアイテム1枚を捨てる"})}
+ if(n===14){log(`P${pi+1}がP${op+1}の手札(${G.p[op].hand.length}枚)を確認`);G.rv={pi,c:G.p[op].hand.slice(),src:14,pub:0,it:G.p[op].hand.some(c=>CB[c]&&CB[c].t==="ITEM"),t:G.t,id:(G.rvN=(G.rvN|0)+1)};if(typeof pkPeek==="function")pkPeek(pi,op);Q({k:"pick",pi,ow:op,z:"hand",filt:"item",then:"discOpp",opt:0,msg:"アドミニオンマン:相手のアイテム1枚を捨てる"})}
  if(n===15)Q({k:"topdisc",pi:op});
  if(n===18)Q({k:"pick",pi,ow:pi,z:"disc",filt:"item",then:"hand",opt:1,msg:"フクチャン:捨て札のアイテム1枚を手札へ"});
  if(n===20)Q({k:"pick",pi,ow:pi,z:"hand",filt:"any",then:"life",opt:1,msg:"アジャスター:手札1枚をライフに追加"});
@@ -1606,7 +1748,7 @@ function enter(pi,s,h,eff){const f=s==="f",op=1-pi,n=h.c;
  if(n===48&&f&&G.p[pi].life.length<G.p[op].life.length)Q({k:"life",pi:op});
  if(n===54)Q({k:"pick",pi,ow:pi,z:"disc",filt:"any",then:"pow",opt:1,msg:"がっきー:捨て札1枚を縦向きでパワーに"});
  if(n===55)Q({k:"tgt",pi,tz:"own活",ex:s,self:s,then:"d55",opt:1,msg:"ピンチヒッター:自分の活ヒーロー1体を捨てて攻撃力を得る"});
- if(n===56){const p=G.p[pi];p.tmp=p.deck.splice(0,3);log(`P${pi+1}が山札の上${p.tmp.length}枚を公開:${p.tmp.map(nm).join("、")}`);if(p.tmp.length&&!p.tmp.some(c=>CB[c].t==="ITEM")&&typeof csPeek==="function")csPeek(pi,p.tmp);Q({k:"pick",pi,ow:pi,z:"tmp",filt:"item",then:"hand",opt:0,msg:"カステラおじさん:アイテム1枚を手札へ"});Q({k:"tmpend",pi})}
+ if(n===56){const p=G.p[pi];p.tmp=p.deck.splice(0,3);log(`P${pi+1}が山札の上${p.tmp.length}枚を公開:${p.tmp.map(nm).join("、")}`);G.rv={pi,c:p.tmp.slice(),src:56,pub:1,it:p.tmp.some(c=>CB[c].t==="ITEM"),t:G.t,id:(G.rvN=(G.rvN|0)+1)};if(p.tmp.length&&!p.tmp.some(c=>CB[c].t==="ITEM")&&typeof csPeek==="function")csPeek(pi,p.tmp);Q({k:"pick",pi,ow:pi,z:"tmp",filt:"item",then:"hand",opt:0,msg:"カステラおじさん:アイテム1枚を手札へ"});Q({k:"tmpend",pi})}
  if(n===58){const b=h.fa??CB[58].atk;h.f58=b;G.T[pi].f58=b;hs(pi).forEach(x=>x.h.fa=b);log(`自分のヒーロー全員の元々の攻撃力が${b}に固定された`)}
  if(n===61&&G.p[op].pw.length)Q({k:"pickpw",pi,ow:op,then:"disc",opt:0,msg:"はっしー:相手のパワー1つを捨てる"});
  if(n===62){const p=G.p[pi];p.tmp=p.deck.splice(0,3);log(`P${pi+1}が山札の上${p.tmp.length}枚を見た`);if(p.tmp.length){Q({k:"pick",pi,ow:pi,z:"tmp",filt:"any",then:"hand",opt:0,msg:"ミスター日本遺産:手札に加える1枚"});for(let i=1;i<p.tmp.length;i++)Q({k:"pick",pi,ow:pi,z:"tmp",filt:"any",then:"bottom",opt:0,msg:"山札の下に戻す順に選ぶ"})}}
@@ -1656,7 +1798,7 @@ function pTgt(pi,s){const q=G.pend[0];snap();const h=hh(pi,s);
 function pPick(i){const q=G.pend[0];snap();const z=G.p[q.ow][q.z],c=z.splice(i,1)[0],p=G.p[q.pi];
  if(q.then==="pow"){p.pw.push({c,u:false});log("カードが縦向きでパワーになった")}
  else if(q.then==="life"){lvFix(p);p.life.push(c);p.lv.push(1);log("手札1枚がライフに追加された")}
- else if(q.then==="hand"){p.hand.push(c);log(`${nm(c)}を手札に加えた`)}
+ else if(q.then==="hand"){p.hand.push(c);log(q.z==="tmp"&&q.filt==="any"?"山札から見た1枚を手札に加えた":`${nm(c)}を手札に加えた`)}
  else if(q.then==="discOpp"){G.p[q.ow].disc.push(c);log(`相手の${nm(c)}を捨てた`)}
  else if(q.then==="bottom"){p.deck.push(c);log("1枚を山札の下に戻した")}
  else if(q.then==="free"&&hs(1-q.pi).some(x=>x.s==="f"&&x.h.c===24)){p.hand.push(c);log(`相手のエリアガーディアンの効果で、${nm(c)}を使えなかった`)}
@@ -2122,8 +2264,9 @@ const TUT=[
  {s:"下の「パワー」は、カードを使うためのエネルギーだよ。くわしくは次の章で教えるね。",hl:".mat.own .zone.pwz"},
  {s:"右上が「デッキ(山札)」、その下が「捨て札」だよ。捨て札はクリックすると中身を見られるよ。",hl:".mat.own .zone.dk,.mat.own .zone.dc"},
  {s:"いちばん下がきみの「手札」だよ。ここからヒーローを出したり、アイテムを使ったりするんだ。",hl:".handz"},
- {s:"カードにマウスを乗せると、左の欄にカードの画像と効果が大きく出るよ。わからないカードがあったら、いつでも見てみてね。",hl:".detp"},
+ {s:"カードにマウスを乗せると、左の欄にカードの画像と効果が大きく出るよ。わからないカードがあったら、いつでも見てみてね。",sp:"カードを長押しすると、カードの画像と効果が大きく出るよ。わからないカードがあったら、いつでも見てみてね。",hl:".detp"},
  {s:"盤面と手札の間の帯には、そのとき押せるボタンが出るよ。迷ったらここを見てね。",hl:".actb"},
+ {s:"カードの動かし方は2通りあるよ。1つめは、カードをクリックして選んでから、帯のボタンを押すやり方。2つめは、カードをマウスでつかんで、置きたい場所まで動かして離すやり方だよ。これを「ドラッグ&ドロップ」というんだ。やりやすいほうを使ってね。第3章で、両方ためしてみよう!",sp:"カードの動かし方は2通りあるよ。1つめは、カードをタップして選んでから、帯のボタンを押すやり方。2つめは、指でカードを置きたい場所まで動かして離すやり方だよ。これを「ドラッグ&ドロップ」というんだ。手札のカードは、上へ引き出すように動かすとつかめるよ(横に動かすと手札のスクロールになるよ)。第3章で、両方ためしてみよう!",hl:".handz"},
  {s:"これで盤面の見方はばっちりだね!次の章では、パワーの置き方を覚えよう。",end:1}]},
 {t:"パワーを置く",d:"カードを使うためのパワーを、手札から置いてみよう",
  setup:()=>tset({p0:{hand:[16,25,8,41,34]},p1:{f:15}}),
@@ -2141,8 +2284,8 @@ const TUT=[
  {s:"「パーク大佐」(コスト2)を出してみよう。手札からクリックしてね。",allow:hand(8),done:()=>selH(8)},
  {s:"「前衛に登場」を押してね。",allow:'[data-pl="f"]',done:()=>G.p[0].f&&G.p[0].f.c===8},
  {s:"前衛にパーク大佐が出たね!パワーが2枚、横向き(使用済み)になったのがわかるかな?",hl:".mat.own .zone.pwz"},
- {s:"残りのパワーは1枚。コスト1の「みず職人」を後衛に出してみよう。手札からクリックしてね。",allow:hand(25),done:()=>selH(25)},
- {s:"「後衛左に登場」を押してね。",allow:'[data-pl="0"]',done:()=>G.p[0].b[0]&&G.p[0].b[0].c===25},
+ {s:"残りのパワーは1枚。こんどは、ドラッグ&ドロップで出してみよう!手札の「みず職人」(コスト1)をマウスでつかんで、光っている「後衛左」の枠まで動かして離してね。(クリックして「後衛左に登場」を押しても出せるよ)",sp:"残りのパワーは1枚。こんどは、ドラッグ&ドロップで出してみよう!手札の「みず職人」(コスト1)を指で上へ引き出して、光っている「後衛左」の枠まで動かして離してね。(タップしてから「後衛左に登場」を押しても出せるよ)",
+  drag:{from:hand(25),to:own(0)},hl:hand(25)+","+own(0),allow:hand(25)+',[data-pl="0"]',done:()=>G.p[0].b[0]&&G.p[0].b[0].c===25},
  {s:"ばっちり!パワーが足りないヒーローは出せないから、「守り神たっくん」(コスト3)は今は出せないんだ。手札でクリックしても、登場のボタンが押せないよ。"},
  {s:"ヒーローの出し方を覚えたね!次は、いよいよ攻撃だよ。",end:1}]},
 {t:"攻撃する",d:"攻撃力とHPのしくみと、ターンの終わりにダメージが回復することを覚えよう",
@@ -2152,6 +2295,7 @@ const TUT=[
  {s:"きみの前衛「ゼロカーボンゆたか」(攻撃力80)をクリックして、攻撃するヒーローに選んでね。",allow:own("f"),done:()=>selS("f")},
  {s:"赤い点線が、攻撃できる相手だよ。相手の前衛「守り神たっくん」をクリックしよう。",allow:opp("f"),done:()=>G.p[1].f&&G.p[1].f.d>0},
  {s:"80ダメージ!たっくんのHPは100だから、残りは20だね。HPが0にならなければ退場しないよ。",hl:opp("f")},
+ {s:"攻撃も、ドラッグ&ドロップでできるよ。自分のヒーローをつかんで、攻撃したい相手のヒーローの上で離すんだ。対戦のときに使ってみてね。",sp:"攻撃も、ドラッグ&ドロップでできるよ。自分のヒーローを指で動かして、攻撃したい相手のヒーローの上で離すんだ。対戦のときに使ってみてね。",hl:own("f")+","+opp("f")},
  {s:"「ターン終了」を押してみてね。",allow:"#end",done:()=>G.a===1},
  {s:"相手のターンだよ…。今回は、相手は何もせずにターンを終えるみたい。",auto:()=>endTurn(),done:()=>G.a===0},
  {s:"たっくんのHPが100に戻っているね!受けたダメージはターンの終わりに回復するから、1ターンのうちに倒しきるのが大事なんだ。",hl:opp("f")},
@@ -2225,17 +2369,26 @@ function tutStart(ch){if(ch>=TUT.length){TUTS=null;G=null;UI.tab="tut";render();
  TUTS={ch,step:0,busy:false};const c=TUT[ch];
  if(c.menu){G=null;UI.tab="tut";render();return}
  c.setup();render()}
-function tutGo(i){if(!TUTS)return;TUTS.step=i;const st=tutStep();if(!st)return;if(st.end)tutMark(TUTS.ch);
+function tutGo(i){if(!TUTS)return;TUTS.step=i;const st=tutStep();if(!st)return;if(st.pc&&tutSp())return tutGo(i+1);if(st.end)tutMark(TUTS.ch);
  if(st.auto){const a=st.auto;setTimeout(()=>{if(G&&G.tut&&tutStep()===st){a();render()}},900)}
  render()}
 // スマホ表示のチュートリアルでは吹き出しが画面上部に固定されるので、その高さぶん盤面を下げる(吹き出しの下の場所も押せるように)
-{const R0=render;render=function(){R0.apply(this,arguments);try{const AP=$("#app"),tb=AP&&AP.querySelector(".tutb");AP.style.paddingTop=G&&G.tut&&tb&&AP.classList.contains("lay-sp")?(tb.offsetHeight+16)+"px":""}catch(e){}}}
+{const R0=render;render=function(){R0.apply(this,arguments);try{const AP=$("#app"),tb=AP&&AP.querySelector(".tutb");AP.style.paddingTop=G&&G.tut&&tb&&AP.classList.contains("lay-sp")?(tb.offsetHeight+16)+"px":"";if(AP)AP.classList.toggle("tutg",!!(G&&G.tut))}catch(e){}}}
 function tutHTML(){const c=TUT[TUTS.ch],st=tutStep();if(!st)return"";const n=c.steps.length;
  const btns=st.end?(st.fin?`<button class="p" data-tbuild>デッキ構築を開く</button><button data-tplay>対戦の準備へ</button>`:`<button class="p" data-tch="${TUTS.ch+1}">次の章へ</button>`)+`<button data-texit>章の一覧へ</button>`
   :(st.allow||st.auto?`<span class="tut-hint">${st.auto?"相手が操作中…":"光っているところを操作してね"}</span>`:`<button class="p" data-tnext>次へ</button>`)+`<button class="tut-x" data-texit>中断</button>`;
  return`<div class="tutb" id="tutb"><div class="tut-hd"><img src="${GUIDE}" alt="ゆるナキン人形"><div><div class="tut-ch">第${TUTS.ch+1}章 ${c.t}</div><div class="tut-pg"><i style="width:${((TUTS.step+1)/n*100).toFixed(0)}%"></i></div></div></div>
- <p class="tut-s">${st.s}</p><div class="tut-bt">${btns}</div></div>`}
+ <div class="tut-s">${tutTx(tutSp()&&st.sp?st.sp:st.s)}</div><div class="tut-bt">${btns}</div></div>`}
+// スマホの画面(タップで操作)か
+function tutSp(){try{return typeof document!=="undefined"&&layMode()==="sp"}catch(e){return false}}
+// いまのステップでドラッグ&ドロップを使えるか(PC・スマホとも)
+function tutDrag(){const st=G&&G.tut&&tutStep();return!!(st&&st.drag)}
+// 説明文を読みやすく:文ごとに行を分け、「」の言葉を太字にする(「」や()の中では分けない)
+function tutTx(t){const out=[];let cur="",dp=0;for(let i=0;i<t.length;i++){const c=t[i];cur+=c;if("「((".includes(c))dp++;else if("」))".includes(c))dp=Math.max(0,dp-1);
+  else if(!dp&&"。!?!?".includes(c)&&!"」))!?!?".includes(t[i+1]||"")){out.push(cur);cur=""}}
+ if(cur.trim())out.push(cur);return out.map(x=>`<span>${x.trim().replace(/「([^」]+)」/g,"「<b>$1</b>」")}</span>`).join("")}
 function tutAfter(){if(!G||!G.tut||!TUTS||typeof document==="undefined")return;const st=tutStep();if(!st)return;
+ if(st.drag&&tutDrag())try{document.querySelectorAll(st.drag.from).forEach(e=>e.setAttribute("draggable","true"))}catch(e){}
  const q=st.hl||st.allow;if(q)try{document.querySelectorAll(q).forEach(e=>e.classList.add("tut-hl"))}catch(e){}
  if(st.done&&!TUTS.busy&&st.done()){TUTS.busy=true;setTimeout(()=>{TUTS.busy=false;if(tutStep()===st)tutGo(TUTS.step+1)},350)}}
 function tutNudge(){const b=document.getElementById("tutb");if(b){b.classList.remove("nudge");void b.offsetWidth;b.classList.add("nudge")}}
@@ -2767,7 +2920,7 @@ function netLeave(){NET.msg="";netClose(false)}
 function netStart(){if(NET.role!=="host"||!NET.op||!NET.conn)return;const r=resolveDeck(2);if(r.err)return netMsg("使うデッキ:"+r.err);
  const first=NET.first==="me"?0:NET.first==="op"?1:(Math.random()<0.5?0:1);
  const init={n:++NET.n,seed:(Math.random()*4294967296)>>>0,p0:r.pj,p1:NET.op.pj,d0:r.cards,d1:NET.op.cards,first,fdraw:UI.fdraw,ls:[!!UI.lifeSel,!!NET.opLs],R:{...R}};
- netSend({t:"start",init});netBegin(init,0)}
+ netBegin(init,0);netSend({t:"start",init:netPubInit(G.init)});netPushView(true)}
 function netBegin(init,me){if(!NET.keepR)NET.keepR={...R};Object.keys(R).forEach(x=>delete R[x]);Object.assign(R,init.R||{});
  cfg={p0:init.p0,p1:init.p1,d0:init.d0,d1:init.d1,first:init.first,fdraw:init.fdraw,seed:init.seed,ctl:["human","human"],ls:init.ls||null};
  const a=UI.autoSb;UI.autoSb=false;try{newGame()}finally{UI.autoSb=a}
@@ -2786,13 +2939,13 @@ function netRecv(m){if(!m||typeof m!=="object")return;
   if(!m.deck){netSend({t:"err",m:"使うデッキが選ばれていません"});return}
   if(!netDeckOk(m.deck)){netSend({t:"err",m:"このデッキは使えません(デッキのルールに合っていません)。デッキを選び直してください"});NET.op=null;NET.msg="相手のデッキがルールに合っていません(相手が直すまで対戦を始められません)";render();return}
   NET.op=m.deck;NET.opLs=!!m.ls;NET.st="ready";
-  if(G&&G.net&&!G.net.spec&&(!G.over||(m.resume&&m.resume.n===G.net.n))){netSend({t:"sync",init:G.init,acts:G.acts});NET.st="play";NET.msg="相手が戻ってきました"}
+  if(G&&G.net&&!G.net.spec&&(!G.over||(m.resume&&m.resume.n===G.net.n))){netPushView(true);NET.st="play";NET.msg="相手が戻ってきました"}
   else NET.msg="相手が入室しました。「対戦開始」を押してください";
   render();return}
  case"deck":if(NET.role!=="host"||(G&&G.net&&!G.over))return;{const okd=!!m.deck&&netDeckOk(m.deck);NET.op=okd?m.deck:null;NET.msg=okd?"相手がデッキを変更しました":"相手のデッキが未完成です(相手が直すまで対戦を始められません)";if(m.deck&&!okd)netSend({t:"err",m:"このデッキは使えません(デッキのルールに合っていません)。デッキを選び直してください"})}render();return;
  case"start":if(NET.role==="guest")netBegin(m.init,1);return;
  case"sync":if(NET.role==="guest")netSync(m.init,m.acts);return;
- case"need":if(NET.role==="host"&&G&&G.net)netSend({t:"sync",init:G.init,acts:G.acts});return;
+ case"need":if(NET.role==="host"&&G&&G.net)netPushView(true);return;
  case"acts":{if(!G||!G.net||m.n!==G.net.n)return;let k=m.k,a=m.a||[];
   if(k>G.acts.length){netSend({t:"need"});return}
   a=a.slice(G.acts.length-k);
@@ -2853,6 +3006,12 @@ function netBar(){if(typeof document==="undefined")return;let el=document.getEle
 {const W=recWrap;recWrap=function(n,f){const w=W(n,f);return function(...a){
  if(G&&G.net&&!NETIN&&!RD&&!REPLAYING&&!SIM&&!BATCH&&!G.replay&&!netMine(n,a))return;
  const g=G,r=w.apply(this,a);if(G===g&&g&&g.net&&!NETIN&&!RD)netFlush();return r}}}
+// のぞき見対策(2026-12-04):入った人のページは試合を計算しない。操作は部屋を作った人(審判)に送るだけで、結果は「見え方」で届く
+{const W=recWrap;recWrap=function(n,f){const w=W(n,f);return function(...a){
+ if(G&&G.net&&G.net.view&&!NETIN&&!RD&&!REPLAYING&&!SIM&&!BATCH&&!G.replay){
+  if(G.net.spec||!netMine(n,a)||NET.gw||(G.over&&n!=="surrender"))return;
+  NET.gw={k:G.net.k,t:Date.now()};netSend({t:"op",n:G.net.n,k:G.net.k,a:[RECF.indexOf(n),...a]});render();return}
+ return w.apply(this,a)}}}
 if(typeof document!=="undefined"){
  document.addEventListener("click",e=>{const b=e.target&&e.target.closest&&e.target.closest("[data-net]");if(!b||b.disabled)return;e.preventDefault();e.stopPropagation();const a=b.dataset.net;
   if(a==="create")netCreate();else if(a==="join"){const i=document.getElementById("netcode");NET.inCode=i?i.value:NET.inCode;netJoin(NET.inCode)}
@@ -2878,7 +3037,7 @@ function specHostMsg(m,bus,base){const id=String(m.from||"").slice(0,24);if(!id)
  const send=x=>{try{bus.pub(base+"/s",{...x,to:id})}catch(e){}};
  if(m.v!==APP_VER){send({t:"err",code:"ver",v:APP_VER,m:`シミュレーターのバージョンが違います(部屋を作った人:${APP_VER}/あなた:${m.v})。ページを再読み込みしてから観戦してください`});return}
  const isNew=!NET.specs.has(id);NET.specs.set(id,{bus,t:Date.now()});if(isNew)send({t:"hi"});
- if(G&&G.net&&!G.replay&&!G.net.spec){if(m.n!==G.net.n||m.need||m.len>G.acts.length)send({t:"sync",init:G.init,acts:G.acts});else if(m.len<G.acts.length)send({t:"acts",n:G.net.n,k:m.len,a:G.acts.slice(m.len),h:netHash()})}
+ if(G&&G.net&&!G.replay&&!G.net.spec&&(m.n!==G.net.n||m.need||m.len!==G.acts.length)){send(netViewMsg(-1,0,[]));if(G.over)send({t:"full",n:G.net.n,init:G.init,acts:G.acts})}
  specCount()}
 function specPush(){if(NET.role!=="host"||!NET.specs.size||!G||!G.net)return;const k=Math.min(NET.specK|0,G.acts.length);if(G.acts.length<=k)return;
  specPub({t:"acts",n:G.net.n,k,a:G.acts.slice(k),h:netHash()});NET.specK=G.acts.length}
@@ -2905,12 +3064,16 @@ function specRecv(m){if(NET.role!=="spec"||!m)return;
  switch(m.t){
  case"hi":if(NET.st==="wconn")NET.st="watch";if(!G)NET.msg="観戦を始めました。部屋の2人が対戦を始めると、自動で盤面が表示されます";render();return;
  case"err":NET.msg=m.m||"エラー";render();return;
- case"start":specBegin(m.init);return;
- case"sync":{const init=m.init,acts=m.acts||[];if(!init)return;if(!NET.keepR)NET.keepR={...R};Object.keys(R).forEach(x=>delete R[x]);Object.assign(R,init.R||{});
+ case"start":NET.msg=G?"":"対戦が始まりました。盤面を受け取っています…";render();return;
+ case"view":netApplyView(m,-1);return;
+ case"full":netApplyFull(m);return;
+ case"sync":return;
+ case"sync_old":{const init=m.init,acts=m.acts||[];if(!init)return;if(!NET.keepR)NET.keepR={...R};Object.keys(R).forEach(x=>delete R[x]);Object.assign(R,init.R||{});
   let g;try{g=rpBuild({init,acts})}catch(e){return netMsg("観戦する盤面を作れませんでした")}
   g.replay=false;g.acts=acts.slice();g.net={me:-1,spec:true,n:init.n,sent:acts.length};g.saved=true;
   G=g;hist=[];sel=null;UI.view=null;UI.rp=null;UI.det=null;NET.st="watch";NET.msg="";render();return}
- case"acts":{if(!G||!G.net||!G.net.spec||m.n!==G.net.n)return;let k=m.k,a=m.a||[];if(k>G.acts.length){specPing(true);return}
+ case"acts":return;
+ case"acts_old":{if(!G||!G.net||!G.net.spec||m.n!==G.net.n)return;let k=m.k,a=m.a||[];if(k>G.acts.length){specPing(true);return}
   a=a.slice(G.acts.length-k);
   for(const x of a){const[fi,...args]=x;const f=NF(RECF[fi]);if(!f)continue;NETIN++;try{f(...args)}catch(e){}finally{NETIN--}}
   if(G&&G.net&&m.h!=null&&m.k+m.a.length===G.acts.length&&netHash()!==m.h)specPing(true);render();return}
@@ -2923,7 +3086,7 @@ function specHTML(){const S=NET.st,c=esc(NET.code);let b;
 // 既存の処理に観戦を足す
 {const F=netFlush;netFlush=function(){const r=F.apply(this,arguments);specPush();return r}}
 {const RV=netRecv;netRecv=function(m){if(m&&m.t==="spec"){NET.specN=m.c|0;render();return}const r=RV.apply(this,arguments);if(m&&m.t==="acts")specPush();return r}}
-{const B=netBegin;netBegin=function(init,me){const r=B.apply(this,arguments);if(NET.role==="host"){NET.specK=0;specPub({t:"start",init})}return r}}
+{const B=netBegin;netBegin=function(init,me){const r=B.apply(this,arguments);if(NET.role==="host"){NET.specK=0;specPub({t:"start",init:netPubInit(G.init)})}return r}}
 {const C=netClose;netClose=function(){if(NET.role==="spec"){SPEC.bus=null}NET.specs.clear();NET.specN=0;NET.room=null;return C.apply(this,arguments)}}
 {const RS=rpSaveGame;rpSaveGame=function(g){if(g&&g.net&&g.net.spec){g.saved=true;return}return RS.apply(this,arguments)}}
 {const H=netHTML;netHTML=function(){if(NET.role==="spec")return specHTML();let h=H.apply(this,arguments);
@@ -3014,6 +3177,70 @@ if(typeof document!=="undefined"){
  document.addEventListener("visibilitychange",wake);window.addEventListener("online",wake);
 }
 
+// ===== のぞき見対策:部屋を作った人が審判(2026-12-04) =====
+// 部屋を作った人だけが本当の盤面(G)と乱数の種を持って計算する。入った人・観戦者には、見る人ごとの「見え方」だけを送る(netView)。
+// 見えないカードは 0(中身不明。CB[0])に置き換える:相手の手札・両方の山札・中身を知らないライフ・相手の tmp。
+// 選ぶ場面(G.pend[0] がその人の番)では、選ぶ対象の場所(q.ow の q.z)をその人にだけ見せる。試合が終わったら記録全部(full)を送り、リプレイを見られるようにする。
+Object.defineProperty(CB,0,{value:{n:0,s:0,t:"?",name:"(見えないカード)",a:"",cost:9,hp:0,atk:0,x:"",fl:""},enumerable:false,configurable:true});
+// 公開情報だけの盤面ハッシュ(審判と入った人・観戦者の盤面が合っているかの確認用。手札・山札・ライフは枚数だけ)
+function netPubHash(){let h=2166136261>>>0;const s=JSON.stringify([G.t,G.a,G.ph,G.p.map(p=>[p.life.length,p.deck.length,p.hand.length,p.pw,p.f,p.b,p.disc,p.pd]),G.pend.length,G.over&&G.over.w]);
+ for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)>>>0}return h}
+function netPubInit(i){return{n:i.n,p0:i.p0,p1:i.p1,first:i.first,fdraw:i.fdraw,ls:i.ls,asb:i.asb,ctl:i.ctl,R:i.R}}
+function netView(g,v){const lg=g.log,ac=g.acts;g.log=null;g.acts=null;let o;try{o=JSON.parse(JSON.stringify(g))}finally{g.log=lg;g.acts=ac}
+ delete o.rs;delete o.net;delete o.tr;o.init=netPubInit(g.init||{});if(o.rv&&!o.rv.pub&&o.rv.pi!==v)delete o.rv;
+ const q=g.pend&&g.pend[0],qo=q?owner(q):-9;
+ const show=(i,z)=>v>=0&&qo===v&&q.ow===i&&q.z===z;
+ o.p.forEach((p,i)=>{const me=i===v,hid=a=>(a||[]).map(()=>0);
+  if(!me&&!show(i,"hand"))p.hand=hid(p.hand);
+  if(!show(i,"deck"))p.deck=hid(p.deck);
+  p.life=(p.life||[]).map((c,j)=>(me&&p.lv&&p.lv[j])||show(i,"life")?c:0);
+  if(!me&&!show(i,"tmp"))p.tmp=hid(p.tmp)});
+ return o}
+function netViewMsg(v,l0,fxs,rej){return{t:"view",n:G.net.n,k:G.acts.length,v:netView(G,v),lg0:l0,lg:G.log.slice(l0),fx:fxs||[],rej:rej?1:0}}
+// 審判(部屋を作った人):見え方を入った人と観戦者に送る。full:ログも全部送り直す
+function netPushView(full,rej){if(NET.role!=="host"||!G||!G.net||G.net.spec||G.replay)return;
+ const fxs=full?[]:(NET.fxOut||[]);NET.fxOut=[];NET.lastView=Date.now();
+ if(NET.conn){const l0=full||NET.lgN!==G.net.n||NET.lgG==null||NET.lgG>G.log.length?0:NET.lgG;netSend(netViewMsg(1,l0,fxs,rej));NET.lgG=G.log.length;NET.lgN=G.net.n}
+ if(NET.specs&&NET.specs.size){const l0=full||NET.lgSN!==G.net.n||NET.lgS==null||NET.lgS>G.log.length?0:NET.lgS;specPub(netViewMsg(-1,l0,fxs));NET.lgS=G.log.length;NET.lgSN=G.net.n}
+ if(G.over&&(full||!G.net.full)){G.net.full=true;const fm={t:"full",n:G.net.n,init:G.init,acts:G.acts};netSend(fm);if(NET.specs&&NET.specs.size)specPub(fm)}}
+// 審判:入った人の操作を受けて実行する(番・場面が合わない操作は実行せず、見え方を送り直す)
+function netOp(m){if(NET.role!=="host"||!G||!G.net||G.net.spec||G.replay)return;
+ if(m.n!==G.net.n||m.k!==G.acts.length||!Array.isArray(m.a)){netPushView(true,1);return}
+ const[fi,...args]=m.a,n=RECF[fi],f=NF(n);
+ if(!f||!netTheirs(n,args)||(G.over&&n!=="surrender")){NET.badActs=(NET.badActs|0)+1;netPushView(false,1);return}
+ NETIN++;try{f(...args)}catch(e){NET.msg="相手の操作を再現できませんでした"}finally{NETIN--}
+ netPushView(false,0);render()}
+// 入った人・観戦者:届いた見え方で盤面を置き換える(me:-1 は観戦者)
+function netApplyView(m,me){if(!m||!m.v||!m.v.p)return;
+ const cur=G&&G.net&&G.net.view&&G.net.n===m.n?G:null;
+ if(cur&&m.k<cur.net.k)return;
+ let lg;if(!m.lg0)lg=(m.lg||[]).slice();else if(cur&&m.lg0<=cur.log.length)lg=cur.log.slice(0,m.lg0).concat(m.lg||[]);
+ else{if(me<0)specPing(true);else netSend({t:"need"});return}
+ if(!cur){if(!NET.keepR)NET.keepR={...R};Object.keys(R).forEach(x=>delete R[x]);Object.assign(R,(m.v.init&&m.v.init.R)||{});hist=[];UI.view=null;UI.rp=null;UI.det=null}
+ const g=m.v;g.log=lg;g.acts=Array(m.k).fill(null);g.net={me,n:m.n,sent:m.k,k:m.k,view:true,spec:me<0};g.saved=true;g.replay=false;
+ if(cur&&cur.net.full){g.net.full=cur.net.full;g.init=cur.init;g.acts=cur.acts}
+ if(!cur||m.k!==cur.net.k)sel=null;
+ if(me>=0&&NET.gw&&(m.k>NET.gw.k||m.rej))NET.gw=null;
+ G=g;NET.st=me<0?"watch":"play";if(!cur)NET.msg="";render();
+ (m.fx||[]).forEach(o=>{try{fx(o)}catch(e){}})}
+// 試合が終わったら記録全部を受け取る(リプレイ・保存用)
+function netApplyFull(m){if(!G||!G.net||!G.net.view||G.net.n!==m.n||!m.init||!Array.isArray(m.acts))return;
+ G.init=m.init;G.acts=m.acts.slice();G.net.full=true;
+ if(!G.net.spec&&G.over){try{const keep=G.saved;G.saved=false;rpSaveGame(G)}catch(e){}G.saved=true}}
+{const F=netFlush;netFlush=function(){if(NET.role==="host"&&G&&G.net&&!G.net.spec)return netPushView();if(G&&G.net&&G.net.view)return;return F.apply(this,arguments)}}
+{const RV=netRecv;netRecv=function(m){if(m&&typeof m==="object"){
+  if(m.t==="op"){netOp(m);return}
+  if(NET.role==="guest"){
+   if(m.t==="view"){netApplyView(m,G&&G.net&&!G.net.spec?G.net.me:1);return}
+   if(m.t==="full"){netApplyFull(m);return}
+   if(m.t==="start"){NET.st="joined";NET.msg="対戦が始まりました。盤面を受け取っています…";render();return}
+   if(m.t==="sync"||m.t==="acts"||m.t==="resend"){if(m.t!=="resend")netSend({t:"need"});return}}
+  if(NET.role==="host"&&(m.t==="acts"||m.t==="sync")){netPushView(true,1);return}
+  if(m.t==="resend"&&NET.role==="host"){netPushView(true);return}
+  if(m.t==="ping"&&NET.role==="host"&&G&&G.net&&!G.net.spec&&m.n===G.net.n&&m.k<G.acts.length&&Date.now()-(NET.lastView||0)>3000){netSend({t:"pong"});netPushView(true);return}}
+ return RV.apply(this,arguments)}}
+// 入った人:送った操作の返事(見え方)が8秒届かなければ取り寄せ直す
+{const NBt=netBeat;netBeat=function(){if(NET.gw&&Date.now()-NET.gw.t>8000){NET.gw=null;netSend({t:"need"})}return NBt.apply(this,arguments)}}
 addPower=recWrap("addPower",addPower);play=recWrap("play",play);useItem=recWrap("useItem",useItem);attack=recWrap("attack",attack);sw=recWrap("sw",sw);endTurn=recWrap("endTurn",endTurn);u70=recWrap("u70",u70);
 pTgt=recWrap("pTgt",pTgt);pPick=recWrap("pPick",pPick);pSkip=recWrap("pSkip",pSkip);pYes=recWrap("pYes",pYes);p22=recWrap("p22",p22);pRedir=recWrap("pRedir",pRedir);pAttr=recWrap("pAttr",pAttr);
 pSlot=recWrap("pSlot",pSlot);pPw=recWrap("pPw",pPw);p52=recWrap("p52",p52);s9=recWrap("s9",s9);toMain=recWrap("toMain",toMain);surrender=recWrap("surrender",surrender);setAsb=recWrap("setAsb",setAsb);
@@ -3190,12 +3417,12 @@ tc("R10",[],"第26条:山札0枚でのドローは引けずに続行/山札が�
 tc("R11",[42,22],"Q3:まちゴンの攻撃中にNo.22で出た新しい前衛にも攻撃できる",()=>{TS({p0:{f:42,b:[4]},p1:{f:41,hand:[22]}});A("f","f");PQ("play22");p22("f");eq(slot_(1,"f"),22,"相手の新しい前衛");ok(m42ok(0,"f"),"新しい前衛に攻撃できない");A("f","f");eq(G.p[1].f.d,50,"新しい前衛へのダメージ")});
 tc("R12",[],"第13条:HPちょうどのダメージでもライフが減る/ヒーローもHPちょうどで退場",()=>{TS({p0:{f:29}});A("f","p");eq(life_(1),4,"HP90にダメージ90");TS({p0:{f:21},p1:{f:21}});A("f","f");eq(slot_(1,"f"),null,"HP80に攻撃力80")});
 tc("S1",[],"操作の記録の番号(RECF)の並びが変わっていない/フレンド対戦で全部の操作を受け取れる(RECF には末尾にだけ追加する。足したらここにも足す)",()=>{eq(RECF.join(","),"addPower,play,useItem,attack,sw,endTurn,u70,pTgt,pPick,pSkip,pYes,p22,pRedir,pAttr,pSlot,pPw,p52,s9,toMain,surrender,setAsb,pOrd,pLife,setLs","RECF の並び");RECF.forEach(n=>ok(typeof NF(n)==="function"&&NF(n)===globalThis[n],"フレンド対戦で受け取れない操作:"+n));ok(NF("render")===null,"RECF にない関数を引けてしまう")});
-tc("S3",[7,22,31],"フレンド対戦:相手の番に発動する効果の選択(のりザエモンの攻撃の変更・No.22の登場・No.31の退場時の効果)を相手から受け取れる",()=>{const kS=netSend,kN={...NET},sent=[];netSend=m=>sent.push(m);
- const net=(me,role)=>{G.acts=G.acts||[];G.net={me,n:1,sent:0};NET.role=role},rcv=(n,...a)=>netRecv({t:"acts",n:1,k:G.acts.length,a:[[RECF.indexOf(n),...a]]});
- try{TS({p0:{f:21},p1:{f:16,b:[7,25]}});net(0,"host");A("f",1);PQ("redir");rcv("pRedir",0);eq(slot_(1,0),null,"のりザエモンの攻撃の変更を受け取れない");eq(G.p[1].b[1].d,0,"元の対象にダメージ");
-  TS({p0:{f:25,hand:[22]},p1:{f:21}});net(1,"guest");A("f","f",1);PQ("play22");rcv("p22","f");eq(slot_(0,"f"),22,"No.22の登場を受け取れない");
-  TS({p0:{f:31},p1:{f:21,b:[41]}});net(1,"guest");G.p[0].f.d=140;A("f","f",1);PQ("tgt");rcv("pTgt",1,0);eq(slot_(1,0),null,"No.31の退場時の効果を受け取れない");
-  eq(sent.length,0,"正しい操作なのに合わせ直しを求めた")}
+tc("S3",[7,22,31],"フレンド対戦:相手の番に発動する効果の選択(のりザエモンの攻撃の変更・No.22の登場・No.31の退場時の効果)を、審判(部屋を作った人)が相手から受け取れる",()=>{const kS=netSend,kN={...NET},sent=[];netSend=m=>sent.push(m);
+ const net=me=>{G.acts=G.acts||[];G.net={me,n:1,sent:0};NET.role="host";NET.conn=1},rcv=(n,...a)=>netRecv({t:"op",n:1,k:G.acts.length,a:[RECF.indexOf(n),...a]});
+ try{TS({p0:{f:21},p1:{f:16,b:[7,25]}});net(0);A("f",1);PQ("redir");rcv("pRedir",0);eq(slot_(1,0),null,"のりザエモンの攻撃の変更を受け取れない");eq(G.p[1].b[1].d,0,"元の対象にダメージ");
+  TS({p0:{f:25,hand:[22]},p1:{f:21}});net(1);A("f","f",1);PQ("play22");rcv("p22","f");eq(slot_(0,"f"),22,"No.22の登場を受け取れない");
+  TS({p0:{f:31},p1:{f:21,b:[41]}});net(1);G.p[0].f.d=140;A("f","f",1);PQ("tgt");rcv("pTgt",1,0);eq(slot_(1,0),null,"No.31の退場時の効果を受け取れない");
+  ok(sent.length&&sent.every(m=>m.t==="view"&&!m.rej),"正しい操作なのに断った/見え方を送っていない")}
  finally{netSend=kS;Object.keys(NET).forEach(x=>delete NET[x]);Object.assign(NET,kN)}});
 tc("A2",[6],"AI「普通」:ヒューマンスキル星人は、+30で倒せるようになるときだけパワーを払う",()=>{
  TS({p0:{f:6,pw:1},p1:{f:44}});A("f","f");PQ("yn");AIL.normal.pend(G.pend[0],0);run();ok(G.p[0].pw[0].u,"40では倒せず70で倒せるのに払っていない");eq(slot_(1,"f"),null,"相手の前衛が倒れていない");
@@ -3222,16 +3449,24 @@ tc("A1",[47,5,29,92,93],"AI「強い」:倒されそうなヒーローでも、�
  B(89);ok(holdKill(0,0,0),"属性のボーナスがなければ30+50=80で倒せず、グロービーは倒されるので出さずにためる");
  for(const lv of["strong","champ"]){B(92);G.ctl=[lv,"human"];let n=0;while(!G.over&&G.a===0&&n++<10){const a=AIL[lv].main(0);if(!a)break;a();while(G.pend.length){const q=G.pend[0];AIL[lv].pend(q,owner(q))}}
   ok(!G.p[1].f,lv+":グロービーを出してふるさと納税キングを倒す")}});
-tc("S2",[],"フレンド対戦:こちらの番の操作が相手から届いても実行しない/ルールに合わないデッキでは始めない",()=>{const kS=netSend,kN={...NET},sent=[];netSend=m=>sent.push(m);
- try{TS({p0:{f:21},p1:{f:16}});G.net={me:0,n:1,sent:0};G.acts=G.acts||[];NET.role="host";const t0=G.t,a0=G.a,ne=G.acts.length;
-  netRecv({t:"acts",n:1,k:ne,a:[[RECF.indexOf("endTurn")]]});eq(G.a,a0,"手番が変わった");eq(G.t,t0,"ターンが進んだ");ok(sent.some(m=>m.t==="sync"),"合わせ直し(sync)を送っていない");
-  sent.length=0;netRecv({t:"acts",n:1,k:G.acts.length,a:[[RECF.indexOf("surrender"),1]]});ok(!G.over,"相手が、こちらの降参を送れてしまう");
-  netRecv({t:"acts",n:1,k:G.acts.length,a:[[RECF.indexOf("surrender"),0]]});ok(G.over&&G.over.w===0,"相手の降参を受け取れない");
-  TS({p0:{f:21},p1:{f:16}});G.net={me:1,n:1,sent:0};G.acts=G.acts||[];NET.role="guest";sent.length=0;netRecv({t:"acts",n:1,k:G.acts.length,a:[[RECF.indexOf("endTurn")]]});eq(G.a,1,"相手の番のターン終了を受け取れない");eq(sent.length,0,"正しい操作なのに合わせ直しを求めた");
+tc("S2",[],"フレンド対戦:審判(部屋を作った人)は、こちらの番の操作が相手から届いても実行しない/入った人には相手の手札・山札・ライフを送らない/ルールに合わないデッキでは始めない",()=>{const kS=netSend,kN={...NET},sent=[];netSend=m=>sent.push(m);
+ try{TS({p0:{f:21,hand:[22,31]},p1:{f:16,hand:[25]}});G.net={me:0,n:1,sent:0};G.acts=G.acts||[];NET.role="host";NET.conn=1;const t0=G.t,a0=G.a,ne=G.acts.length;
+  netRecv({t:"op",n:1,k:ne,a:[RECF.indexOf("endTurn")]});eq(G.a,a0,"手番が変わった");eq(G.t,t0,"ターンが進んだ");ok(sent.some(m=>m.t==="view"&&m.rej),"断りの見え方を送っていない");
+  sent.length=0;netRecv({t:"acts",n:1,k:G.acts.length,a:[[RECF.indexOf("endTurn")]]});eq(G.a,a0,"古い形の操作(acts)を実行した");
+  const v=netView(G,1);ok(v.p[0].hand.every(c=>c===0),"相手の手札が見える");ok(v.p[1].hand.some(c=>c!==0),"自分の手札が見えない");ok(v.p[0].deck.every(c=>c===0)&&v.p[1].deck.every(c=>c===0),"山札の中身が見える");ok(v.p[0].life.every(c=>c===0||c.c===0),"相手のライフが見える");ok(!v.rs&&!(v.init&&(v.init.seed!=null||v.init.d0||v.init.d1)),"乱数の種・デッキの中身を送っている");
+  sent.length=0;netRecv({t:"op",n:1,k:G.acts.length,a:[RECF.indexOf("surrender"),1]});ok(!G.over,"相手が、こちらの降参を送れてしまう");
+  netRecv({t:"op",n:1,k:G.acts.length,a:[RECF.indexOf("surrender"),0]});ok(G.over&&G.over.w===0,"相手の降参を受け取れない");
+  TS({p0:{f:21},p1:{f:16}});G.acts=G.acts||[];G.net={me:1,n:1,sent:0,view:true,k:G.acts.length};NET.role="guest";sent.length=0;const a1=G.a;netRecv({t:"acts",n:1,k:G.acts.length,a:[[RECF.indexOf("endTurn")]]});eq(G.a,a1,"入った人が古い形の操作(acts)を実行した");ok(sent.some(m=>m.t==="need"),"見え方を取り寄せ直していない");
   const d=fromCode(RECD[0].code);ok(netDeckOk({pj:d.pj,cards:d.cards}),"おすすめデッキを断った");ok(netDeckOk({pj:d.pj,cards:null}),"自動作成のデッキを断った");
   ok(!netDeckOk({pj:d.pj,cards:Array(d.cards.length).fill(d.cards[0])}),"同じカードばかりのデッキを受け付けた");ok(!netDeckOk({pj:21,cards:d.cards}),"プロジェクトでないカードを受け付けた");ok(!netDeckOk({pj:d.pj,cards:[...d.cards.slice(1),9999]}),"ないカード番号を受け付けた");ok(!netDeckOk(null),"空のデッキを受け付けた");
-  G.net=null;NET.role="host";NET.op=null;netRecv({t:"hello",v:APP_VER,deck:{pj:d.pj,cards:Array(d.cards.length).fill(d.cards[0])}});eq(NET.op,null,"ルールに合わないデッキで対戦の準備ができた");ok(sent.some(m=>m.t==="err"),"相手に断りを送っていない")}
+  G.net=null;NET.role="host";NET.op=null;NET.conn=null;netRecv({t:"hello",v:APP_VER,deck:{pj:d.pj,cards:Array(d.cards.length).fill(d.cards[0])}});eq(NET.op,null,"ルールに合わないデッキで対戦の準備ができた");ok(sent.some(m=>m.t==="err"),"相手に断りを送っていない")}
  finally{netSend=kS;Object.keys(NET).forEach(x=>delete NET[x]);Object.assign(NET,kN)}});
+tc("S4",[56,14,62],"フレンド対戦:カステラおじさんで公開した札は相手・観戦者にも届き、アドミニオンマンで見た手札・ミスター日本遺産で加えた札は使った人以外に届かない",()=>{
+ TS({p0:{hand:[56],pw:6,deck:[16,84,22,16]},p1:{f:16}});P(56,"f");G.net={me:0,n:1,sent:0};G.acts=[];
+ for(const v of[1,-1]){const o=netView(G,v);ok(o.rv&&o.rv.src===56&&o.rv.c.join()==="16,84,22","公開した札が"+(v<0?"観戦者":"相手")+"に届かない")}
+ TS({p0:{hand:[14],pw:6},p1:{f:16,hand:[21,22]}});P(14,"f");G.net={me:0,n:1,sent:0};G.acts=[];
+ ok(G.rv&&G.rv.src===14,"アドミニオンマンで見た手札の記録がない");for(const v of[1,-1])ok(!netView(G,v).rv,(v<0?"観戦者":"相手")+"に、見た手札の記録が届く");ok(!G.log.some(l=>l.includes(nm(21))||l.includes(nm(22))),"ログに相手の手札の名前が出る");
+ TS({p0:{hand:[62],pw:6,deck:[16,84,22,16]},p1:{f:16}});P(62,"f");PQ("pick");pPick(1);ok(!G.log.some(l=>l.includes("泉州タオル")),"ミスター日本遺産で手札に加えた札の名前がログに出る")});
 function runTests(only){const keep={G,hist,cfg,sel,v:UI.view,d:UI.det},out=[];BATCH++;
  try{for(const t of TESTS){if(only&&!only(t))continue;CK=[];let err=null;try{t.f()}catch(e){err=String(e&&e.message||e).slice(0,200)}
   out.push({id:t.id,c:t.c,t:t.t,ok:!err&&!CK.length,fails:CK.slice(),err,log:G&&G.log?G.log.slice(-6):[]})}}
@@ -3355,9 +3590,12 @@ TUT.push({t:"便利な機能",d:"ルール早見・攻撃力の内訳・効果�
 
 
 // ===== 第3回の追加(2026-11-20):バージョン表示・効果の順番・ターン終了の確認・キー操作・ログ・管理機能 =====
-const APP_VER="2026.12.04f";
+const APP_VER="2026.12.04i";
 const CHG=[
- {v:"2026.12.04f",d:"2026-12-04",l:["詰めトレカに「山札切れ」の問題を5問追加(山札切れの判定で勝つ。問題中は「ターン終了」で判定する)","詰めトレカの問題文を短くした(プロジェクトのHPと相手の前衛の説明を消した)"]},
+ {v:"2026.12.04i",d:"2026-12-04",l:["詰めトレカに「山札切れ」の問題を5問追加(山札切れの判定で勝つ。問題中は「ターン終了」で判定する)","詰めトレカの問題文を短くした(プロジェクトのHPと相手の前衛の説明を消した)"]},
+ {v:"2026.12.04h",d:"2026-12-04",l:["ホームのデザインを作り直した:紺と金の配色、ロゴとカードの扇の見せ場に「CPU対戦」「フレンド対戦」の大きなボタン、メニューはカードの絵の札(チュートリアル・詰めトレカ・図鑑は進み具合の帯つき)","上の帯と、スマホの下のナビを紺に。選んでいるタブは金の線","初めて開いた人には、チュートリアルの第1章をすすめる案内を1回だけ出す(「遊び方は知っている」で二度と出ない)"]},
+ {v:"2026.12.04g",d:"2026-12-04",l:["フレンド対戦:のぞき見対策。部屋を作った人の画面が審判になって試合を進め、入った人と観戦者には、見てよいカードだけを送るようにした(相手の手札・山札・ライフの中身や、山札の並びを決める数は届かない)","入った人の操作は、部屋を作った人の画面で番・場面が合うかを確かめてから実行する","試合が終わったら記録全部を送るので、リプレイと保存はこれまでどおり使える","フレンド対戦・観戦:カステラおじさんで山札の上から公開した3枚を、相手と観戦者の画面にも出すようにした","アドミニオンマンで見た相手の手札は使った人の画面にだけ出し、ログには枚数だけを書くようにした(観戦者に手札が見えないように)","ミスター日本遺産で手札に加えた札の名前を、ログに書かないようにした","自動テストを1件追加(143件)"]},
+ {v:"2026.12.04e",d:"2026-12-04",l:["チュートリアルの説明文を読みやすくした:文ごとに行を分け、文字と行間を大きくし、「」の言葉を太字にした。PCでは説明の欄を広くした","チュートリアルに、カードをドラッグ&ドロップで操作できることの説明を足した(第1章)。第3章では、ヒーローを実際にドラッグして出してみる","チュートリアルのスマホの説明を、長押しやタップに合わせた言い方にした"]},
  {v:"2026.12.04d",d:"2026-12-04",l:["スマホ・タブレット(指)でも、ドラッグ&ドロップで操作できるようにした:手札のカードを上へ引き出して、パワーの欄・空いている枠・盤面(アイテム)へ。自分のヒーローを相手のカードへ(攻撃)、スタンバイフェイズは前衛と後衛の枠の間で動かしてスイッチ。長押しの拡大と、手札の横スクロールは今まで通り","スタンバイフェイズにヒーローをドラッグすると、入れ替えられる自分の枠に点線を出す","スイッチできないとき(メインフェイズ・もうスイッチしたあと)にヒーローを自分の枠へドラッグしたら、理由を短く表示する"]},
  {v:"2026.12.03p",d:"2026-12-03",l:["AI「強い」の先読みを見直した(先読みの中の自分の動きを、ときどき「強い」の判断で進める)"]},
  {v:"2026.12.03o",d:"2026-12-03",l:["フレンド対戦:「部屋が見つかりません」などのお知らせを、画面の下ではなく説明のすぐ下に出し、見える位置まで動かすようにした","対戦中のメニュー・設定から「ルール早見」を開くと、メニューの裏に隠れていたのを直した","詰めトレカ(スマホ):問題の箱を小さくし、「たたむ」で問題文を隠せるようにした(カードを選ぶと自動でたたむ)","効果で選ぶパネル(新しい対戦画面)が透けて読みにくかったのを直した","PC:効果の対象を選ぶとき、左の欄に同じ案内と「取り消し」が2つ並んでいたのを1つにした","試合のあと・リプレイ中は「考えています…」「ターン終了」を出さず、「試合が終わりました」「リプレイを再生しています」と出すようにした","フレンド対戦の下の帯:スマホで横にはみ出していたのを折り返すようにした","デッキ構築:デッキが完成していない(20枚ちょうどでないなど)ときは「デッキを共有」を押せないようにした。編集中に20枚を超えて入れるのは今までどおり","外部版ではデッキの「公開する」を出さないようにした(外部版では公開デッキを使えないため)","「画面:新」ボタンの名前を「前のデザインに戻す」にし、PCの右の列にボタンが残ることがあったのを直した","ホームの歯車に、効果音・文字の大きさ・盤面を平らに などの対戦の設定も出すようにした","結果の表の項目名、属性の札、幅の狭いスマホのいちばん上の帯が途中で折り返していたのを直した","PC:手札がプロジェクトのHPの表示にかからないよう少し下げた。「盤面を見る」のあとの「結果を見る」が「メニューに戻る」に重なっていたのを直した"]},
@@ -3657,14 +3895,24 @@ function panHTML(q){const n=srcOf(q),d=n!=null?CB[n]:null,u=d&&imgUrl(n);let bod
  return`<div class="cpan ${cls} ${UI.panMin?"min":""}" role="dialog" aria-label="効果の選択"><div class="cph">${d?`<span class="cph-i" data-n="${n}" ${u?`style="background-image:url('${u}')"`:""}>${u?"":bdg(d.a)}</span>`:""}<div class="cph-t"><small>${esc(lab(owner(q)))}・${d?`「${esc(d.name)}」の効果`:"効果の処理"}</small><b>${esc(msgBody(q,msg))}</b></div><button class="cph-m" data-pan title="パネルをたたんで盤面を見る">盤面を見る</button></div>
  <div class="cpb">${body}</div><div class="cpf">${ft}${und}<span class="cph-k">${sp?"カードを長押しすると詳細":"数字キー1〜9でも選べます。カードにマウスを乗せると左に詳細"}</span></div></div>`}
 // アドミニオンマン:相手の手札にアイテムがないときは、選ぶパネルが出ないので、手札を見せるだけのパネルを出す(閉じるだけ。操作の記録には入らない)
-function pkPeek(pi,op){if(SIM||BATCH||REPLAYING||!G||G.replay||(G.net&&G.net.spec)||isAI(pi))return;const H=G.p[op].hand;if(H.some(c=>CB[c]&&CB[c].t==="ITEM"))return;UI.peek={pi,cards:H.slice(),g:G}}
+function pkPeek(pi,op){if(SIM||BATCH||REPLAYING||!G||G.replay||G.net||isAI(pi))return;const H=G.p[op].hand;if(H.some(c=>CB[c]&&CB[c].t==="ITEM"))return;UI.peek={pi,cards:H.slice(),g:G}}
 // カステラおじさん:公開した札にアイテムがないときは、選ぶパネルが出ないので、公開した札を見せるだけのパネルを出す(閉じるだけ。操作の記録には入らない)
-function csPeek(pi,cards){if(SIM||BATCH||REPLAYING||!G||G.replay||(G.net&&G.net.spec)||isAI(pi))return;UI.peek={pi,cards:cards.slice(),g:G,src:56,t:`山札の上から公開した${cards.length}枚です。アイテムがないので、すべて山札に戻してシャッフルします`,lb:"公開した札"}}
+function csPeek(pi,cards){if(SIM||BATCH||REPLAYING||!G||G.replay||G.net||isAI(pi))return;UI.peek={pi,cards:cards.slice(),g:G,src:56,t:`山札の上から公開した${cards.length}枚です。アイテムがないので、すべて山札に戻してシャッフルします`,lb:"公開した札"}}
 function peekHTML(){const P=UI.peek;if(!P||!G)return"";const sn=P.src||14,d=CB[sn],u=imgUrl(sn);
  return`<div class="cpan wide" role="dialog" aria-label="${esc(P.lb||"相手の手札")}"><div class="cph"><span class="cph-i" data-n="${sn}" ${u?`style="background-image:url('${u}')"`:""}>${u?"":bdg(d.a)}</span><div class="cph-t"><small>${esc(lab(P.pi))}・「${esc(d.name)}」の効果</small><b>${P.t?esc(P.t):`相手の手札(${P.cards.length}枚)を確認しました。アイテムがないので捨てるカードはありません`}</b></div></div>
  <div class="cpb">${P.cards.length?P.cards.map(c=>cpCard(c,"disabled").replace('class="cpc cpk"','class="cpc cpv"')).join(""):`<p class="mut">相手の手札はありません</p>`}</div><div class="cpf"><button class="cpk p" data-peekx>閉じる</button></div></div>`}
 if(typeof document!=="undefined")document.addEventListener("click",e=>{const b=e.target&&e.target.closest&&e.target.closest("[data-peekx]");if(!b)return;e.preventDefault();e.stopPropagation();UI.peek=null;render()},true);
-{const R9=render;render=function(){const r=R9.apply(this,arguments);try{if(UI.peek&&(!G||G.over||UI.peek.g!==G))UI.peek=null;if(UI.peek&&G&&!G.pend.length&&typeof document!=="undefined"){const AP=$("#app");if(AP&&!AP.querySelector("[data-peekx]"))AP.insertAdjacentHTML("beforeend",peekHTML())}}catch(e){}return r}}
+{const R9=render;render=function(){const r=R9.apply(this,arguments);try{if(UI.peek&&(!G||G.over||(UI.peek.g!==G&&!(UI.peek.net&&G.net&&G.net.view&&UI.peek.g&&UI.peek.g.net&&UI.peek.g.net.n===G.net.n))))UI.peek=null;if(UI.peek&&G&&!G.pend.length&&typeof document!=="undefined"){const AP=$("#app");if(AP&&!AP.querySelector("[data-peekx]"))AP.insertAdjacentHTML("beforeend",peekHTML())}}catch(e){}return r}}
+// フレンド対戦・観戦:公開した札(カステラおじさん)は相手と観戦者の画面にも出す。アドミニオンマンで見た相手の手札は、使った人の画面にだけ出す
+// 盤面の G.rv(審判が作り、見え方で届く。非公開のものは使った人以外には届かない)を見て、まだ出していなければパネルを出す
+function rvPanel(g,me){const r=g&&g.rv;if(SIM||BATCH||REPLAYING||!r||!g.net||g.replay||g.over||r.t!==g.t)return;
+ const key=g.net.n+":"+r.id;if(NET.rvSeen===key)return;NET.rvSeen=key;
+ const own=me===r.pi,n=r.c.length,base={pi:r.pi,cards:r.c.slice(),g,net:1,src:r.src};
+ if(r.src===56){if(own){if(!r.it&&n)UI.peek={...base,t:`山札の上から公開した${n}枚です。アイテムがないので、すべて山札に戻してシャッフルします`,lb:"公開した札"}}
+  else if(n)UI.peek={...base,t:`山札の上から公開された${n}枚です。`+(r.it?"このうちアイテム1枚が"+(me<0?`プレイヤー${r.pi+1}`:"相手")+"の手札に加わり、残りは山札に戻してシャッフルされます":"アイテムがないので、すべて山札に戻してシャッフルされます"),lb:"公開された札"}}
+ else if(r.src===14&&own&&!r.it)UI.peek=base}
+{const F=netPushView;netPushView=function(){const r=F.apply(this,arguments);try{if(G&&G.net&&!G.net.spec){const k=UI.peek;rvPanel(G,G.net.me);if(UI.peek!==k)setTimeout(render,0)}}catch(e){}return r}}
+{const F=netApplyView;netApplyView=function(m,me){const r=F.apply(this,arguments);try{if(G&&G.net&&G.net.view){if(UI.peek&&UI.peek.net&&UI.peek.g!==G&&!G.over)UI.peek.g=G;const k=UI.peek;rvPanel(G,G.net.spec?-1:G.net.me);if(UI.peek!==k)render()}}catch(e){}return r}}
 // パネルを出すか(選ぶ人がこの画面の人で、リプレイ・観戦・AIの番ではない)
 const panOn=q=>!!(G&&q&&PANK.has(q.k)&&!G.over&&!G.replay&&!(G.net&&G.net.spec)&&!isAI(owner(q)));
 // バーに出す文(効果の処理)
@@ -4093,18 +4341,29 @@ function thTabs(){{const k=TABS.findIndex(t=>t[0]==="img");if(k>=0&&!THIMG)THIMG
  TABS.sort((a,b)=>ix(a[0])-ix(b[0]))}
 let THORD0=null;
 function thHome(){const fan=[31,105,29,33,104,56].filter(n=>CB[n]);const n=fan.length;
- const f=fan.map((c,i)=>{const u=imgUrl(c),k=i-(n-1)/2;return`<i class="thc h" style="left:${2+i*(84/n)}%;top:${24+Math.abs(k)*8}px;transform:rotate(${k*6}deg);z-index:${10-Math.round(Math.abs(k))};${u?`--u:url('${u}')`:""}"></i>`}).join("");
- const r0=resolveDeck(0),u0=r0.pj&&imgUrl(r0.pj),u1=imgUrl(92)||imgUrl(PJ[0].n);
+ const f=fan.map((c,i)=>{const u=imgUrl(c),k=i-(n-1)/2;return`<i class="thc h" style="--k:${k};--a:${Math.abs(k)};z-index:${10-Math.round(Math.abs(k))};${u?`--u:url('${u}')`:""}"></i>`}).join("");
  const td=tutDone().length,used=usedSet(),got=C.filter(c=>used.has(c.n)).length,pzs=Object.values(UI.pzs||{}).filter(x=>x&&x.s).length;
- const tile=(v,t,p,c)=>{const u=imgUrl(c);return`<button class="thtile" data-act="tab" data-v="${v}"><i class="thc h" style="${u?`--u:url('${u}')`:""}"></i><span><b>${t}</b><small>${p}</small></span></button>`};
+ const bg=c=>{const u=imgUrl(c);return u?`--u:url('${u}')`:""};
+ /* メニューの札:カードの絵を背景に、名前と進み具合 */
+ const tile=(v,t,en,p,c,a,b)=>`<button class="thx-tile" data-act="tab" data-v="${v}" style="${bg(c)}"><span class="thx-art"></span><span class="thx-tx"><small>${en}</small><b>${t}</b><em>${p}</em>${b?`<span class="thx-bar"><i style="width:${Math.round(100*a/b)}%"></i></span>`:`<span class="thx-bar" style="visibility:hidden"></span>`}</span></button>`;
  const me=r=>r.ctl[0]==="human"?0:1,st=Object.values(ST.stats||{}).reduce((a,x)=>({w:a.w+(x.w||0),l:a.l+(x.l||0)}),{w:0,l:0});
- const rec=RPS.slice(0,5).map((r,i)=>{const m=me(r),w=r.res&&r.res.w===m,dr=!r.res||r.res.w<0;return`<div class="r"><em class="${w?"w":""}">${dr?"引分":w?"勝利":"敗北"}</em><div><b>${esc(CB[r.pj[m]].name)}</b><small>あいて:${esc(r.ctl[1-m]==="human"?"人":"CPU "+(LV[r.ctl[1-m]]||""))}・${r.res?r.res.t:"-"}ターン</small></div><button data-ed="rpgo" data-i="${i}">リプレイ</button></div>`}).join("")||'<div class="mut" style="padding:10px 0">対戦が終わると、ここに直近の結果が出ます。</div>';
- const ch=CHG&&CHG[0];
- return`<div class="thhome"><div class="thkv"><img src="img/d5819826053159af2efe1c308eebd539.jpg" alt="SANOヒーローズトレカ"><div class="fan">${f}</div></div>
- <div class="throw"><div class="thplay"><div class="thpp"><i class="thc p" style="${u0?`--u:url('${u0}')`:""}"></i><div><button class="gold" data-act="tab" data-v="play">CPU対戦</button></div></div><div class="thpp"><i class="thc p" style="${u1?`--u:url('${u1}')`:""}"></i><div><button data-act="tab" data-v="net">フレンド対戦</button></div></div></div>
- <div class="thtiles">${tile("build","デッキ構築",`保存したデッキ ${ST.mine.length}`,29)}${tile("tut","チュートリアル",`${td} / ${TUT.length} 章クリア`,41)}${tile("pz","詰めトレカ",`${pzs} / ${PUZ.length} 問`,104)}${tile("zk","カード図鑑",`使ったカード ${got} / ${C.length}`,33)}</div>
- ${RPS.length?`<div class="threc"><div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px"><b style="font-size:17px">最近の対戦</b><span class="mut" style="font-size:12px">戦績 ${st.w}勝 ${st.l}敗</span></div>${rec}</div>`:
- `<div class="threc thfirst"><b style="font-size:17px">はじめての方へ</b>${td<TUT.length?`<button class="p" data-act="tab" data-v="tut">チュートリアルで遊び方を覚える</button>`:""}<span class="mut" style="font-size:12.5px;margin-top:4px">おすすめデッキでCPUと対戦してみましょう</span>${RECD.slice(0,4).map((r,k)=>{const d=fromCode(r.code),u=d&&imgUrl(d.pj);return`<button class="threcd" data-threcd="${k}"><i class="thc p" style="${u?`--u:url('${u}')`:""}"></i><span><b>${esc(r.name)}</b><small>${esc(r.lv||"")}</small></span></button>`}).join("")}</div>`}</div></div>`}
+ const rec=RPS.slice(0,5).map((r,i)=>{const m=me(r),w=r.res&&r.res.w===m,dr=!r.res||r.res.w<0;return`<div class="r"><em class="${w?"w":dr?"d":""}">${dr?"引分":w?"勝利":"敗北"}</em><div><b>${esc(CB[r.pj[m]].name)}</b><small>あいて:${esc(r.ctl[1-m]==="human"?"人":"CPU "+(LV[r.ctl[1-m]]||""))}・${r.res?r.res.t:"-"}ターン</small></div><button data-ed="rpgo" data-i="${i}">リプレイ</button></div>`}).join("")||'<div class="mut" style="padding:10px 0">対戦が終わると、ここに直近の結果が出ます。</div>';
+ const side=RPS.length?`<aside class="thx-side threc"><div class="thx-sh"><div><small>HISTORY</small><b>最近の対戦</b></div><span>戦績 <b>${st.w}</b>勝 <b>${st.l}</b>敗</span></div>${rec}</aside>`:
+  `<aside class="thx-side threc thfirst"><div class="thx-sh"><div><small>FOR BEGINNERS</small><b>はじめての方へ</b></div></div>${td<TUT.length?`<button class="thx-tut" data-act="tab" data-v="tut"><b>チュートリアルで遊び方を覚える</b><small>${td} / ${TUT.length} 章クリア</small></button>`:""}<span class="thx-note">おすすめデッキでCPUと対戦してみましょう</span>${RECD.slice(0,4).map((r,k)=>{const d=fromCode(r.code),u=d&&imgUrl(d.pj);return`<button class="threcd" data-threcd="${k}"><i class="thc p" style="${u?`--u:url('${u}')`:""}"></i><span><b>${esc(r.name)}</b><small>${esc(r.lv||"")}</small></span><em>›</em></button>`}).join("")}</aside>`;
+ return`<div class="thhome thx"><section class="thx-hero"><div class="thx-copy"><img class="thx-logo" src="img/d5819826053159af2efe1c308eebd539.jpg" alt="SANOヒーローズトレカ"><p class="thx-tag">ブラウザで遊べる 対戦シミュレーター</p>
+ <div class="thx-cta"><button class="thx-gold" data-act="tab" data-v="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg><span><b>CPU対戦</b><small>好きなデッキでAIと勝負</small></span></button><button class="thx-glass" data-act="tab" data-v="net"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 19c.6-3.3 3-5 6-5s5.4 1.7 6 5"/><circle cx="17" cy="9" r="2.6"/><path d="M16 14.2c2.6.1 4.4 1.6 5 4.3"/></svg><span><b>フレンド対戦</b><small>部屋コードで対戦・観戦</small></span></button></div></div>
+ <div class="thx-fan">${f}</div></section>
+ <div class="thx-body"><div class="thx-main"><div class="thx-h"><small>MENU</small><b>メニュー</b></div><div class="thx-menu">${tile("build","デッキ構築","DECK",`保存したデッキ ${ST.mine.length}`,29)}${tile("tut","チュートリアル","TUTORIAL",`${td} / ${TUT.length} 章クリア`,41,td,TUT.length)}${tile("pz","詰めトレカ","PUZZLE",`${pzs} / ${PUZ.length} 問`,104,pzs,PUZ.length)}${tile("zk","カード図鑑","CARD LIST",`使ったカード ${got} / ${C.length}`,33,got,C.length)}</div></div>
+ ${side}</div>${thWel(td)}</div>`}
+/* 初めての人への案内(2026-12-04h):チュートリアル未着手・対戦の記録なし・リンク(#…)から来ていないときに1回だけ出す。どちらかを押すと二度と出ない */
+try{if(localStorage.getItem("sano_wel"))UI.wel=true}catch(e){}
+function thWel(td){let h="";try{h=location.hash||""}catch(e){}if(td||RPS.length||UI.wel||h)return"";
+ return`<div class="thx-wel" role="dialog" aria-modal="true" aria-labelledby="thxwelt"><div class="thx-welc"><img src="${GUIDE}" alt=""><small>WELCOME</small><b id="thxwelt">ようこそ、<br>SANOヒーローズトレカへ!</b><p>はじめての方は、まずチュートリアルの第1章「${esc(TUT[0].t)}」から始めてみましょう。実際にカードを動かしながら、遊び方を覚えられます。</p><div class="thx-welb"><button class="thx-gold" data-thwel="go">チュートリアルを始める</button><button class="thx-glass" data-thwel="skip">遊び方は知っている</button></div></div></div>`}
+if(typeof document!=="undefined"){
+ const welDone=go=>{UI.wel=true;try{localStorage.setItem("sano_wel","1")}catch(x){}if(go){UI.tab="tut";tutStart(0)}else render()};
+ document.addEventListener("click",e=>{const b=e.target&&e.target.closest&&e.target.closest("[data-thwel]");if(!b)return;e.preventDefault();e.stopPropagation();welDone(b.dataset.thwel==="go")},true);
+ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&document.querySelector(".thx-wel"))welDone(false)});
+}
 {const F=renderMenu;renderMenu=function(AP){thTabs();const r=F.apply(this,arguments);try{AP.classList.toggle("thm",!!UI.th);AP.classList.toggle("thhomep",!!UI.th&&!(UI.tab==="build"&&UI.ed));document.body.classList.toggle("thm",!!UI.th);document.body.classList.remove("th-h")}catch(e){}return r}}
 {const F=buildHTML;buildHTML=function(){if(UI.th&&UI.tab==="home")return thHome();let h=F.apply(this,arguments);const E=UI.ed;
  if(UI.th&&E&&UI.tab==="build"){
@@ -4397,7 +4656,7 @@ if(typeof document!=="undefined"){
  let P=null,raf=0,hov=null,noClick=false;
  // ドロップしても何も起きなかったときの短い説明
  const dTip=m=>{let d=document.querySelector(".dtip");if(!d){d=document.createElement("div");d.className="dtip";document.body.appendChild(d)}d.textContent=m;d.classList.add("on");clearTimeout(dTip.t);dTip.t=setTimeout(()=>d.classList.remove("on"),2600)};
- const can=()=>G&&!G.tut&&!G.over&&!G.pend.length&&(G.ph==="main"||G.ph==="standby")&&!isAI(G.a)&&!(G.net&&G.net.spec);
+ const can=()=>G&&(!G.tut||tutDrag())&&!G.over&&!G.pend.length&&(G.ph==="main"||G.ph==="standby")&&!isAI(G.a)&&!(G.net&&G.net.spec);
  const hovEl=el=>el&&el.closest&&(el.closest(".mat.own .zone.pwz")||el.closest(".slot")||el.closest(".mat"));
  const setHov=el=>{if(hov===el)return;if(hov)hov.classList.remove("dhov");hov=el;if(el)el.classList.add("dhov")};
  const end=()=>{if(raf)cancelAnimationFrame(raf);raf=0;setHov(null);if(P){if(P.g)P.g.remove();if(P.el)P.el.classList.remove("dsrc")}P=null;DRG=null;document.body.classList.remove("drag-hand","drag-hero","drag-sw","pdrag")};
@@ -4413,7 +4672,7 @@ if(typeof document!=="undefined"){
   // スマホの画面では手札の draggable を外しているので、指のときは手札の欄のカードを直接見る
   const h=t.closest("[data-h][draggable]")||(tc&&t.closest("#app .handz [data-h]")),s=t.closest(".mat.own .slot[data-n][draggable]");let drg=null,el=null;
   if(h){drg={k:"hand",i:+h.dataset.h};el=h}else if(s&&s.dataset.s!=="p"){drg={k:"hero",s:s.dataset.s==="f"?"f":+s.dataset.s};el=s}
-  if(!drg)return;P={el,drg,tc,t0:Date.now(),sx:e.clientX,sy:e.clientY,x:e.clientX,y:e.clientY,g:null}},true);
+  if(!drg)return;if(G.tut){const st=tutStep();if(!st||!st.drag||!el.matches(st.drag.from))return}P={el,drg,tc,t0:Date.now(),sx:e.clientX,sy:e.clientY,x:e.clientX,y:e.clientY,g:null}},true);
  // 標準のドラッグは始めない(マウスのときだけ。指のときは今まで通り)
  document.addEventListener("dragstart",e=>{if(P){e.preventDefault();e.stopPropagation()}},true);
  document.addEventListener("pointermove",e=>{if(!P)return;P.x=e.clientX;P.y=e.clientY;
@@ -4505,6 +4764,11 @@ if(typeof document!=="undefined"){
  document.addEventListener("click",e=>{const b=e.target&&e.target.closest&&e.target.closest("[data-pzfold]");if(!b)return;e.preventDefault();e.stopPropagation();UI.pzFold=!UI.pzFold;UI.pzFoldPref=UI.pzFold;try{localStorage.setItem("sano_pzfold",UI.pzFold?"1":"0")}catch(x){}render()},true);
  document.addEventListener("change",e=>{const t=e.target;if(!t||!t.closest||!t.closest(".hopts")||!t.dataset||!t.dataset.opt)return;e.stopPropagation();gameOpt(e)},true);
 }
+
+// のぞき見対策:審判で起きた演出を、見え方と一緒に入った人・観戦者へ送る
+{const F=fx;fx=function(o){try{if(o&&G&&G.net&&NET.role==="host"&&!G.net.spec&&!G.replay&&!SIM&&!BATCH&&!REPLAYING)(NET.fxOut=NET.fxOut||[]).push(JSON.parse(JSON.stringify(o)))}catch(e){}return F.apply(this,arguments)}}
+// ホームの作り直し(2026-12-04h):ホームを出しているときだけ、ページの背景を紺にする
+{const _r=render;render=function(){const r=_r.apply(this,arguments);try{if(typeof document!=="undefined")document.body.classList.toggle("thhm",!!document.querySelector("#app .thx"))}catch(e){}return r}}
 
 render();
 </script></body></html>

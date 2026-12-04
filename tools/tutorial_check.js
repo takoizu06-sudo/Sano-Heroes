@@ -12,11 +12,16 @@ for(const [w,h] of sizes){const p=await b.newPage({viewport:{width:w,height:h}})
   await p.evaluate(c=>{try{localStorage.clear()}catch(e){}tutStart(c)},ch);await p.waitForTimeout(300);
   let ok=false,last='',same=0,steps=0,why='';
   for(let k=0;k<80;k++){
-   const st=await p.evaluate(()=>{if(!TUTS)return{gone:1};const s=tutStep();return s?{i:TUTS.step,end:!!s.end,allow:s.allow||null,auto:!!s.auto,s:s.s.slice(0,30)}:{none:1}});
+   const st=await p.evaluate(()=>{if(!TUTS)return{gone:1};const s=tutStep();return s?{i:TUTS.step,end:!!s.end,allow:s.allow||null,auto:!!s.auto,drag:s.drag&&!tutSp()?s.drag:null,s:s.s.slice(0,30)}:{none:1}});
    if(st.gone||st.none){why='途中でチュートリアルが終わった';break}
    if(st.end){ok=true;steps=st.i+1;break}
    const key=st.i+'|'+st.s;if(key===last){if(++same>=4){why=`ステップ${st.i+1}「${st.s}」から進まない`;break}}else{same=0;last=key}
    if(st.auto){await p.waitForTimeout(1300);continue}
+   // ドラッグ&ドロップのステップ(PC):手札のカードをマウスで置き場所まで動かして離す
+   if(st.drag){const r=await p.evaluate(d=>{const g=q=>{const e=document.querySelector(q);if(!e)return null;e.scrollIntoView({block:"center"});const b=e.getBoundingClientRect();return{x:b.x+b.width/2,y:b.y+b.height/2}};const f=g(d.from),t=g(d.to);return f&&t?{f:g(d.from),t}:null},st.drag);
+    if(!r){why=`ステップ${st.i+1}「${st.s}」:ドラッグの場所が画面にない`;break}
+    await p.mouse.move(r.f.x,r.f.y);await p.mouse.down();for(let k=1;k<=8;k++)await p.mouse.move(r.f.x+(r.t.x-r.f.x)*k/8,r.f.y+(r.t.y-r.f.y)*k/8);await p.mouse.up();await p.waitForTimeout(600);
+    const ok2=await p.evaluate(()=>!TUTS||tutStep()===null||!tutStep().drag);if(!ok2){why=`ステップ${st.i+1}「${st.s}」:ドラッグ&ドロップで進まない`;break}continue}
    if(st.allow){
     // 人と同じように、ほかの表示に隠れない位置までスクロールしてから、見えている点を押す
     const pt=await p.evaluate(sel=>{const els=[...document.querySelectorAll(sel)].filter(e=>e.offsetParent!==null);if(!els.length)return{none:1};
