@@ -2764,7 +2764,7 @@ function netLeave(){NET.msg="";netClose(false)}
 function netStart(){if(NET.role!=="host"||!NET.op||!NET.conn)return;const r=resolveDeck(2);if(r.err)return netMsg("使うデッキ:"+r.err);
  const first=NET.first==="me"?0:NET.first==="op"?1:(Math.random()<0.5?0:1);
  const init={n:++NET.n,seed:(Math.random()*4294967296)>>>0,p0:r.pj,p1:NET.op.pj,d0:r.cards,d1:NET.op.cards,first,fdraw:UI.fdraw,ls:[!!UI.lifeSel,!!NET.opLs],R:{...R}};
- netSend({t:"start",init});netBegin(init,0)}
+ netBegin(init,0);netSend({t:"start",init:netPubInit(G.init)});netPushView(true)}
 function netBegin(init,me){if(!NET.keepR)NET.keepR={...R};Object.keys(R).forEach(x=>delete R[x]);Object.assign(R,init.R||{});
  cfg={p0:init.p0,p1:init.p1,d0:init.d0,d1:init.d1,first:init.first,fdraw:init.fdraw,seed:init.seed,ctl:["human","human"],ls:init.ls||null};
  const a=UI.autoSb;UI.autoSb=false;try{newGame()}finally{UI.autoSb=a}
@@ -2783,13 +2783,13 @@ function netRecv(m){if(!m||typeof m!=="object")return;
   if(!m.deck){netSend({t:"err",m:"使うデッキが選ばれていません"});return}
   if(!netDeckOk(m.deck)){netSend({t:"err",m:"このデッキは使えません(デッキのルールに合っていません)。デッキを選び直してください"});NET.op=null;NET.msg="相手のデッキがルールに合っていません(相手が直すまで対戦を始められません)";render();return}
   NET.op=m.deck;NET.opLs=!!m.ls;NET.st="ready";
-  if(G&&G.net&&!G.net.spec&&(!G.over||(m.resume&&m.resume.n===G.net.n))){netSend({t:"sync",init:G.init,acts:G.acts});NET.st="play";NET.msg="相手が戻ってきました"}
+  if(G&&G.net&&!G.net.spec&&(!G.over||(m.resume&&m.resume.n===G.net.n))){netPushView(true);NET.st="play";NET.msg="相手が戻ってきました"}
   else NET.msg="相手が入室しました。「対戦開始」を押してください";
   render();return}
  case"deck":if(NET.role!=="host"||(G&&G.net&&!G.over))return;{const okd=!!m.deck&&netDeckOk(m.deck);NET.op=okd?m.deck:null;NET.msg=okd?"相手がデッキを変更しました":"相手のデッキが未完成です(相手が直すまで対戦を始められません)";if(m.deck&&!okd)netSend({t:"err",m:"このデッキは使えません(デッキのルールに合っていません)。デッキを選び直してください"})}render();return;
  case"start":if(NET.role==="guest")netBegin(m.init,1);return;
  case"sync":if(NET.role==="guest")netSync(m.init,m.acts);return;
- case"need":if(NET.role==="host"&&G&&G.net)netSend({t:"sync",init:G.init,acts:G.acts});return;
+ case"need":if(NET.role==="host"&&G&&G.net)netPushView(true);return;
  case"acts":{if(!G||!G.net||m.n!==G.net.n)return;let k=m.k,a=m.a||[];
   if(k>G.acts.length){netSend({t:"need"});return}
   a=a.slice(G.acts.length-k);
@@ -2850,6 +2850,12 @@ function netBar(){if(typeof document==="undefined")return;let el=document.getEle
 {const W=recWrap;recWrap=function(n,f){const w=W(n,f);return function(...a){
  if(G&&G.net&&!NETIN&&!RD&&!REPLAYING&&!SIM&&!BATCH&&!G.replay&&!netMine(n,a))return;
  const g=G,r=w.apply(this,a);if(G===g&&g&&g.net&&!NETIN&&!RD)netFlush();return r}}}
+// のぞき見対策(2026-12-04):入った人のページは試合を計算しない。操作は部屋を作った人(審判)に送るだけで、結果は「見え方」で届く
+{const W=recWrap;recWrap=function(n,f){const w=W(n,f);return function(...a){
+ if(G&&G.net&&G.net.view&&!NETIN&&!RD&&!REPLAYING&&!SIM&&!BATCH&&!G.replay){
+  if(G.net.spec||!netMine(n,a)||NET.gw||(G.over&&n!=="surrender"))return;
+  NET.gw={k:G.net.k,t:Date.now()};netSend({t:"op",n:G.net.n,k:G.net.k,a:[RECF.indexOf(n),...a]});render();return}
+ return w.apply(this,a)}}}
 if(typeof document!=="undefined"){
  document.addEventListener("click",e=>{const b=e.target&&e.target.closest&&e.target.closest("[data-net]");if(!b||b.disabled)return;e.preventDefault();e.stopPropagation();const a=b.dataset.net;
   if(a==="create")netCreate();else if(a==="join"){const i=document.getElementById("netcode");NET.inCode=i?i.value:NET.inCode;netJoin(NET.inCode)}
@@ -2875,7 +2881,7 @@ function specHostMsg(m,bus,base){const id=String(m.from||"").slice(0,24);if(!id)
  const send=x=>{try{bus.pub(base+"/s",{...x,to:id})}catch(e){}};
  if(m.v!==APP_VER){send({t:"err",code:"ver",v:APP_VER,m:`シミュレーターのバージョンが違います(部屋を作った人:${APP_VER}/あなた:${m.v})。ページを再読み込みしてから観戦してください`});return}
  const isNew=!NET.specs.has(id);NET.specs.set(id,{bus,t:Date.now()});if(isNew)send({t:"hi"});
- if(G&&G.net&&!G.replay&&!G.net.spec){if(m.n!==G.net.n||m.need||m.len>G.acts.length)send({t:"sync",init:G.init,acts:G.acts});else if(m.len<G.acts.length)send({t:"acts",n:G.net.n,k:m.len,a:G.acts.slice(m.len),h:netHash()})}
+ if(G&&G.net&&!G.replay&&!G.net.spec&&(m.n!==G.net.n||m.need||m.len!==G.acts.length)){send(netViewMsg(-1,0,[]));if(G.over)send({t:"full",n:G.net.n,init:G.init,acts:G.acts})}
  specCount()}
 function specPush(){if(NET.role!=="host"||!NET.specs.size||!G||!G.net)return;const k=Math.min(NET.specK|0,G.acts.length);if(G.acts.length<=k)return;
  specPub({t:"acts",n:G.net.n,k,a:G.acts.slice(k),h:netHash()});NET.specK=G.acts.length}
@@ -2902,12 +2908,16 @@ function specRecv(m){if(NET.role!=="spec"||!m)return;
  switch(m.t){
  case"hi":if(NET.st==="wconn")NET.st="watch";if(!G)NET.msg="観戦を始めました。部屋の2人が対戦を始めると、自動で盤面が表示されます";render();return;
  case"err":NET.msg=m.m||"エラー";render();return;
- case"start":specBegin(m.init);return;
- case"sync":{const init=m.init,acts=m.acts||[];if(!init)return;if(!NET.keepR)NET.keepR={...R};Object.keys(R).forEach(x=>delete R[x]);Object.assign(R,init.R||{});
+ case"start":NET.msg=G?"":"対戦が始まりました。盤面を受け取っています…";render();return;
+ case"view":netApplyView(m,-1);return;
+ case"full":netApplyFull(m);return;
+ case"sync":return;
+ case"sync_old":{const init=m.init,acts=m.acts||[];if(!init)return;if(!NET.keepR)NET.keepR={...R};Object.keys(R).forEach(x=>delete R[x]);Object.assign(R,init.R||{});
   let g;try{g=rpBuild({init,acts})}catch(e){return netMsg("観戦する盤面を作れませんでした")}
   g.replay=false;g.acts=acts.slice();g.net={me:-1,spec:true,n:init.n,sent:acts.length};g.saved=true;
   G=g;hist=[];sel=null;UI.view=null;UI.rp=null;UI.det=null;NET.st="watch";NET.msg="";render();return}
- case"acts":{if(!G||!G.net||!G.net.spec||m.n!==G.net.n)return;let k=m.k,a=m.a||[];if(k>G.acts.length){specPing(true);return}
+ case"acts":return;
+ case"acts_old":{if(!G||!G.net||!G.net.spec||m.n!==G.net.n)return;let k=m.k,a=m.a||[];if(k>G.acts.length){specPing(true);return}
   a=a.slice(G.acts.length-k);
   for(const x of a){const[fi,...args]=x;const f=NF(RECF[fi]);if(!f)continue;NETIN++;try{f(...args)}catch(e){}finally{NETIN--}}
   if(G&&G.net&&m.h!=null&&m.k+m.a.length===G.acts.length&&netHash()!==m.h)specPing(true);render();return}
@@ -2920,7 +2930,7 @@ function specHTML(){const S=NET.st,c=esc(NET.code);let b;
 // 既存の処理に観戦を足す
 {const F=netFlush;netFlush=function(){const r=F.apply(this,arguments);specPush();return r}}
 {const RV=netRecv;netRecv=function(m){if(m&&m.t==="spec"){NET.specN=m.c|0;render();return}const r=RV.apply(this,arguments);if(m&&m.t==="acts")specPush();return r}}
-{const B=netBegin;netBegin=function(init,me){const r=B.apply(this,arguments);if(NET.role==="host"){NET.specK=0;specPub({t:"start",init})}return r}}
+{const B=netBegin;netBegin=function(init,me){const r=B.apply(this,arguments);if(NET.role==="host"){NET.specK=0;specPub({t:"start",init:netPubInit(G.init)})}return r}}
 {const C=netClose;netClose=function(){if(NET.role==="spec"){SPEC.bus=null}NET.specs.clear();NET.specN=0;NET.room=null;return C.apply(this,arguments)}}
 {const RS=rpSaveGame;rpSaveGame=function(g){if(g&&g.net&&g.net.spec){g.saved=true;return}return RS.apply(this,arguments)}}
 {const H=netHTML;netHTML=function(){if(NET.role==="spec")return specHTML();let h=H.apply(this,arguments);
@@ -3011,6 +3021,70 @@ if(typeof document!=="undefined"){
  document.addEventListener("visibilitychange",wake);window.addEventListener("online",wake);
 }
 
+// ===== のぞき見対策:部屋を作った人が審判(2026-12-04) =====
+// 部屋を作った人だけが本当の盤面(G)と乱数の種を持って計算する。入った人・観戦者には、見る人ごとの「見え方」だけを送る(netView)。
+// 見えないカードは 0(中身不明。CB[0])に置き換える:相手の手札・両方の山札・中身を知らないライフ・相手の tmp。
+// 選ぶ場面(G.pend[0] がその人の番)では、選ぶ対象の場所(q.ow の q.z)をその人にだけ見せる。試合が終わったら記録全部(full)を送り、リプレイを見られるようにする。
+Object.defineProperty(CB,0,{value:{n:0,s:0,t:"?",name:"(見えないカード)",a:"",cost:9,hp:0,atk:0,x:"",fl:""},enumerable:false,configurable:true});
+// 公開情報だけの盤面ハッシュ(審判と入った人・観戦者の盤面が合っているかの確認用。手札・山札・ライフは枚数だけ)
+function netPubHash(){let h=2166136261>>>0;const s=JSON.stringify([G.t,G.a,G.ph,G.p.map(p=>[p.life.length,p.deck.length,p.hand.length,p.pw,p.f,p.b,p.disc,p.pd]),G.pend.length,G.over&&G.over.w]);
+ for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)>>>0}return h}
+function netPubInit(i){return{n:i.n,p0:i.p0,p1:i.p1,first:i.first,fdraw:i.fdraw,ls:i.ls,asb:i.asb,ctl:i.ctl,R:i.R}}
+function netView(g,v){const lg=g.log,ac=g.acts;g.log=null;g.acts=null;let o;try{o=JSON.parse(JSON.stringify(g))}finally{g.log=lg;g.acts=ac}
+ delete o.rs;delete o.net;delete o.tr;o.init=netPubInit(g.init||{});
+ const q=g.pend&&g.pend[0],qo=q?owner(q):-9;
+ const show=(i,z)=>v>=0&&qo===v&&q.ow===i&&q.z===z;
+ o.p.forEach((p,i)=>{const me=i===v,hid=a=>(a||[]).map(()=>0);
+  if(!me&&!show(i,"hand"))p.hand=hid(p.hand);
+  if(!show(i,"deck"))p.deck=hid(p.deck);
+  p.life=(p.life||[]).map((c,j)=>(me&&p.lv&&p.lv[j])||show(i,"life")?c:0);
+  if(!me&&!show(i,"tmp"))p.tmp=hid(p.tmp)});
+ return o}
+function netViewMsg(v,l0,fxs,rej){return{t:"view",n:G.net.n,k:G.acts.length,v:netView(G,v),lg0:l0,lg:G.log.slice(l0),fx:fxs||[],rej:rej?1:0}}
+// 審判(部屋を作った人):見え方を入った人と観戦者に送る。full:ログも全部送り直す
+function netPushView(full,rej){if(NET.role!=="host"||!G||!G.net||G.net.spec||G.replay)return;
+ const fxs=full?[]:(NET.fxOut||[]);NET.fxOut=[];NET.lastView=Date.now();
+ if(NET.conn){const l0=full||NET.lgN!==G.net.n||NET.lgG==null||NET.lgG>G.log.length?0:NET.lgG;netSend(netViewMsg(1,l0,fxs,rej));NET.lgG=G.log.length;NET.lgN=G.net.n}
+ if(NET.specs&&NET.specs.size){const l0=full||NET.lgSN!==G.net.n||NET.lgS==null||NET.lgS>G.log.length?0:NET.lgS;specPub(netViewMsg(-1,l0,fxs));NET.lgS=G.log.length;NET.lgSN=G.net.n}
+ if(G.over&&(full||!G.net.full)){G.net.full=true;const fm={t:"full",n:G.net.n,init:G.init,acts:G.acts};netSend(fm);if(NET.specs&&NET.specs.size)specPub(fm)}}
+// 審判:入った人の操作を受けて実行する(番・場面が合わない操作は実行せず、見え方を送り直す)
+function netOp(m){if(NET.role!=="host"||!G||!G.net||G.net.spec||G.replay)return;
+ if(m.n!==G.net.n||m.k!==G.acts.length||!Array.isArray(m.a)){netPushView(true,1);return}
+ const[fi,...args]=m.a,n=RECF[fi],f=NF(n);
+ if(!f||!netTheirs(n,args)||(G.over&&n!=="surrender")){NET.badActs=(NET.badActs|0)+1;netPushView(false,1);return}
+ NETIN++;try{f(...args)}catch(e){NET.msg="相手の操作を再現できませんでした"}finally{NETIN--}
+ netPushView(false,0);render()}
+// 入った人・観戦者:届いた見え方で盤面を置き換える(me:-1 は観戦者)
+function netApplyView(m,me){if(!m||!m.v||!m.v.p)return;
+ const cur=G&&G.net&&G.net.view&&G.net.n===m.n?G:null;
+ if(cur&&m.k<cur.net.k)return;
+ let lg;if(!m.lg0)lg=(m.lg||[]).slice();else if(cur&&m.lg0<=cur.log.length)lg=cur.log.slice(0,m.lg0).concat(m.lg||[]);
+ else{if(me<0)specPing(true);else netSend({t:"need"});return}
+ if(!cur){if(!NET.keepR)NET.keepR={...R};Object.keys(R).forEach(x=>delete R[x]);Object.assign(R,(m.v.init&&m.v.init.R)||{});hist=[];UI.view=null;UI.rp=null;UI.det=null}
+ const g=m.v;g.log=lg;g.acts=Array(m.k).fill(null);g.net={me,n:m.n,sent:m.k,k:m.k,view:true,spec:me<0};g.saved=true;g.replay=false;
+ if(cur&&cur.net.full){g.net.full=cur.net.full;g.init=cur.init;g.acts=cur.acts}
+ if(!cur||m.k!==cur.net.k)sel=null;
+ if(me>=0&&NET.gw&&(m.k>NET.gw.k||m.rej))NET.gw=null;
+ G=g;NET.st=me<0?"watch":"play";if(!cur)NET.msg="";render();
+ (m.fx||[]).forEach(o=>{try{fx(o)}catch(e){}})}
+// 試合が終わったら記録全部を受け取る(リプレイ・保存用)
+function netApplyFull(m){if(!G||!G.net||!G.net.view||G.net.n!==m.n||!m.init||!Array.isArray(m.acts))return;
+ G.init=m.init;G.acts=m.acts.slice();G.net.full=true;
+ if(!G.net.spec&&G.over){try{const keep=G.saved;G.saved=false;rpSaveGame(G)}catch(e){}G.saved=true}}
+{const F=netFlush;netFlush=function(){if(NET.role==="host"&&G&&G.net&&!G.net.spec)return netPushView();if(G&&G.net&&G.net.view)return;return F.apply(this,arguments)}}
+{const RV=netRecv;netRecv=function(m){if(m&&typeof m==="object"){
+  if(m.t==="op"){netOp(m);return}
+  if(NET.role==="guest"){
+   if(m.t==="view"){netApplyView(m,G&&G.net&&!G.net.spec?G.net.me:1);return}
+   if(m.t==="full"){netApplyFull(m);return}
+   if(m.t==="start"){NET.st="joined";NET.msg="対戦が始まりました。盤面を受け取っています…";render();return}
+   if(m.t==="sync"||m.t==="acts"||m.t==="resend"){if(m.t!=="resend")netSend({t:"need"});return}}
+  if(NET.role==="host"&&(m.t==="acts"||m.t==="sync")){netPushView(true,1);return}
+  if(m.t==="resend"&&NET.role==="host"){netPushView(true);return}
+  if(m.t==="ping"&&NET.role==="host"&&G&&G.net&&!G.net.spec&&m.n===G.net.n&&m.k<G.acts.length&&Date.now()-(NET.lastView||0)>3000){netSend({t:"pong"});netPushView(true);return}}
+ return RV.apply(this,arguments)}}
+// 入った人:送った操作の返事(見え方)が8秒届かなければ取り寄せ直す
+{const NBt=netBeat;netBeat=function(){if(NET.gw&&Date.now()-NET.gw.t>8000){NET.gw=null;netSend({t:"need"})}return NBt.apply(this,arguments)}}
 addPower=recWrap("addPower",addPower);play=recWrap("play",play);useItem=recWrap("useItem",useItem);attack=recWrap("attack",attack);sw=recWrap("sw",sw);endTurn=recWrap("endTurn",endTurn);u70=recWrap("u70",u70);
 pTgt=recWrap("pTgt",pTgt);pPick=recWrap("pPick",pPick);pSkip=recWrap("pSkip",pSkip);pYes=recWrap("pYes",pYes);p22=recWrap("p22",p22);pRedir=recWrap("pRedir",pRedir);pAttr=recWrap("pAttr",pAttr);
 pSlot=recWrap("pSlot",pSlot);pPw=recWrap("pPw",pPw);p52=recWrap("p52",p52);s9=recWrap("s9",s9);toMain=recWrap("toMain",toMain);surrender=recWrap("surrender",surrender);setAsb=recWrap("setAsb",setAsb);
@@ -3187,12 +3261,12 @@ tc("R10",[],"第26条:山札0枚でのドローは引けずに続行/山札が�
 tc("R11",[42,22],"Q3:まちゴンの攻撃中にNo.22で出た新しい前衛にも攻撃できる",()=>{TS({p0:{f:42,b:[4]},p1:{f:41,hand:[22]}});A("f","f");PQ("play22");p22("f");eq(slot_(1,"f"),22,"相手の新しい前衛");ok(m42ok(0,"f"),"新しい前衛に攻撃できない");A("f","f");eq(G.p[1].f.d,50,"新しい前衛へのダメージ")});
 tc("R12",[],"第13条:HPちょうどのダメージでもライフが減る/ヒーローもHPちょうどで退場",()=>{TS({p0:{f:29}});A("f","p");eq(life_(1),4,"HP90にダメージ90");TS({p0:{f:21},p1:{f:21}});A("f","f");eq(slot_(1,"f"),null,"HP80に攻撃力80")});
 tc("S1",[],"操作の記録の番号(RECF)の並びが変わっていない/フレンド対戦で全部の操作を受け取れる(RECF には末尾にだけ追加する。足したらここにも足す)",()=>{eq(RECF.join(","),"addPower,play,useItem,attack,sw,endTurn,u70,pTgt,pPick,pSkip,pYes,p22,pRedir,pAttr,pSlot,pPw,p52,s9,toMain,surrender,setAsb,pOrd,pLife,setLs","RECF の並び");RECF.forEach(n=>ok(typeof NF(n)==="function"&&NF(n)===globalThis[n],"フレンド対戦で受け取れない操作:"+n));ok(NF("render")===null,"RECF にない関数を引けてしまう")});
-tc("S3",[7,22,31],"フレンド対戦:相手の番に発動する効果の選択(のりザエモンの攻撃の変更・No.22の登場・No.31の退場時の効果)を相手から受け取れる",()=>{const kS=netSend,kN={...NET},sent=[];netSend=m=>sent.push(m);
- const net=(me,role)=>{G.acts=G.acts||[];G.net={me,n:1,sent:0};NET.role=role},rcv=(n,...a)=>netRecv({t:"acts",n:1,k:G.acts.length,a:[[RECF.indexOf(n),...a]]});
- try{TS({p0:{f:21},p1:{f:16,b:[7,25]}});net(0,"host");A("f",1);PQ("redir");rcv("pRedir",0);eq(slot_(1,0),null,"のりザエモンの攻撃の変更を受け取れない");eq(G.p[1].b[1].d,0,"元の対象にダメージ");
-  TS({p0:{f:25,hand:[22]},p1:{f:21}});net(1,"guest");A("f","f",1);PQ("play22");rcv("p22","f");eq(slot_(0,"f"),22,"No.22の登場を受け取れない");
-  TS({p0:{f:31},p1:{f:21,b:[41]}});net(1,"guest");G.p[0].f.d=140;A("f","f",1);PQ("tgt");rcv("pTgt",1,0);eq(slot_(1,0),null,"No.31の退場時の効果を受け取れない");
-  eq(sent.length,0,"正しい操作なのに合わせ直しを求めた")}
+tc("S3",[7,22,31],"フレンド対戦:相手の番に発動する効果の選択(のりザエモンの攻撃の変更・No.22の登場・No.31の退場時の効果)を、審判(部屋を作った人)が相手から受け取れる",()=>{const kS=netSend,kN={...NET},sent=[];netSend=m=>sent.push(m);
+ const net=me=>{G.acts=G.acts||[];G.net={me,n:1,sent:0};NET.role="host";NET.conn=1},rcv=(n,...a)=>netRecv({t:"op",n:1,k:G.acts.length,a:[RECF.indexOf(n),...a]});
+ try{TS({p0:{f:21},p1:{f:16,b:[7,25]}});net(0);A("f",1);PQ("redir");rcv("pRedir",0);eq(slot_(1,0),null,"のりザエモンの攻撃の変更を受け取れない");eq(G.p[1].b[1].d,0,"元の対象にダメージ");
+  TS({p0:{f:25,hand:[22]},p1:{f:21}});net(1);A("f","f",1);PQ("play22");rcv("p22","f");eq(slot_(0,"f"),22,"No.22の登場を受け取れない");
+  TS({p0:{f:31},p1:{f:21,b:[41]}});net(1);G.p[0].f.d=140;A("f","f",1);PQ("tgt");rcv("pTgt",1,0);eq(slot_(1,0),null,"No.31の退場時の効果を受け取れない");
+  ok(sent.length&&sent.every(m=>m.t==="view"&&!m.rej),"正しい操作なのに断った/見え方を送っていない")}
  finally{netSend=kS;Object.keys(NET).forEach(x=>delete NET[x]);Object.assign(NET,kN)}});
 tc("A2",[6],"AI「普通」:ヒューマンスキル星人は、+30で倒せるようになるときだけパワーを払う",()=>{
  TS({p0:{f:6,pw:1},p1:{f:44}});A("f","f");PQ("yn");AIL.normal.pend(G.pend[0],0);run();ok(G.p[0].pw[0].u,"40では倒せず70で倒せるのに払っていない");eq(slot_(1,"f"),null,"相手の前衛が倒れていない");
@@ -3219,15 +3293,17 @@ tc("A1",[47,5,29,92,93],"AI「強い」:倒されそうなヒーローでも、�
  B(89);ok(holdKill(0,0,0),"属性のボーナスがなければ30+50=80で倒せず、グロービーは倒されるので出さずにためる");
  for(const lv of["strong","champ"]){B(92);G.ctl=[lv,"human"];let n=0;while(!G.over&&G.a===0&&n++<10){const a=AIL[lv].main(0);if(!a)break;a();while(G.pend.length){const q=G.pend[0];AIL[lv].pend(q,owner(q))}}
   ok(!G.p[1].f,lv+":グロービーを出してふるさと納税キングを倒す")}});
-tc("S2",[],"フレンド対戦:こちらの番の操作が相手から届いても実行しない/ルールに合わないデッキでは始めない",()=>{const kS=netSend,kN={...NET},sent=[];netSend=m=>sent.push(m);
- try{TS({p0:{f:21},p1:{f:16}});G.net={me:0,n:1,sent:0};G.acts=G.acts||[];NET.role="host";const t0=G.t,a0=G.a,ne=G.acts.length;
-  netRecv({t:"acts",n:1,k:ne,a:[[RECF.indexOf("endTurn")]]});eq(G.a,a0,"手番が変わった");eq(G.t,t0,"ターンが進んだ");ok(sent.some(m=>m.t==="sync"),"合わせ直し(sync)を送っていない");
-  sent.length=0;netRecv({t:"acts",n:1,k:G.acts.length,a:[[RECF.indexOf("surrender"),1]]});ok(!G.over,"相手が、こちらの降参を送れてしまう");
-  netRecv({t:"acts",n:1,k:G.acts.length,a:[[RECF.indexOf("surrender"),0]]});ok(G.over&&G.over.w===0,"相手の降参を受け取れない");
-  TS({p0:{f:21},p1:{f:16}});G.net={me:1,n:1,sent:0};G.acts=G.acts||[];NET.role="guest";sent.length=0;netRecv({t:"acts",n:1,k:G.acts.length,a:[[RECF.indexOf("endTurn")]]});eq(G.a,1,"相手の番のターン終了を受け取れない");eq(sent.length,0,"正しい操作なのに合わせ直しを求めた");
+tc("S2",[],"フレンド対戦:審判(部屋を作った人)は、こちらの番の操作が相手から届いても実行しない/入った人には相手の手札・山札・ライフを送らない/ルールに合わないデッキでは始めない",()=>{const kS=netSend,kN={...NET},sent=[];netSend=m=>sent.push(m);
+ try{TS({p0:{f:21,hand:[22,31]},p1:{f:16,hand:[25]}});G.net={me:0,n:1,sent:0};G.acts=G.acts||[];NET.role="host";NET.conn=1;const t0=G.t,a0=G.a,ne=G.acts.length;
+  netRecv({t:"op",n:1,k:ne,a:[RECF.indexOf("endTurn")]});eq(G.a,a0,"手番が変わった");eq(G.t,t0,"ターンが進んだ");ok(sent.some(m=>m.t==="view"&&m.rej),"断りの見え方を送っていない");
+  sent.length=0;netRecv({t:"acts",n:1,k:G.acts.length,a:[[RECF.indexOf("endTurn")]]});eq(G.a,a0,"古い形の操作(acts)を実行した");
+  const v=netView(G,1);ok(v.p[0].hand.every(c=>c===0),"相手の手札が見える");ok(v.p[1].hand.some(c=>c!==0),"自分の手札が見えない");ok(v.p[0].deck.every(c=>c===0)&&v.p[1].deck.every(c=>c===0),"山札の中身が見える");ok(v.p[0].life.every(c=>c===0||c.c===0),"相手のライフが見える");ok(!v.rs&&!(v.init&&(v.init.seed!=null||v.init.d0||v.init.d1)),"乱数の種・デッキの中身を送っている");
+  sent.length=0;netRecv({t:"op",n:1,k:G.acts.length,a:[RECF.indexOf("surrender"),1]});ok(!G.over,"相手が、こちらの降参を送れてしまう");
+  netRecv({t:"op",n:1,k:G.acts.length,a:[RECF.indexOf("surrender"),0]});ok(G.over&&G.over.w===0,"相手の降参を受け取れない");
+  TS({p0:{f:21},p1:{f:16}});G.acts=G.acts||[];G.net={me:1,n:1,sent:0,view:true,k:G.acts.length};NET.role="guest";sent.length=0;const a1=G.a;netRecv({t:"acts",n:1,k:G.acts.length,a:[[RECF.indexOf("endTurn")]]});eq(G.a,a1,"入った人が古い形の操作(acts)を実行した");ok(sent.some(m=>m.t==="need"),"見え方を取り寄せ直していない");
   const d=fromCode(RECD[0].code);ok(netDeckOk({pj:d.pj,cards:d.cards}),"おすすめデッキを断った");ok(netDeckOk({pj:d.pj,cards:null}),"自動作成のデッキを断った");
   ok(!netDeckOk({pj:d.pj,cards:Array(d.cards.length).fill(d.cards[0])}),"同じカードばかりのデッキを受け付けた");ok(!netDeckOk({pj:21,cards:d.cards}),"プロジェクトでないカードを受け付けた");ok(!netDeckOk({pj:d.pj,cards:[...d.cards.slice(1),9999]}),"ないカード番号を受け付けた");ok(!netDeckOk(null),"空のデッキを受け付けた");
-  G.net=null;NET.role="host";NET.op=null;netRecv({t:"hello",v:APP_VER,deck:{pj:d.pj,cards:Array(d.cards.length).fill(d.cards[0])}});eq(NET.op,null,"ルールに合わないデッキで対戦の準備ができた");ok(sent.some(m=>m.t==="err"),"相手に断りを送っていない")}
+  G.net=null;NET.role="host";NET.op=null;NET.conn=null;netRecv({t:"hello",v:APP_VER,deck:{pj:d.pj,cards:Array(d.cards.length).fill(d.cards[0])}});eq(NET.op,null,"ルールに合わないデッキで対戦の準備ができた");ok(sent.some(m=>m.t==="err"),"相手に断りを送っていない")}
  finally{netSend=kS;Object.keys(NET).forEach(x=>delete NET[x]);Object.assign(NET,kN)}});
 function runTests(only){const keep={G,hist,cfg,sel,v:UI.view,d:UI.det},out=[];BATCH++;
  try{for(const t of TESTS){if(only&&!only(t))continue;CK=[];let err=null;try{t.f()}catch(e){err=String(e&&e.message||e).slice(0,200)}
@@ -3352,8 +3428,9 @@ TUT.push({t:"便利な機能",d:"ルール早見・攻撃力の内訳・効果�
 
 
 // ===== 第3回の追加(2026-11-20):バージョン表示・効果の順番・ターン終了の確認・キー操作・ログ・管理機能 =====
-const APP_VER="2026.12.03p";
+const APP_VER="2026.12.04a";
 const CHG=[
+ {v:"2026.12.04a",d:"2026-12-04",l:["フレンド対戦:のぞき見対策。部屋を作った人の画面が審判になって試合を進め、入った人と観戦者には、見てよいカードだけを送るようにした(相手の手札・山札・ライフの中身や、山札の並びを決める数は届かない)","入った人の操作は、部屋を作った人の画面で番・場面が合うかを確かめてから実行する","試合が終わったら記録全部を送るので、リプレイと保存はこれまでどおり使える"]},
  {v:"2026.12.03p",d:"2026-12-03",l:["AI「強い」の先読みを見直した(先読みの中の自分の動きを、ときどき「強い」の判断で進める)"]},
  {v:"2026.12.03o",d:"2026-12-03",l:["フレンド対戦:「部屋が見つかりません」などのお知らせを、画面の下ではなく説明のすぐ下に出し、見える位置まで動かすようにした","対戦中のメニュー・設定から「ルール早見」を開くと、メニューの裏に隠れていたのを直した","詰めトレカ(スマホ):問題の箱を小さくし、「たたむ」で問題文を隠せるようにした(カードを選ぶと自動でたたむ)","効果で選ぶパネル(新しい対戦画面)が透けて読みにくかったのを直した","PC:効果の対象を選ぶとき、左の欄に同じ案内と「取り消し」が2つ並んでいたのを1つにした","試合のあと・リプレイ中は「考えています…」「ターン終了」を出さず、「試合が終わりました」「リプレイを再生しています」と出すようにした","フレンド対戦の下の帯:スマホで横にはみ出していたのを折り返すようにした","デッキ構築:デッキが完成していない(20枚ちょうどでないなど)ときは「デッキを共有」を押せないようにした。編集中に20枚を超えて入れるのは今までどおり","外部版ではデッキの「公開する」を出さないようにした(外部版では公開デッキを使えないため)","「画面:新」ボタンの名前を「前のデザインに戻す」にし、PCの右の列にボタンが残ることがあったのを直した","ホームの歯車に、効果音・文字の大きさ・盤面を平らに などの対戦の設定も出すようにした","結果の表の項目名、属性の札、幅の狭いスマホのいちばん上の帯が途中で折り返していたのを直した","PC:手札がプロジェクトのHPの表示にかからないよう少し下げた。「盤面を見る」のあとの「結果を見る」が「メニューに戻る」に重なっていたのを直した"]},
  {v:"2026.12.03n",d:"2026-12-03",l:["スマホのデッキ構築を作り直した:上の帯に「←」・デッキ名・枚数(20枚で緑)・保存(保存済みかもわかる)をいつも出す","スマホ:デッキの中身を画面の下にいつも出し、押すと一覧が開く(一覧でも −・+ で枚数を変えられる)","スマホ:カードの下に「−」「枚数」「+」を大きく並べた。カードの絵を押すと効果が出るだけで、入らない","スマホ:プロジェクトは選んだら一覧を閉じ、「プロジェクトを変える」で開く。絞り込みは検索のとなりの「絞り込み」で開く(絞り込み中は表示と解除ボタン)","スマホ:カードの一覧は枠の中で動かさず、ページごと動かす。デッキ編集中は下のタブバーとPC用の詳細欄を出さない"]},
@@ -4484,5 +4561,7 @@ if(typeof document!=="undefined"){
  document.addEventListener("change",e=>{const t=e.target;if(!t||!t.closest||!t.closest(".hopts")||!t.dataset||!t.dataset.opt)return;e.stopPropagation();gameOpt(e)},true);
 }
 
+// のぞき見対策:審判で起きた演出を、見え方と一緒に入った人・観戦者へ送る
+{const F=fx;fx=function(o){try{if(o&&G&&G.net&&NET.role==="host"&&!G.net.spec&&!G.replay&&!SIM&&!BATCH&&!REPLAYING)(NET.fxOut=NET.fxOut||[]).push(JSON.parse(JSON.stringify(o)))}catch(e){}return F.apply(this,arguments)}}
 render();
 </script></body></html>
