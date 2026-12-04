@@ -9,6 +9,10 @@ document.addEventListener("click",e=>{const b=e.target&&e.target.closest&&e.targ
  if(n)try{goatcounter.count({path:"event/"+n,title:n,event:true})}catch(_){}},true);
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- 文字:デジタル庁デザインシステムの Noto Sans JP(読み込めないときは端末のゴシック体) -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" media="print" onload="this.media='all'">
+<style id="dads-tokens">/* デジタル庁デザインシステムのデザイントークン(@digital-go-jp/design-tokens 2.1.0、MIT License、Copyright (c) 2023 デジタル庁)。vendor/dads/tokens.css から tools/dads_sync.py で埋め込む。ここは直さない */
+:root{--color-primitive-blue-50: #e8f1fe;--color-primitive-blue-100: #d9e6ff;--color-primitive-blue-200: #c5d7fb;--color-primitive-blue-300: #9db7f9;--color-primitive-blue-400: #7096f8;--color-primitive-blue-500: #4979f5;--color-primitive-blue-600: #3460fb;--color-primitive-blue-700: #264af4;--color-primitive-blue-800: #0031d8;--color-primitive-blue-900: #0017c1;--color-primitive-blue-1000: #00118f;--color-primitive-blue-1100: #000071;--color-primitive-blue-1200: #000060;--color-primitive-light-blue-50: #f0f9ff;--color-primitive-light-blue-100: #dcf0ff;--color-primitive-light-blue-200: #c0e4ff;--color-primitive-light-blue-300: #97d3ff;--color-primitive-light-blue-400: #57b8ff;--color-primitive-light-blue-500: #39abff;--color-primitive-light-blue-600: #008bf2;--color-primitive-light-blue-700: #0877d7;--color-primitive-light-blue-800: #0066be;--color-primitive-light-blue-900: #0055ad;--color-primitive-light-blue-1000: #00428c;--color-primitive-light-blue-1100: #00316a;--color-primitive-light-blue-1200: #00234b;--color-primitive-cyan-50: #e9f7f9;--color-primitive-cyan-100: #c8f8ff;--color-primitive-cyan-200: #99f2ff;--color-primitive-cyan-300: #79e2f2;--color-primitive-cyan-400: #2bc8e4;--color-primitive-cyan-500: #01b7d6;--color-primitive-cyan-600: #00a3bf;--color-primitive-cyan-700: #008da6;--color-primitive-cyan-800: #008299;--color-primitive-cyan-900: #006f83;--color-primitive-cyan-1000: #006173;--color-primitive-cyan-1100: #004c59;--color-primitive-cyan-1200: #003741;--color-primitive-green-50: #e6f5ec;--color-primitive-green-100: #c2e5d1;--color-primitive-green-200: #9bd4b5;--color-primitive-green-300: #71c598;--color-primitive-green-400: #51b883;--color-primitive-green-500: #2cac6e;--color-primitive-green-600: #259d63;--color-primitive-green-700: #1d8b56;--color-primitive-green-800: #197a4b;--color-primitive-green-900: #115a36;--color-primitive-green-1000: #0c472a;--color-primitive-green-1100: #08351f;--color-primitive-green-1200: #032213;--color-primitive-lime-50: #ebfad9;--color-primitive-lime-100: #d0f5a2;--color-primitive-lime-200: #c0f354;--color-primitive-lime-300: #ade830;--color-primitive-lime-400: #9ddd15;--color-primitive-lime-500: #8cc80c;--color-primitive-lime-600: #7eb40d;--color-primitive-lime-700: #6fa104;--color-primitive-lime-800: #618e00;--color-primitive-lime-900: #507500;--color-primitive-lime-1000: #3e5a00;--color-primitive-lime-1100: #2c4100;--color-primitive-lime-1200: #1e2d00;--color-primitive-yellow-50: #fbf5e0;--color-primitive-yellow-100: #fff0b3;--color-primitive-yellow-200: #ffe380;--color-primitive-yellow-300: #ffd43d;--color-primitive-yellow-400: #ffc700;--color-primitive-yellow-500: #ebb700;--color-primitive-yellow-600: #d2a400;--color-primitive-yellow-700: #b78f00;--color-primitive-yellow-800: #a58000;--color-primitive-yellow-900: #927200;--color-primitive-yellow-1000: #806300;--color-primitive-yellow-1100: #6e5600;--color-primitive-yellow-1200: #604b00;--color-primitive-orange-50: #ffeee2;--color-primitive-orange-100: #ffdfca;--color-primitive-orange-200: #ffc199;--color-primitive-orange-300: #ffa66d;--color-primitive-orange-400: #ff8d44;--color-primitive-orange-500: #ff7628;--color-primitive-orange-600: #fb5b01;--color-primitive-orange-700: #e25100;--color-primitive-orange-800: #c74700;--color-primitive-orange-900: #ac3e00;--color-primitive-orange-1000: #8b3200;--color-primitive-orange-1100: #6d2700;--color-primitive-orange-1200: #541e00;--color-primitive-red-50: #fdeeee;--color-primitive-red-100: #ffdada;--color-primitive-red-200: #ffbbbb;--color-primitive-red-300: #ff9696;--color-primitive-red-400: #ff7171;--color-primitive-red-500: #ff5454;--color-primitive-red-600: #fe3939;--color-primitive-red-700: #fa0000;--color-primitive-red-800: #ec0000;--color-primitive-red-900: #ce0000;--color-primitive-red-1000: #a90000;--color-primitive-red-1100: #850000;--color-primitive-red-1200: #620000;--color-primitive-magenta-50: #f3e5f4;--color-primitive-magenta-100: #ffd0ff;--color-primitive-magenta-200: #ffaeff;--color-primitive-magenta-300: #ff8eff;--color-primitive-magenta-400: #f661f6;--color-primitive-magenta-500: #f137f1;--color-primitive-magenta-600: #db00db;--color-primitive-magenta-700: #c000c0;--color-primitive-magenta-800: #aa00aa;--color-primitive-magenta-900: #8b008b;--color-primitive-magenta-1000: #6c006c;--color-primitive-magenta-1100: #500050;--color-primitive-magenta-1200: #3b003b;--color-primitive-purple-50: #f1eafa;--color-primitive-purple-100: #ecddff;--color-primitive-purple-200: #ddc2ff;--color-primitive-purple-300: #cda6ff;--color-primitive-purple-400: #bb87ff;--color-primitive-purple-500: #a565f8;--color-primitive-purple-600: #8843e1;--color-primitive-purple-700: #6f23d0;--color-primitive-purple-800: #5c10be;--color-primitive-purple-900: #5109ad;--color-primitive-purple-1000: #41048e;--color-primitive-purple-1100: #30016c;--color-primitive-purple-1200: #21004b;--color-neutral-white: #ffffff;--color-neutral-black: #000000;--color-neutral-solid-gray-50: #f2f2f2;--color-neutral-solid-gray-100: #e6e6e6;--color-neutral-solid-gray-200: #cccccc;--color-neutral-solid-gray-300: #b3b3b3;--color-neutral-solid-gray-400: #999999;--color-neutral-solid-gray-420: #949494;--color-neutral-solid-gray-500: #7f7f7f;--color-neutral-solid-gray-536: #767676;--color-neutral-solid-gray-600: #666666;--color-neutral-solid-gray-700: #4d4d4d;--color-neutral-solid-gray-800: #333333;--color-neutral-solid-gray-900: #1a1a1a;--color-neutral-opacity-gray-50: rgba(0, 0, 0, 0.05);--color-neutral-opacity-gray-100: rgba(0, 0, 0, 0.1);--color-neutral-opacity-gray-200: rgba(0, 0, 0, 0.2);--color-neutral-opacity-gray-300: rgba(0, 0, 0, 0.3);--color-neutral-opacity-gray-400: rgba(0, 0, 0, 0.4);--color-neutral-opacity-gray-420: rgba(0, 0, 0, 0.42);--color-neutral-opacity-gray-500: rgba(0, 0, 0, 0.5);--color-neutral-opacity-gray-536: rgba(0, 0, 0, 0.536);--color-neutral-opacity-gray-600: rgba(0, 0, 0, 0.6);--color-neutral-opacity-gray-700: rgba(0, 0, 0, 0.7);--color-neutral-opacity-gray-800: rgba(0, 0, 0, 0.8);--color-neutral-opacity-gray-900: rgba(0, 0, 0, 0.9);--font-weight-400: 400;--font-weight-700: 700;--font-family-sans: 'Noto Sans JP', sans-serif;--font-family-mono: 'Noto Sans Mono', monospace;--font-size-14: 0.875rem;--font-size-16: 1rem;--font-size-17: 1.0625rem;--font-size-18: 1.125rem;--font-size-20: 1.25rem;--font-size-22: 1.375rem;--font-size-24: 1.5rem;--font-size-26: 1.625rem;--font-size-28: 1.75rem;--font-size-32: 2rem;--font-size-36: 2.25rem;--font-size-45: 2.8125rem;--font-size-48: 3rem;--font-size-57: 3.5625rem;--font-size-64: 4rem;--line-height-100: 1;--line-height-120: 1.2;--line-height-130: 1.3;--line-height-140: 1.4;--line-height-150: 1.5;--line-height-160: 1.6;--line-height-170: 1.7;--line-height-175: 1.75;--border-radius-4: 0.25rem;--border-radius-6: 0.375rem;--border-radius-8: 0.5rem;--border-radius-12: 0.75rem;--border-radius-16: 1rem;--border-radius-24: 1.5rem;--border-radius-32: 2rem;--border-radius-full: 624.9375rem;--elevation-1: 0 2px 8px 1px rgba(0,0,0,0.1), 0 1px 5px 0 rgba(0,0,0,0.3);--elevation-2: 0 2px 12px 2px rgba(0,0,0,0.1), 0 1px 6px 0 rgba(0,0,0,0.3);--elevation-3: 0 4px 16px 3px rgba(0,0,0,0.1), 0 1px 6px 0 rgba(0,0,0,0.3);--elevation-4: 0 6px 20px 4px rgba(0,0,0,0.1), 0 2px 6px 0 rgba(0,0,0,0.3);--elevation-5: 0 8px 24px 5px rgba(0,0,0,0.1), 0 2px 10px 0 rgba(0,0,0,0.3);--elevation-6: 0 10px 30px 6px rgba(0,0,0,0.1), 0 3px 12px 0 rgba(0,0,0,0.3);--elevation-7: 0 12px 36px 7px rgba(0,0,0,0.1), 0 3px 14px 0 rgba(0,0,0,0.3);--elevation-8: 0 14px 40px 7px rgba(0,0,0,0.1), 0 3px 16px 0 rgba(0,0,0,0.3);--color-semantic-success-1: var(--color-primitive-green-600);--color-semantic-success-2: var(--color-primitive-green-800);--color-semantic-error-1: var(--color-primitive-red-800);--color-semantic-error-2: var(--color-primitive-red-900);--color-semantic-warning-yellow-1: var(--color-primitive-yellow-700);--color-semantic-warning-yellow-2: var(--color-primitive-yellow-900);--color-semantic-warning-orange-1: var(--color-primitive-orange-600);--color-semantic-warning-orange-2: var(--color-primitive-orange-800);--color-key-50: var(--color-primitive-blue-50);--color-key-100: var(--color-primitive-blue-100);--color-key-200: var(--color-primitive-blue-200);--color-key-300: var(--color-primitive-blue-300);--color-key-400: var(--color-primitive-blue-400);--color-key-500: var(--color-primitive-blue-500);--color-key-600: var(--color-primitive-blue-600);--color-key-700: var(--color-primitive-blue-700);--color-key-800: var(--color-primitive-blue-800);--color-key-900: var(--color-primitive-blue-900);--color-key-1000: var(--color-primitive-blue-1000);--color-key-1100: var(--color-primitive-blue-1100);--color-key-1200: var(--color-primitive-blue-1200);}</style>
 <style>/* 基本の設定(以前はページの外側にもう1つ html/head があったので、中へまとめた) */
 :root{color-scheme:light}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
 .netp .netrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
@@ -1373,53 +1377,114 @@ body.thm{background-image:radial-gradient(1100px 520px at 50% -8%,rgba(43,92,145
 #app.th-h.lay-pc.thlog .detp .lgh7 span{flex:1}
 #app.th-h.lay-sp.spg:not(.thflat) .thplane{transform:rotateX(var(--spT,8deg)) scale(var(--spS,1));transform-origin:50% 100%;margin-top:calc(-6px - var(--spC,0px))}
 /* ===== メニューの各ページを落ち着いた配色に(2026-12-04p):明るめの紺を土台に、白とグレーを指し色に。光る飾りをやめる。ホームと対戦画面は除く ===== */
-html:has(body.thm:not(.thhm)),body.thm:not(.thhm){background:#1f3552 !important}
-body.thm:not(.thhm){background-image:linear-gradient(180deg,#22395a 0,#1d3150 600px) !important;background-repeat:no-repeat !important}
-body.thm:not(.thhm) #app.thm .hero{background:#1a2e49 !important;border-bottom:1px solid rgba(255,255,255,.12) !important;box-shadow:none !important}
-body.thm:not(.thhm) #app.thm nav.tabs button{color:#a9b8ca !important}
+html:has(body.thm:not(.thhm)),body.thm:not(.thhm){background:var(--dd-bg) !important}
+body.thm:not(.thhm){background-image:none !important;background-repeat:no-repeat !important}
+body.thm:not(.thhm) #app.thm .hero{background:var(--dd-head) !important;border-bottom:1px solid var(--dd-ln) !important;box-shadow:none !important}
+body.thm:not(.thhm) #app.thm nav.tabs button{color:var(--dd-mut) !important}
 body.thm:not(.thhm) #app.thm nav.tabs button:hover{color:#fff !important}
 body.thm:not(.thhm) #app.thm nav.tabs button.on{color:#fff !important;border-bottom-color:#fff !important}
-@media (max-width:760px){body.thm:not(.thhm) #app.thm .thbnav{background:rgba(26,46,73,.96);border-top:1px solid rgba(255,255,255,.14)}body.thm:not(.thhm) #app.thm .thbnav button{color:#9fb0c4}body.thm:not(.thhm) #app.thm .thbnav button.on{color:#fff;background:rgba(255,255,255,.1) !important}}
-body.thm:not(.thhm) #app.thm .wrap:not(.zkw){--card:#27415f;--bg:#1f3552;--fg:#f1f4f8;--bd:rgba(255,255,255,.16);--mut:#b9c6d5;--hi:#2e4a6b;--ac:#e8edf3;color:#f1f4f8}
+@media (max-width:760px){body.thm:not(.thhm) #app.thm .thbnav{background:var(--dd-head);border-top:1px solid var(--dd-ln)}body.thm:not(.thhm) #app.thm .thbnav button{color:var(--dd-mut)}body.thm:not(.thhm) #app.thm .thbnav button.on{color:#fff;background:var(--dd-ln) !important}}
+body.thm:not(.thhm) #app.thm .wrap:not(.zkw){--card:var(--dd-sf);--bg:var(--dd-bg);--fg:var(--dd-fg);--bd:var(--dd-ln);--mut:var(--dd-mut);--hi:var(--dd-sf3);--ac:var(--dd-fg);color:var(--dd-fg)}
 /* 箱:少し明るい紺、細い線、影なし */
-body.thm:not(.thhm) #app.thm .wrap:not(.zkw) .mainc .side,body.thm:not(.thhm) #app.thm .wrap:not(.zkw) .pcard,body.thm:not(.thhm) #app.thm .wrap:not(.zkw) .startbar,body.thm:not(.thhm) #app.thm .wrap:not(.zkw) .tutban,body.thm:not(.thhm) #app.thm details.thmore,body.thm:not(.thhm) #app.thm details.thbtd>summary{background:#27415f !important;border:1px solid rgba(255,255,255,.12) !important;border-radius:10px !important;box-shadow:none !important;color:#f1f4f8 !important}
-body.thm:not(.thhm) #app.thm .wrap:not(.zkw) .mainc .side .side,body.thm:not(.thhm) #app.thm .netbox{background:#223a57 !important;border:1px solid rgba(255,255,255,.1) !important}
-body.thm:not(.thhm) #app.thm .detp{background:#27415f !important;border:1px solid rgba(255,255,255,.12) !important;box-shadow:none !important}
+body.thm:not(.thhm) #app.thm .wrap:not(.zkw) .mainc .side,body.thm:not(.thhm) #app.thm .wrap:not(.zkw) .pcard,body.thm:not(.thhm) #app.thm .wrap:not(.zkw) .startbar,body.thm:not(.thhm) #app.thm .wrap:not(.zkw) .tutban,body.thm:not(.thhm) #app.thm details.thmore,body.thm:not(.thhm) #app.thm details.thbtd>summary{background:var(--dd-sf) !important;border:1px solid var(--dd-ln) !important;border-radius:10px !important;box-shadow:none !important;color:var(--dd-fg) !important}
+body.thm:not(.thhm) #app.thm .wrap:not(.zkw) .mainc .side .side,body.thm:not(.thhm) #app.thm .netbox{background:var(--dd-sf2) !important;border:1px solid var(--dd-ln) !important}
+body.thm:not(.thhm) #app.thm .detp{background:var(--dd-sf) !important;border:1px solid var(--dd-ln) !important;box-shadow:none !important}
 /* 対戦の準備:プレイヤーの頭は、色の帯をやめて白い細線に */
-body.thm:not(.thhm) #app.thm .wrap:not(.zkw) .pcard .pc-hd.thpc{background:#2c4869 !important;border-bottom:1px solid rgba(255,255,255,.22) !important}
+body.thm:not(.thhm) #app.thm .wrap:not(.zkw) .pcard .pc-hd.thpc{background:var(--dd-sf3) !important;border-bottom:1px solid var(--dd-ln2) !important}
 body.thm:not(.thhm) #app.thm .wrap:not(.zkw) .pcard .pc-hd .pc-tag{display:none}
-body.thm:not(.thhm) #app.thm .vsx span{color:#c9d3df !important;font-weight:700;letter-spacing:.1em}
-body.thm:not(.thhm) #app.thm .thnetd{background:#2c4869 !important;border:1px solid rgba(255,255,255,.3) !important}
+body.thm:not(.thhm) #app.thm .vsx span{color:var(--dd-mut) !important;font-weight:700;letter-spacing:.1em}
+body.thm:not(.thhm) #app.thm .thnetd{background:var(--dd-sf3) !important;border:1px solid var(--dd-ln2) !important}
 body.thm:not(.thhm) #app.thm .thnetd i{box-shadow:0 0 0 1px rgba(255,255,255,.4) !important}
 /* ボタン:ふだんは白い細線、決めるボタンは白地に紺の文字 */
-body.thm:not(.thhm) #app.thm .wrap:not(.zkw) .mainc button{background:transparent !important;color:#f1f4f8 !important;border:1px solid rgba(255,255,255,.38) !important;border-radius:8px !important;box-shadow:none !important;font-weight:700}
-body.thm:not(.thhm) #app.thm .wrap:not(.zkw) .mainc button:not(:disabled):hover{background:rgba(255,255,255,.08) !important;border-color:rgba(255,255,255,.6) !important}
-body.thm:not(.thhm) #app.thm .wrap:not(.zkw) .mainc button.p,body.thm:not(.thhm) #app.thm .wrap:not(.zkw) .mainc button.go,body.thm:not(.thhm) #app.thm .wrap:not(.zkw) .mainc button[data-act="save"],body.thm:not(.thhm) #app.thm .wrap:not(.zkw) .mainc button[data-act="new"]{background:#f4f6f9 !important;color:#1a2e49 !important;border-color:#f4f6f9 !important;font-weight:800}
+body.thm:not(.thhm) #app.thm .wrap:not(.zkw) .mainc button{background:transparent !important;color:var(--dd-fg) !important;border:1px solid var(--dd-ln2) !important;border-radius:8px !important;box-shadow:none !important;font-weight:700}
+body.thm:not(.thhm) #app.thm .wrap:not(.zkw) .mainc button:not(:disabled):hover{background:rgba(255,255,255,.08) !important;border-color:var(--dd-fg) !important}
+body.thm:not(.thhm) #app.thm .wrap:not(.zkw) .mainc button.p,body.thm:not(.thhm) #app.thm .wrap:not(.zkw) .mainc button.go,body.thm:not(.thhm) #app.thm .wrap:not(.zkw) .mainc button[data-act="save"],body.thm:not(.thhm) #app.thm .wrap:not(.zkw) .mainc button[data-act="new"]{background:var(--dd-pri) !important;color:var(--dd-head) !important;border-color:var(--dd-pri) !important;font-weight:800}
 body.thm:not(.thhm) #app.thm .wrap:not(.zkw) .mainc button.p:not(:disabled):hover,body.thm:not(.thhm) #app.thm .wrap:not(.zkw) .mainc button.go:not(:disabled):hover,body.thm:not(.thhm) #app.thm .wrap:not(.zkw) .mainc button[data-act="save"]:not(:disabled):hover,body.thm:not(.thhm) #app.thm .wrap:not(.zkw) .mainc button[data-act="new"]:not(:disabled):hover{background:#fff !important}
 body.thm:not(.thhm) #app.thm .wrap:not(.zkw) .mainc button.go{letter-spacing:.12em}
 body.thm:not(.thhm) #app.thm .wrap:not(.zkw) .mainc button:disabled{opacity:.4}
-body.thm:not(.thhm) #app.thm .wrap:not(.zkw) .mainc nav.tabs button{background:transparent !important;border:0 !important;border-bottom:4px solid transparent !important;border-radius:0 !important;color:#a9b8ca !important}
+body.thm:not(.thhm) #app.thm .wrap:not(.zkw) .mainc nav.tabs button{background:transparent !important;border:0 !important;border-bottom:4px solid transparent !important;border-radius:0 !important;color:var(--dd-mut) !important}
 body.thm:not(.thhm) #app.thm .wrap:not(.zkw) .mainc nav.tabs button.on{color:#fff !important;border-bottom-color:#fff !important}
 /* 入力欄 */
-body.thm:not(.thhm) #app.thm .wrap:not(.zkw) select,body.thm:not(.thhm) #app.thm .wrap:not(.zkw) input:not([type=checkbox]):not([type=range]),body.thm:not(.thhm) #app.thm .wrap:not(.zkw) textarea{background:#1c3049 !important;color:#f1f4f8 !important;border:1px solid rgba(255,255,255,.22) !important;border-radius:6px !important}
-body.thm:not(.thhm) #app.thm .wrap:not(.zkw) ::placeholder{color:#8798ad !important}
-body.thm:not(.thhm) #app.thm .wrap:not(.zkw) .mut{color:#b9c6d5 !important}
+body.thm:not(.thhm) #app.thm .wrap:not(.zkw) select,body.thm:not(.thhm) #app.thm .wrap:not(.zkw) input:not([type=checkbox]):not([type=range]),body.thm:not(.thhm) #app.thm .wrap:not(.zkw) textarea{background:var(--dd-in) !important;color:var(--dd-fg) !important;border:1px solid var(--dd-ln2) !important;border-radius:6px !important}
+body.thm:not(.thhm) #app.thm .wrap:not(.zkw) ::placeholder{color:var(--dd-ph) !important}
+body.thm:not(.thhm) #app.thm .wrap:not(.zkw) .mut{color:var(--dd-mut) !important}
 /* チュートリアル:「NEXT」→「つぎ」、金色の光をやめる */
-body.thm:not(.thhm) #app.thm .tut-c.next::after{content:"つぎ" !important;background:#f4f6f9 !important;color:#1a2e49 !important;letter-spacing:.05em}
+body.thm:not(.thhm) #app.thm .tut-c.next::after{content:"つぎ" !important;background:var(--dd-pri) !important;color:var(--dd-head) !important;letter-spacing:.05em}
 body.thm:not(.thhm) #app.thm .tut-c.next{box-shadow:none !important;border-color:rgba(255,255,255,.7) !important}
 /* スマホのデッキ構築:上の帯と下の帯も同じ紺に */
-body.thm:not(.thhm) #app.bdsp .thedh.bdtop{background:#1a2e49;border-bottom:1px solid rgba(255,255,255,.14);box-shadow:none}
-body.thm:not(.thhm) #app.bdsp .bdtop .bdct{background:transparent;border:1px solid rgba(255,255,255,.3)}
-body.thm:not(.thhm) #app.thm.bdsp .wrap:not(.zkw) .mainc .dpane,body.thm:not(.thhm) #app.thm.bdsp .wrap:not(.zkw) .dpane{background:#1a2e49 !important;border:1px solid rgba(255,255,255,.16) !important}
-body.thm:not(.thhm) #app.bdsp .dpane .dp-h{background:#1a2e49 !important}
+body.thm:not(.thhm) #app.bdsp .thedh.bdtop{background:var(--dd-head);border-bottom:1px solid var(--dd-ln);box-shadow:none}
+body.thm:not(.thhm) #app.bdsp .bdtop .bdct{background:transparent;border:1px solid var(--dd-ln2)}
+body.thm:not(.thhm) #app.thm.bdsp .wrap:not(.zkw) .mainc .dpane,body.thm:not(.thhm) #app.thm.bdsp .wrap:not(.zkw) .dpane{background:var(--dd-head) !important;border:1px solid var(--dd-ln) !important}
+body.thm:not(.thhm) #app.bdsp .dpane .dp-h{background:var(--dd-head) !important}
 /* 指し色の残り:金と水色の光をやめて、白とグレーに */
 body.thm:not(.thhm) #app.thm .tut-top img{border-color:rgba(255,255,255,.85) !important;box-shadow:none !important}
-body.thm:not(.thhm) #app.thm .tut-say{background:rgba(255,255,255,.06) !important;border-color:rgba(255,255,255,.18) !important}
-body.thm:not(.thhm) #app.thm .tut-say::before{border-color:rgba(255,255,255,.18) !important}
-body.thm:not(.thhm) #app.thm .thstep small{color:#c9d3df !important}
+body.thm:not(.thhm) #app.thm .tut-say{background:rgba(255,255,255,.06) !important;border-color:var(--dd-ln) !important}
+body.thm:not(.thhm) #app.thm .tut-say::before{border-color:var(--dd-ln) !important}
+body.thm:not(.thhm) #app.thm .thstep small{color:var(--dd-mut) !important}
 /* 文章の改行:文節の切れ目で折り返す(2026-12-04p)。Chrome・Edge は CSS、Safari・Firefox は下の BudouX で */
 @supports (word-break:auto-phrase){body{word-break:auto-phrase;overflow-wrap:break-word}}
 .bxp{word-break:keep-all;overflow-wrap:break-word}
+/* ===== デジタル庁デザインシステムに合わせる(2026-12-04q) =====
+   色・文字・角丸・影・フォーカスは、上に埋め込んだデザイントークン(--color-* など)から取る。
+   キーカラーは水色(light-blue)の階調にして、紺を土台にする。カードの絵・対戦の盤面・カード図鑑の本の作りはそのまま */
+:root{--color-key-50:var(--color-primitive-light-blue-50);--color-key-100:var(--color-primitive-light-blue-100);--color-key-200:var(--color-primitive-light-blue-200);--color-key-300:var(--color-primitive-light-blue-300);--color-key-400:var(--color-primitive-light-blue-400);--color-key-500:var(--color-primitive-light-blue-500);--color-key-600:var(--color-primitive-light-blue-600);--color-key-700:var(--color-primitive-light-blue-700);--color-key-800:var(--color-primitive-light-blue-800);--color-key-900:var(--color-primitive-light-blue-900);--color-key-1000:var(--color-primitive-light-blue-1000);--color-key-1100:var(--color-primitive-light-blue-1100);--color-key-1200:var(--color-primitive-light-blue-1200);
+ --dd-font:var(--font-family-sans),"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI",Meiryo,sans-serif;
+ --dd-bg:var(--color-key-1200);--dd-head:var(--color-key-1200);--dd-sf:var(--color-key-1100);--dd-sf2:var(--color-key-1200);--dd-sf3:var(--color-key-1000);--dd-in:var(--color-key-1200);
+ --dd-fg:var(--color-neutral-white);--dd-mut:var(--color-key-100);--dd-ph:var(--color-key-300);--dd-pri:var(--color-neutral-white);--dd-pri-h:var(--color-key-50);--dd-prifg:var(--color-key-1200);
+ --dd-ln:var(--color-key-900);--dd-ln2:var(--color-key-300);--dd-acc:var(--color-key-300)}
+/* 文字:Noto Sans JP(読み込めないときは端末の日本語ゴシック) */
+body,button,input,select,textarea{font-family:var(--dd-font)}
+/* フォーカス:黒い線と黄色の輪(キーボードで操作したときだけ) */
+:focus-visible{outline:4px solid var(--color-neutral-black) !important;outline-offset:2px !important;box-shadow:0 0 0 2px var(--color-primitive-yellow-300) !important}
+/* メニューのページ:本文は16px・行間1.7、見出しは太字。ボタンは角丸8px・太字、決めるボタンは高さ48px */
+body.thm #app.thm .wrap:not(.zkw) .mainc{font-size:var(--font-size-16);line-height:var(--line-height-170)}
+body.thm #app.thm .wrap:not(.zkw) .mainc :is(h1,h2,h3,h4){font-weight:var(--font-weight-700);line-height:var(--line-height-150);letter-spacing:.02em}
+body.thm:not(.thhm) #app.thm .wrap:not(.zkw) .mainc button{border-radius:var(--border-radius-8) !important;font-weight:var(--font-weight-700) !important}
+body.thm:not(.thhm) #app.thm .wrap:not(.zkw) .mainc :is(button.p,button.go,button[data-act="save"],button[data-act="new"]){min-height:48px;color:var(--dd-prifg) !important}
+body.thm:not(.thhm) #app.thm .wrap:not(.zkw) .mainc :is(button.p,button.go,button[data-act="save"],button[data-act="new"]):not(:disabled):hover{background:var(--dd-pri-h) !important;text-decoration:underline;text-underline-offset:3px}
+body.thm:not(.thhm) #app.thm .wrap:not(.zkw) .mainc button:not(:disabled):hover{text-decoration:underline;text-underline-offset:3px}
+body.thm:not(.thhm) #app.thm .wrap:not(.zkw) :is(select,input:not([type=checkbox]):not([type=range]),textarea){border-radius:var(--border-radius-8) !important}
+body.thm #app.thm .wrap:not(.zkw) a{color:var(--color-key-200)}body.thm #app.thm .wrap:not(.zkw) a:visited{color:var(--color-primitive-magenta-200,var(--color-key-200))}
+/* ポップアップの影はトークンの高さ(elevation)に */
+#app.thm .detp,#app.thm .thx-welc{box-shadow:var(--elevation-4) !important}
+/* ホーム:光・グラデーション・金の飾りをやめ、ほかのページと同じ紺に */
+html:has(body.thm),body.thm{background:var(--dd-bg) !important;background-image:none !important}
+#app.thm .hero{background:var(--dd-head) !important;border-bottom:1px solid var(--dd-ln) !important;box-shadow:none !important}
+#app.thm nav.tabs button{color:var(--dd-mut) !important}#app.thm nav.tabs button.on{color:var(--dd-fg) !important;border-bottom-color:var(--dd-fg) !important}
+@media (max-width:760px){#app.thm .thbnav{background:var(--dd-head) !important;border-top:1px solid var(--dd-ln) !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important}#app.thm .thbnav button{color:var(--dd-mut) !important}#app.thm .thbnav button.on{color:var(--dd-fg) !important;background:var(--dd-sf) !important}}
+#app.thm .wrap .mainc .thhome.thx{color:var(--dd-fg)}
+#app.thm .wrap .mainc .thx .thx-hero{background:var(--dd-sf) !important;box-shadow:none !important;border:1px solid var(--dd-ln)}
+#app.thm .wrap .mainc .thx .thx-hero::before,#app.thm .wrap .mainc .thx .thx-hero::after,#app.thm .wrap .mainc .thx .thx-fan::before,#app.thm .thx-welc::after{display:none}
+#app.thm .wrap .mainc .thx .thx-logo{filter:none}
+#app.thm .wrap .mainc .thx .thx-fan i{box-shadow:0 0 0 1px var(--dd-ln2),var(--elevation-2)}
+#app.thm .wrap .mainc .thx :is(.thx-h small,.thx-sh small,.thx-tx small),#app.thm .thx-welc small{display:none}
+#app.thm .wrap .mainc .thx .thx-h::after{background:var(--dd-ln)}
+#app.thm .wrap .mainc .thx :is(.thx-cta button,.thx-tut),#app.thm .wrap .mainc .thx-welb button{border-radius:var(--border-radius-8) !important;transform:none !important;font-weight:var(--font-weight-700) !important}
+#app.thm .wrap .mainc :is(.thx .thx-cta .thx-gold,.thx .thx-tut,.thx-welb .thx-gold){background:var(--dd-pri) !important;color:var(--dd-prifg) !important;border:1px solid var(--dd-pri) !important;box-shadow:none !important}
+#app.thm .wrap .mainc :is(.thx .thx-cta .thx-gold,.thx .thx-tut,.thx-welb .thx-gold):hover{background:var(--dd-pri-h) !important;filter:none !important;text-decoration:underline;text-underline-offset:3px}
+#app.thm .wrap .mainc :is(.thx .thx-cta .thx-glass,.thx-welb .thx-glass){background:transparent !important;color:var(--dd-fg) !important;border:1px solid var(--dd-ln2) !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important}
+#app.thm .wrap .mainc :is(.thx .thx-cta .thx-glass,.thx-welb .thx-glass):hover{background:var(--dd-sf3) !important;text-decoration:underline;text-underline-offset:3px}
+#app.thm .wrap .mainc .thx .thx-cta button small{opacity:1;font-weight:400}
+#app.thm .wrap .mainc .thx .thx-tut small{opacity:1;font-weight:400}
+#app.thm .wrap .mainc .thx .thx-tile{border:1px solid var(--dd-ln) !important;border-radius:var(--border-radius-12) !important;box-shadow:none !important;background:var(--dd-sf) !important;transform:none !important}
+#app.thm .wrap .mainc .thx .thx-tile::after{background:linear-gradient(180deg,transparent 30%,var(--dd-bg) 72%)}
+#app.thm .wrap .mainc .thx .thx-tile:hover{border-color:var(--dd-fg) !important}
+#app.thm .wrap .mainc .thx .thx-tile:hover .thx-tx b{text-decoration:underline;text-underline-offset:3px}
+#app.thm .wrap .mainc .thx .thx-tx em,#app.thm .wrap .mainc .thx .thx-sh>span,#app.thm .wrap .mainc .thx .threcd small,#app.thm .wrap .mainc .thx .threc .r small,#app.thm .wrap .mainc .thx .thx-note{color:var(--dd-mut) !important}
+#app.thm .wrap .mainc .thx .thx-bar{background:var(--dd-ln)}#app.thm .wrap .mainc .thx .thx-bar i{background:var(--dd-fg)}
+#app.thm .wrap .mainc .thx .thx-side{background:var(--dd-sf) !important;border:1px solid var(--dd-ln) !important;border-radius:var(--border-radius-12) !important;box-shadow:none !important}
+#app.thm .wrap .mainc .thx .threcd{background:var(--dd-sf2) !important;border:1px solid var(--dd-ln) !important;border-radius:var(--border-radius-8) !important}
+#app.thm .wrap .mainc .thx .threcd:hover{border-color:var(--dd-fg) !important}
+#app.thm .wrap .mainc .thx .threcd>em{color:var(--dd-fg)}
+#app.thm .wrap .mainc .thx .threc .r{border-bottom-color:var(--dd-ln)}
+#app.thm .wrap .mainc .thx .threc .r em{border-color:var(--dd-ln2);color:var(--dd-mut)}
+#app.thm .wrap .mainc .thx .threc .r em.w{background:var(--dd-pri);color:var(--dd-prifg);border-color:var(--dd-pri)}
+#app.thm .wrap .mainc .thx .threc .r button{border:1px solid var(--dd-ln2);border-radius:var(--border-radius-8);background:transparent}
+#app.thm .thx-wel{background:var(--color-neutral-opacity-gray-700) !important;-webkit-backdrop-filter:none;backdrop-filter:none}
+#app.thm .thx-welc{background:var(--dd-sf) !important;border:1px solid var(--dd-ln);border-radius:var(--border-radius-16) !important}
+#app.thm .thx-welc img{box-shadow:0 0 0 3px var(--dd-fg) !important}
+#app.thm .thx-welc p{color:var(--dd-mut) !important}
+@media (prefers-reduced-motion:no-preference){#app.thm .wrap .mainc .thx .thx-tile:hover .thx-art{transform:scale(1.03)}}
 </style></head><body><div id="app"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script>
@@ -3658,8 +3723,9 @@ TUT.push({t:"便利な機能",d:"ルール早見・攻撃力の内訳・効果�
 
 
 // ===== 第3回の追加(2026-11-20):バージョン表示・効果の順番・ターン終了の確認・キー操作・ログ・管理機能 =====
-const APP_VER="2026.12.04p";
+const APP_VER="2026.12.04q";
 const CHG=[
+ {v:"2026.12.04q",d:"2026-12-04",l:["サイト全体をデジタル庁デザインシステムに合わせた:色・文字・角丸・影は、デジタル庁のデザイントークン(MIT ライセンス)から取る。紺はキーカラーを水色の階調にして保った","文字を Noto Sans JP に。メニューの本文は16px・行間を広めにし、決めるボタンは白地に紺の文字・高さ48px。ボタンに乗せると下線が出る","キーボードで操作したとき、選んでいる所に黒い線と黄色の輪が出るように","ホームの光・グラデーション・金の飾りと英語の小見出しをやめ、ほかのページと同じ紺にそろえた。カードの絵・対戦の盤面・カード図鑑はそのまま"]},
  {v:"2026.12.04p",d:"2026-12-04",l:["CPU対戦・フレンド対戦・デッキ構築・チュートリアル・詰めトレカのページを、落ち着いた配色に:紺を明るめにし、白とグレーを指し色に。金や水色の光る飾りをやめた","英語の飾りの小見出し(PLAYER 1/2)をなくし、チュートリアルの「NEXT」を「つぎ」に","すべての文章で、文節の切れ目で改行するようにした(Chrome・Edge は CSS の auto-phrase、Safari・Firefox は BudouX で)"]},
  {v:"2026.12.04o",d:"2026-12-04",l:["詰めトレカの盤面エディタ(管理者用。Claude 版は管理タブ「詰めトレカを作る」、どの版でも URL の末尾に #pzedit):両方の前衛・後衛(ダメージ・属性・攻撃済み)・手札・パワー(縦/横)・ライフ・山札・捨て札・プロジェクトのダメージを自由に組める","作った盤面は「試しに解く」で遊べ、勝った手順をそのまま答えにできる。「答えを探す」で最少の手順・攻撃だけで勝てるか・最初の一手で勝ちにつながる数を自動で調べる","問題はブラウザに保存し、Claude 版では「公開する」で全員の詰めトレカの一覧に出る。書き出したコードを渡せば外部版にも入れられる"]},
  {v:"2026.12.04n",d:"2026-12-04",l:["盤面のカードのまわりに出していた、攻撃力・HPの増減のアイコン(攻+20・HP−10 など)と「今だけ」のアイコンを出さないようにした(増減はカードの数字の色と、カードの詳細の「攻撃力・HPの内訳」で見られる)"]},
