@@ -3,6 +3,7 @@
 # 1つでも失敗したら止まる(本番には入れない)
 set -e
 F=${1:-test.html}
+python3 tools/dads_sync.py "$F" --check
 node tools/run_tests.js "$F"
 node tools/puzzle_check.js "$F"
 node tools/ai_games.js "$F" 200
