@@ -7,7 +7,7 @@
 // 3) は https の偽の場所で開く(フレンド対戦の暗号 crypto.subtle は https か file でしか使えないため)
 const {chromium}=require('playwright'),path=require('path'),fs=require('fs');
 (async()=>{const F=path.resolve(process.argv[2]||'test.html');const b=await chromium.launch();let ok=true;const errs=[];
-const st=p=>p.evaluate(()=>({acts:G&&G.acts.length,over:!!(G&&G.over),h:G&&G.net?netHash():null,st:NET.st,msg:NET.msg}));
+const st=p=>p.evaluate(()=>({acts:G&&G.acts.length,over:!!(G&&G.over),h:G&&G.net?netPubHash():null,st:NET.st,msg:NET.msg}));
 const auto=p=>p.evaluate(()=>{cfg.spd=300;setInterval(()=>{try{if(G&&G.net&&!G.net.spec&&!G.over&&NET.conn){G.ctl[G.net.me]="normal";aiSchedule()}}catch(e){}},150)});
 const toNet=async p=>{if(!await p.$('[data-net="reopen"],[data-net="create"],[data-net="watch"]')){await p.click('button[data-v="net"]');await p.waitForTimeout(150)}};
 // ---- 1・2 ----
