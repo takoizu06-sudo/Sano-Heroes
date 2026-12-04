@@ -1485,6 +1485,36 @@ html:has(body.thm),body.thm{background:var(--dd-bg) !important;background-image:
 #app.thm .thx-welc img{box-shadow:0 0 0 3px var(--dd-fg) !important}
 #app.thm .thx-welc p{color:var(--dd-mut) !important}
 @media (prefers-reduced-motion:no-preference){#app.thm .wrap .mainc .thx .thx-tile:hover .thx-art{transform:scale(1.03)}}
+/* 案内欄とカード詳細を広げる(2026-12-04r):左の欄を広げ、詳細は画像の横に名前と数値を並べて、スクロールなしで読めるように */
+#app.th-h.lay-pc .game{grid-template-columns:clamp(300px,28vw,420px) minmax(0,1fr) 184px}
+@media (max-width:1250px){#app.th-h.lay-pc .game{grid-template-columns:clamp(280px,28vw,350px) minmax(0,1fr) 150px}}
+#app.th-h.lay-pc .detp .actb{font-size:15px;line-height:1.55}
+#app.th-h.lay-pc .detp .actb>button{font-size:15px}
+#app.th-h.lay-pc .detp .actb>button[data-pl]{font-size:14px}
+#app.th-h.lay-pc .detp .actb .whyl{font-size:13px;line-height:1.5}
+#app.th-h.lay-pc .detp .actb button small.why{font-size:12px}
+#app.th-h.lay-pc .detp .dcard{font-size:13.5px;line-height:1.6}
+#app.th-h.lay-pc .detp .dempty p{font-size:14px}
+#app.th-h.lay-pc .detp .dcard:has(>.dimgw){display:grid;grid-template-columns:minmax(0,38%) minmax(0,1fr);gap:8px 12px;align-items:start}
+#app.th-h.lay-pc .detp .dcard:has(>.dimgw)>*{grid-column:1/-1;margin:0}
+#app.th-h.lay-pc .detp .dcard:has(>.dimgw)>.dimgw{grid-column:1;grid-row:1/4;max-width:none;width:100%;margin:0}
+#app.th-h.lay-pc .detp .dcard:has(>.dimgw.land){grid-template-columns:minmax(0,50%) minmax(0,1fr)}
+#app.th-h.lay-pc .detp .dcard:has(>.dimgw)>.dhd{grid-column:2;grid-row:1}
+#app.th-h.lay-pc .detp .dcard:has(>.dimgw)>.dchips{grid-column:2;grid-row:2;display:flex;flex-wrap:wrap;gap:6px}
+#app.th-h.lay-pc .detp .dcard:has(>.dimgw)>.dchips .dchip{flex:1 1 60px}
+#app.th-h.lay-pc .detp .dcard:has(>.dimgw)>.dlv{grid-column:2;grid-row:3}
+#app.th-h.lay-pc .detp .dnm{font-size:16px;line-height:1.4}
+#app.th-h.lay-pc .detp .dcard:has(>.dimgw):not(:has(>.dlv))>.dsec:has(.dw){grid-column:2;grid-row:3}
+#app.th-h.lay-pc .detp .dcard:has(>.dimgw) .dw{display:block}#app.th-h.lay-pc .detp .dcard:has(>.dimgw) .dw b{margin-left:8px;white-space:nowrap}
+#app.th-h.lay-pc .detp .actb,#app.th-h.lay-pc .detp .dcard{word-break:auto-phrase}
+#app.th-h.lay-pc .detp .actb>button[data-pl]{padding:4px 2px}
+#app.th-h.lay-pc .detp .dcard:has(>.dimgw) .dw span{word-break:normal;overflow-wrap:anywhere}
+#app.th-h.lay-pc .detp .actb button small.why{white-space:nowrap}
+@media (max-width:1250px){#app.th-h.lay-pc .detp .actb>button[data-pl]{font-size:13px}#app.th-h.lay-pc .detp .actb button small.why{font-size:11px}}
+@media (max-height:780px){#app.th-h.lay-pc .detp .dcard:has(>.dimgw:not(.land)){grid-template-columns:minmax(0,32%) minmax(0,1fr)}#app.th-h.lay-pc .detp .dfl{font-size:12px;line-height:1.5}#app.th-h.lay-pc .detp .actb>button{min-height:36px}#app.th-h.lay-pc .detp .actb{gap:5px;padding:8px}#app.th-h.lay-pc .detp{gap:8px}}
+#app.th-h.lay-pc .detp .dx,#app.th-h.lay-pc .detp .dk,#app.th-h.lay-pc .detp .dw{font-size:14px;line-height:1.65}
+.thzoom .dw span{word-break:normal;overflow-wrap:anywhere}
+@media (max-height:740px){#app.th-h.lay-pc .detp .dcard{gap:6px 10px;padding:8px 10px}#app.th-h.lay-pc .detp .dx,#app.th-h.lay-pc .detp .dk,#app.th-h.lay-pc .detp .dw{font-size:13px;line-height:1.55}}
 </style></head><body><div id="app"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script>
@@ -3723,8 +3753,9 @@ TUT.push({t:"便利な機能",d:"ルール早見・攻撃力の内訳・効果�
 
 
 // ===== 第3回の追加(2026-11-20):バージョン表示・効果の順番・ターン終了の確認・キー操作・ログ・管理機能 =====
-const APP_VER="2026.12.04q";
+const APP_VER="2026.12.04r";
 const CHG=[
+ {v:"2026.12.04r",d:"2026-12-04",l:["対戦画面(PC)の左の欄を広げ、文字を大きくした:案内(「メイン:手札のカードか…」など)とカードの詳細を、スクロールしなくても読めるように","カードの詳細は、画像の横に名前・コスト・HPを並べて縦を短くした","スマホでカードを拡大したとき、詳細が画面からはみ出すなら画像を少し小さくして全部見えるようにした"]},
  {v:"2026.12.04q",d:"2026-12-04",l:["サイト全体をデジタル庁デザインシステムに合わせた:色・文字・角丸・影は、デジタル庁のデザイントークン(MIT ライセンス)から取る。紺はキーカラーを水色の階調にして保った","文字を Noto Sans JP に。メニューの本文は16px・行間を広めにし、決めるボタンは白地に紺の文字・高さ48px。ボタンに乗せると下線が出る","キーボードで操作したとき、選んでいる所に黒い線と黄色の輪が出るように","ホームの光・グラデーション・金の飾りと英語の小見出しをやめ、ほかのページと同じ紺にそろえた。カードの絵・対戦の盤面・カード図鑑はそのまま"]},
  {v:"2026.12.04p",d:"2026-12-04",l:["CPU対戦・フレンド対戦・デッキ構築・チュートリアル・詰めトレカのページを、落ち着いた配色に:紺を明るめにし、白とグレーを指し色に。金や水色の光る飾りをやめた","英語の飾りの小見出し(PLAYER 1/2)をなくし、チュートリアルの「NEXT」を「つぎ」に","すべての文章で、文節の切れ目で改行するようにした(Chrome・Edge は CSS の auto-phrase、Safari・Firefox は BudouX で)"]},
  {v:"2026.12.04o",d:"2026-12-04",l:["詰めトレカの盤面エディタ(管理者用。Claude 版は管理タブ「詰めトレカを作る」、どの版でも URL の末尾に #pzedit):両方の前衛・後衛(ダメージ・属性・攻撃済み)・手札・パワー(縦/横)・ライフ・山札・捨て札・プロジェクトのダメージを自由に組める","作った盤面は「試しに解く」で遊べ、勝った手順をそのまま答えにできる。「答えを探す」で最少の手順・攻撃だけで勝てるか・最初の一手で勝ちにつながる数を自動で調べる","問題はブラウザに保存し、Claude 版では「公開する」で全員の詰めトレカの一覧に出る。書き出したコードを渡せば外部版にも入れられる"]},
@@ -5130,5 +5161,10 @@ function bxNode(root){if(!root||!root.nodeType)return;if(root.nodeType===1&&root
 if(BXON){let q=[],on=false;const BXOB=new MutationObserver(ms=>{for(const m of ms){if(m.type==="characterData")q.push(m.target);else m.addedNodes.forEach(n=>q.push(n))}if(!on){on=true;requestAnimationFrame(run)}});
  const run=()=>{on=false;const a=q;q=[];BXOB.disconnect();try{a.forEach(n=>{if(n.isConnected)bxNode(n.nodeType===3?n.parentNode:n)})}catch(e){}BXOB.observe(document.body,{childList:true,subtree:true,characterData:true})};
  BXOB.observe(document.body,{childList:true,subtree:true,characterData:true});try{bxNode(document.body)}catch(e){}}
+// スマホなどでカードを拡大したとき:詳細がはみ出すなら画像を小さくして、スクロールなしで全部見えるようにする(2026-12-04r)
+{const fit=zt=>{if(!zt||!zt.isConnected)return;const w=zt.querySelector(".dimgw");if(!w)return;w.style.marginLeft=w.style.marginRight="auto";
+ for(let k=0;k<4;k++){const over=zt.scrollHeight-zt.clientHeight;if(over<=1)break;const cw=w.getBoundingClientRect().width,r=w.classList.contains("land")?88/63:63/88;w.style.maxWidth=Math.max(150,Math.floor(cw-over*r-2))+"px";w.style.width="100%"}
+ if(zt.scrollHeight-zt.clientHeight>1&&!w.classList.contains("land")){w.style.cssText="float:left;width:42%;max-width:none;margin:0 12px 6px 0";const dc=zt.querySelector(".dcard");if(dc)dc.style.display="block"}};
+ const F=thZoom;thZoom=function(n){F(n);const zt=document.querySelector(".thzoom .zt");if(!zt)return;const im=zt.querySelector(".dimg");if(im&&!im.complete)im.addEventListener("load",()=>fit(zt),{once:true});else fit(zt)}}
 render();
 </script></body></html>
