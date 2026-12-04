@@ -1101,7 +1101,8 @@ function itemEffect(pi,c){const p=G.p[pi],op=1-pi;let tp=false;
 function useItem(i){if(hs(1-G.a).some(x=>x.s==="f"&&x.h.c===24))return note("相手のエリアガーディアンの効果で、アイテムを使えません");snap();const pi=G.a,p=G.p[pi],c=p.hand[i];pay(p,CB[c].cost);p.hand.splice(i,1);log(`P${pi+1}が${nm(c)}を使用`);fx({k:"item",pi,c});if(!itemEffect(pi,c))p.disc.push(c);run();sel=null;render()}
 function u70(){snap();const p=G.p[G.a],h=hh(G.a,"f");if(lsOn(G.a,p.life.length)){h.ab+=80;h.u70=true;log("政策マスターよーいち:捨てるライフを選ぶ(攻撃力+80)");G.pend.splice(0,0,{k:"lifepk",pi:G.a,m:"disc",msg:"捨てるライフを選ぶ"});run();render();return}const c=lifeTake(p,rnd(p.life.length));p.disc.push(c);h.ab+=80;h.u70=true;log("政策マスターよーいち:ライフ1枚を捨て札に送り、攻撃力+80");render()}
 function s9(s){snap();Q({k:"tgt",pi:G.a,tz:"oppBack",then:"swap",s9:s,msg:"ガリガリビッグベリー:入れ替える相手の後衛を選択"});run();render()}
-function toMain(m){snap();G.ph="main";if(m)log(m);render()}
+// 相手(通信)から届いた文はログに使わない(決まった文にする)
+function toMain(m){snap();G.ph="main";if(m)log(NETIN?`${lab(G.a)}がメインフェイズへ進んだ`:String(m));render()}
 function surrender(w){snap();win(w,"降参");render()}
 function setAsb(v){G.asb=!!v;if(v&&G.ph==="standby"&&G.ctl[G.a]==="human"&&!G.pend.length){snap();G.ph="main";log("スタンバイを自動でスキップ")}render()}
 function sw(k){snap();const p=G.p[G.a];[p.f,p.b[k]]=[p.b[k],p.f];G.sw=true;log(`P${G.a+1}がスイッチ(前衛と後衛${k+1})`);render()}
@@ -1144,8 +1145,8 @@ function render(){if(SIM||BATCH)return;const AP=$("#app");
   return u?`<div class="card hc im ${sl}" ${hd} ${vw===G.a&&!G.tut?'draggable="true"':""} data-n="${c}" style="background-image:url('${u}')">${d.t==="HERO"&&cs!==d.cost?`<div class="ov2">コスト${cs}</div>`:""}</div>`:`<div class="card hc ${sl}" ${hd} ${vw===G.a&&!G.tut?'draggable="true"':""} data-n="${c}">${bdg(d.a)}<span class="nm">${d.name}</span><div>${d.t==="ITEM"?`アイテム コスト${d.cost}`:`コスト${cs} HP${d.hp} 攻${d.atk}`}</div></div>`}).join("")||'<span class="mut">手札はありません</span>';
  const lm=layMode();AP.className="lay-"+lm;
  AP.innerHTML=`<div class="game">${detAside()}<section class="boardc ${tgOn(q)?"tgmode":""}">${tgBand(q)}${side(1-vw)}${side(vw)}</section><section class="sidec">${G.tut&&TUTS?tutHTML():`<img class="logos" src="img/d5819826053159af2efe1c308eebd539.jpg" alt="SANOヒーローズトレカ">`}<div class="tinfo"><b>ターン${G.t}</b><span class="mut">${G.ph==="standby"?"スタンバイ":"メイン"}フェイズ</span><button id="lay" title="画面レイアウトの切り替え">表示:${LAYN[UI.lay]}${UI.lay==="auto"?"("+LAYN[lm]+")":""}</button></div>
- ${G.tut?"":optsHTML()}<div class="sysb">${G.tut?"":`<button id="sur" ${isAI(0)&&isAI(1)?"disabled":""}>降参</button>`}<button data-ed="rules">ルール早見</button>${G.tut?"":`<button data-ed="repopen">不具合を報告</button>`}${!G.tut&&!G.replay&&ST.admin?`<button data-ed="open">盤面エディタ</button>`+(G.tr?`<button class="p" data-ed="x7trx">記録を終えてテストに保存(${G.tr.acts.length}手)</button><button data-ed="x7trc">記録をやめる</button>`:G.over?"":`<button data-ed="x7trs">テストを記録</button>`):""}<button id="rs">メニューに戻る</button></div></section>${viewHTML(vw)}<div class="bar actb">${bar}${G.tut?"":`<button id="undo" ${hist.length&&!(isAI(0)&&isAI(1))&&!G.net?"":"disabled"}>取り消し</button>`}</div><div class="handz ${vw===G.a?"on":""}"><div class="zl2">${lab(vw)}の手札</div><div class="row">${hand}</div></div></div>
- ${G.over&&!G.tut?resHTML():""}${qPanel(q)}${rpBarHTML()}${UI.edOpen&&ST.admin?edHTML():""}${UI.rep?repHTML():""}`;
+ ${G.tut?"":optsHTML()}<div class="sysb">${G.tut?"":`<button id="sur" ${isAI(0)&&isAI(1)?"disabled":""}>降参</button>`}<button data-ed="rules">ルール早見</button>${!G.tut&&!G.replay&&ST.admin?`<button data-ed="open">盤面エディタ</button>`+(G.tr?`<button class="p" data-ed="x7trx">記録を終えてテストに保存(${G.tr.acts.length}手)</button><button data-ed="x7trc">記録をやめる</button>`:G.over?"":`<button data-ed="x7trs">テストを記録</button>`):""}<button id="rs">メニューに戻る</button></div></section>${viewHTML(vw)}<div class="bar actb">${bar}${G.tut?"":`<button id="undo" ${hist.length&&!(isAI(0)&&isAI(1))&&!G.net?"":"disabled"}>取り消し</button>`}</div><div class="handz ${vw===G.a?"on":""}"><div class="zl2">${lab(vw)}の手札</div><div class="row">${hand}</div></div></div>
+ ${G.over&&!G.tut?resHTML():""}${qPanel(q)}${rpBarHTML()}${UI.edOpen&&ST.admin?edHTML():""}`;
  AP.onclick=e=>{const t=e.target.closest("[data-h],[data-s],[data-sw],[data-pw],[data-pl],[data-use],[data-s9],[data-pc],[data-lf],[data-y52],[data-at],[data-sl],[data-pp],[data-u70],[data-skip],[data-yes],[data-p22],[data-rd],[data-od],[data-view],[data-tnext],[data-texit],[data-tch],[data-tbuild],[data-tplay],[data-pan],[data-undo],#vclose,#tomain,#end,#undo,#sur,#rs,#rs2,#lay");if(!t)return;
   const d=t.dataset;if(t.id!=="end"&&UI.endArm){UI.endArm=false}if(tutClick(t,d))return;if(t.id==="vclose"){UI.view=null;render();return}if(d.view!==undefined){const[a,b]=d.view.split(",");UI.view=UI.view&&UI.view.pi===+a&&UI.view.z===b?null:{pi:+a,z:b};render();return}if(t.id==="lay"){UI.lay={auto:"pc",pc:"sp",sp:"auto"}[UI.lay];try{localStorage.setItem("sano_lay",UI.lay)}catch(e){}render();return}if(d.pan!==undefined){UI.panMin=!UI.panMin;render();return}if(G.over&&t.id!=="rs2")return;
   if(t.id==="rs"||t.id==="rs2"){if(t.id==="rs2"||G.armRs){G=null;render()}else{G.armRs=true;t.textContent="もう一度押すと終了"}return}
@@ -1750,24 +1751,6 @@ function brkHTML(pi,s){if(!G||s==="p"||s==null)return"";const r=brk(pi,s);if(!r)
  ${r.note.length?`<div class="brk-note">${r.note.map(esc).join("<br>")}</div>`:""}</details>`}
 if(typeof document!=="undefined")document.addEventListener("toggle",e=>{if(e.target&&e.target.classList&&e.target.classList.contains("brk"))UI.brkOpen=e.target.open},true);
 
-// ===== 不具合報告 =====
-const REPMAX=5;
-function repData(comment){const g=JSON.parse(JSON.stringify(G));g.log=g.log.slice(-300);
- return{v:1,at:new Date().toISOString(),page:typeof document!=="undefined"?document.title:"",comment:String(comment||"").slice(0,2000),cfg:{p0:cfg.p0,p1:cfg.p1,first:cfg.first,fdraw:cfg.fdraw,ctl:cfg.ctl},G:g}}
-function repHTML(){const R2=UI.rep;const can=!!(ST.db&&ST.uid&&ST.mode==="online");
- return`<div class="ov edov"><div class="edbox repbox"><div class="edh"><b>不具合を報告</b><button data-ed="repx">閉じる</button></div>
- <p class="mut">今の盤面とログ(直近300行)をまとめて送ります。どの場面で、何がおかしいと思ったかを書いてください。</p>
- <textarea id="rep-c" rows="4" placeholder="例:No.105がだんじり祭りで出たのに、相手の前衛が退場しなかった">${esc(R2.c||"")}</textarea>
- <div class="row"><button class="p" data-ed="repsend" ${can&&!R2.busy?"":"disabled"}>送信する</button><button data-ed="repcopy">内容をコピー</button></div>
- ${can?"":`<p class="mut">${ST.mode==="ro"?"このページを見る権限だけでは送信できません(送信できるのは、編集・参加の権限を持つ人です)。":"この外部版からは送信できません。"}「内容をコピー」して、シミュレーターの持ち主に送ってください。</p>`}
- ${R2.msg?`<p class="${R2.ok?"oktx":"badtx"}">${esc(R2.msg)}</p>`:""}</div></div>`}
-async function repSend(){const R2=UI.rep,ta=document.getElementById("rep-c");R2.c=ta?ta.value:R2.c;R2.busy=true;R2.msg="送信中…";render();
- try{const ref=ST.db.doc("reports/"+ST.uid),s=await ref.get(),d=s.exists?s.data():null,list=(d&&Array.isArray(d.list)?d.list:[]).slice(-(REPMAX-1));
-  let js=JSON.stringify(repData(R2.c));if(js.length>400000){const d=repData(R2.c);d.G.log=d.G.log.slice(-60);js=JSON.stringify(d)}list.push(js);await ref.set({list});R2.ok=true;R2.msg="送信しました。Claudeに「不具合報告を見て」と伝えてください(1人あたり最新"+REPMAX+"件まで保存)"}
- catch(e){R2.ok=false;R2.msg="送信できませんでした("+((e&&e.code)||"error")+")。「内容をコピー」を使ってください"}
- R2.busy=false;render()}
-async function repCopy(){const R2=UI.rep,ta=document.getElementById("rep-c");R2.c=ta?ta.value:R2.c;
- try{await navigator.clipboard.writeText(JSON.stringify(repData(R2.c)));R2.ok=true;R2.msg="コピーしました。Claudeとのチャットに貼り付けてください"}catch(e){R2.ok=false;R2.msg="コピーできませんでした"}render()}
 
 // ===== 盤面エディタ(管理者のみ) =====
 const EDOPT=()=>C.slice().sort((a,b)=>a.n-b.n);
@@ -1788,12 +1771,12 @@ function edHTML(){const F=UI.edf||(UI.edf={pi:0,z:"hand",c:1,eff:false,q:""});
  <div class="edcols">${[0,1].map(pi=>`<div class="edcol"><div class="edch"><b>プレイヤー${pi+1}</b> プロジェクト${sel_("ed-pj"+pi,G.p[pi].pj,PJ.map(c=>[c.n,c.name]))}<button data-ed="pj" data-pi="${pi}">変更</button> 与えたダメージ<input id="ed-pd${pi}" type="number" value="${G.p[pi].pd}" style="width:5em"><button data-ed="pd" data-pi="${pi}">設定</button></div>${zs.map(z=>zone(pi,z)).join("")}</div>`).join("")}</div>
  <div class="edrow"><label>手番${sel_("ed-a",G.a,[[0,"プレイヤー1"],[1,"プレイヤー2"]])}</label><label>ターン<input id="ed-t" type="number" value="${G.t}" style="width:4em"></label><label>フェイズ${sel_("ed-ph",G.ph,[["standby","スタンバイ"],["main","メイン"]])}</label>
  <label><input type="checkbox" id="ed-added" ${G.added?"checked":""}>パワー追加済み</label><button data-ed="meta">反映</button><button data-ed="untap">パワーを全部縦に戻す</button><button data-ed="clear">場・手札・捨て札・パワーを空にする</button>${G.pend.length?`<button data-ed="pend">保留中の効果(${G.pend.length}件)を消す</button>`:""}</div>
- <details class="edcode"><summary>状況コード(書き出し・読み込み)</summary><p class="mut">不具合報告やチャットで受け取った状況コード(JSON)を貼り付けると、その盤面を再現できます。</p><textarea id="ed-code" rows="4">${esc(UI.edCode||"")}</textarea><div class="row"><button data-ed="exp">今の盤面を書き出す</button><button data-ed="imp">貼り付けた盤面を読み込む</button></div></details>
+ <details class="edcode"><summary>状況コード(書き出し・読み込み)</summary><p class="mut">チャットなどで受け取った状況コード(JSON)を貼り付けると、その盤面を再現できます。</p><textarea id="ed-code" rows="4">${esc(UI.edCode||"")}</textarea><div class="row"><button data-ed="exp">今の盤面を書き出す</button><button data-ed="imp">貼り付けた盤面を読み込む</button></div></details>
  </div></div>`}
 function edRead(){const v=id=>{const e=document.getElementById(id);return e?e.value:null},F=UI.edf;
  const g=n=>document.querySelector(`select[data-act="${n}"]`);F.pi=+(g("ed-pi")||{}).value||0;F.z=(g("ed-z")||{}).value||F.z;F.c=+v("ed-c")||F.c;const e=document.getElementById("ed-eff");F.eff=!!(e&&e.checked);F.q=v("ed-q")??F.q}
 function edMsg(m,ok){UI.edMsg=m;UI.edMsgOk=!!ok}
-function edAct(t){const d=t.dataset,a=d.ed;if(a==="repopen"){UI.rep={c:"",msg:""};render();return}if(a==="open"){if(ST.admin){UI.edOpen=true;UI.edMsg=""}render();return}if(a==="repx"){UI.rep=null;render();return}if(a==="repsend")return repSend();if(a==="repcopy")return repCopy();
+function edAct(t){const d=t.dataset,a=d.ed;if(a==="open"){if(ST.admin){UI.edOpen=true;UI.edMsg=""}render();return}
  if(!G||!ST.admin)return;if(a==="close"){UI.edOpen=false;render();return}
  G.noRep=true;edRead();const F=UI.edf,pi=d.pi!=null?+d.pi:F.pi,p=G.p[pi];edMsg("");
  const slot=z=>z==="f"?"f":+z[1];
@@ -1853,7 +1836,7 @@ function btHTML(){const B=UI.bt,lv=[["weak","弱い"],["normal","普通"],["stro
  <div class="row ai btsum"><span>試合の長さ:平均${(ts.reduce((a,b)=>a+b,0)/n).toFixed(1)}ターン・中央値${ts[n>>1]}ターン(最短${ts[0]}・最長${ts[n-1]})</span></div>
  <div class="row ai btsum"><span>決着:${Object.entries(why).map(([k,v])=>`${esc(k)} ${v}`).join("/")}</span></div>
  <div class="mut">${n}戦の勝率の誤差の目安は±${(100/Math.sqrt(n)).toFixed(0)}%ほどです</div>`:""}
- ${B.err?`<p class="badtx">エラー ${B.err}件(最初のエラー:${esc(B.errMsg)})。「不具合を報告」と同じく、この文をClaudeに伝えてください</p>`:""}</div>`}
+ ${B.err?`<p class="badtx">エラー ${B.err}件(最初のエラー:${esc(B.errMsg)})。この文をClaudeに伝えてください</p>`:""}</div>`}
 function btProg(){const B=UI.bt;if(!B.run&&!B.res.length)return"";const s=((B.t1||Date.now())-B.t0)/1000;
  return`<div class="dp-bar ${B.run?"":"full"}"><i style="width:${(B.done/B.n*100).toFixed(1)}%"></i></div><div class="mut">${B.done} / ${B.n}戦 ${B.run?"実行中…"+(B.workers?`(裏側で${B.workers}つ並列に計算中。ほかの操作もできます)`:""):"完了"}(${s.toFixed(0)}秒)</div>`}
 let BG=null,BCFG=null;
@@ -2719,7 +2702,6 @@ TUT.push({t:"便利な機能",d:"ルール早見・攻撃力の内訳・効果�
  {s:"「ルール早見」を押すと、ルールのまとめがいつでも見られるよ。迷ったら開いてみてね。",hl:'.sysb [data-ed="rules"]'},
  {s:"場のヒーローにマウスを乗せると(スマホではタップすると)、詳細欄に「攻撃力・HPの内訳」が出るよ。ゆたかの攻撃力100は、元々の80に、後衛のチェンリーの+20を足した数字なんだ。",hl:own("f")},
  {s:"ふつうの対戦では、画面の設定欄で「効果音」のオン・オフと音量を変えられるよ。攻撃やダメージのときに、派手な音が鳴るんだ。"},
- {s:"ふつうの対戦では、ここに「不具合を報告」ボタンも出るよ。おかしな動きに気づいたら、その場の盤面ごと送ってね。",hl:".sysb"},
  {s:"「対戦の準備」タブには、AIとの戦績、終わった試合のリプレイ、AI同士の連続対戦があるよ。デッキの強さを確かめたいときに使ってみてね。"},
  {s:"デッキ構築の「試し引き」では、最初の手札を何度も引き直して、事故の起きやすさを確かめられるよ。"},
  {s:"デッキ構築の「デッキを共有」では、デッキコードやカード一覧をコピーして、友だちに送れるよ。受け取ったコードや文は、「コードから読み込む」に貼り付けてね。"},
@@ -2731,8 +2713,9 @@ TUT.push({t:"便利な機能",d:"ルール早見・攻撃力の内訳・効果�
 
 
 // ===== 第3回の追加(2026-11-20):バージョン表示・効果の順番・ターン終了の確認・キー操作・ログ・管理機能 =====
-const APP_VER="2026.12.04";
+const APP_VER="2026.12.04.2";
 const CHG=[
+ {v:"2026.12.04.2",d:"2026-12-04",l:["フレンド対戦・観戦で受け取るデータの確かめ方を強めた(ログは文字のまま表示)","「不具合を報告」の機能をなくした(対戦画面のボタン・管理タブの一覧・チュートリアルの説明)"]},
  {v:"2026.12.04",d:"2026-12-04",l:["盤面のカードのまわりに出していた、攻撃力・HPの増減のアイコン(攻+20・HP−10 など)と「今だけ」のアイコンを出さないようにした(増減はカードの数字の色と、カードの詳細の「攻撃力・HPの内訳」で見られる)"]},
  {v:"2026.12.03.2",d:"2026-12-03",l:["「ライフを失うとき自分で選ぶ」を試合の途中で切り替えても、その試合からすぐ効くようにした","スタンバイフェイズのスイッチを、ヒーローのドラッグ&ドロップでもできるようにした(前衛を後衛の枠へ、または後衛を前衛の枠へ)"]},
  {v:"2026.12.03",d:"2026-12-03",l:["ターン終了は1回押すだけで終わるようにした(まだ行動できるときの確認をなくした)","スタンバイフェイズ:手札を使う・パワーを置く・攻撃する前ならスイッチができ、それらをすると自動でメインフェイズに進むようにした(スタンバイの自動スキップの設定はなくした)"]},
@@ -2807,7 +2790,7 @@ RECF.push("setLs");setLs=recWrap("setLs",setLs);
 
 // --- ログの色分けとコピー ---
 function logLine(s){const t=String(s),c=/勝利/.test(t)?"lgw":/ライフ/.test(t)?"lgl":/退場/.test(t)?"lgo":/ダメージ/.test(t)?"lgd":/不発|できない|使えな|上限|切れ/.test(t)?"lgx":/ターン開始|エンドフェイズ/.test(t)?"lgt":"";
- const p=/^\[T\d+\] (P1|プレイヤー1)/.test(t)?"lp1":/^\[T\d+\] (P2|プレイヤー2)/.test(t)?"lp2":"";return`<div class="lg ${c} ${p}">${t}</div>`}
+ const p=/^\[T\d+\] (P1|プレイヤー1)/.test(t)?"lp1":/^\[T\d+\] (P2|プレイヤー2)/.test(t)?"lp2":"";return`<div class="lg ${c} ${p}">${esc(t)}</div>`}
 async function logCopy(btn){let ok=false;try{await navigator.clipboard.writeText(G.log.join("\n").replace(/<[^>]+>/g,""));ok=true}catch(e){}if(btn){btn.textContent=ok?"コピーしました":"コピーできませんでした";setTimeout(()=>{if(btn.isConnected)btn.textContent="ログをコピー"},1600)}}
 
 // --- ターン終了の確認(行動が残っているとき) ---
@@ -2833,38 +2816,11 @@ function x7Act(a,t){const d=t.dataset;
  if(a==="x7bt"){const E=UI.ed;if(!E)return;UI.tab="play";UI.sel[0]="code";UI.pc[0]=toCode(E);UI.msg="プレイヤー1にこのデッキを入れました。下の「AI同士の連続対戦」で、相手のデッキとAIの強さを選んで「開始」を押してください";render();
   setTimeout(()=>{const el=document.querySelector(".btp");if(el)el.scrollIntoView({behavior:"smooth",block:"start"})},60);return}
  if(a==="x7trs")return trStart();if(a==="x7trx")return trSave();if(a==="x7trc"){UI.tr=null;if(G)G.tr=null;render();return}
- if(a.startsWith("x7r"))return rptAct(a,t);
  if(a.startsWith("x7c"))return ctAct(a,t);
  if(a.startsWith("x7k"))return ciAct(a,t);
  render()}
 {const _a2=act2;act2=function(t){const a=t.dataset.ed;if(a&&a.startsWith("x7"))return x7Act(a,t),true;return _a2(t)}}
 {const _ov=ovRender;ovRender=function(){const o=ovl();if(!o)return;if(UI.chg&&!UI.td&&!UI.rules){o.innerHTML=chgHTML();return}_ov()}}
-
-// ===== 管理:不具合報告の一覧 =====
-UI.rpt={list:null,err:"",f:"open",open:{}};ST.rdone={};
-function rptLoad(){if(!ST.db||!ST.admin||UI.rpt.sub)return;UI.rpt.sub=1;
- const rr=()=>{if(UI.tab==="admin"&&UI.adm==="rpt"&&!G)render()};
- try{ST.db.collection("reports").onSnapshot(async q=>{const L=[];q.docs.forEach(x=>{const d=x.data();(d&&Array.isArray(d.list)?d.list:[]).forEach((s,i)=>{let r=null;try{r=JSON.parse(s)}catch(e){}if(r&&typeof r==="object")L.push({uid:x.id,key:x.id+":"+(r.at||i),r})})});
-  L.sort((a,b)=>String(b.r.at||"").localeCompare(String(a.r.at||"")));UI.rpt.list=L;UI.rpt.err="";
-  const ids=[...new Set(L.map(x=>x.uid))].filter(i=>!(i in ST.names));if(ids.length&&ST.user){try{const ps=await ST.user.profiles(ids);ids.forEach(i=>ST.names[i]=(ps[i]&&ps[i].name)||"")}catch(e){}}rr()},e=>{UI.rpt.err="読み込めませんでした("+((e&&e.code)||"error")+")";rr()})}catch(e){UI.rpt.err="読み込めませんでした"}
- try{ST.db.doc("admin/reports").onSnapshot(s=>{const d=s.exists?s.data():null;ST.rdone=d&&d.m&&typeof d.m==="object"?d.m:{};rr()},()=>{})}catch(e){}}
-const rptFind=k=>(UI.rpt.list||[]).find(x=>x.key===k);
-function rptHTML(){rptLoad();const L=UI.rpt.list,f=UI.rpt.f;if(!ST.db)return`<p class="mut">オンラインにつながっていないため、報告を読み込めません。</p>`;
- if(UI.rpt.err)return`<p class="badtx">${esc(UI.rpt.err)}</p>`;if(!L)return`<p class="mut">読み込み中…</p>`;
- const open=L.filter(x=>!ST.rdone[x.key]),show=f==="all"?L:open;const dt=s=>{const x=new Date(s);return isNaN(x)?"-":`${x.getFullYear()}/${x.getMonth()+1}/${x.getDate()} ${x.getHours()}:${String(x.getMinutes()).padStart(2,"0")}`};
- return`<p class="mut">「不具合を報告」から送られた報告です(1人につき最新${REPMAX}件まで保存)。「盤面を開く」で送られた時点の盤面を、「リプレイ」で試合の最初からを再現できます。</p>
- <div class="row ai"><b>未対応 ${open.length}件</b><span class="mut">/ 全${L.length}件</span>${[["open","未対応だけ"],["all","すべて"]].map(([k,l])=>`<button data-ed="x7rf" data-k="${k}" class="${f===k?"on":""}">${l}</button>`).join("")}</div>
- ${show.length?`<div class="rplist">${show.map(x=>{const r=x.r,g=r.G||{},c=r.cfg||{},done=ST.rdone[x.key],canRp=!!(g.init&&Array.isArray(g.acts)),lg=Array.isArray(g.log)?g.log.slice(-40).reverse():[];
-  return`<div class="rpt7 ${done?"done":""}"><div class="rph"><b>${esc(dt(r.at))}</b><span>${esc(x.uid===ST.uid?"自分":who(x.uid))}</span><span class="mut">${esc(String(r.page||"").includes("テスト")?"テスト版":"本番")}・${g.t?`${g.t}ターン目`:"-"}・${esc(CB[c.p0]?CB[c.p0].name:"-")} 対 ${esc(CB[c.p1]?CB[c.p1].name:"-")}${g.over?"・試合終了後":""}</span>${done?`<i class="ckb ok">対応済み</i>`:""}</div>
-  <p class="rpc">${r.comment?esc(r.comment):`<span class="mut">(コメントなし)</span>`}</p>
-  <div class="row"><button class="p" data-ed="x7ropen" data-k="${esc(x.key)}">盤面を開く</button>${canRp?`<button data-ed="x7rrep" data-k="${esc(x.key)}">リプレイ(${g.acts.length}手)</button>`:`<button disabled title="リプレイ機能より前の報告、またはチュートリアル・テスト盤面の報告です">リプレイなし</button>`}<button data-ed="x7rcp" data-k="${esc(x.key)}">内容をコピー</button><button data-ed="x7rdone" data-k="${esc(x.key)}">${done?"未対応に戻す":"対応済みにする"}</button></div>
-  <details class="rplog"><summary>ログ(直近${lg.length}行)</summary><div>${lg.map(logLine).join("")}</div></details></div>`}).join("")}</div>`:`<p class="mut">${f==="all"?"報告はまだありません。":"未対応の報告はありません。"}</p>`}`}
-function rptAct(a,t){const d=t.dataset,x=d.k?rptFind(d.k):null;
- if(a==="x7rf"){UI.rpt.f=d.k;render();return}if(!x)return;
- if(a==="x7ropen"){try{G=JSON.parse(JSON.stringify(x.r.G));G.noRep=true;G.acts=null;G.init=null;G.saved=true;G.replay=false;G.tut=null;G.ctl=["human","human"];G.log=[...(G.log||[]),`[不具合報告の盤面] ${String(x.r.comment||"").slice(0,60)}`];hist=[];sel=null;UI.view=null;UI.rp=null}catch(e){UI.msg="盤面を開けませんでした"}render();return}
- if(a==="x7rrep"){const g=x.r.G,rec={init:g.init,acts:g.acts};try{G=rpBuild(rec,0)}catch(e){UI.msg="このリプレイは再生できませんでした(処理の変更前の記録の可能性があります)";render();return}UI.rp={rec,k:0,auto:null};hist=[];sel=null;render();return}
- if(a==="x7rcp"){try{navigator.clipboard.writeText(JSON.stringify(x.r)).then(()=>{t.textContent="コピーしました"},()=>{t.textContent="コピーできませんでした"})}catch(e){}return}
- if(a==="x7rdone"){const m={...ST.rdone};if(m[x.key])delete m[x.key];else m[x.key]=Date.now();ST.rdone=m;render();try{ST.db.doc("admin/reports").set({m})}catch(e){}return}}
 
 // ===== 管理:盤面から作るテスト(操作を記録して、終わりの盤面を期待値として保存) =====
 UI.tr=null;ST.ctests=null;UI.ctres={};
@@ -2943,11 +2899,10 @@ function ciStore(o,msg){UI.ciMsg="保存中…";UI.ciOk=true;render();ST.db.doc(
 if(typeof document!=="undefined"){document.addEventListener("change",e=>{const t=e.target;if(!t||!t.dataset)return;if(t.dataset.ci==="file"&&t.files&&t.files[0]){ciFile(t.files[0]);t.value=""}else if(t.dataset.cik&&UI.ci)UI.ci.on[t.dataset.cik]=t.checked},true)}
 
 // ===== 管理タブ:タブを追加 =====
-adminHTML=function(){const t=UI.adm,T=[["test","自動テスト"],["ct","盤面テスト"],["rpt","不具合報告"],["check","確認チェックリスト"],["rules","ルール設定"],["cards","カードリスト取り込み"],["book","ルールブック照合"]];
- const nOpen=UI.rpt.list?UI.rpt.list.filter(x=>!ST.rdone[x.key]).length:0;rptLoad();
+adminHTML=function(){const t=UI.adm,T=[["test","自動テスト"],["ct","盤面テスト"],["check","確認チェックリスト"],["rules","ルール設定"],["cards","カードリスト取り込み"],["book","ルールブック照合"]];
  return`<div class="side adm"><div class="sec-h"><b>管理</b><span class="cnt">このタブはシミュレーターの持ち主にだけ表示されます</span></div>
- <nav class="row admtab">${T.map(([k,l])=>`<button data-ed="amtab" data-k="${k}" class="${t===k?"on":""}">${l}${k==="rpt"&&nOpen?` <i class="nw7">${nOpen}</i>`:""}</button>`).join("")}</nav>
- ${t==="test"?adTestHTML():t==="ct"?ctHTML():t==="rpt"?rptHTML():t==="check"?adCheckHTML():t==="rules"?adRulesHTML():t==="cards"?ciHTML():adBookHTML()}</div>`};
+ <nav class="row admtab">${T.map(([k,l])=>`<button data-ed="amtab" data-k="${k}" class="${t===k?"on":""}">${l}</button>`).join("")}</nav>
+ ${t==="test"?adTestHTML():t==="ct"?ctHTML():t==="check"?adCheckHTML():t==="rules"?adRulesHTML():t==="cards"?ciHTML():adBookHTML()}</div>`};
 
 // 第17条の自動テスト
 tc("R17",[2,87],"第17条:自分の効果が同時に発動したら、処理する順番を選べる(No.2+No.87)",()=>{TS({p0:{b:[2],f:21,hand:[87],pw:2},p1:{f:41}});const a0=at_(0,"f");U(87);PQ("ord");pOrd(1);PQ("tgt");ok(String(G.pend[0].msg).startsWith("にゅーさつ"),"選んだ効果が先に処理されていない");T(1,"f");T(0,"f");eq(G.p[1].f.d,20,"相手の前衛のダメージ");eq(at_(0,"f"),a0+50,"前衛の攻撃力");eq(G.pend.length,0,"残りの処理");
