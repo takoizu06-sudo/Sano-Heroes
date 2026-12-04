@@ -1353,6 +1353,11 @@ body.thm{background-image:radial-gradient(1100px 520px at 50% -8%,rgba(43,92,145
 .lay-sp .tutb .tut-hd img,#app.spg .game>.tutb .tut-hd img{width:36px;height:36px}
 .lay-sp .tutb .tut-bt button,#app.spg .game>.tutb .tut-bt button{min-height:38px;padding:6px 16px}
 @media (max-width:370px){.lay-sp .tutb .tut-s,#app.spg .game>.tutb .tut-s{font-size:13.5px;line-height:1.65}}
+/* スマホの対戦画面:盤面が1画面に入らないときは、奥へ傾けて縮め、スクロールなしで全部見せる(2026-12-04l、角度は spFit が決める) */
+#app.spg .boardc{perspective-origin:50% 100%}
+#app.th-h.lay-pc.thlog .detp .lgh7 .lgx{margin-left:8px;min-height:36px;padding:0 12px;font-size:14px;border:2px solid #b9c4d0;border-radius:8px;background:#1b2b3d;color:#e6ecf3;cursor:pointer}
+#app.th-h.lay-pc.thlog .detp .lgh7 span{flex:1}
+#app.th-h.lay-sp.spg:not(.thflat) .thplane{transform:rotateX(var(--spT,8deg)) scale(var(--spS,1));transform-origin:50% 100%;margin-top:calc(-6px - var(--spC,0px))}
 </style></head><body><div id="app"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script>
@@ -3591,8 +3596,9 @@ TUT.push({t:"便利な機能",d:"ルール早見・攻撃力の内訳・効果�
 
 
 // ===== 第3回の追加(2026-11-20):バージョン表示・効果の順番・ターン終了の確認・キー操作・ログ・管理機能 =====
-const APP_VER="2026.12.04k";
+const APP_VER="2026.12.04l";
 const CHG=[
+ {v:"2026.12.04l",d:"2026-12-04",l:["スマホの対戦画面:盤面が1画面に入らないときは盤面を奥へ傾けて、相手の盤面までスクロールなしで見えるようにした","PC の対戦画面:ログを開くと閉じるボタンが隠れて閉じられなかったのを直した(ログの見出しの「✕ 閉じる」か Esc で閉じる)","ドラッグで手札をパワーに置くとき、パワーの欄のまわりで離しても置けるようにした(当たり判定を広げた)"]},
  {v:"2026.12.04k",d:"2026-12-04",l:["詰めトレカ「山札切れ」に第6問を追加(手札を減らしてからグリーンマスターを出し、山札を引き切る)"]},
  {v:"2026.12.04j",d:"2026-12-04",l:["ホーム:ロゴの下の「ブラウザで遊べる 対戦シミュレーター」の文言をなくした","CPU対戦・フレンド対戦・デッキ構築・チュートリアル・詰めトレカのページも、ホームと同じ紺の配色に。説明などの薄い文字が背景に溶けて読みにくかったのを直した"]},
  {v:"2026.12.04i",d:"2026-12-04",l:["詰めトレカに「山札切れ」の問題を5問追加(山札切れの判定で勝つ。問題中は「ターン終了」で判定する)","詰めトレカの中級に「健推サポーター」と「敏腕補佐官 にっしゃん」の問題を1問追加","詰めトレカの問題文を短くした(プロジェクトのHPと相手の前衛の説明を消した)"]},
@@ -4665,7 +4671,12 @@ if(typeof document!=="undefined"){
  const hovEl=el=>el&&el.closest&&(el.closest(".mat.own .zone.pwz")||el.closest(".slot")||el.closest(".mat"));
  const setHov=el=>{if(hov===el)return;if(hov)hov.classList.remove("dhov");hov=el;if(el)el.classList.add("dhov")};
  const end=()=>{if(raf)cancelAnimationFrame(raf);raf=0;setHov(null);if(P){if(P.g)P.g.remove();if(P.el)P.el.classList.remove("dsrc")}P=null;DRG=null;document.body.classList.remove("drag-hand","drag-hero","drag-sw","pdrag")};
- const hit=()=>{const el=document.elementFromPoint(P.x,P.y);return{el,t:el?dropAt(el):null}};
+ // 2026-12-04l:パワーの置き場は細いので、手札のカードはパワーの欄のまわり(上下左右に少し広げた範囲)で離しても置けるようにする
+ //  PC では手札(動かしているカード自身やすき間)がパワーの欄の下半分に重なっていて、そこで離しても置けなかった → 手札の下にパワーの欄があれば置く
+ //  (手札のカードの上・ヒーローの置き場の上は除く。離して手札に戻すとき・ヒーローを出すときに、パワーにならないように)
+ const pwNear=(x,y,el)=>{if(!DRG||DRG.k!=="hand"||(el&&el.closest&&(el.closest(".handz [data-h]:not(.dsrc)")||el.closest(".slot"))))return null;const z=document.querySelector("#app .mat.own .zone.pwz");if(!z)return null;
+  const r=z.getBoundingClientRect();if(!r.width)return null;const mx=Math.max(20,r.width*.12),my=Math.max(30,r.height*.5);return x>=r.left-mx&&x<=r.right+mx&&y>=r.top-my&&y<=r.bottom+my?z:null};
+ const hit=()=>{const el=document.elementFromPoint(P.x,P.y);const t=el?dropAt(el):null;if(!t||t.z==="use"){if(DRG&&DRG.k==="hand"&&el&&el.closest&&el.closest(".handz")){const z=document.elementsFromPoint(P.x,P.y).find(e=>e.closest&&e.closest("#app .mat.own .zone.pwz"));if(z)return{el:z.closest(".zone.pwz"),t:{z:"pw"}}}const z=pwNear(P.x,P.y,el);if(z)return{el:z,t:{z:"pw"}}}return{el,t}};
  const frame=()=>{raf=0;if(!P||!P.g)return;P.g.style.transform=`translate3d(${P.x-P.w/2}px,${P.y-P.h/2}px,0) rotate(-4deg) scale(${P.sc})`;const r=hit();setHov(r.t?hovEl(r.el):null)};
  const start=()=>{const el=P.el,r=el.getBoundingClientRect(),cs=getComputedStyle(el);
   DRG=P.drg;document.body.classList.add(DRG.k==="hand"?"drag-hand":"drag-hero","pdrag");if(DRG.k==="hero"&&G.ph==="standby"&&!G.sw)document.body.classList.add("drag-sw");
@@ -4774,6 +4785,25 @@ if(typeof document!=="undefined"){
 {const F=fx;fx=function(o){try{if(o&&G&&G.net&&NET.role==="host"&&!G.net.spec&&!G.replay&&!SIM&&!BATCH&&!REPLAYING)(NET.fxOut=NET.fxOut||[]).push(JSON.parse(JSON.stringify(o)))}catch(e){}return F.apply(this,arguments)}}
 // ホームの作り直し(2026-12-04h):ホームを出しているときだけ、ページの背景を紺にする
 {const _r=render;render=function(){const r=_r.apply(this,arguments);try{if(typeof document!=="undefined")document.body.classList.toggle("thhm",!!document.querySelector("#app .thx"))}catch(e){}return r}}
+
+// スマホの対戦画面:盤面を奥へ傾けて、相手の盤面までスクロールなしで1画面に入れる(2026-12-04l)
+// 傾けると見た目の上端が下がるので、その分だけ上の余白を詰める。入りきらないときだけ角度を上げ(最大34度)、それでも足りなければ少し縮める
+function spFit(){if(typeof document==="undefined")return;const AP=document.getElementById("app");if(!AP)return;
+ const pl=AP.classList.contains("spg")&&!AP.classList.contains("thflat")?AP.querySelector(".boardc .thplane"):null;
+ if(!pl){["--spT","--spS","--spC"].forEach(k=>AP.style.removeProperty(k));return}
+ const P=1100,B=8,MX=34,H=pl.offsetHeight;if(!H)return;
+ let q=1;const f0=t=>{const r=t*Math.PI/180;return H*(1-Math.cos(r)*P/(P+H*Math.sin(r)))},f=t=>f0(t)*q;// 傾けたときに上端が下がる量(q は実際の画面との差の補正)
+ const set=(t,k)=>{AP.style.setProperty("--spT",t.toFixed(2)+"deg");AP.style.setProperty("--spS",k.toFixed(3));AP.style.setProperty("--spC",(H-(H-f(t))*k).toFixed(1)+"px")};
+ set(B,1);const op=pl.offsetParent;if(op){const lt=op.getBoundingClientRect().top+op.clientTop+pl.offsetTop,real=pl.getBoundingClientRect().top-lt;if(f0(B)>4&&real>0){q=Math.min(1.2,Math.max(.5,real/f0(B)));if(Math.abs(q-1)>.02)set(B,1)}}
+ const need=document.scrollingElement.scrollHeight-innerHeight;if(need<=0)return;
+ const goal=f(B)+need+1;
+ if(f(MX)>=goal){let lo=B,hi=MX;for(let i=0;i<14;i++){const m=(lo+hi)/2;if(f(m)>=goal)hi=m;else lo=m}set(hi,1)}
+ else set(MX,Math.max(.8,(H-goal)/(H-f(MX))))}
+// PC:ログを開くと、左上の「ログを閉じる」がログの欄に隠れて押せなかった → ログの見出しに「閉じる」を置く(Esc でも閉じる)
+function thLogX(){const AP=document.getElementById("app");if(!AP||!AP.classList.contains("thlog"))return;const h=AP.querySelector(".detp .lgh7");if(h&&!h.querySelector(".lgx"))h.insertAdjacentHTML("beforeend",'<button data-thlog class="lgx" title="ログを閉じる">✕ 閉じる</button>')}
+{const _r=render;render=function(){const r=_r.apply(this,arguments);try{spFit()}catch(e){}try{thLogX()}catch(e){}return r}}
+if(typeof document!=="undefined")document.addEventListener("keydown",e=>{if(e.key==="Escape"&&UI.thLog&&document.querySelector("#app.thlog")){UI.thLog=false;render()}});
+if(typeof window!=="undefined"){let fr=0;window.addEventListener("resize",()=>{cancelAnimationFrame(fr);fr=requestAnimationFrame(()=>{try{spFit()}catch(e){}})})}
 
 render();
 </script></body></html>
