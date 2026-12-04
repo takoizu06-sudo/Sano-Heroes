@@ -3740,8 +3740,9 @@ TUT.push({t:"便利な機能",d:"ルール早見・攻撃力の内訳・効果�
 
 
 // ===== 第3回の追加(2026-11-20):バージョン表示・効果の順番・ターン終了の確認・キー操作・ログ・管理機能 =====
-const APP_VER="2026.12.04t";
+const APP_VER="2026.12.04u";
 const CHG=[
+ {v:"2026.12.04u",d:"2026-12-04",l:["手札の見せ方C:カードをドラッグしている間は手札を下げて、盤面に置きやすくした","手札の見せ方C:相手の番に手札が小刻みに上下(震える)していたのを直した"]},
  {v:"2026.12.04t",d:"2026-12-04",l:["対戦画面(PC・新):手札が見えにくいので、設定に「手札の見せ方」を追加。A=いつも全部見せる(盤面を少し小さく)/C=ふだんは名前まで見せ、手札にマウスを乗せると全部が上がる(比べるための試し)"]},
  {v:"2026.12.04s",d:"2026-12-04",l:["フレンド対戦・観戦で受け取るデータの確かめ方を強めた(ログは文字のまま表示)","「不具合を報告」の機能をなくした(対戦画面のボタン・管理タブの一覧・チュートリアルの説明)"]},
  {v:"2026.12.04r",d:"2026-12-04",l:["対戦画面(PC)の左の欄を広げ、文字を大きくした:案内(「メイン:手札のカードか…」など)とカードの詳細を、スクロールしなくても読めるように","カードの詳細は、画像の横に名前・コスト・HPを並べて縦を短くした","スマホでカードを拡大したとき、詳細が画面からはみ出すなら画像を少し小さくして全部見えるようにした"]},
@@ -5125,7 +5126,7 @@ if(BXON){let q=[],on=false;const BXOB=new MutationObserver(ms=>{for(const m of m
  if(zt.scrollHeight-zt.clientHeight>1&&!w.classList.contains("land")){w.style.cssText="float:left;width:42%;max-width:none;margin:0 12px 6px 0";const dc=zt.querySelector(".dcard");if(dc)dc.style.display="block"}};
  const F=thZoom;thZoom=function(n){F(n);const zt=document.querySelector(".thzoom .zt");if(!zt)return;const im=zt.querySelector(".dimg");if(im&&!im.complete)im.addEventListener("load",()=>fit(zt),{once:true});else fit(zt)}}
 // 手札の見せ方(PC・新しい画面):A=いつも全部見せる(盤面を少し小さく)/C=ふだんは名前まで見せ、手札に乗せると全部が上がる。比べるための切り替え
-UI.thHand="a";try{UI.thHand=localStorage.getItem("sano_hand")==="c"?"c":"a"}catch(e){}
+let THUP=false;UI.thHand="a";try{UI.thHand=localStorage.getItem("sano_hand")==="c"?"c":"a"}catch(e){}
 if(typeof document!=="undefined"){
  const st=document.createElement("style");st.textContent=`
 #app.th-h.lay-pc.thhA{--thH:max(150px,min(calc((100dvh - 16vh - 70px)/2.2),calc((100vw - 260px - 184px - 110px)/2.06)))}
@@ -5135,11 +5136,24 @@ if(typeof document!=="undefined"){
 #app.th-h.lay-pc.thhA .handz .card.hc:not(:hover):not(.sel){transform:translateY(calc(-4px + var(--hy,0px))) rotate(var(--hr,0deg))}
 #app.th-h.lay-pc.thhC .handz .card.hc{transition:transform .2s}
 #app.th-h.lay-pc.thhC .handz .card.hc:not(:hover):not(.sel){transform:translateY(calc(var(--hh)*.2 + var(--hy,0px))) rotate(var(--hr,0deg))}
-#app.th-h.lay-pc.thhC .handz:hover .card.hc:not(:hover):not(.sel){transform:translateY(calc(-4px + var(--hy,0px))) rotate(var(--hr,0deg))}
+#app.th-h.lay-pc.thhC.thhup .handz .card.hc:not(:hover):not(.sel){transform:translateY(calc(-4px + var(--hy,0px))) rotate(var(--hr,0deg))}
+#app.th-h.lay-pc.thhC.thwait .handz .card.hc{transition:none}
+#app.th-h.lay-pc.thhC.thwait .handz .card.hc:hover{transform:translateY(calc(var(--hh)*.2 + var(--hy,0px))) rotate(var(--hr,0deg))}
+#app.th-h.lay-pc.thhC.thwait.thhup .handz .card.hc:hover{transform:translateY(calc(-4px + var(--hy,0px))) rotate(var(--hr,0deg))}
+#app.thnotr .handz .card.hc{transition:none!important}
+body.drag-hand #app.th-h.lay-pc.thhC .handz .card.hc,body.drag-hero #app.th-h.lay-pc.thhC .handz .card.hc{transform:translateY(calc(var(--hh)*.62 + var(--hy,0px))) rotate(var(--hr,0deg))!important}
 .opts .thhsel{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
 `;document.head.appendChild(st);
+ // C:手札の帯にマウスがあるかどうかを画面の座標で見て、#app に印(thhup)をつける(描き直しても印が残るので、相手の番に震えない)
+ document.addEventListener("mousemove",e=>{const AP=document.getElementById("app");if(!AP||UI.thHand!=="c"||!G||!AP.classList.contains("lay-pc")){if(AP)AP.classList.remove("thhup");return}
+  const hz=AP.querySelector(".handz");if(!hz){AP.classList.remove("thhup");return}const r=hz.getBoundingClientRect(),up=AP.classList.contains("thhup"),hh=r.height||140;
+  const on=e.clientX>=r.left-10&&e.clientX<=r.right+10&&e.clientY>=r.top-(up?hh*.35:0)&&e.clientY<=innerHeight;THUP=on;if(on!==up)AP.classList.toggle("thhup",on)},{passive:true});
  document.addEventListener("change",e=>{const t=e.target;if(!t||!t.matches||!t.matches("select[data-thhand]"))return;UI.thHand=t.value==="c"?"c":"a";try{localStorage.setItem("sano_hand",UI.thHand)}catch(x){}render()},true)}
-{const _r=render;render=function(){const r=_r.apply(this,arguments);try{const AP=document.getElementById("app");if(AP){AP.classList.toggle("thhA",UI.thHand!=="c");AP.classList.toggle("thhC",UI.thHand==="c")}}catch(e){}return r}}
+{const _r=render;render=function(){const AP0=typeof document!=="undefined"&&document.getElementById("app");
+ // 描き直しの直後は手札の動き(transition)を止める。作り直したカードが元の位置から動いて見える(震える)のを防ぐ
+ if(AP0)AP0.classList.add("thnotr");const r=_r.apply(this,arguments);
+ try{const AP=document.getElementById("app");if(AP){AP.classList.add("thnotr");AP.classList.toggle("thhA",UI.thHand!=="c");AP.classList.toggle("thhC",UI.thHand==="c");AP.classList.toggle("thhup",UI.thHand==="c"&&THUP);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{const A=document.getElementById("app");if(A)A.classList.remove("thnotr")}))}}catch(e){}return r}}
 
 render();
 </script></body></html>
