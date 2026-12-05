@@ -1602,6 +1602,13 @@ html body.sk2 #app.thm .thbnav{background:#0b0c0d !important;border-top-color:#2
  .sk2-art{min-height:240px}
  .sk2-rl{grid-template-columns:1fr}
 }
+
+/* 案1の背景の代わり(2026-12-05j)。b1=墨色の紺 b2=グレー b3=白地 */
+html body.sk1.b1.thm,html:has(body.sk1.b1){background:#0f1a2b !important}html body.sk1.b1 #app.thm header.hero,html body.sk1.b1 #app.thm .thbnav{background:#0a1220 !important}html body #app.thm .wrap .mainc .sk1.b1-x .sk1-deck,html body #app.thm .wrap .mainc .sk1.b1-x .sk1-tile{background:#18273d !important}.sk1.b1-x,.sk1.b1-x .sksw,.sk1.b1-x .sk1-copy p{}html body #app.thm .wrap .mainc .sk1.b1-x .sk1-copy p,html body #app.thm .wrap .mainc .sk1.b1-x .sk1-tile p,html body #app.thm .wrap .mainc .sk1.b1-x .sk1-tile em,html body #app.thm .wrap .mainc .sk1.b1-x .sk1-deck small,.sk1.b1-x .sk1-recs .r small{color:#c3cddb !important}
+html body.sk1.b2.thm,html:has(body.sk1.b2){background:#2b2f36 !important}html body.sk1.b2 #app.thm header.hero,html body.sk1.b2 #app.thm .thbnav{background:#212429 !important}html body #app.thm .wrap .mainc .sk1.b2-x .sk1-deck,html body #app.thm .wrap .mainc .sk1.b2-x .sk1-tile{background:#363b44 !important}.sk1.b2-x,.sk1.b2-x .sksw,.sk1.b2-x .sk1-copy p{}html body #app.thm .wrap .mainc .sk1.b2-x .sk1-copy p,html body #app.thm .wrap .mainc .sk1.b2-x .sk1-tile p,html body #app.thm .wrap .mainc .sk1.b2-x .sk1-tile em,html body #app.thm .wrap .mainc .sk1.b2-x .sk1-deck small,.sk1.b2-x .sk1-recs .r small{color:#cfd3d9 !important}
+html body.sk1.b3.thm,html:has(body.sk1.b3){background:#f3f4f6 !important}html body.sk1.b3 #app.thm header.hero,html body.sk1.b3 #app.thm .thbnav{background:#16294a !important}.sk1.b3-x{color:#16294a}.sk1.b3-x .sksw{color:#4f5d72}html body #app.thm .wrap .mainc .sk1.b3-x .sksw button{border-color:#b9c2cf !important}html body #app.thm .wrap .mainc .sk1.b3-x .sksw button.on{background:#16294a !important;color:#fff !important;border-color:#16294a !important}html body #app.thm .wrap .mainc .sk1.b3-x .sk1-copy p,html body #app.thm .wrap .mainc .sk1.b3-x .sk1-tile p,html body #app.thm .wrap .mainc .sk1.b3-x .sk1-tile em,html body #app.thm .wrap .mainc .sk1.b3-x .sk1-deck small,.sk1.b3-x .sk1-recs .r small{color:#4f5d72 !important}html body #app.thm .wrap .mainc .sk1.b3-x .sk1-cpu{background:#16294a !important;color:#fff !important;box-shadow:0 6px 16px rgba(22,41,74,.18) !important}html body #app.thm .wrap .mainc .sk1.b3-x .sk1-cpu small{color:#c9d3e2 !important}html body #app.thm .wrap .mainc .sk1.b3-x .sk1-net{border-color:#16294a !important;background:#fff !important;color:#16294a !important}html body #app.thm .wrap .mainc .sk1.b3-x .sk1-link,html body #app.thm .wrap .mainc .sk1.b3-x .sk1-more{color:#16294a !important}.sk1.b3-x .sk1-h h2{color:#16294a}.sk1.b3-x .sk1-feat img{box-shadow:0 10px 24px rgba(22,41,74,.2)}html body #app.thm .wrap .mainc .sk1.b3-x .sk1-deck,html body #app.thm .wrap .mainc .sk1.b3-x .sk1-tile{background:#fff !important;border-color:#d8dde5 !important;color:#16294a !important}html body #app.thm .wrap .mainc .sk1.b3-x .sk1-deck:hover,html body #app.thm .wrap .mainc .sk1.b3-x .sk1-tile:hover{border-color:#16294a !important}html body #app.thm .wrap .mainc .sk1.b3-x .sk1-ic{background:#16294a !important;color:#fff !important}html body #app.thm .wrap .mainc .sk1.b3-x .sk1-tile img{border-color:#fff !important;box-shadow:0 4px 12px rgba(22,41,74,.18) !important}.sk1.b3-x .sk1-recs .r{border-bottom-color:#d8dde5}html body #app.thm .wrap .mainc .sk1.b3-x .sk1-recs .r button{border-color:#16294a !important;color:#16294a !important}
+html body.sk1.b3 #app.thm .wrap .mainc .sksw{color:#4f5d72 !important}html body.sk1.b3 #app.thm .wrap .mainc .sksw button{border-color:#b9c2cf !important}html body.sk1.b3 #app.thm .wrap .mainc .sksw button.on{background:#16294a !important;color:#fff !important;border-color:#16294a !important}
+.sksw.sub{margin-top:6px}
 </style>
 </head><body><div id="app"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
@@ -3828,8 +3835,9 @@ TUT.push({t:"便利な機能",d:"ルール早見・攻撃力の内訳・効果�
 
 
 // ===== 第3回の追加(2026-11-20):バージョン表示・効果の順番・ターン終了の確認・キー操作・ログ・管理機能 =====
-const APP_VER="2026.12.05i";
+const APP_VER="2026.12.05j";
 const CHG=[
+ {v:"2026.12.05j",d:"2026-12-05",l:["案1の背景色を選べるようにした(テスト版だけ)。案1を選ぶと出る「案1の背景」で、今の紺・墨色の紺・グレー・白を切り替えられる"]},
  {v:"2026.12.05i",d:"2026-12-05",l:["ホームのデザインを試せるようにした(テスト版だけ)。ホームの上の「デザインの試し」で、現行・案1・案2を切り替えられる。案1は明るめの紺に白の大きな「CPU対戦」、案2は黒に近い地に青の指し色と格子のメニュー"]},
  {v:"2026.12.05h",d:"2026-12-05",l:["メニューと対戦画面の背景を紺からチャコール(青みのない濃い灰色)にした"]},
  {v:"2026.12.05g",d:"2026-12-05",l:["対戦画面:設定の箱に「✕ 閉じる」ボタンを追加(ログにはすでにある)","勝敗が決まったら、開いていた設定・ログ・メニューを自動で閉じるようにした"]},
@@ -4855,8 +4863,10 @@ if(typeof document!=="undefined"){document.addEventListener("click",e=>{if(G||!U
  const rc=t.closest("[data-threcd]");if(rc){e.preventDefault();e.stopPropagation();UI.sel[0]="rec:"+rc.dataset.threcd;UI.tab="play";UI._top=1;window.scrollTo(0,0);render()}},true)}
 
 /* デザインの試し(2026-12-05i):ホームを、Juice の案をもとにした2つのデザイン(案1・案2)と切り替えられる。テスト版だけ。0=現行 1=案1 2=案2。選んだものはブラウザに保存 */
+/* 案1の背景(2026-12-05j)。0=今の紺 1=墨色の紺 2=グレー 3=白。ブラウザに保存 */
+UI.sk1bg=(()=>{try{const v=+localStorage.getItem("sano_sk1bg");return v>=1&&v<=3?v:0}catch(e){return 0}})();
 UI.skin=(()=>{try{const v=localStorage.getItem("sano_skin");return v==="1"?1:v==="2"?2:0}catch(e){return 0}})();
-function skSw(){return`<div class="sksw" role="group" aria-label="デザインの切り替え(試し)"><span>デザインの試し</span>${["現行","案1","案2"].map((t,i)=>`<button data-skin="${i}" class="${UI.skin===i?"on":""}" aria-pressed="${UI.skin===i}">${t}</button>`).join("")}</div>`}
+function skSw(){return`<div class="sksw" role="group" aria-label="デザインの切り替え(試し)"><span>デザインの試し</span>${["現行","案1","案2"].map((t,i)=>`<button data-skin="${i}" class="${UI.skin===i?"on":""}" aria-pressed="${UI.skin===i}">${t}</button>`).join("")}</div>`+(UI.skin===1?`<div class="sksw sub" role="group" aria-label="案1の背景(試し)"><span>案1の背景</span>${["今の紺","墨色の紺","グレー","白"].map((t,i)=>`<button data-sk1bg="${i}" class="${UI.sk1bg===i?"on":""}" aria-pressed="${UI.sk1bg===i}">${t}</button>`).join("")}</div>`:"")}
 const SKI={tut:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4z"/><path d="M20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z"/></svg>',
  build:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/></svg>',
  pz:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M12 8v8M8 12h8"/></svg>',
@@ -4872,7 +4882,7 @@ const skImg=(n,cls)=>{const u=CB[n]&&imgUrl(n);return u?`<img ${cls?`class="${cl
 const SKLOGO="img/d5819826053159af2efe1c308eebd539.jpg";
 function sk1Home(){const I=skInfo();
  const tile=(v,t,p,pr,go,c,w)=>`<button class="sk1-tile${w?" w":""}" data-act="tab" data-v="${v}"><span class="sk1-ic">${SKI[v]}</span><b>${t}</b><p>${p}</p>${pr?`<em>${pr}</em>`:""}<u>${go}</u>${skImg(c)}</button>`;
- return`<div class="sk1 thx"><section class="sk1-hero"><div class="sk1-copy"><img class="sk1-logo" src="${SKLOGO}" alt="SANOヒーローズトレカ">
+ return`<div class="sk1 thx${UI.sk1bg?" b"+UI.sk1bg+"-x":""}"><section class="sk1-hero"><div class="sk1-copy"><img class="sk1-logo" src="${SKLOGO}" alt="SANOヒーローズトレカ">
  <p>泉佐野の地元トレーディングカードゲームを、ブラウザで無料で遊べます。</p>
  <button class="sk1-cpu" data-act="tab" data-v="play"><span><small>好きなデッキでAIと勝負</small><b>CPU対戦</b></span>${SKI.go}</button>
  <div class="sk1-sub"><button class="sk1-net" data-act="tab" data-v="net">${SKI.net}<span>フレンド対戦</span></button><button class="sk1-link" data-act="tab" data-v="tut">はじめての方へ</button></div></div>
@@ -4905,7 +4915,8 @@ function sk2Home(){const I=skInfo(),band=[31,105,29,33,104,56,41].filter(n=>CB[n
  <section class="sk2-rec"><h2>おすすめデッキ</h2><div class="sk2-rl">${I.rec.map(x=>`<button class="sk2-rd" data-threcd="${x.k}">${x.pj?skImg(x.pj):""}<span><b>${esc(x.name)}</b><small>${esc(x.lv)}</small></span></button>`).join("")}</div></section>
  ${thWel(I.td)}</div>`}
 {const F=thHome;thHome=function(){const h=UI.skin===1?sk1Home():UI.skin===2?sk2Home():F.apply(this,arguments);return skSw()+h}}
-{const F=renderMenu;renderMenu=function(AP){const r=F.apply(this,arguments);try{const on=!!UI.th&&UI.tab==="home";document.body.classList.toggle("sk1",on&&UI.skin===1);document.body.classList.toggle("sk2",on&&UI.skin===2)}catch(e){}return r}}
+{const F=renderMenu;renderMenu=function(AP){const r=F.apply(this,arguments);try{const on=!!UI.th&&UI.tab==="home";document.body.classList.toggle("sk1",on&&UI.skin===1);document.body.classList.toggle("sk2",on&&UI.skin===2);for(const k of[1,2,3])document.body.classList.toggle("b"+k,on&&UI.skin===1&&UI.sk1bg===k)}catch(e){}return r}}
+if(typeof document!=="undefined")document.addEventListener("click",e=>{const b=e.target&&e.target.closest&&e.target.closest("[data-sk1bg]");if(!b)return;e.preventDefault();e.stopPropagation();UI.sk1bg=+b.dataset.sk1bg||0;try{localStorage.setItem("sano_sk1bg",String(UI.sk1bg))}catch(x){}render()},true);
 if(typeof document!=="undefined")document.addEventListener("click",e=>{const b=e.target&&e.target.closest&&e.target.closest("[data-skin]");if(!b)return;e.preventDefault();e.stopPropagation();UI.skin=+b.dataset.skin||0;try{localStorage.setItem("sano_skin",String(UI.skin))}catch(x){}render()},true);
 
 // メニュー(新):スマホの下のタブバー(ホーム・CPU対戦・フレンド・デッキ・その他)
