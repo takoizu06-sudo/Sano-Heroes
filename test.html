@@ -3742,8 +3742,9 @@ TUT.push({t:"便利な機能",d:"ルール早見・攻撃力の内訳・効果�
 
 
 // ===== 第3回の追加(2026-11-20):バージョン表示・効果の順番・ターン終了の確認・キー操作・ログ・管理機能 =====
-const APP_VER="2026.12.05d";
+const APP_VER="2026.12.05e";
 const CHG=[
+ {v:"2026.12.05e",d:"2026-12-05",l:["手札の見せ方「マウスを乗せると全部が上がる」のとき、盤面の何もない場所をクリックすると、手札を下げて盤面を全部見せるようにした(手札にマウスを戻すと元に戻る)"]},
  {v:"2026.12.05d",d:"2026-12-05",l:["設定の「手札の見せ方」:「マウスを乗せると全部が上がる」を上にして、最初からこちらにした(前に「いつも全部見せる」を選んだ人はそのまま)。「A:」「C:」の文字をなくした"]},
  {v:"2026.12.05c",d:"2026-12-05",l:["対戦画面:手札の中心を盤面の中心に合わせた(PC・スマホ)"]},
  {v:"2026.12.05b",d:"2026-12-05",l:["ドローしたカードの「NEW」の印をなくした。引いたカードは、手札へ入る動きが終わってから手札に表示する"]},
@@ -5176,7 +5177,7 @@ body.drag-hand #app.th-h.lay-pc.thhC .handz .card.hc,body.drag-hero #app.th-h.la
  // C:手札の帯にマウスがあるかどうかを画面の座標で見て、#app に印(thhup)をつける(描き直しても印が残るので、相手の番に震えない)
  document.addEventListener("mousemove",e=>{const AP=document.getElementById("app");if(!AP||UI.thHand!=="c"||!G||!AP.classList.contains("lay-pc")){if(AP)AP.classList.remove("thhup");return}
   const hz=AP.querySelector(".handz");if(!hz){AP.classList.remove("thhup");return}const r=hz.getBoundingClientRect(),up=AP.classList.contains("thhup"),hh=r.height||140;
-  const on=e.clientX>=r.left-10&&e.clientX<=r.right+10&&e.clientY>=r.top-(up?hh*.35:0)&&e.clientY<=innerHeight;THUP=on;if(on!==up)AP.classList.toggle("thhup",on)},{passive:true});
+  const on=e.clientX>=r.left-10&&e.clientX<=r.right+10&&e.clientY>=r.top-(up?hh*.35:0)&&e.clientY<=innerHeight&&(!THDN||e.clientY>=innerHeight-40);THUP=on;if(on!==up)AP.classList.toggle("thhup",on)},{passive:true});
  document.addEventListener("change",e=>{const t=e.target;if(!t||!t.matches||!t.matches("select[data-thhand]"))return;UI.thHand=t.value==="c"?"c":"a";try{localStorage.setItem("sano_hand",UI.thHand)}catch(x){}render()},true)}
 {const _r=render;render=function(){const AP0=typeof document!=="undefined"&&document.getElementById("app");
  // 描き直しの直後は手札の動き(transition)を止める。作り直したカードが元の位置から動いて見える(震える)のを防ぐ
@@ -5194,6 +5195,18 @@ if(typeof document!=="undefined"){
   if(!bc){AP.style.removeProperty("--hcx");return}const r=bc.getBoundingClientRect();if(r.width>0)AP.style.setProperty("--hcx",Math.round(r.left+r.width/2)+"px")};
  const _r=render;render=function(){const r=_r.apply(this,arguments);try{hcx()}catch(e){}return r};
  addEventListener("resize",()=>{try{hcx()}catch(e){}},{passive:true})}
+// 手札の見せ方「マウスを乗せると全部が上がる」:盤面の何もない場所をクリックすると、手札を下げて盤面を全部見せる(2026-12-05e)。手札にマウスを戻すと元に戻る
+let THDN=false;
+if(typeof document!=="undefined"){
+ const st=document.createElement("style");st.textContent=`
+#app.th-h.lay-pc.thhC.thhdn:not(.thhup) .handz .card.hc:not(.sel){transform:translateY(calc(100% - 30px + var(--hy,0px))) rotate(var(--hr,0deg))!important}
+`;document.head.appendChild(st);
+ const set=v=>{THDN=v;const AP=document.getElementById("app");if(AP)AP.classList.toggle("thhdn",v)};
+ document.addEventListener("click",e=>{const AP=document.getElementById("app"),t=e.target;if(!AP||!G||UI.thHand!=="c"||!AP.classList.contains("lay-pc")||!AP.classList.contains("th-h")||!t||!t.closest)return;
+  if(!t.closest(".boardc")||t.closest(".card,.slot,.stack,[data-s],[data-pi],[data-n],[data-view],button,a,input,select,label"))return;set(true)});
+ // 手札の帯にマウスが入って上がったら、下げた印を外す
+ document.addEventListener("mousemove",()=>{if(THDN&&THUP)set(false)},{passive:true});
+ const _r=render;render=function(){const r=_r.apply(this,arguments);try{const AP=document.getElementById("app");if(AP)AP.classList.toggle("thhdn",THDN&&UI.thHand==="c")}catch(e){}return r}}
 
 render();
 </script></body></html>
