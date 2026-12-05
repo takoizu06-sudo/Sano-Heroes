@@ -540,8 +540,7 @@ body:has(.lay-sp) #cutin .ci{gap:12px;padding:12px 16px 12px 12px}
 .rlterm dt{font-weight:800;margin-top:6px}.rlterm dd{margin:0 0 2px 0;font-size:13px;line-height:1.6}
 /* ===== カードの動きとターンの区切り(ver 2026.12.02h) ===== */
 .fxdraw{z-index:84;border:3px solid #f5c542;box-shadow:0 0 0 4px rgba(245,197,66,.35),0 18px 40px rgba(0,0,0,.55);backface-visibility:visible}
-.handz .card.hc.hnew{outline:3px solid #f5c542;outline-offset:1px;box-shadow:0 0 14px rgba(245,197,66,.65)}
-.handz .card.hc.hnew::before{content:"NEW";position:absolute;left:50%;top:5px;transform:translateX(-50%);z-index:3;padding:1px 8px;border-radius:999px;background:#f5c542;color:#111c29;font-size:11px;font-weight:900;letter-spacing:.06em;line-height:1.5;pointer-events:none}
+.handz .card.hc.hdrw{visibility:hidden}
 .fxghost{position:fixed;z-index:83;pointer-events:none;border-radius:8px;background:#26344a center/cover no-repeat;box-shadow:0 8px 22px rgba(0,0,0,.45)}
 .fxghost.bk{background-image:var(--back)}
 #tbanner{position:fixed;left:0;right:0;top:38%;z-index:86;pointer-events:none;display:flex;justify-content:center}
@@ -3743,8 +3742,9 @@ TUT.push({t:"便利な機能",d:"ルール早見・攻撃力の内訳・効果�
 
 
 // ===== 第3回の追加(2026-11-20):バージョン表示・効果の順番・ターン終了の確認・キー操作・ログ・管理機能 =====
-const APP_VER="2026.12.05a";
+const APP_VER="2026.12.05b";
 const CHG=[
+ {v:"2026.12.05b",d:"2026-12-05",l:["ドローしたカードの「NEW」の印をなくした。引いたカードは、手札へ入る動きが終わってから手札に表示する"]},
  {v:"2026.12.05a",d:"2026-12-05",l:["ドローしたカードを分かりやすくした:自分のドローは、山札からカードの表を大きく見せてから手札へ入れる。そのターンの間は、手札のドローしたカードに金色の枠と「NEW」の印がつく(相手のドローは今までどおり裏向きで、カードは見せない)"]},
  {v:"2026.12.04u",d:"2026-12-04",l:["手札の見せ方C:カードをドラッグしている間は手札を下げて、盤面に置きやすくした","手札の見せ方C:相手の番に手札が小刻みに上下(震える)していたのを直した"]},
  {v:"2026.12.04t",d:"2026-12-04",l:["対戦画面(PC・新):手札が見えにくいので、設定に「手札の見せ方」を追加。A=いつも全部見せる(盤面を少し小さく)/C=ふだんは名前まで見せ、手札にマウスを乗せると全部が上がる(比べるための試し)"]},
@@ -4283,22 +4283,29 @@ if(typeof document!=="undefined"&&typeof MutationObserver!=="undefined"){let pen
 
 // 8. カードの動きとターンの区切り:「あなたのターン」「相手のターン」のバナー、ドロー・退場・ライフ減少でカードが飛ぶ、登場はスライドイン、攻撃は対象へ踏み込む
 //    演出の速さの設定に従う(「なし」では動かさない)。fx と同じく先読み・連続対戦・リプレイ作成中は動かさない。動きの途中でも操作は受け付ける(pointer-events:none)
-{const F=draw;draw=function(pi){const n=G&&G.p[pi]?G.p[pi].hand.length:0;const r=F.apply(this,arguments);try{if(G&&G.p[pi].hand.length>n){drwMark(pi,G.p[pi].hand[G.p[pi].hand.length-1]);fx({k:"draw",pi,_face:drwFace(pi)})}}catch(e){}return r}}
+{const F=draw;draw=function(pi){const n=G&&G.p[pi]?G.p[pi].hand.length:0;const r=F.apply(this,arguments);try{if(G&&G.p[pi].hand.length>n){const it=drwMark(pi,G.p[pi].hand[G.p[pi].hand.length-1]);fx({k:"draw",pi,_face:drwFace(pi),_c:it})}}catch(e){}return r}}
+// 前の動きの印が残っていたら外して手札に出す(0.6秒の見張り)
+if(typeof setInterval!=="undefined")setInterval(()=>{try{const e=UI.drw;if(!e||typeof document==="undefined")return;const now=Date.now();if(e.cs.some(x=>x.until<=now)){e.cs=e.cs.filter(x=>x.until>now);if(!e.cs.length)UI.drw=null;document.querySelectorAll(".handz .card.hc.hdrw").forEach(x=>x.classList.remove("hdrw"));drwApply()}}catch(x){}},200);
 // ドローしたカードを分かりやすく:自分(この画面で手札が見えている人)のドローは、カードの表を大きく見せてから手札へ。
-// そのターンの間、手札の中でドローしたカードに「NEW」の印をつける(相手の手札は見せない)
+// 手札へ入る動きが終わってから、そのカードを手札に出す(動きの間は手札の中で場所だけ空けておく)
 function drwViewer(){if(!G)return null;const me=rsMe();if(me!=null)return me;if(G.net)return null;const hu=[0,1].filter(i=>G.ctl&&G.ctl[i]==="human");return hu.length===2?G.a:null}
-function drwMark(pi,c){if(SIM||BATCH||!G)return;UI.drw=UI.drw||{};const e=UI.drw[pi];if(!e||e.t!==G.t||e.g!==G)UI.drw[pi]={t:G.t,g:G,cs:[c]};else e.cs.push(c)}
+// 1枚ずつ「いつまで隠すか」を持つ。動きが始まらなかったとき(演出が出ない場面)は、すぐ(0.6秒)手札に出す
+function drwMark(pi,c){if(SIM||BATCH||REPLAYING||!G||G.tut||drwViewer()!==pi||!fxDur(1350))return;const now=Date.now(),e=UI.drw;
+ const it={c,until:now+600};if(!e||e.g!==G||e.pi!==pi)UI.drw={g:G,pi,cs:[it]};else{e.cs=e.cs.filter(x=>x.until>now);e.cs.push(it)}return it}
 function drwFace(pi){try{if(SIM||BATCH||REPLAYING||!G||drwViewer()!==pi||G.tut)return null;const c=G.p[pi].hand[G.p[pi].hand.length-1],u=imgUrl(c);return u?`url("${u}")`:null}catch(e){return null}}
-function fxDrawShow(r,face,pi,dl){dl=dl||0;const D=fxDur(1350);if(!r||!D||typeof document==="undefined")return;
+function fxDrawShow(r,face,pi,dl,c){dl=dl||0;const D=fxDur(1350);if(!r||!D||typeof document==="undefined")return;
  const w0=Math.min(r.w,90),h0=w0*88/63,W=Math.min(200,innerWidth*.22),H=W*88/63,cx=innerWidth/2,cy=Math.max(H/2+20,innerHeight*.52);
  const g=document.createElement("div");g.className="fxghost fxdraw";g.style.backgroundImage=face;Object.assign(g.style,{left:(cx-W/2)+"px",top:(cy-H/2)+"px",width:W+"px",height:H+"px"});
  const sx=(r.l+r.w/2)-cx,sy=(r.t+r.h/2)-cy,s0=w0/W;document.body.appendChild(g);
- const hz=document.querySelector(".handz .card.hc.hnew:last-of-type")||document.querySelector(".handz .card.hc:last-of-type")||handOf(pi);let tx=0,ty=innerHeight*.4,ts=.5;
+ const hz=[...document.querySelectorAll(".handz .card.hc.hdrw")].pop()||document.querySelector(".handz .card.hc:last-of-type")||handOf(pi);let tx=0,ty=innerHeight*.4,ts=.5;
  if(hz){const t=hz.getBoundingClientRect();tx=t.left+t.width/2-cx;ty=t.top+t.height/2-cy;ts=Math.max(.3,t.width/W)}
  try{g.animate([{transform:`translate(${sx}px,${sy}px) scale(${s0}) rotateY(180deg)`,filter:"brightness(.3)",offset:0},{transform:"none",filter:"brightness(1)",offset:.28},{transform:"none",offset:.72},{transform:`translate(${tx}px,${ty}px) scale(${ts})`,opacity:.6,offset:1}],{duration:D,delay:dl,easing:"ease-in-out",fill:"both"})}catch(e){}
- setTimeout(()=>g.remove(),D+dl+40)}
-{const _r=render;render=function(){const r=_r.apply(this,arguments);try{if(typeof document!=="undefined"&&G&&UI.drw){const me=drwViewer(),e=me!=null&&UI.drw[me];
- if(e&&e.t===G.t&&e.g===G&&!G.over){const left=[...e.cs];const cs=[...document.querySelectorAll(".handz .card.hc[data-n]")];for(let i=cs.length-1;i>=0&&left.length;i--){const k=left.indexOf(+cs[i].dataset.n);if(k>=0){left.splice(k,1);cs[i].classList.add("hnew")}}}}}catch(e){}return r}}
+ if(c)c.until=Math.max(c.until,Date.now()+D+dl+400);setTimeout(()=>{g.remove();try{drwDone(c)}catch(e){}},D+dl)}
+function drwApply(){const e=UI.drw;if(typeof document==="undefined"||!G||!e||e.g!==G||drwViewer()!==e.pi)return;const now=Date.now();const left=e.cs.filter(x=>x.until>now).map(x=>x.c);const cs=[...document.querySelectorAll(".handz .card.hc[data-n]")];
+ for(let i=cs.length-1;i>=0&&left.length;i--){const k=left.indexOf(+cs[i].dataset.n);if(k>=0){left.splice(k,1);cs[i].classList.add("hdrw")}}}
+function drwDone(it){const e=UI.drw;if(!e)return;const k=e.cs.indexOf(it);if(k>=0)e.cs.splice(k,1);if(!e.cs.length)UI.drw=null;
+ document.querySelectorAll(".handz .card.hc.hdrw").forEach(x=>x.classList.remove("hdrw"));drwApply()}
+{const _r=render;render=function(){const r=_r.apply(this,arguments);try{drwApply()}catch(e){}return r}}
 // 処理の途中(描画の前)に、動きの出発点の位置と絵を覚えておく
 {const F=fx;fx=function(o){try{if(o&&!SIM&&!BATCH&&!REPLAYING&&G&&typeof document!=="undefined"&&(o.k==="out"||o.k==="life"||o.k==="draw")){
   const m=document.querySelector(`.mat .slot.pj[data-pi="${o.pi}"]`),mat=m&&m.closest(".mat"),el=o.k==="out"?fxEl(o):mat&&mat.querySelector(o.k==="life"?".zone.life":".zone.dk");
@@ -4315,7 +4322,7 @@ function tBanner(pi){const D=fxDur(950);if(!D)return;const me=rsMe();let w=docum
  const handOf=pi=>{/* 下の手札は「見ている人」の手札。攻撃している側ではない */const me=G.tut?0:G.net&&G.net.spec?(UI.spv|0):isAI(0)&&isAI(1)?0:isAI(1)?0:isAI(0)?1:G.a;const hz=document.querySelector(".handz");const vw=hz&&pi===me?hz:null;const ps=matOf(pi);const oh=pi!==me&&document.querySelector("#app.th-h.lay-pc .thoh .f");return vw||oh||(ps&&ps.querySelector(".phead"))};
  q.forEach(o=>{if(o.k==="turn"&&!(G&&G.pz))tBanner(o.pi);
   else if(o.k==="out"){const ps=matOf(o.pi);fxGhost(o._r,o._bg,ps&&ps.querySelector(".zone.dc"),D)}
-  else if(o.k==="draw"&&o._face)fxDrawShow(o._r,o._face,o.pi,q.some(x=>x.k==="turn")?fxDur(950):0);
+  else if(o.k==="draw"&&o._face)fxDrawShow(o._r,o._face,o.pi,q.some(x=>x.k==="turn")?fxDur(950):0,o._c);
   else if(o.k==="life"||o.k==="draw")fxGhost(o._r,null,handOf(o.pi),D);
   else if(o.k==="in"){const el=fxEl(o);if(el&&el.animate)el.animate([{transform:"translateY(-28px) scale(.9)",opacity:0},{transform:"none",opacity:1}],{duration:fxDur(420),easing:"cubic-bezier(.2,1.2,.4,1)"})}
   else if(o.k==="line"&&o.atk){const a=fxEl(o.from),b=fxEl(o.to);if(a&&b&&a.animate){const r1=a.getBoundingClientRect(),r2=b.getBoundingClientRect(),dx=(r2.left-r1.left)*.22,dy=(r2.top-r1.top)*.22;
