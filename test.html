@@ -3742,8 +3742,9 @@ TUT.push({t:"便利な機能",d:"ルール早見・攻撃力の内訳・効果�
 
 
 // ===== 第3回の追加(2026-11-20):バージョン表示・効果の順番・ターン終了の確認・キー操作・ログ・管理機能 =====
-const APP_VER="2026.12.05f";
+const APP_VER="2026.12.05g";
 const CHG=[
+ {v:"2026.12.05g",d:"2026-12-05",l:["対戦画面:設定の箱に「✕ 閉じる」ボタンを追加(ログにはすでにある)","勝敗が決まったら、開いていた設定・ログ・メニューを自動で閉じるようにした"]},
  {v:"2026.12.05f",d:"2026-12-05",l:["手札のヒーローをドラッグで後衛に置くとき、枠の少し外で離しても置けるようにした","スイッチの案内を「ヒーローを前衛や後衛へドラッグしても入れ替えられます」にした"]},
  {v:"2026.12.05e",d:"2026-12-05",l:["手札の見せ方「マウスを乗せると全部が上がる」のとき、盤面の何もない場所をクリックすると、手札を下げて盤面を全部見せるようにした(手札にマウスを戻すと元に戻る)"]},
  {v:"2026.12.05d",d:"2026-12-05",l:["設定の「手札の見せ方」:「マウスを乗せると全部が上がる」を上にして、最初からこちらにした(前に「いつも全部見せる」を選んだ人はそのまま)。「A:」「C:」の文字をなくした"]},
@@ -5212,6 +5213,16 @@ if(typeof document!=="undefined"){
  // 手札の帯にマウスが入って上がったら、下げた印を外す
  document.addEventListener("mousemove",()=>{if(THDN&&THUP)set(false)},{passive:true});
  const _r=render;render=function(){const r=_r.apply(this,arguments);try{const AP=document.getElementById("app");if(AP)AP.classList.toggle("thhdn",THDN&&UI.thHand==="c")}catch(e){}return r}}
+// 設定の箱に「閉じる」ボタン。勝敗が決まったら、設定・ログ・スマホのメニューを自動で閉じる(2026-12-05g)
+if(typeof document!=="undefined"){
+ const st=document.createElement("style");st.textContent=`
+#app.th-h.thopt .sidec .opts .opth{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:-2px 0 4px;font-size:16px;font-weight:900;color:#e6ecf3}
+#app.th-h.thopt .sidec .opts .opth .optx{min-height:36px;padding:0 12px;font-size:14px;border:2px solid #b9c4d0;border-radius:8px;background:#1b2b3d;color:#e6ecf3;cursor:pointer}
+`;document.head.appendChild(st);
+ let over0=false;
+ const _r=render;render=function(){const ov=!!(G&&G.over);if(ov&&!over0){UI.thOpt=false;UI.thLog=false;UI.spMore=false}over0=ov;
+  const r=_r.apply(this,arguments);
+  try{const o=document.querySelector("#app.th-h.thopt .sidec .opts");if(o&&!o.querySelector(".opth"))o.insertAdjacentHTML("afterbegin",'<div class="opth"><span>設定</span><button data-thopt class="optx" title="設定を閉じる">✕ 閉じる</button></div>')}catch(e){}return r}}
 
 render();
 </script></body></html>
