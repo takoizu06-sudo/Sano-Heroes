@@ -3742,8 +3742,9 @@ TUT.push({t:"便利な機能",d:"ルール早見・攻撃力の内訳・効果�
 
 
 // ===== 第3回の追加(2026-11-20):バージョン表示・効果の順番・ターン終了の確認・キー操作・ログ・管理機能 =====
-const APP_VER="2026.12.05b";
+const APP_VER="2026.12.05c";
 const CHG=[
+ {v:"2026.12.05c",d:"2026-12-05",l:["対戦画面:手札の中心を盤面の中心に合わせた(PC・スマホ)"]},
  {v:"2026.12.05b",d:"2026-12-05",l:["ドローしたカードの「NEW」の印をなくした。引いたカードは、手札へ入る動きが終わってから手札に表示する"]},
  {v:"2026.12.05a",d:"2026-12-05",l:["ドローしたカードを分かりやすくした:自分のドローは、山札からカードの表を大きく見せてから手札へ入れる。そのターンの間は、手札のドローしたカードに金色の枠と「NEW」の印がつく(相手のドローは今までどおり裏向きで、カードは見せない)"]},
  {v:"2026.12.04u",d:"2026-12-04",l:["手札の見せ方C:カードをドラッグしている間は手札を下げて、盤面に置きやすくした","手札の見せ方C:相手の番に手札が小刻みに上下(震える)していたのを直した"]},
@@ -5181,6 +5182,17 @@ body.drag-hand #app.th-h.lay-pc.thhC .handz .card.hc,body.drag-hero #app.th-h.la
  if(AP0)AP0.classList.add("thnotr");const r=_r.apply(this,arguments);
  try{const AP=document.getElementById("app");if(AP){AP.classList.add("thnotr");AP.classList.toggle("thhA",UI.thHand!=="c");AP.classList.toggle("thhC",UI.thHand==="c");AP.classList.toggle("thhup",UI.thHand==="c"&&THUP);
   requestAnimationFrame(()=>requestAnimationFrame(()=>{const A=document.getElementById("app");if(A)A.classList.remove("thnotr")}))}}catch(e){}return r}}
+// 手札の中心を盤面の中心に合わせる(2026-12-05c)。PC は手札が画面の下に固定なので、盤面(.boardc)の中心の位置を #app の --hcx に入れる。スマホは手札の並びを中央寄せにする
+if(typeof document!=="undefined"){
+ const st=document.createElement("style");st.textContent=`
+#app.th-h.lay-pc .handz{left:var(--hcx,50%)}
+#app.lay-sp .handz .row>.card:first-child{margin-left:auto}
+#app.lay-sp .handz .row>.card:last-child{margin-right:auto}
+`;document.head.appendChild(st);
+ const hcx=()=>{const AP=document.getElementById("app");if(!AP)return;const bc=AP.classList.contains("lay-pc")&&AP.classList.contains("th-h")&&AP.querySelector(".boardc");
+  if(!bc){AP.style.removeProperty("--hcx");return}const r=bc.getBoundingClientRect();if(r.width>0)AP.style.setProperty("--hcx",Math.round(r.left+r.width/2)+"px")};
+ const _r=render;render=function(){const r=_r.apply(this,arguments);try{hcx()}catch(e){}return r};
+ addEventListener("resize",()=>{try{hcx()}catch(e){}},{passive:true})}
 
 render();
 </script></body></html>
