@@ -3742,8 +3742,9 @@ TUT.push({t:"便利な機能",d:"ルール早見・攻撃力の内訳・効果�
 
 
 // ===== 第3回の追加(2026-11-20):バージョン表示・効果の順番・ターン終了の確認・キー操作・ログ・管理機能 =====
-const APP_VER="2026.12.05e";
+const APP_VER="2026.12.05f";
 const CHG=[
+ {v:"2026.12.05f",d:"2026-12-05",l:["手札のヒーローをドラッグで後衛に置くとき、枠の少し外で離しても置けるようにした","スイッチの案内を「ヒーローを前衛や後衛へドラッグしても入れ替えられます」にした"]},
  {v:"2026.12.05e",d:"2026-12-05",l:["手札の見せ方「マウスを乗せると全部が上がる」のとき、盤面の何もない場所をクリックすると、手札を下げて盤面を全部見せるようにした(手札にマウスを戻すと元に戻る)"]},
  {v:"2026.12.05d",d:"2026-12-05",l:["設定の「手札の見せ方」:「マウスを乗せると全部が上がる」を上にして、最初からこちらにした(前に「いつも全部見せる」を選んだ人はそのまま)。「A:」「C:」の文字をなくした"]},
  {v:"2026.12.05c",d:"2026-12-05",l:["対戦画面:手札の中心を盤面の中心に合わせた(PC・スマホ)"]},
@@ -4839,10 +4840,10 @@ function spBars(){if(typeof document==="undefined")return;const B=document.body;
  const myTurn=!q&&!G.over&&!G.replay&&!(G.net&&G.net.spec)&&!isAI(G.a);
  // スタンバイ中は、手札やヒーローを選んでいてもスイッチのボタンを出す
  if(ab&&myTurn&&G.ph==="standby"&&sel&&!G.sw&&!ab.querySelector("[data-sw]")){const d=document.createElement("div");d.className="swrow";
-  d.innerHTML=`スイッチ:${[...Array(R.back).keys()].map(k=>`<button data-sw="${k}">前衛⇔後衛${k?"右":"左"}</button>`).join("")}${spg?"":"<small>スイッチ(前衛と後衛の入れ替え)は、ヒーローを前衛へドラッグしてもできます</small>"}`;
+  d.innerHTML=`スイッチ:${[...Array(R.back).keys()].map(k=>`<button data-sw="${k}">前衛⇔後衛${k?"右":"左"}</button>`).join("")}${spg?"":"<small>スイッチ(前衛と後衛の入れ替え)は、ヒーローを前衛や後衛へドラッグしてもできます</small>"}`;
   const tn=[...ab.childNodes].find(x=>x.nodeType===3&&x.nodeValue.indexOf("メイン:")===0);if(tn)tn.nodeValue=tn.nodeValue.replace("メイン:","スタンバイ:");
   const row=ab.querySelector(".sprow");if(row)ab.insertBefore(d,row);else ab.appendChild(d)}
- if(ab&&myTurn&&G.ph==="standby"&&!sel&&!G.sw&&!G.tut&&!spg&&!ab.querySelector(".swdh")){const m=ab.querySelector(".mut");if(m)m.insertAdjacentHTML("afterend",`<span class="mut swdh" style="font-size:12px">(ヒーローを前衛へドラッグしても入れ替えられます)</span>`)}
+ if(ab&&myTurn&&G.ph==="standby"&&!sel&&!G.sw&&!G.tut&&!spg&&!ab.querySelector(".swdh")){const m=ab.querySelector(".mut");if(m)m.insertAdjacentHTML("afterend",`<span class="mut swdh" style="font-size:12px">(ヒーローを前衛や後衛へドラッグしても入れ替えられます)</span>`)}
  // フレンド対戦:ターン終了は2回押しで確定(取り消しができないため)
  {const k=G.t+":"+G.a;if(UI._endK!==k||UI._endG!==G){UI._endK=k;UI._endG=G;UI.endArm=false}}
  if(UI.endArm&&G.net&&!G.net.spec)AP.querySelectorAll("#end").forEach(b=>{b.textContent="もう一度押すと終了";b.classList.add("armed")});
@@ -4998,7 +4999,11 @@ if(typeof document!=="undefined"){
  //  (手札のカードの上・ヒーローの置き場の上は除く。離して手札に戻すとき・ヒーローを出すときに、パワーにならないように)
  const pwNear=(x,y,el)=>{if(!DRG||DRG.k!=="hand"||(el&&el.closest&&(el.closest(".handz [data-h]:not(.dsrc)")||el.closest(".slot"))))return null;const z=document.querySelector("#app .mat.own .zone.pwz");if(!z)return null;
   const r=z.getBoundingClientRect();if(!r.width)return null;const mx=Math.max(20,r.width*.12),my=Math.max(30,r.height*.5);return x>=r.left-mx&&x<=r.right+mx&&y>=r.top-my&&y<=r.bottom+my?z:null};
- const hit=()=>{const el=document.elementFromPoint(P.x,P.y);const t=el?dropAt(el):null;if(!t||t.z==="use"){if(DRG&&DRG.k==="hand"&&el&&el.closest&&el.closest(".handz")){const z=document.elementsFromPoint(P.x,P.y).find(e=>e.closest&&e.closest("#app .mat.own .zone.pwz"));if(z)return{el:z.closest(".zone.pwz"),t:{z:"pw"}}}const z=pwNear(P.x,P.y,el);if(z)return{el:z,t:{z:"pw"}}}return{el,t}};
+ // 手札のヒーローを後衛(空いている枠)に置くとき、枠の少し外でも置けるようにする(2026-12-05f)。いちばん近い枠に入れる
+ const slotNear=(x,y,el)=>{if(!DRG||DRG.k!=="hand"||!G||(el&&el.closest&&el.closest(".handz [data-h]:not(.dsrc)")))return null;const c=CB[G.p[G.a].hand[DRG.i]];if(!c||c.t!=="HERO")return null;let best=null,bd=1e9;
+  document.querySelectorAll("#app .mat.own .slot.empty[data-s]").forEach(sl=>{if(!/^[0-9]$/.test(sl.dataset.s))return;const r=sl.getBoundingClientRect();if(!r.width)return;const mx=r.width*.45,my=r.height*.3;
+   if(x<r.left-mx||x>r.right+mx||y<r.top-my||y>r.bottom+my)return;const d=Math.hypot(x-(r.left+r.right)/2,y-(r.top+r.bottom)/2);if(d<bd){bd=d;best=sl}});return best};
+ const hit=()=>{const el=document.elementFromPoint(P.x,P.y);const t=el?dropAt(el):null;if(!t||t.z==="use"){const sn=slotNear(P.x,P.y,el);if(sn)return{el:sn,t:{z:"slot",s:sn.dataset.s}};if(DRG&&DRG.k==="hand"&&el&&el.closest&&el.closest(".handz")){const z=document.elementsFromPoint(P.x,P.y).find(e=>e.closest&&e.closest("#app .mat.own .zone.pwz"));if(z)return{el:z.closest(".zone.pwz"),t:{z:"pw"}}}const z=pwNear(P.x,P.y,el);if(z)return{el:z,t:{z:"pw"}}}return{el,t}};
  const frame=()=>{raf=0;if(!P||!P.g)return;P.g.style.transform=`translate3d(${P.x-P.w/2}px,${P.y-P.h/2}px,0) rotate(-4deg) scale(${P.sc})`;const r=hit();setHov(r.t?hovEl(r.el):null)};
  const start=()=>{const el=P.el,r=el.getBoundingClientRect(),cs=getComputedStyle(el);
   DRG=P.drg;document.body.classList.add(DRG.k==="hand"?"drag-hand":"drag-hero","pdrag");if(DRG.k==="hero"&&G.ph==="standby"&&!G.sw)document.body.classList.add("drag-sw");
