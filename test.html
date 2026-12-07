@@ -2114,6 +2114,18 @@ html body #app.thm .wrap .mainc.skp2>.side>.sec-h:first-child>.cnt{width:fit-con
 #app.thm .thnetd b{grid-column:2;align-self:start}
 #app.thm .thnetd .fld{grid-column:1/-1}
 }
+
+/* デザイン案の切り替え(2026-12-07h):ボタンをつなげた形にし、選んでいる案を塗りつぶしと✓ではっきり示す */
+html body #app.thm .wrap .mainc .sksw{gap:10px;font-size:14px}html body #app.thm .wrap .mainc .sksw>span:first-child{min-width:5.5em;font-weight:700}
+html body #app.thm .wrap .mainc .sksw .skseg{display:inline-flex;border:1px solid currentColor;border-radius:999px;overflow:hidden;margin:0}
+html body #app.thm .wrap .mainc .sksw .skseg.skseg.skseg button{min-height:36px !important;padding:4px 16px !important;border:0 !important;border-radius:0 !important;border-left:1px solid rgba(127,127,127,.45) !important;background:transparent !important;color:inherit !important;font-weight:400 !important;opacity:.8}
+html body #app.thm .wrap .mainc .sksw .skseg.skseg.skseg button:first-child{border-left:0 !important}
+html body #app.thm .wrap .mainc .sksw .skseg.skseg.skseg button.on{background:#fff !important;color:#16294a !important;font-weight:700 !important;opacity:1}
+:root.skb3 html body #app.thm .wrap .mainc .sksw .skseg.skseg.skseg button.on{background:#16294a !important;color:#fff !important}
+html body #app.thm .wrap .mainc.skp2 .sksw .skseg.skseg.skseg button.on,:root.ska2 html body #app.thm .wrap .mainc .sksw .skseg.skseg.skseg button.on{background:#1a6dff !important;color:#fff !important}
+html body #app.thm .wrap.zkw .mainc .sksw .skseg.skseg.skseg button.on{background:#3d3222 !important;color:#fff !important}
+html body #app.thm .wrap .mainc .sknow{margin:6px 0 0 !important;font-size:14px !important;line-height:1.6 !important;font-family:inherit !important;color:var(--dd-mut)}html body #app.thm .wrap .mainc .sknow b{color:var(--dd-fg);font-size:inherit !important;font-family:inherit !important}
+html body #app.thm .wrap.zkw .mainc .sknow{color:#5a4a32}html body #app.thm .wrap.zkw .mainc .sknow b{color:#3d3222}
 </style>
 </head><body><div id="app"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
@@ -4340,8 +4352,9 @@ TUT.push({t:"便利な機能",d:"ルール早見・攻撃力の内訳・効果�
 
 
 // ===== 第3回の追加(2026-11-20):バージョン表示・効果の順番・ターン終了の確認・キー操作・ログ・管理機能 =====
-const APP_VER="2026.12.07g";
+const APP_VER="2026.12.07h";
 const CHG=[
+ {v:"2026.12.07h",d:"2026-12-07",l:["デザインの切り替えの見出しを「デザイン案」にした。選んでいる案はボタンが塗りつぶされて「✓」が付き、下に「選択中:〜」と出る(テスト版だけ)"]},
  {v:"2026.12.07g",d:"2026-12-07",l:["メニュー画面の設定で、選ぶ欄(セレクト)が灰色で読みにくかったのを、対戦中の設定と同じ白い箱にした","案1の「白」:スマホのデッキ編集で、上の帯の「←」とデッキ名、下の帯の枚数が見えなかったのを直した","案1・案2:「自分のデッキ」などの見出しの横の数と「新規作成」ボタンが大きくなりすぎていたのを直した","フレンド対戦(スマホ):「デッキを変える」の欄が狭く、デッキ名が切れていたのを、横いっぱいにした"]},
  {v:"2026.12.07f",d:"2026-12-07",l:["チュートリアル:章の始めに、手札に無いカード(りんくう賑わいの使者)が引いたように飛んできたり、第4章で画面の真ん中に出たまま消えなかったりした不具合を直した"]},
  {v:"2026.12.07e",d:"2026-12-07",l:["メニュー画面の設定に「✕ 閉じる」ボタンを追加(対戦中の設定と同じ形)"]},
@@ -5381,7 +5394,10 @@ if(typeof document!=="undefined"){document.addEventListener("click",e=>{if(G||!U
 /* 案1の背景(2026-12-05j)。0=今の紺 1=墨色の紺 2=グレー 3=白。ブラウザに保存 */
 UI.sk1bg=(()=>{try{const v=+localStorage.getItem("sano_sk1bg");return v>=1&&v<=3?v:0}catch(e){return 0}})();
 UI.skin=(()=>{try{const v=localStorage.getItem("sano_skin");return v==="1"?1:v==="2"?2:0}catch(e){return 0}})();
-function skSw(){return`<div class="sksw" role="group" aria-label="デザインの切り替え(試し)"><span>デザインの試し</span>${["現行","案1","案2"].map((t,i)=>`<button data-skin="${i}" class="${UI.skin===i?"on":""}" aria-pressed="${UI.skin===i}">${t}</button>`).join("")}</div>`+(UI.skin===1?`<div class="sksw sub" role="group" aria-label="案1の背景(試し)"><span>案1の背景</span>${["今の紺","墨色の紺","グレー","白"].map((t,i)=>`<button data-sk1bg="${i}" class="${UI.sk1bg===i?"on":""}" aria-pressed="${UI.sk1bg===i}">${t}</button>`).join("")}</div>`:"")}
+function skSw(){/* 2026-12-07h:見出しを「デザイン案」に。選んでいる案は塗りつぶしと「✓」で示し、横に「選択中:〜」も出す */
+ const seg=(lab,arr,cur,key)=>`<div class="sksw${key==="sk1bg"?" sub":""}" role="group" aria-label="${lab}"><span>${lab}</span><span class="skseg">${arr.map((t,i)=>`<button data-${key}="${i}" class="${cur===i?"on":""}" aria-pressed="${cur===i}">${cur===i?"✓ ":""}${t}</button>`).join("")}</span></div>`;
+ const N=["現行","案1","案2"],B=["今の紺","墨色の紺","グレー","白"];
+ return seg("デザイン案",N,UI.skin,"skin")+(UI.skin===1?seg("案1の背景",B,UI.sk1bg,"sk1bg"):"")+`<p class="sknow">選択中:<b>${N[UI.skin]}${UI.skin===1?`(背景:${B[UI.sk1bg]})`:""}</b></p>`}
 const SKI={tut:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4z"/><path d="M20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z"/></svg>',
  build:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/></svg>',
  pz:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M12 8v8M8 12h8"/></svg>',
