@@ -2041,6 +2041,56 @@ html body.sk1.b3 #app.thm .wrap .mainc .sksw{color:#4f5d72 !important}html body.
 :root.ska1.skb3 #app.thm .wrap .mainc .sksw{color:#4f5d72}
 :root.ska1.skb3 #app .pc-hd{color:#16294a}:root.ska1.skb3 #app .tut-no{background:#e8ebf0;color:#16294a}:root.ska1.skb3 #app .tut-c.ok .tut-no{background:#2e8b57;color:#fff}
 :root.ska1.skb3:has(#app.th-h){--th-c-bg:#0f1a2b!important;--th-c-sf:#18273d!important;--th-c-sf3:#22334c!important;--th-c-ln:#33445e!important;--dd-bg:#0f1a2b!important;--dd-head:#0a1220!important;--dd-sf:#18273d!important;--dd-sf2:#0f1a2b!important;--dd-sf3:#22334c!important;--dd-in:#0f1a2b!important;--dd-ln:#33445e!important;--dd-fg:#fff!important;--dd-mut:#c3cddb!important;--dd-ph:#8d9bb0!important;--dd-pri:#fff!important;--dd-pri-h:#e8edf5!important;--dd-prifg:#0f1a2b!important;--dd-ln2:#8d9bb0!important;--dd-acc:#c3cddb!important}
+
+/* ページの頭と枠(2026-12-07d)。案1=skp1 案2=skp2 */
+html body #app.thm .wrap .mainc .skbar{padding:10px 0 4px}html body #app.thm .wrap .mainc .skbar .sksw{margin:4px 0 0}
+html body #app.thm .wrap .mainc .skbar .sksw{color:var(--dd-mut)}
+.skph1{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:24px;align-items:center;padding:28px 8px 32px}
+.skph1 h2{margin:0;font-size:40px;line-height:1.3;font-weight:700;color:var(--dd-fg)}
+.skph1 p{margin:14px 0 0;font-size:16px;line-height:1.8;color:var(--dd-mut);max-width:30em}
+.skph1-fan{position:relative;height:200px}
+.skph1-fan img{position:absolute;top:50%;left:50%;width:120px;border-radius:8px;border:3px solid #fff;box-shadow:0 10px 24px rgba(0,0,0,.3)}
+.skph1-fan img:nth-child(1){transform:translate(-120%,-46%) rotate(-8deg)}.skph1-fan img:nth-child(2){transform:translate(20%,-46%) rotate(8deg)}.skph1-fan img:nth-child(3){transform:translate(-50%,-50%);z-index:2;width:132px}
+html body #app.thm .wrap .mainc.skp1>:is(.side,.tutban,details.thmore,details.thbtd),html body #app.thm .wrap .mainc.skp1 .vs .pcard,html body #app.thm .wrap .mainc.skp1>.thstart{border-radius:16px !important;padding:24px 28px !important;margin:0 0 20px !important;background:var(--dd-sf) !important;border:1px solid rgba(255,255,255,.06) !important;box-shadow:0 12px 24px rgba(0,0,0,.28) !important}
+:root.skb3 html body #app.thm .wrap .mainc.skp1>:is(.side,.tutban,details.thmore,details.thbtd),:root.skb3 html body #app.thm .wrap .mainc.skp1 .vs .pcard,:root.skb3 html body #app.thm .wrap .mainc.skp1>.thstart{border-color:var(--dd-ln) !important;box-shadow:0 8px 20px rgba(22,41,74,.08) !important}
+html body #app.thm .wrap .mainc.skp1 .vs .pcard{padding:0 !important;overflow:hidden}
+html body #app.thm .wrap .mainc.skp1>.side>:is(.sec-h:first-child,b:first-child),html body #app.thm .wrap .mainc.skp1>.side>.sec-h:first-child b{font-size:24px !important;line-height:1.4}
+html body #app.thm .wrap .mainc.skp1>.side>.sec-h:first-child,html body #app.thm .wrap .mainc.skp1>.side>b:first-child{display:block;margin-bottom:12px}html body #app.thm .wrap .mainc.skp1>.side>.sec-h:first-child{display:flex}
+html body #app.thm .wrap .mainc.skp1 .thstart button.go{min-height:64px !important;min-width:min(360px,100%) !important;font-size:22px !important;border-radius:10px !important;box-shadow:0 6px 18px rgba(0,0,0,.18) !important}
+.skph2{text-align:center;padding:32px 0 0}
+.skph2 h2{margin:0;font-size:40px;line-height:1.3;font-weight:400;color:var(--dd-fg)}
+.skph2 p{margin:12px auto 0;font-size:16px;line-height:1.8;color:var(--dd-mut);max-width:34em}
+.skph2-band{display:flex;justify-content:center;align-items:center;gap:20px;height:170px;margin:24px 0 28px;background:#1c3f78;border-radius:2px;overflow:hidden}
+.skph2-band img{width:104px;border-radius:6px;box-shadow:0 8px 18px rgba(0,0,0,.4)}.skph2-band img:nth-child(2){width:118px}
+html body #app.thm .wrap .mainc.skp2>:is(.side,.tutban,details.thmore,details.thbtd),html body #app.thm .wrap .mainc.skp2 .vs .pcard,html body #app.thm .wrap .mainc.skp2>.thstart{border-radius:2px !important;padding:28px 24px !important;margin:0 0 -1px !important;background:var(--dd-sf) !important;border:1px solid var(--dd-ln) !important;box-shadow:none !important}
+html body #app.thm .wrap .mainc.skp2 .vs .pcard{padding:0 !important;overflow:hidden}html body #app.thm .wrap .mainc.skp2>.vs{margin-bottom:16px}
+html body #app.thm .wrap .mainc.skp2>.side:is(:has(>.sec-h:first-child),:has(>b:first-child)){display:grid !important;grid-template-columns:200px minmax(0,1fr);column-gap:28px;align-items:start}
+html body #app.thm .wrap .mainc.skp2>.side:is(:has(>.sec-h:first-child),:has(>b:first-child))>*{grid-column:2}
+html body #app.thm .wrap .mainc.skp2>.side>:is(.sec-h,b):first-child{grid-column:1 !important;grid-row:1/span 40;display:block !important;font-size:26px !important;font-weight:400 !important;line-height:1.4}
+html body #app.thm .wrap .mainc.skp2>.side>.sec-h:first-child b{font-size:26px !important;font-weight:400 !important}html body #app.thm .wrap .mainc.skp2>.side>.sec-h:first-child>*{display:block;margin-bottom:10px}
+html body #app.thm .wrap .mainc.skp2 button{border-radius:2px !important}
+html body #app.thm .wrap .mainc.skp2 .thstart button.go{min-height:60px !important;min-width:min(360px,100%) !important;font-size:20px !important}
+@media (max-width:760px){
+ .skph1{grid-template-columns:1fr;padding:18px 4px 20px;gap:8px}.skph1 h2,.skph2 h2{font-size:30px}
+ .skph1-fan{height:150px}.skph1-fan img{width:88px}.skph1-fan img:nth-child(3){width:96px}
+ .skph2-band{height:120px;gap:10px}.skph2-band img{width:70px}.skph2-band img:nth-child(2){width:80px}
+ html body #app.thm .wrap .mainc.skp1>:is(.side,.tutban,details.thmore,details.thbtd),html body #app.thm .wrap .mainc.skp1>.thstart{padding:18px 16px !important}html body #app.thm .wrap .mainc.skp2>:is(.side,.tutban,details.thmore,details.thbtd),html body #app.thm .wrap .mainc.skp2>.thstart{padding:20px 14px !important}
+ html body #app.thm .wrap .mainc.skp2>.side:is(:has(>.sec-h:first-child),:has(>b:first-child)){display:block !important}html body #app.thm .wrap .mainc.skp2>.side>:is(.sec-h,b):first-child{margin-bottom:10px}
+}
+
+/* 対戦画面(2026-12-07d)。案1=角の丸い影つきの欄と白い大きな「ターン終了」。案2=角ばった平らな欄と青い「ターン終了」。盤面の絵と並びはそのまま */
+html.ska1 body #app.th-h .detp>*,html.ska1 body #app.th-h .sidec .tinfo,html.ska1 body #app.th-h .sidec .opts{border-radius:16px !important;box-shadow:0 12px 24px rgba(0,0,0,.3) !important}
+html.ska1 body #app.th-h .thplane{border-radius:28px !important;box-shadow:0 18px 40px rgba(0,0,0,.4) !important}
+html.ska1 body #app.th-h #end{background:#fff !important;color:#16294a !important;border:0 !important;border-radius:10px !important;box-shadow:0 6px 18px rgba(0,0,0,.25) !important;font-weight:700 !important}
+html.ska1 body #app.th-h #end:disabled{opacity:.55 !important}
+html.ska1 body #app.th-h .thbar button{border-radius:10px !important}
+html.ska2 body #app.th-h .detp>*,html.ska2 body #app.th-h .sidec .tinfo,html.ska2 body #app.th-h .sidec .opts{border-radius:2px !important;box-shadow:none !important}
+html.ska2 body #app.th-h .thplane{border-radius:4px !important;box-shadow:none !important}
+html.ska2 body #app.th-h #end{background:#1a6dff !important;color:#fff !important;border:0 !important;border-radius:2px !important;box-shadow:none !important;font-weight:700 !important}
+html.ska2 body #app.th-h #end:disabled{opacity:.55 !important}
+html.ska2 body #app.th-h .thbar button,html.ska2 body #app.th-h .sidec button{border-radius:2px !important}
+/* カード図鑑は紙の色なので、切り替えの文字を濃く */
+html body #app.thm .wrap.zkw .mainc .skbar .sksw{color:#5a4a32}html body #app.thm .wrap.zkw .mainc .skbar .sksw button{border-color:#b8a888 !important;color:#3d3222 !important}html body #app.thm .wrap.zkw .mainc .skbar .sksw button.on{background:#3d3222 !important;color:#fff !important;border-color:#3d3222 !important}
 </style>
 </head><body><div id="app"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
@@ -4267,8 +4317,9 @@ TUT.push({t:"便利な機能",d:"ルール早見・攻撃力の内訳・効果�
 
 
 // ===== 第3回の追加(2026-11-20):バージョン表示・効果の順番・ターン終了の確認・キー操作・ログ・管理機能 =====
-const APP_VER="2026.12.07c";
+const APP_VER="2026.12.07d";
 const CHG=[
+ {v:"2026.12.07d",d:"2026-12-07",l:["デザインの試し:切り替えボタンを、どのページでもヘッダーのすぐ下に置くようにした。案1・案2を選ぶと、ホーム以外のページにも Juice の案の作り(ページの頭の見出しとカード、枠の形、見出しの置き方)が付く。対戦画面は欄の形と「ターン終了」ボタンが変わる(テスト版だけ)"]},
  {v:"2026.12.07c",d:"2026-12-07",l:["チュートリアルの左の欄(カードの説明)を、ふつうの対戦と同じ広さにした。文字が大きく、読みやすくなった(PC)"]},
  {v:"2026.12.07b",d:"2026-12-07",l:["セレクト・チェックボックス・入力欄を、デジタル庁デザインシステムの部品(公式のコード)の見た目にした(テスト版だけ)。白い箱に濃い文字、チェックボックスは少し大きく"]},
  {v:"2026.12.07a",d:"2026-12-07",l:["デザインの試し(現行・案1・案2、案1の背景)を、ホームだけでなく全部のページと対戦画面にも当てるようにした(テスト版だけ)。各ページの上でも切り替えられる。カード図鑑の本と対戦の盤面の絵はそのまま"]},
@@ -5352,8 +5403,25 @@ function sk2Home(){const I=skInfo(),band=[31,105,29,33,104,56,41].filter(n=>CB[n
  <div class="sk2-art" style="${bg?`background-image:url('${bg}')`:""}">${skImg(41)}</div></section>
  <section class="sk2-rec"><h2>おすすめデッキ</h2><div class="sk2-rl">${I.rec.map(x=>`<button class="sk2-rd" data-threcd="${x.k}">${x.pj?skImg(x.pj):""}<span><b>${esc(x.name)}</b><small>${esc(x.lv)}</small></span></button>`).join("")}</div></section>
  ${thWel(I.td)}</div>`}
-{const F=thHome;thHome=function(){const h=UI.skin===1?sk1Home():UI.skin===2?sk2Home():F.apply(this,arguments);return skSw()+h}}
-{const F=renderMenu;renderMenu=function(AP){const r=F.apply(this,arguments);try{const on=!!UI.th&&UI.tab==="home";document.body.classList.toggle("sk1",on&&UI.skin===1);document.body.classList.toggle("sk2",on&&UI.skin===2);for(const k of[1,2,3])document.body.classList.toggle("b"+k,on&&UI.skin===1&&UI.sk1bg===k);skRoot();if(UI.th&&UI.tab!=="home"&&UI.tab!=="zk"){const m=AP.querySelector(".wrap .mainc");if(m&&!m.querySelector(":scope>.sksw")){m.insertAdjacentHTML("afterbegin",skSw())}}}catch(e){}return r}}
+{const F=thHome;thHome=function(){const h=UI.skin===1?sk1Home():UI.skin===2?sk2Home():F.apply(this,arguments);return h}}
+/* デザインの試し(2026-12-07d):切り替えボタンはどのページでもヘッダーのすぐ下に置く。
+   ホーム以外のページにも、Juice の案の作りを当てる。案1=左に大きい見出しと説明・右にカードの扇(ページの頭)、角の丸い影つきの枠。
+   案2=中央に見出し・青い帯にカードを並べたページの頭、角ばった平らな枠で、見出しを左の列に置く */
+const SKPG={play:["CPU対戦","好きなデッキを選んで、AIと対戦します。強さは3段階から選べます。",[29,104,33]],
+ net:["フレンド対戦","部屋コードを使って、友だちと対戦したり、対戦を観戦したりできます。",[41,29,104]],
+ build:["デッキ構築","好きなカードを組み合わせて、自分だけのデッキを作れます。",[33,41,29]],
+ tut:["チュートリアル","実際にカードを動かしながら、遊び方を1章ずつ覚えられます。",[41,33,104]],
+ pz:["詰めトレカ","決められた盤面から、このターンのうちに勝つ手を考える問題です。",[104,29,41]]};
+function skHead(t){const d=SKPG[t];if(!d)return"";const im=d[2].map(n=>skImg(n)).join("");
+ return UI.skin===1?`<section class="skph1"><div class="skph1-tx"><h2>${d[0]}</h2><p>${d[1]}</p></div><div class="skph1-fan" aria-hidden="true">${im}</div></section>`
+  :`<section class="skph2"><h2>${d[0]}</h2><p>${d[1]}</p><div class="skph2-band" aria-hidden="true">${im}</div></section>`}
+function skPage(AP){const m=AP.querySelector(".wrap .mainc");if(!m)return;const hd=m.querySelector(":scope>header.hero");
+ m.classList.toggle("skp1",!!UI.th&&UI.skin===1);m.classList.toggle("skp2",!!UI.th&&UI.skin===2);
+ if(!UI.th||!hd)return;
+ m.querySelectorAll(".sksw").forEach(e=>e.remove());m.querySelectorAll(":scope>.skbar,:scope>.skph1,:scope>.skph2").forEach(e=>e.remove());
+ let h=`<div class="skbar">${skSw()}</div>`;if(UI.skin&&!(UI.tab==="build"&&UI.ed))h+=skHead(UI.tab);
+ hd.insertAdjacentHTML("afterend",h)}
+{const F=renderMenu;renderMenu=function(AP){const r=F.apply(this,arguments);try{const on=!!UI.th&&UI.tab==="home";document.body.classList.toggle("sk1",on&&UI.skin===1);document.body.classList.toggle("sk2",on&&UI.skin===2);for(const k of[1,2,3])document.body.classList.toggle("b"+k,on&&UI.skin===1&&UI.sk1bg===k);skRoot();skPage(AP)}catch(e){}return r}}
 if(typeof document!=="undefined")document.addEventListener("click",e=>{const b=e.target&&e.target.closest&&e.target.closest("[data-sk1bg]");if(!b)return;e.preventDefault();e.stopPropagation();UI.sk1bg=+b.dataset.sk1bg||0;try{localStorage.setItem("sano_sk1bg",String(UI.sk1bg))}catch(x){}render()},true);
 if(typeof document!=="undefined")document.addEventListener("click",e=>{const b=e.target&&e.target.closest&&e.target.closest("[data-skin]");if(!b)return;e.preventDefault();e.stopPropagation();UI.skin=+b.dataset.skin||0;try{localStorage.setItem("sano_skin",String(UI.skin))}catch(x){}render()},true);
 
