@@ -2094,6 +2094,26 @@ html.ska2 body #app.th-h #end:disabled{opacity:.55 !important}
 html.ska2 body #app.th-h .thbar button,html.ska2 body #app.th-h .sidec button{border-radius:2px !important}
 /* カード図鑑は紙の色なので、切り替えの文字を濃く */
 html body #app.thm .wrap.zkw .mainc .skbar .sksw{color:#5a4a32}html body #app.thm .wrap.zkw .mainc .skbar .sksw button{border-color:#b8a888 !important;color:#3d3222 !important}html body #app.thm .wrap.zkw .mainc .skbar .sksw button.on{background:#3d3222 !important;color:#fff !important;border-color:#3d3222 !important}
+/* ===== 点検の修正(2026-12-07g) ===== */
+/* メニュー画面の設定:セレクトが暗い箱に濃い文字で読みにくかった → 対戦中の設定と同じ白い箱に */
+#app .hero-opt select.dads-select__select{background-color:var(--color-neutral-white) !important;color:var(--color-neutral-solid-gray-800) !important;border-color:var(--color-neutral-solid-gray-600) !important}
+/* 案1の白:スマホのデッキ編集の上の帯・下の帯は紺のままなので、文字を白に(紺に紺で見えなかった) */
+:root.ska1.skb3 #app.bdsp .thedh.bdtop,:root.ska1.skb3 #app.bdsp .dpane{--dd-fg:#fff!important;--dd-mut:#c9d3e2!important;--dd-ln:#33445e!important;--dd-ln2:#8d9bb0!important;--dd-sf:#1f3557!important;--dd-sf3:#2a446b!important;--dd-pri:#fff!important;--dd-pri-h:#e8edf5!important;--dd-prifg:#16294a!important;--dd-acc:#c9d3e2!important;--dd-in:#16294a!important;color:#fff}
+:root.ska1.skb3 #app.bdsp .thedh.bdtop :is(b,small,span),:root.ska1.skb3 #app.bdsp .dpane .dp-h :is(b,span,small){color:inherit}
+/* 案1・案2:見出しの大きな文字が、横の数(0 / 10 など)と「新規作成」ボタンにまで付いていた → ふつうの大きさに */
+html body #app.thm .wrap .mainc:is(.skp1,.skp2)>.side>.sec-h:first-child>.cnt{font-size:12px !important;font-weight:700 !important;line-height:1.6 !important}
+html body #app.thm .wrap .mainc:is(.skp1,.skp2)>.side>.sec-h:first-child>button{font-size:var(--font-size-16) !important;line-height:1.3 !important}
+html body #app.thm .wrap .mainc.skp1>.side>.sec-h:first-child{flex-wrap:wrap;align-items:center;gap:8px 10px}
+html body #app.thm .wrap .mainc.skp2>.side>.sec-h:first-child>.cnt{width:fit-content}
+/* フレンド対戦(スマホ):デッキを変える欄が絵の横で狭く、名前が切れていた → 絵と名前の下に、横いっぱいで出す */
+@media (max-width:600px){
+#app.thm .thnetd{display:grid;grid-template-columns:40% minmax(0,1fr);column-gap:12px;align-items:center}
+#app.thm .thnetd>div{display:contents}
+#app.thm .thnetd i{width:auto;grid-column:1;grid-row:1/span 2}
+#app.thm .thnetd small{grid-column:2;align-self:end}
+#app.thm .thnetd b{grid-column:2;align-self:start}
+#app.thm .thnetd .fld{grid-column:1/-1}
+}
 </style>
 </head><body><div id="app"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
@@ -4320,8 +4340,9 @@ TUT.push({t:"便利な機能",d:"ルール早見・攻撃力の内訳・効果�
 
 
 // ===== 第3回の追加(2026-11-20):バージョン表示・効果の順番・ターン終了の確認・キー操作・ログ・管理機能 =====
-const APP_VER="2026.12.07f";
+const APP_VER="2026.12.07g";
 const CHG=[
+ {v:"2026.12.07g",d:"2026-12-07",l:["メニュー画面の設定で、選ぶ欄(セレクト)が灰色で読みにくかったのを、対戦中の設定と同じ白い箱にした","案1の「白」:スマホのデッキ編集で、上の帯の「←」とデッキ名、下の帯の枚数が見えなかったのを直した","案1・案2:「自分のデッキ」などの見出しの横の数と「新規作成」ボタンが大きくなりすぎていたのを直した","フレンド対戦(スマホ):「デッキを変える」の欄が狭く、デッキ名が切れていたのを、横いっぱいにした"]},
  {v:"2026.12.07f",d:"2026-12-07",l:["チュートリアル:章の始めに、手札に無いカード(りんくう賑わいの使者)が引いたように飛んできたり、第4章で画面の真ん中に出たまま消えなかったりした不具合を直した"]},
  {v:"2026.12.07e",d:"2026-12-07",l:["メニュー画面の設定に「✕ 閉じる」ボタンを追加(対戦中の設定と同じ形)"]},
  {v:"2026.12.07d",d:"2026-12-07",l:["デザインの試し:切り替えボタンを、どのページでもヘッダーのすぐ下に置くようにした。案1・案2を選ぶと、ホーム以外のページにも Juice の案の作り(ページの頭の見出しとカード、枠の形、見出しの置き方)が付く。対戦画面は欄の形と「ターン終了」ボタンが変わる(テスト版だけ)"]},
