@@ -120,8 +120,8 @@ textarea{width:100%;min-width:220px}
 .tut-s{margin:8px 0;font-size:14px;line-height:1.7}.tut-bt{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.tut-bt button{background:#fff;color:#3b2a00;border-color:#e3c76d}.tut-bt button.p{background:#d98f00;border-color:#d98f00;color:#fff}
 .tut-hint{font-size:12px;font-weight:700;color:#8a5a00}.tut-x{margin-left:auto}
 .tutb.nudge{animation:tnud .4s}@keyframes tnud{0%,100%{transform:none}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
-.tut-hl{outline:3px solid #ffcc33!important;outline-offset:3px;box-shadow:0 0 0 6px rgba(255,204,51,.35);animation:thl 1.2s ease-in-out infinite;position:relative;z-index:2}
-@keyframes thl{50%{box-shadow:0 0 0 11px rgba(255,204,51,.12)}}@media (prefers-reduced-motion:reduce){.tut-hl,.tutb.nudge{animation:none}}
+.tut-hl{outline:4px solid #ffcc33!important;outline-offset:-4px;box-shadow:inset 0 0 0 7px rgba(255,204,51,.35);animation:thl 1.2s ease-in-out infinite;position:relative;z-index:2}
+/* 枠は要素の内側に描く(外側だと、横スクロールする手札や盤面の端で切れるため) */@keyframes thl{50%{box-shadow:inset 0 0 0 12px rgba(255,204,51,.15)}}@media (prefers-reduced-motion:reduce){.tut-hl,.tutb.nudge{animation:none}}
 .lay-sp .tutb{position:fixed;left:8px;right:8px;top:max(8px,env(safe-area-inset-top,0px));z-index:30;padding:8px 10px}.lay-sp .tut-s{font-size:13px;margin:6px 0}.lay-sp .tut-hd img{width:40px;height:40px}
 .tut-top{display:flex;gap:12px;align-items:center;margin-bottom:10px}.tut-top img{width:72px;height:72px;border-radius:50%;object-fit:cover;border:2px solid #f2b705;flex:none}
 .tut-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px}
