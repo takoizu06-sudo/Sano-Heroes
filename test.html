@@ -2984,7 +2984,7 @@ let TUTS=null;
 const tutStep=()=>TUTS&&TUT[TUTS.ch]?TUT[TUTS.ch].steps[TUTS.step]:null;
 function tutDone(){try{return JSON.parse(localStorage.getItem("sano_tut")||"[]")}catch(e){return[]}}
 function tutMark(ch){const d=tutDone();if(!d.includes(ch)){d.push(ch);try{localStorage.setItem("sano_tut",JSON.stringify(d))}catch(e){}}}
-function tset(sp){cfg={p0:sp.p0.pj||40,p1:sp.p1.pj||40,first:0,ctl:["human","human"],d0:Array(20).fill(41),d1:Array(20).fill(41)};newGame();G.tut=true;hist=[];sel=null;UI.view=null;UI.det=null;
+function tset(sp){cfg={p0:sp.p0.pj||40,p1:sp.p1.pj||40,first:0,ctl:["human","human"],d0:Array(20).fill(41),d1:Array(20).fill(41)};newGame();G.tut=true;/* 準備で配った手札にドローの演出を出さない(章の手札に無いカードが飛んだり、中央に残ったりするため) */FXQ=FXQ.filter(o=>o.k!=="draw");UI.drw=null;hist=[];sel=null;UI.view=null;UI.det=null;
  G.t=sp.t||3;G.a=0;
  [0,1].forEach(i=>{const s=sp["p"+i],p=G.p[i];p.pj=s.pj||40;p.hand=[...(s.hand||[])];p.deck=s.deck?[...s.deck]:Array(10).fill(25);p.life=Array(s.life??5).fill(41);p.disc=[...(s.disc||[])];
   p.pw=Array(s.pw||0).fill(0).map((_,k)=>({c:s.pwc?s.pwc[k]:41,u:false}));p.pd=0;
@@ -4317,8 +4317,9 @@ TUT.push({t:"便利な機能",d:"ルール早見・攻撃力の内訳・効果�
 
 
 // ===== 第3回の追加(2026-11-20):バージョン表示・効果の順番・ターン終了の確認・キー操作・ログ・管理機能 =====
-const APP_VER="2026.12.07d";
+const APP_VER="2026.12.07e";
 const CHG=[
+ {v:"2026.12.07e",d:"2026-12-07",l:["チュートリアル:章の始めに、手札に無いカード(りんくう賑わいの使者)が引いたように飛んできたり、第4章で画面の真ん中に出たまま消えなかったりした不具合を直した"]},
  {v:"2026.12.07d",d:"2026-12-07",l:["デザインの試し:切り替えボタンを、どのページでもヘッダーのすぐ下に置くようにした。案1・案2を選ぶと、ホーム以外のページにも Juice の案の作り(ページの頭の見出しとカード、枠の形、見出しの置き方)が付く。対戦画面は欄の形と「ターン終了」ボタンが変わる(テスト版だけ)"]},
  {v:"2026.12.07c",d:"2026-12-07",l:["チュートリアルの左の欄(カードの説明)を、ふつうの対戦と同じ広さにした。文字が大きく、読みやすくなった(PC)"]},
  {v:"2026.12.07b",d:"2026-12-07",l:["セレクト・チェックボックス・入力欄を、デジタル庁デザインシステムの部品(公式のコード)の見た目にした(テスト版だけ)。白い箱に濃い文字、チェックボックスは少し大きく"]},
@@ -4884,7 +4885,7 @@ function fxDrawShow(r,face,pi,dl,c){dl=dl||0;const D=fxDur(1350);if(!r||!D||type
  const w0=Math.min(r.w,90),h0=w0*88/63,W=Math.min(200,innerWidth*.22),H=W*88/63,cx=innerWidth/2,cy=Math.max(H/2+20,innerHeight*.52);
  const g=document.createElement("div");g.className="fxghost fxdraw";g.style.backgroundImage=face;Object.assign(g.style,{left:(cx-W/2)+"px",top:(cy-H/2)+"px",width:W+"px",height:H+"px"});
  const sx=(r.l+r.w/2)-cx,sy=(r.t+r.h/2)-cy,s0=w0/W;document.body.appendChild(g);
- const hz=[...document.querySelectorAll(".handz .card.hc.hdrw")].pop()||document.querySelector(".handz .card.hc:last-of-type")||handOf(pi);let tx=0,ty=innerHeight*.4,ts=.5;
+ const hz=[...document.querySelectorAll(".handz .card.hc.hdrw")].pop()||document.querySelector(".handz .card.hc:last-of-type")||document.querySelector(".handz");let tx=0,ty=innerHeight*.4,ts=.5;
  if(hz){const t=hz.getBoundingClientRect();tx=t.left+t.width/2-cx;ty=t.top+t.height/2-cy;ts=Math.max(.3,t.width/W)}
  try{g.animate([{transform:`translate(${sx}px,${sy}px) scale(${s0}) rotateY(180deg)`,filter:"brightness(.3)",offset:0},{transform:"none",filter:"brightness(1)",offset:.28},{transform:"none",offset:.72},{transform:`translate(${tx}px,${ty}px) scale(${ts})`,opacity:.6,offset:1}],{duration:D,delay:dl,easing:"ease-in-out",fill:"both"})}catch(e){}
  if(c)c.until=Math.max(c.until,Date.now()+D+dl+400);setTimeout(()=>{g.remove();try{drwDone(c)}catch(e){}},D+dl)}
