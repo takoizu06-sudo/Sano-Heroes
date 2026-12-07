@@ -1370,12 +1370,12 @@ body.thm{background-image:radial-gradient(1100px 520px at 50% -8%,rgba(88,93,100
 .tutb .tut-s b{font-weight:800;color:#8a4b00}#app.th-h .sidec .tutb .tut-s b{color:#ffd66b}
 .tutb .tut-ch{font-size:14px}.tutb .tut-bt{gap:8px}.tutb .tut-bt button{min-height:40px;padding:8px 18px}
 .tutb{padding:14px 16px}
-#app.th-h.lay-pc.tutg .game{grid-template-columns:240px minmax(0,1fr) 320px}
-#app.th-h.lay-pc.tutg{--thH:max(150px,min(calc((100dvh - 96px)/2.2),calc((100vw - 240px - 320px - 110px)/2.06)))}
+#app.th-h.lay-pc.tutg .game{grid-template-columns:clamp(300px,28vw,420px) minmax(0,1fr) 320px}
+#app.th-h.lay-pc.tutg{--thH:max(150px,min(calc((100dvh - 96px)/2.2),calc((100vw - clamp(300px,28vw,420px) - 320px - 110px)/2.06)))}
 #app.th-h.lay-pc.tutg .thoh{right:calc(320px + 30px)}
-#app.th-h.lay-pc.tutg .handz{max-width:calc(100vw - 680px)}
+#app.th-h.lay-pc.tutg .handz{max-width:calc(100vw - clamp(300px,28vw,420px) - 440px)}
 #app.th-h.lay-pc.tutg .sidec{padding-top:64px}
-@media (max-width:1250px){#app.th-h.lay-pc.tutg .game{grid-template-columns:200px minmax(0,1fr) 270px}#app.th-h.lay-pc.tutg{--thH:max(150px,min(calc((100dvh - 96px)/2.2),calc((100vw - 200px - 270px - 90px)/2.06)))}#app.th-h.lay-pc.tutg .thoh{right:300px}#app.th-h.lay-pc.tutg .handz{max-width:calc(100vw - 580px)}.lay-pc .tutb .tut-s{font-size:14px}}
+@media (max-width:1250px){#app.th-h.lay-pc.tutg .game{grid-template-columns:clamp(280px,28vw,350px) minmax(0,1fr) 270px}#app.th-h.lay-pc.tutg{--thH:max(150px,min(calc((100dvh - 96px)/2.2),calc((100vw - clamp(280px,28vw,350px) - 270px - 90px)/2.06)))}#app.th-h.lay-pc.tutg .thoh{right:300px}#app.th-h.lay-pc.tutg .handz{max-width:calc(100vw - clamp(280px,28vw,350px) - 380px)}.lay-pc .tutb .tut-s{font-size:14px}}
 .lay-pc:not(.th-h) .tutb .tut-s{font-size:14px}
 .lay-sp .tutb,#app.spg .game>.tutb{padding:10px 12px}
 .lay-sp .tutb .tut-s,#app.spg .game>.tutb .tut-s{font-size:14px;line-height:1.7;margin:8px 0 10px;letter-spacing:.01em}
@@ -3847,8 +3847,9 @@ TUT.push({t:"便利な機能",d:"ルール早見・攻撃力の内訳・効果�
 
 
 // ===== 第3回の追加(2026-11-20):バージョン表示・効果の順番・ターン終了の確認・キー操作・ログ・管理機能 =====
-const APP_VER="2026.12.07a";
+const APP_VER="2026.12.07b";
 const CHG=[
+ {v:"2026.12.07b",d:"2026-12-07",l:["チュートリアルの左の欄(カードの説明)を、ふつうの対戦と同じ広さにした。文字が大きく、読みやすくなった(PC)"]},
  {v:"2026.12.07a",d:"2026-12-07",l:["デザインの試し(現行・案1・案2、案1の背景)を、ホームだけでなく全部のページと対戦画面にも当てるようにした(テスト版だけ)。各ページの上でも切り替えられる。カード図鑑の本と対戦の盤面の絵はそのまま"]},
  {v:"2026.12.05j",d:"2026-12-05",l:["案1の背景色を選べるようにした(テスト版だけ)。案1を選ぶと出る「案1の背景」で、今の紺・墨色の紺・グレー・白を切り替えられる"]},
  {v:"2026.12.05i",d:"2026-12-05",l:["ホームのデザインを試せるようにした(テスト版だけ)。ホームの上の「デザインの試し」で、現行・案1・案2を切り替えられる。案1は明るめの紺に白の大きな「CPU対戦」、案2は黒に近い地に青の指し色と格子のメニュー"]},
@@ -5335,8 +5336,8 @@ let THUP=false;UI.thHand="c";try{UI.thHand=localStorage.getItem("sano_hand")==="
 if(typeof document!=="undefined"){
  const st=document.createElement("style");st.textContent=`
 #app.th-h.lay-pc.thhA{--thH:max(150px,min(calc((100dvh - 16vh - 70px)/2.2),calc((100vw - 260px - 184px - 110px)/2.06)))}
-#app.th-h.lay-pc.thhA.tutg{--thH:max(150px,min(calc((100dvh - 16vh - 70px)/2.2),calc((100vw - 240px - 320px - 110px)/2.06)))}
-@media (max-width:1250px){#app.th-h.lay-pc.thhA{--thH:max(150px,min(calc((100dvh - 16vh - 70px)/2.2),calc((100vw - 210px - 150px - 90px)/2.06)))}#app.th-h.lay-pc.thhA.tutg{--thH:max(150px,min(calc((100dvh - 16vh - 70px)/2.2),calc((100vw - 200px - 270px - 90px)/2.06)))}}
+#app.th-h.lay-pc.thhA.tutg{--thH:max(150px,min(calc((100dvh - 16vh - 70px)/2.2),calc((100vw - clamp(300px,28vw,420px) - 320px - 110px)/2.06)))}
+@media (max-width:1250px){#app.th-h.lay-pc.thhA{--thH:max(150px,min(calc((100dvh - 16vh - 70px)/2.2),calc((100vw - 210px - 150px - 90px)/2.06)))}#app.th-h.lay-pc.thhA.tutg{--thH:max(150px,min(calc((100dvh - 16vh - 70px)/2.2),calc((100vw - clamp(280px,28vw,350px) - 270px - 90px)/2.06)))}}
 #app.th-h.lay-pc.thhA .boardc{justify-content:flex-start;padding-bottom:calc(16vh + 6px)}
 #app.th-h.lay-pc.thhA .handz .card.hc:not(:hover):not(.sel){transform:translateY(calc(-4px + var(--hy,0px))) rotate(var(--hr,0deg))}
 #app.th-h.lay-pc.thhC .handz .card.hc{transition:transform .2s}
