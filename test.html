@@ -1780,12 +1780,7 @@ body.thm{background-image:radial-gradient(1100px 520px at 50% -8%,rgba(88,93,100
 .tutb .tut-s b{font-weight:800;color:#8a4b00}#app.th-h .sidec .tutb .tut-s b{color:#ffd66b}
 .tutb .tut-ch{font-size:14px}.tutb .tut-bt{gap:8px}.tutb .tut-bt button{min-height:40px;padding:8px 18px}
 .tutb{padding:14px 16px}
-#app.th-h.lay-pc.tutg .game{grid-template-columns:clamp(300px,28vw,420px) minmax(0,1fr) 320px}
-#app.th-h.lay-pc.tutg{--thH:max(150px,min(calc((100dvh - 96px)/2.2),calc((100vw - clamp(300px,28vw,420px) - 320px - 110px)/2.06)))}
-#app.th-h.lay-pc.tutg .thoh{right:calc(320px + 30px)}
-#app.th-h.lay-pc.tutg .handz{max-width:calc(100vw - clamp(300px,28vw,420px) - 440px)}
-#app.th-h.lay-pc.tutg .sidec{padding-top:64px}
-@media (max-width:1250px){#app.th-h.lay-pc.tutg .game{grid-template-columns:clamp(280px,28vw,350px) minmax(0,1fr) 270px}#app.th-h.lay-pc.tutg{--thH:max(150px,min(calc((100dvh - 96px)/2.2),calc((100vw - clamp(280px,28vw,350px) - 270px - 90px)/2.06)))}#app.th-h.lay-pc.tutg .thoh{right:300px}#app.th-h.lay-pc.tutg .handz{max-width:calc(100vw - clamp(280px,28vw,350px) - 380px)}.lay-pc .tutb .tut-s{font-size:14px}}
+@media (max-width:1250px){.lay-pc .tutb .tut-s{font-size:14px}}
 .lay-pc:not(.th-h) .tutb .tut-s{font-size:14px}
 .lay-sp .tutb,#app.spg .game>.tutb{padding:10px 12px}
 .lay-sp .tutb .tut-s,#app.spg .game>.tutb .tut-s{font-size:14px;line-height:1.7;margin:8px 0 10px;letter-spacing:.01em}
@@ -4354,7 +4349,7 @@ TUT.push({t:"便利な機能",d:"ルール早見・攻撃力の内訳・効果�
 // ===== 第3回の追加(2026-11-20):バージョン表示・効果の順番・ターン終了の確認・キー操作・ログ・管理機能 =====
 const APP_VER="2026.12.07i";
 const CHG=[
- {v:"2026.12.07i",d:"2026-12-07",l:["チュートリアルで、注目させる場所の黄色い枠が、手札の端や盤面の端で切れていたのを直した(枠を内側に描くようにした)"]},
+ {v:"2026.12.07i",d:"2026-12-07",l:["チュートリアルで、注目させる場所の黄色い枠が、手札の端や盤面の端で切れていたのを直した(枠を内側に描くようにした)","PCのチュートリアル:説明を右上に固定せず、光っている場所の近くに矢印つきの吹き出しで出すようにした(光っている場所や置き先には重ねない)。右の欄は普段の対戦と同じ幅に戻した"]},
  {v:"2026.12.07h",d:"2026-12-07",l:["デザインの切り替えの見出しを「デザイン案」にした。選んでいる案はボタンが塗りつぶされて「✓」が付き、下に「選択中:〜」と出る(テスト版だけ)"]},
  {v:"2026.12.07g",d:"2026-12-07",l:["メニュー画面の設定で、選ぶ欄(セレクト)が灰色で読みにくかったのを、対戦中の設定と同じ白い箱にした","案1の「白」:スマホのデッキ編集で、上の帯の「←」とデッキ名、下の帯の枚数が見えなかったのを直した","案1・案2:「自分のデッキ」などの見出しの横の数と「新規作成」ボタンが大きくなりすぎていたのを直した","フレンド対戦(スマホ):「デッキを変える」の欄が狭く、デッキ名が切れていたのを、横いっぱいにした"]},
  {v:"2026.12.07f",d:"2026-12-07",l:["チュートリアル:章の始めに、手札に無いカード(りんくう賑わいの使者)が引いたように飛んできたり、第4章で画面の真ん中に出たまま消えなかったりした不具合を直した"]},
@@ -5868,8 +5863,7 @@ let THUP=false;UI.thHand="c";try{UI.thHand=localStorage.getItem("sano_hand")==="
 if(typeof document!=="undefined"){
  const st=document.createElement("style");st.textContent=`
 #app.th-h.lay-pc.thhA{--thH:max(150px,min(calc((100dvh - 16vh - 70px)/2.2),calc((100vw - 260px - 184px - 110px)/2.06)))}
-#app.th-h.lay-pc.thhA.tutg{--thH:max(150px,min(calc((100dvh - 16vh - 70px)/2.2),calc((100vw - clamp(300px,28vw,420px) - 320px - 110px)/2.06)))}
-@media (max-width:1250px){#app.th-h.lay-pc.thhA{--thH:max(150px,min(calc((100dvh - 16vh - 70px)/2.2),calc((100vw - 210px - 150px - 90px)/2.06)))}#app.th-h.lay-pc.thhA.tutg{--thH:max(150px,min(calc((100dvh - 16vh - 70px)/2.2),calc((100vw - clamp(280px,28vw,350px) - 270px - 90px)/2.06)))}}
+@media (max-width:1250px){#app.th-h.lay-pc.thhA{--thH:max(150px,min(calc((100dvh - 16vh - 70px)/2.2),calc((100vw - 210px - 150px - 90px)/2.06)))}}
 #app.th-h.lay-pc.thhA .boardc{justify-content:flex-start;padding-bottom:calc(16vh + 6px)}
 #app.th-h.lay-pc.thhA .handz .card.hc:not(:hover):not(.sel){transform:translateY(calc(-4px + var(--hy,0px))) rotate(var(--hr,0deg))}
 #app.th-h.lay-pc.thhC .handz .card.hc{transition:transform .2s}
@@ -5941,5 +5935,41 @@ if(typeof document!=="undefined"&&typeof MutationObserver!=="undefined"){
  new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes)scan(n)}).observe(document.documentElement,{childList:true,subtree:true});
  scan(document.body);
 }
+// PCのチュートリアル:説明の箱を、光っている場所の近くに、矢印つきの吹き出しとして出す(2026-12-07)
+// 光っている場所(と、ドラッグで置く先)には重ねない。光る場所が無い説明は盤面の真ん中に出す。スマホは今のまま(上に出す)
+function tutPop(){if(typeof document==="undefined")return;const AP=$("#app"),tb=AP&&AP.querySelector(".game #tutb");if(!tb)return;
+ const pc=G&&G.tut&&!AP.classList.contains("lay-sp")&&!AP.classList.contains("spg");tb.classList.toggle("tutpop",!!pc);if(!pc){tb.style.left=tb.style.top="";return}
+ const vw=document.documentElement.clientWidth,vh=innerHeight,M=10,GAP=16,vis=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.height>0&&r.bottom>0&&r.top<vh&&r.right>0&&r.left<vw};
+ const un=els=>{let R=null;els.forEach(e=>{const r=e.getBoundingClientRect(),c={l:Math.max(0,r.left),t:Math.max(0,r.top),r:Math.min(vw,r.right),b:Math.min(vh,r.bottom)};R=R?{l:Math.min(R.l,c.l),t:Math.min(R.t,c.t),r:Math.max(R.r,c.r),b:Math.max(R.b,c.b)}:c});return R};
+ const st=tutStep(),hl=[...AP.querySelectorAll(".tut-hl")].filter(e=>e!==tb&&!tb.contains(e)&&vis(e));let to=[];try{if(st&&st.drag)to=[...AP.querySelectorAll(st.drag.to)].filter(vis)}catch(e){}
+ const T=un(hl),A=un(hl.concat(to)),w=tb.offsetWidth,h=tb.offsetHeight;let x,y,side="";
+ if(!A){const bc=AP.querySelector(".boardc")||AP;const b=bc.getBoundingClientRect();x=b.left+(b.width-w)/2;y=Math.max(b.top,0)+(Math.min(b.bottom,vh)-Math.max(b.top,0)-h)/2}
+ else{const cx=(A.l+A.r)/2,cy=(A.t+A.b)/2,cl=(v,a,b)=>Math.max(a,Math.min(b,v));
+  // 向き(右・左・上・下)ごとに、真ん中・端そろえの3か所を試す。光る場所(とドラッグの置き先)に重ならず画面に収まるもののうち、
+  // 攻撃できる相手(赤い点線)・選んでいるカード・手札・ボタンに重なりが少なく、余裕のある所を選ぶ
+  const yc=[cy-h/2,A.t,A.b-h].map(v=>cl(v,M,vh-h-M)),xc=[cx-w/2,A.l,A.r-w].map(v=>cl(v,M,vw-w-M)),cs=[];
+  yc.forEach((v,i)=>{cs.push({s:"r",room:vw-A.r-GAP-M-w,x:A.r+GAP,y:v,k:i},{s:"l",room:A.l-GAP-M-w,x:A.l-GAP-w,y:v,k:i})});
+  xc.forEach((v,i)=>{cs.push({s:"t",room:A.t-GAP-M-h,x:v,y:A.t-GAP-h,k:i},{s:"b",room:vh-A.b-GAP-M-h,x:v,y:A.b+GAP,k:i})});
+  const sec=[...AP.querySelectorAll(".tg,.sel,.actb,.handz .card,button")].filter(e=>!e.classList.contains("tut-hl")&&!tb.contains(e)&&vis(e)).map(e=>e.getBoundingClientRect());
+  const ovr=(x,y,r)=>Math.max(0,Math.min(x+w,r.right)-Math.max(x,r.left))*Math.max(0,Math.min(y+h,r.bottom)-Math.max(y,r.top));
+  cs.forEach(c=>{c.pen=sec.reduce((a,r)=>a+ovr(c.x,c.y,r),0)});
+  const ok=cs.filter(c=>c.room>=0).sort((a,b)=>(a.pen-b.pen)||(a.k-b.k)||(b.room-a.room))[0];
+  // どこにも収まらなければ(光る場所が離れて何か所もあるときなど)、画面の中で、光る場所に重ならず、ほかへの重なりも少ない所(矢印なし)
+  if(ok){x=ok.x;y=ok.y;side=ok.s}else{const hr=hl.concat(to).map(e=>e.getBoundingClientRect());let bs=1/0;
+   for(let gy=M;gy<=vh-h-M+1;gy+=16)for(let gx=M;gx<=vw-w-M+1;gx+=16){const sc=hr.reduce((a,r)=>a+ovr(gx,gy,r),0)*1000+sec.reduce((a,r)=>a+ovr(gx,gy,r),0);if(sc<bs){bs=sc;x=gx;y=gy}}}}
+ x=Math.max(M,Math.min(vw-w-M,x));y=Math.max(M,Math.min(vh-h-M,y));
+ tb.style.left=x+"px";tb.style.top=y+"px";const g=tb.getBoundingClientRect();if(Math.abs(g.left-x)>1||Math.abs(g.top-y)>1){tb.style.left=(2*x-g.left)+"px";tb.style.top=(2*y-g.top)+"px"}
+ // 矢印は、光っている場所の真ん中を指す
+ tb.dataset.side=side;if(side&&T){const P=side==="r"||side==="l"?Math.max(22,Math.min(h-22,(T.t+T.b)/2-y)):Math.max(22,Math.min(w-22,(T.l+T.r)/2-x));tb.style.setProperty("--tpa",P+"px")}}
+{const R1=render;render=function(){R1.apply(this,arguments);try{tutPop()}catch(e){}}}
+if(typeof window!=="undefined"){let tq=0;const re=()=>{cancelAnimationFrame(tq);tq=requestAnimationFrame(()=>{try{tutPop()}catch(e){}})};addEventListener("resize",re);addEventListener("scroll",re,true)}
+if(typeof document!=="undefined"){const s=document.createElement("style");s.textContent=`
+#app .game .tutb.tutpop{position:fixed;z-index:60;width:min(340px,calc(100vw - 20px));margin:0;box-shadow:0 10px 28px rgba(40,25,0,.35)}
+#app .game .tutb.tutpop::after{content:"";position:absolute;width:16px;height:16px;background:inherit;border:2px solid;border-color:inherit;transform:rotate(45deg);display:none}
+#app .game .tutb.tutpop[data-side=r]::after{display:block;left:-10px;top:calc(var(--tpa) - 8px);border-top:0;border-right:0}
+#app .game .tutb.tutpop[data-side=l]::after{display:block;right:-10px;top:calc(var(--tpa) - 8px);border-bottom:0;border-left:0}
+#app .game .tutb.tutpop[data-side=t]::after{display:block;bottom:-10px;left:calc(var(--tpa) - 8px);border-top:0;border-left:0}
+#app .game .tutb.tutpop[data-side=b]::after{display:block;top:-10px;left:calc(var(--tpa) - 8px);border-bottom:0;border-right:0}`;document.head.appendChild(s)}
+
 render();
 </script></body></html>
