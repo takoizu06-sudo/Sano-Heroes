@@ -13,6 +13,413 @@ document.addEventListener("click",e=>{const b=e.target&&e.target.closest&&e.targ
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" media="print" onload="this.media='all'">
 <style id="dads-tokens">/* デジタル庁デザインシステムのデザイントークン(@digital-go-jp/design-tokens 2.1.0、MIT License、Copyright (c) 2023 デジタル庁)。vendor/dads/tokens.css から tools/dads_sync.py で埋め込む。ここは直さない */
 :root{--color-primitive-blue-50: #e8f1fe;--color-primitive-blue-100: #d9e6ff;--color-primitive-blue-200: #c5d7fb;--color-primitive-blue-300: #9db7f9;--color-primitive-blue-400: #7096f8;--color-primitive-blue-500: #4979f5;--color-primitive-blue-600: #3460fb;--color-primitive-blue-700: #264af4;--color-primitive-blue-800: #0031d8;--color-primitive-blue-900: #0017c1;--color-primitive-blue-1000: #00118f;--color-primitive-blue-1100: #000071;--color-primitive-blue-1200: #000060;--color-primitive-light-blue-50: #f0f9ff;--color-primitive-light-blue-100: #dcf0ff;--color-primitive-light-blue-200: #c0e4ff;--color-primitive-light-blue-300: #97d3ff;--color-primitive-light-blue-400: #57b8ff;--color-primitive-light-blue-500: #39abff;--color-primitive-light-blue-600: #008bf2;--color-primitive-light-blue-700: #0877d7;--color-primitive-light-blue-800: #0066be;--color-primitive-light-blue-900: #0055ad;--color-primitive-light-blue-1000: #00428c;--color-primitive-light-blue-1100: #00316a;--color-primitive-light-blue-1200: #00234b;--color-primitive-cyan-50: #e9f7f9;--color-primitive-cyan-100: #c8f8ff;--color-primitive-cyan-200: #99f2ff;--color-primitive-cyan-300: #79e2f2;--color-primitive-cyan-400: #2bc8e4;--color-primitive-cyan-500: #01b7d6;--color-primitive-cyan-600: #00a3bf;--color-primitive-cyan-700: #008da6;--color-primitive-cyan-800: #008299;--color-primitive-cyan-900: #006f83;--color-primitive-cyan-1000: #006173;--color-primitive-cyan-1100: #004c59;--color-primitive-cyan-1200: #003741;--color-primitive-green-50: #e6f5ec;--color-primitive-green-100: #c2e5d1;--color-primitive-green-200: #9bd4b5;--color-primitive-green-300: #71c598;--color-primitive-green-400: #51b883;--color-primitive-green-500: #2cac6e;--color-primitive-green-600: #259d63;--color-primitive-green-700: #1d8b56;--color-primitive-green-800: #197a4b;--color-primitive-green-900: #115a36;--color-primitive-green-1000: #0c472a;--color-primitive-green-1100: #08351f;--color-primitive-green-1200: #032213;--color-primitive-lime-50: #ebfad9;--color-primitive-lime-100: #d0f5a2;--color-primitive-lime-200: #c0f354;--color-primitive-lime-300: #ade830;--color-primitive-lime-400: #9ddd15;--color-primitive-lime-500: #8cc80c;--color-primitive-lime-600: #7eb40d;--color-primitive-lime-700: #6fa104;--color-primitive-lime-800: #618e00;--color-primitive-lime-900: #507500;--color-primitive-lime-1000: #3e5a00;--color-primitive-lime-1100: #2c4100;--color-primitive-lime-1200: #1e2d00;--color-primitive-yellow-50: #fbf5e0;--color-primitive-yellow-100: #fff0b3;--color-primitive-yellow-200: #ffe380;--color-primitive-yellow-300: #ffd43d;--color-primitive-yellow-400: #ffc700;--color-primitive-yellow-500: #ebb700;--color-primitive-yellow-600: #d2a400;--color-primitive-yellow-700: #b78f00;--color-primitive-yellow-800: #a58000;--color-primitive-yellow-900: #927200;--color-primitive-yellow-1000: #806300;--color-primitive-yellow-1100: #6e5600;--color-primitive-yellow-1200: #604b00;--color-primitive-orange-50: #ffeee2;--color-primitive-orange-100: #ffdfca;--color-primitive-orange-200: #ffc199;--color-primitive-orange-300: #ffa66d;--color-primitive-orange-400: #ff8d44;--color-primitive-orange-500: #ff7628;--color-primitive-orange-600: #fb5b01;--color-primitive-orange-700: #e25100;--color-primitive-orange-800: #c74700;--color-primitive-orange-900: #ac3e00;--color-primitive-orange-1000: #8b3200;--color-primitive-orange-1100: #6d2700;--color-primitive-orange-1200: #541e00;--color-primitive-red-50: #fdeeee;--color-primitive-red-100: #ffdada;--color-primitive-red-200: #ffbbbb;--color-primitive-red-300: #ff9696;--color-primitive-red-400: #ff7171;--color-primitive-red-500: #ff5454;--color-primitive-red-600: #fe3939;--color-primitive-red-700: #fa0000;--color-primitive-red-800: #ec0000;--color-primitive-red-900: #ce0000;--color-primitive-red-1000: #a90000;--color-primitive-red-1100: #850000;--color-primitive-red-1200: #620000;--color-primitive-magenta-50: #f3e5f4;--color-primitive-magenta-100: #ffd0ff;--color-primitive-magenta-200: #ffaeff;--color-primitive-magenta-300: #ff8eff;--color-primitive-magenta-400: #f661f6;--color-primitive-magenta-500: #f137f1;--color-primitive-magenta-600: #db00db;--color-primitive-magenta-700: #c000c0;--color-primitive-magenta-800: #aa00aa;--color-primitive-magenta-900: #8b008b;--color-primitive-magenta-1000: #6c006c;--color-primitive-magenta-1100: #500050;--color-primitive-magenta-1200: #3b003b;--color-primitive-purple-50: #f1eafa;--color-primitive-purple-100: #ecddff;--color-primitive-purple-200: #ddc2ff;--color-primitive-purple-300: #cda6ff;--color-primitive-purple-400: #bb87ff;--color-primitive-purple-500: #a565f8;--color-primitive-purple-600: #8843e1;--color-primitive-purple-700: #6f23d0;--color-primitive-purple-800: #5c10be;--color-primitive-purple-900: #5109ad;--color-primitive-purple-1000: #41048e;--color-primitive-purple-1100: #30016c;--color-primitive-purple-1200: #21004b;--color-neutral-white: #ffffff;--color-neutral-black: #000000;--color-neutral-solid-gray-50: #f2f2f2;--color-neutral-solid-gray-100: #e6e6e6;--color-neutral-solid-gray-200: #cccccc;--color-neutral-solid-gray-300: #b3b3b3;--color-neutral-solid-gray-400: #999999;--color-neutral-solid-gray-420: #949494;--color-neutral-solid-gray-500: #7f7f7f;--color-neutral-solid-gray-536: #767676;--color-neutral-solid-gray-600: #666666;--color-neutral-solid-gray-700: #4d4d4d;--color-neutral-solid-gray-800: #333333;--color-neutral-solid-gray-900: #1a1a1a;--color-neutral-opacity-gray-50: rgba(0, 0, 0, 0.05);--color-neutral-opacity-gray-100: rgba(0, 0, 0, 0.1);--color-neutral-opacity-gray-200: rgba(0, 0, 0, 0.2);--color-neutral-opacity-gray-300: rgba(0, 0, 0, 0.3);--color-neutral-opacity-gray-400: rgba(0, 0, 0, 0.4);--color-neutral-opacity-gray-420: rgba(0, 0, 0, 0.42);--color-neutral-opacity-gray-500: rgba(0, 0, 0, 0.5);--color-neutral-opacity-gray-536: rgba(0, 0, 0, 0.536);--color-neutral-opacity-gray-600: rgba(0, 0, 0, 0.6);--color-neutral-opacity-gray-700: rgba(0, 0, 0, 0.7);--color-neutral-opacity-gray-800: rgba(0, 0, 0, 0.8);--color-neutral-opacity-gray-900: rgba(0, 0, 0, 0.9);--font-weight-400: 400;--font-weight-700: 700;--font-family-sans: 'Noto Sans JP', sans-serif;--font-family-mono: 'Noto Sans Mono', monospace;--font-size-14: 0.875rem;--font-size-16: 1rem;--font-size-17: 1.0625rem;--font-size-18: 1.125rem;--font-size-20: 1.25rem;--font-size-22: 1.375rem;--font-size-24: 1.5rem;--font-size-26: 1.625rem;--font-size-28: 1.75rem;--font-size-32: 2rem;--font-size-36: 2.25rem;--font-size-45: 2.8125rem;--font-size-48: 3rem;--font-size-57: 3.5625rem;--font-size-64: 4rem;--line-height-100: 1;--line-height-120: 1.2;--line-height-130: 1.3;--line-height-140: 1.4;--line-height-150: 1.5;--line-height-160: 1.6;--line-height-170: 1.7;--line-height-175: 1.75;--border-radius-4: 0.25rem;--border-radius-6: 0.375rem;--border-radius-8: 0.5rem;--border-radius-12: 0.75rem;--border-radius-16: 1rem;--border-radius-24: 1.5rem;--border-radius-32: 2rem;--border-radius-full: 624.9375rem;--elevation-1: 0 2px 8px 1px rgba(0,0,0,0.1), 0 1px 5px 0 rgba(0,0,0,0.3);--elevation-2: 0 2px 12px 2px rgba(0,0,0,0.1), 0 1px 6px 0 rgba(0,0,0,0.3);--elevation-3: 0 4px 16px 3px rgba(0,0,0,0.1), 0 1px 6px 0 rgba(0,0,0,0.3);--elevation-4: 0 6px 20px 4px rgba(0,0,0,0.1), 0 2px 6px 0 rgba(0,0,0,0.3);--elevation-5: 0 8px 24px 5px rgba(0,0,0,0.1), 0 2px 10px 0 rgba(0,0,0,0.3);--elevation-6: 0 10px 30px 6px rgba(0,0,0,0.1), 0 3px 12px 0 rgba(0,0,0,0.3);--elevation-7: 0 12px 36px 7px rgba(0,0,0,0.1), 0 3px 14px 0 rgba(0,0,0,0.3);--elevation-8: 0 14px 40px 7px rgba(0,0,0,0.1), 0 3px 16px 0 rgba(0,0,0,0.3);--color-semantic-success-1: var(--color-primitive-green-600);--color-semantic-success-2: var(--color-primitive-green-800);--color-semantic-error-1: var(--color-primitive-red-800);--color-semantic-error-2: var(--color-primitive-red-900);--color-semantic-warning-yellow-1: var(--color-primitive-yellow-700);--color-semantic-warning-yellow-2: var(--color-primitive-yellow-900);--color-semantic-warning-orange-1: var(--color-primitive-orange-600);--color-semantic-warning-orange-2: var(--color-primitive-orange-800);--color-key-50: var(--color-primitive-blue-50);--color-key-100: var(--color-primitive-blue-100);--color-key-200: var(--color-primitive-blue-200);--color-key-300: var(--color-primitive-blue-300);--color-key-400: var(--color-primitive-blue-400);--color-key-500: var(--color-primitive-blue-500);--color-key-600: var(--color-primitive-blue-600);--color-key-700: var(--color-primitive-blue-700);--color-key-800: var(--color-primitive-blue-800);--color-key-900: var(--color-primitive-blue-900);--color-key-1000: var(--color-primitive-blue-1000);--color-key-1100: var(--color-primitive-blue-1100);--color-key-1200: var(--color-primitive-blue-1200);}</style>
+<style id="dads-components">/* デジタル庁デザインシステムの部品(design-system-example-components-html bd70c65、MIT License、Copyright (c) 2025 デジタル庁)。vendor/dads/components/ から tools/dads_sync.py で埋め込む。ここは直さない */
+/* select.css */
+.dads-select {
+  display: block;
+  color: var(--color-neutral-solid-gray-800);
+  font-weight: normal;
+  font-size: calc(16 / 16 * 1rem);
+  line-height: 1.7;
+  font-family: var(--font-family-sans);
+  letter-spacing: 0.02em;
+}
+.dads-select__control {
+  position: relative;
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+}
+.dads-select__select {
+  display: inline-block;
+  max-width: 100%;
+  vertical-align: baseline;
+  box-sizing: border-box;
+  border-radius: calc(8 / 16 * 1rem);
+  border: 1px solid var(--color-neutral-solid-gray-600);
+  background-color: var(--color-neutral-white);
+  padding-right: calc(40 / 16 * 1rem);
+  padding-left: calc(16 / 16 * 1rem);
+  color: inherit;
+  font: inherit;
+  line-height: 1;
+  letter-spacing: inherit;
+  appearance: none;
+}
+.dads-select__select[data-size="sm"] {
+  height: calc(40 / 16 * 1rem);
+}
+.dads-select__select[data-size="md"] {
+  height: calc(48 / 16 * 1rem);
+}
+.dads-select__select[data-size="lg"] {
+  height: calc(56 / 16 * 1rem);
+}
+.dads-select__select:focus-visible {
+  outline: calc(4 / 16 * 1rem) solid var(--color-neutral-black);
+  outline-offset: calc(2 / 16 * 1rem);
+  box-shadow: 0 0 0 calc(2 / 16 * 1rem) var(--color-primitive-yellow-300);
+}
+@media (hover: hover) {
+  .dads-select__select:hover {
+    border-color: var(--color-neutral-black);
+  }
+}
+.dads-select__select:is(:user-invalid, [aria-invalid="true"]) {
+  border-color: var(--color-semantic-error-1);
+}
+@media (hover: hover) {
+  .dads-select__select:is(:user-invalid, [aria-invalid="true"]):hover {
+    border-color: var(--color-primitive-red-1000);
+  }
+}
+.dads-select__select:is(:disabled, [aria-disabled="true"]),
+.dads-select__select:is(:disabled, [aria-disabled="true"]):hover {
+  border: 1px solid var(--color-neutral-solid-gray-300);
+  background-color: var(--color-neutral-solid-gray-50);
+  color: var(--color-neutral-solid-gray-420);
+}
+@media (forced-colors: active) {
+  .dads-select__select {
+    color: ButtonText;
+    border-color: ButtonText;
+  }
+  .dads-select__select[aria-disabled="true"],
+  .dads-select__select[aria-disabled="true"]:hover {
+    border-color: GrayText;
+    color: GrayText;
+  }
+}
+.dads-select__chevron {
+  pointer-events: none;
+  position: absolute;
+  top: 0;
+  right: calc(16 / 16 * 1rem);
+  bottom: 0;
+  margin-top: auto;
+  margin-bottom: auto;
+  width: calc(16 / 16 * 1rem);
+  height: calc(16 / 16 * 1rem);
+}
+.dads-select__select:disabled + .dads-select__chevron {
+  color: var(--color-neutral-solid-gray-420);
+}
+@media (forced-colors: active) {
+  .dads-select__chevron {
+    color: ButtonText;
+  }
+  .dads-select__select:disabled + .dads-select__chevron {
+    color: GrayText;
+  }
+}
+.dads-select__error-text {
+  margin: calc(8 / 16 * 1rem) 0 0 0;
+  display: block;
+  color: var(--color-semantic-error-1);
+}
+/* checkbox.css */
+.dads-checkbox {
+  display: flex;
+  align-items: baseline;
+  gap: var(--_gap);
+  width: fit-content;
+}
+.dads-checkbox:has(.dads-checkbox__label:not(:empty)) {
+  padding-top: calc(8 / 16 * 1rem);
+  padding-bottom: calc(8 / 16 * 1rem);
+}
+.dads-checkbox[data-size="sm"] {
+  --_gap: calc(4 / 16 * 1rem);
+  --_checkbox-size: calc(24 / 16 * 1rem);
+  --_checkbox-border-width: calc(2 / 16 * 1rem);
+  --_checkbox-scale: 1;
+  --_checkbox-baseline-offset: calc(3 / 16 * 1rem);
+  --_label-font-size: calc(16 / 16 * 1rem);
+}
+.dads-checkbox[data-size="md"] {
+  --_gap: calc(8 / 16 * 1rem);
+  --_checkbox-size: calc(32 / 16 * 1rem);
+  --_checkbox-border-width: calc(2 / 16 * 1rem);
+  --_checkbox-scale: calc(20 / 14);
+  --_checkbox-baseline-offset: calc(6 / 16 * 1rem);
+  --_label-font-size: calc(16 / 16 * 1rem);
+}
+.dads-checkbox[data-size="lg"] {
+  --_gap: calc(8 / 16 * 1rem);
+  --_checkbox-size: calc(44 / 16 * 1rem);
+  --_checkbox-border-width: calc(3 / 16 * 1rem);
+  --_checkbox-scale: calc(27 / 14);
+  --_checkbox-baseline-offset: calc(10 / 16 * 1rem);
+  --_label-font-size: calc(17 / 16 * 1rem);
+}
+.dads-checkbox__checkbox {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-shrink: 0;
+  width: var(--_checkbox-size);
+  height: var(--_checkbox-size);
+  border-radius: 12.5%;
+}
+.dads-checkbox__checkbox:not(:only-child) {
+  position: relative;
+  top: var(--_checkbox-baseline-offset);
+  margin-top: calc(-1 * var(--_checkbox-baseline-offset));
+  margin-bottom: var(--_checkbox-baseline-offset);
+}
+@media (hover: hover) {
+  .dads-checkbox__checkbox:has(
+    :not(:focus, :disabled, [aria-disabled="true"]):hover
+  ) {
+    background-color: var(--color-neutral-solid-gray-420);
+  }
+}
+.dads-checkbox__input {
+  --_base-color: var(--color-neutral-white);
+  --_accent-color: var(--color-key-900);
+  --_accent-hover-color: var(--color-key-1100);
+  --_border-color: var(--color-neutral-solid-gray-600);
+  --_border-hover-color: var(--color-neutral-black);
+  --_check-color: var(--color-neutral-white);
+  margin: 0;
+  appearance: none;
+  width: 75%;
+  height: 75%;
+  border-radius: calc(2 / 18 * 100%);
+  background-color: var(--_base-color);
+  background-clip: padding-box;
+  border: var(--_checkbox-border-width) solid var(--_border-color);
+}
+.dads-checkbox__input:focus {
+  outline: calc(4 / 16 * 1rem) solid var(--color-neutral-black);
+  outline-offset: calc(2 / 16 * 1rem);
+  box-shadow: 0 0 0 calc(2 / 16 * 1rem) var(--color-primitive-yellow-300);
+}
+@media (hover: hover) {
+  .dads-checkbox__input:not(:disabled, [aria-disabled="true"]):hover {
+    border-color: var(--_border-hover-color);
+  }
+}
+.dads-checkbox__input:is(:checked, :indeterminate) {
+  border-color: var(--_accent-color);
+  background-color: var(--_accent-color);
+}
+@media (hover: hover) {
+  .dads-checkbox__input:is(:checked, :indeterminate):not(
+    :disabled,
+    [aria-disabled="true"]
+  ):hover {
+    border-color: var(--_accent-hover-color);
+    background-color: var(--_accent-hover-color);
+  }
+}
+.dads-checkbox__input::before {
+  display: none;
+  width: calc(14 / 16 * 1rem);
+  height: calc(14 / 16 * 1rem);
+  background-color: var(--_check-color);
+  transform-origin: left top;
+  transform: scale(var(--_checkbox-scale, 1));
+  content: "";
+}
+.dads-checkbox__input:checked::before {
+  display: block;
+  clip-path: path(
+    "M5.6,11.2L12.65,4.15L11.25,2.75L5.6,8.4L2.75,5.55L1.35,6.95L5.6,11.2Z"
+  );
+}
+.dads-checkbox__input:indeterminate::before {
+  display: block;
+  clip-path: path("M2,6h10v2H2Z");
+}
+.dads-checkbox__input[aria-invalid="true"] {
+  --_accent-color: var(--color-semantic-error-1);
+  --_accent-hover-color: var(--color-primitive-red-1000);
+  --_border-color: var(--color-semantic-error-1);
+  --_border-hover-color: var(--color-primitive-red-1000);
+}
+.dads-checkbox__input:is(:disabled, [aria-disabled="true"]) {
+  --_base-color: var(--color-neutral-solid-gray-50);
+  --_accent-color: var(--color-neutral-solid-gray-300);
+  --_accent-hover-color: var(--color-neutral-solid-gray-300);
+  --_border-color: var(--color-neutral-solid-gray-300);
+  --_border-hover-color: var(--color-neutral-solid-gray-300);
+}
+@media (forced-colors: active) {
+  .dads-checkbox__input,
+  .dads-checkbox__input[aria-invalid="true"] {
+    --_accent-color: Highlight;
+    --_accent-hover-color: Highlight;
+    --_border-color: ButtonText;
+    --_border-hover-color: ButtonText;
+    --_check-color: HighlightText;
+  }
+  .dads-checkbox__input:is(:disabled, [aria-disabled="true"]) {
+    --_accent-color: GrayText;
+    --_accent-hover-color: GrayText;
+    --_border-color: GrayText;
+    --_border-hover-color: GrayText;
+    --_check-color: Canvas;
+  }
+}
+.dads-checkbox__label {
+  color: var(--color-neutral-solid-gray-800);
+  font-weight: normal;
+  font-size: var(--_label-font-size);
+  line-height: 1.3;
+  font-family: var(--font-family-sans);
+  letter-spacing: 0;
+}
+/* input-text.css */
+.dads-input-text {
+  display: block;
+  color: var(--color-neutral-solid-gray-800);
+  font-weight: normal;
+  font-size: calc(16 / 16 * 1rem);
+  line-height: 1.7;
+  font-family: var(--font-family-sans);
+  letter-spacing: 0.02em;
+}
+.dads-input-text__input {
+  box-sizing: border-box;
+  max-width: 100%;
+  border: 1px solid var(--color-neutral-solid-gray-600);
+  background-color: var(--color-neutral-white);
+  padding: calc(12 / 16 * 1rem) calc(16 / 16 * 1rem);
+  border-radius: calc(8 / 16 * 1rem);
+  color: var(--color-neutral-solid-gray-900);
+  font: inherit;
+  line-height: 1;
+}
+.dads-input-text__input[data-size="sm"] {
+  height: 2.5rem;
+}
+.dads-input-text__input[data-size="md"] {
+  height: 3rem;
+}
+.dads-input-text__input[data-size="lg"] {
+  height: 3.5rem;
+}
+.dads-input-text__input:read-only:not(:disabled) {
+  border-style: dashed;
+}
+.dads-input-text__input:focus-visible {
+  outline: calc(4 / 16 * 1rem) solid var(--color-neutral-black);
+  outline-offset: calc(2 / 16 * 1rem);
+  box-shadow: 0 0 0 calc(2 / 16 * 1rem) var(--color-primitive-yellow-300);
+}
+@media (hover: hover) {
+  .dads-input-text__input:not(:read-only):hover {
+    border-color: var(--color-neutral-black);
+  }
+}
+.dads-input-text__input:is(:user-invalid, [aria-invalid="true"]) {
+  border-color: var(--color-semantic-error-1);
+}
+@media (hover: hover) {
+  .dads-input-text__input:is(:user-invalid, [aria-invalid="true"]):hover {
+    border-color: var(--color-primitive-red-1000);
+  }
+}
+.dads-input-text__input:is(:disabled, [aria-disabled="true"]),
+.dads-input-text__input:is(:disabled, [aria-disabled="true"]):hover {
+  border-color: var(--color-neutral-solid-gray-300);
+  background-color: var(--color-neutral-solid-gray-50);
+  color: var(--color-neutral-solid-gray-420);
+}
+@media (forced-colors: active) {
+  .dads-input-text__input[aria-disabled="true"],
+  .dads-input-text__input[aria-disabled="true"]:hover {
+    border-color: GrayText;
+    color: GrayText;
+  }
+}
+.dads-input-text__error-text {
+  margin: calc(8 / 16 * 1rem) 0 0 0;
+  display: block;
+  color: var(--color-semantic-error-1);
+}
+/* textarea.css */
+.dads-textarea {
+  display: block;
+  color: var(--color-neutral-solid-gray-800);
+  font-weight: normal;
+  font-size: calc(16 / 16 * 1rem);
+  line-height: 1.7;
+  font-family: var(--font-family-sans);
+  letter-spacing: 0.02em;
+}
+/* テキストの1行目が正しくベースラインとして認識されないSafariへの対応 */
+.dads-textarea::before {
+  margin-bottom: calc(-16 / 16 * 1rem);
+  display: block;
+  height: 0;
+  padding-top: calc(16 / 16 * 1rem);
+  content: "\200B";
+}
+.dads-textarea__textarea {
+  display: block;
+  box-sizing: border-box;
+  max-width: 100%;
+  border: 1px solid var(--color-neutral-solid-gray-600);
+  background-color: var(--color-neutral-white);
+  padding: calc(16 / 16 * 1rem);
+  border-radius: calc(8 / 16 * 1rem);
+  color: var(--color-neutral-solid-gray-900);
+  font: inherit;
+  resize: vertical;
+}
+.dads-textarea__textarea:read-only:not(:disabled) {
+  border-style: dashed;
+}
+.dads-textarea__textarea:focus-visible {
+  outline: calc(4 / 16 * 1rem) solid var(--color-neutral-black);
+  outline-offset: calc(2 / 16 * 1rem);
+  box-shadow: 0 0 0 calc(2 / 16 * 1rem) var(--color-primitive-yellow-300);
+}
+@media (hover: hover) {
+  .dads-textarea__textarea:not(:read-only):hover {
+    border-color: var(--color-neutral-black);
+  }
+}
+.dads-textarea__textarea:is(:user-invalid, [aria-invalid="true"]) {
+  border-color: var(--color-semantic-error-1);
+}
+@media (hover: hover) {
+  .dads-textarea__textarea:is(:user-invalid, [aria-invalid="true"]):hover {
+    border-color: var(--color-primitive-red-1000);
+  }
+}
+.dads-textarea__textarea:is(:disabled, [aria-disabled="true"]),
+.dads-textarea__textarea:is(:disabled, [aria-disabled="true"]):hover {
+  border-color: var(--color-neutral-solid-gray-300);
+  background-color: var(--color-neutral-solid-gray-50);
+  color: var(--color-neutral-solid-gray-420);
+  resize: none;
+}
+@media (forced-colors: active) {
+  .dads-textarea__textarea[aria-disabled="true"],
+  .dads-textarea__textarea[aria-disabled="true"]:hover {
+    border-color: GrayText;
+    color: GrayText;
+  }
+}
+.dads-textarea__error-text {
+  margin: calc(8 / 16 * 1rem) 0 0 0;
+  display: block;
+  color: var(--color-semantic-error-1);
+}
+.dads-textarea__counter {
+  display: block;
+  margin-top: calc(8 / 16 * 1rem);
+  color: var(--color-neutral-solid-gray-600);
+  font-size: calc(16 / 16 * 1rem);
+  line-height: 1;
+  letter-spacing: 0.02em;
+}
+.dads-textarea__counter[data-exceeded] {
+  color: var(--color-semantic-error-1);
+}</style>
 <style>/* 基本の設定(以前はページの外側にもう1つ html/head があったので、中へまとめた) */
 :root{color-scheme:light}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
 .netp .netrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
@@ -861,7 +1268,7 @@ body.thm::before,body.thm::after,body.th-h::before,body.th-h::after{display:none
 #app.thm .wrap:not(.zkw) .mainc button.p{background:#4fc3ff;color:#1b1d1f;border-color:#4fc3ff}
 #app.thm .wrap:not(.zkw) .mainc button.go,#app.thm .wrap:not(.zkw) .mainc button[data-act="save"],#app.thm .thhome button.gold{background:#f5c542 !important;color:#1b1d1f !important;border-color:#fff !important;font-weight:900}
 #app.thm .wrap:not(.zkw) .mainc button:disabled{opacity:.4}
-#app.thm .wrap:not(.zkw) select,#app.thm .wrap:not(.zkw) input,#app.thm .wrap:not(.zkw) textarea{background:#323539;color:#e6ecf3;border:2px solid rgba(205,215,226,.45);border-radius:6px}
+#app.thm .wrap:not(.zkw) select:not([class*=dads-]),#app.thm .wrap:not(.zkw) input:not([class*=dads-]),#app.thm .wrap:not(.zkw) textarea:not([class*=dads-]){background:#323539;color:#e6ecf3;border:2px solid rgba(205,215,226,.45);border-radius:6px}
 #app.thm .wrap:not(.zkw) .pc-hd{background-size:100% auto !important;background-position:center top !important;min-height:130px}
 #app.thm .vsx span{background:transparent;color:#e6ecf3;box-shadow:none;font-weight:900}
 #app.thm .detp{background:#323539;border:1px solid rgba(255,255,255,.16);border-radius:10px}
@@ -1417,7 +1824,7 @@ body.thm:not(.thhm) #app.thm .wrap:not(.zkw) .mainc button:disabled{opacity:.4}
 body.thm:not(.thhm) #app.thm .wrap:not(.zkw) .mainc nav.tabs button{background:transparent !important;border:0 !important;border-bottom:4px solid transparent !important;border-radius:0 !important;color:var(--dd-mut) !important}
 body.thm:not(.thhm) #app.thm .wrap:not(.zkw) .mainc nav.tabs button.on{color:#fff !important;border-bottom-color:#fff !important}
 /* 入力欄 */
-body.thm:not(.thhm) #app.thm .wrap:not(.zkw) select,body.thm:not(.thhm) #app.thm .wrap:not(.zkw) input:not([type=checkbox]):not([type=range]),body.thm:not(.thhm) #app.thm .wrap:not(.zkw) textarea{background:var(--dd-in) !important;color:var(--dd-fg) !important;border:1px solid var(--dd-ln2) !important;border-radius:6px !important}
+body.thm:not(.thhm) #app.thm .wrap:not(.zkw) select:not([class*=dads-]),body.thm:not(.thhm) #app.thm .wrap:not(.zkw) input:not([type=checkbox]):not([type=range]):not([class*=dads-]),body.thm:not(.thhm) #app.thm .wrap:not(.zkw) textarea:not([class*=dads-]){background:var(--dd-in) !important;color:var(--dd-fg) !important;border:1px solid var(--dd-ln2) !important;border-radius:6px !important}
 body.thm:not(.thhm) #app.thm .wrap:not(.zkw) ::placeholder{color:var(--dd-ph) !important}
 body.thm:not(.thhm) #app.thm .wrap:not(.zkw) .mut{color:var(--dd-mut) !important}
 /* チュートリアル:「NEXT」→「つぎ」、金色の光をやめる */
@@ -1456,6 +1863,19 @@ body.thm:not(.thhm) #app.thm .wrap:not(.zkw) .mainc :is(button.p,button.go,butto
 body.thm:not(.thhm) #app.thm .wrap:not(.zkw) .mainc :is(button.p,button.go,button[data-act="save"],button[data-act="new"]):not(:disabled):hover{background:var(--dd-pri-h) !important;text-decoration:underline;text-underline-offset:3px}
 body.thm:not(.thhm) #app.thm .wrap:not(.zkw) .mainc button:not(:disabled):hover{text-decoration:underline;text-underline-offset:3px}
 body.thm:not(.thhm) #app.thm .wrap:not(.zkw) :is(select,input:not([type=checkbox]):not([type=range]),textarea){border-radius:var(--border-radius-8) !important}
+/* ===== デジタル庁の部品を入力欄に当てる(2026-12-07) =====
+   部品の CSS は上の <style id="dads-components">(vendor/dads/components/ を tools/dads_sync.py で埋め込む)。
+   部品の名前は、下のスクリプト「デジタル庁の部品を入力欄に当てる」が自動で付ける。
+   見本はセレクトとチェックボックスを <span> で包むが、ここでは包まないので、矢印と大きさだけをここで足す */
+select.dads-select__select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24'%3E%3Cpath d='M12 17L3 8L4 7L12 15L20 7L21 8L12 17Z' fill='%23333'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;background-size:16px 16px;padding-right:36px;padding-left:12px;color:var(--color-neutral-solid-gray-800);font-size:var(--font-size-16)}
+select.dads-select__select:disabled{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24'%3E%3Cpath d='M12 17L3 8L4 7L12 15L20 7L21 8L12 17Z' fill='%23949494'/%3E%3C/svg%3E")}
+select.dads-select__select option{color:var(--color-neutral-solid-gray-900);background:var(--color-neutral-white)}
+input.dads-checkbox__input{--_checkbox-border-width:2px;--_checkbox-scale:1;box-sizing:border-box;width:18px;height:18px;min-width:18px;padding:0;margin:3px 6px 3px 3px;vertical-align:-4px;flex:none;cursor:pointer}
+input.dads-input-text__input{padding:0 12px;font-size:var(--font-size-16)}
+input.dads-input-text__input[type=number]{padding:0 6px}
+textarea.dads-textarea__textarea{padding:12px;font-size:var(--font-size-16)}
+/* 管理タブのカード一覧・詰めトレカの盤面エディタは、場所が狭いので文字を小さめに */
+.pze :is(select,input,textarea)[class*=dads-],.cklist :is(select,input)[class*=dads-]{font-size:var(--font-size-14)}
 body.thm #app.thm .wrap:not(.zkw) a{color:var(--color-key-200)}body.thm #app.thm .wrap:not(.zkw) a:visited{color:var(--color-primitive-magenta-200,var(--color-key-200))}
 /* ポップアップの影はトークンの高さ(elevation)に */
 #app.thm .detp,#app.thm .thx-welc{box-shadow:var(--elevation-4) !important}
@@ -3847,8 +4267,9 @@ TUT.push({t:"便利な機能",d:"ルール早見・攻撃力の内訳・効果�
 
 
 // ===== 第3回の追加(2026-11-20):バージョン表示・効果の順番・ターン終了の確認・キー操作・ログ・管理機能 =====
-const APP_VER="2026.12.07a";
+const APP_VER="2026.12.07b";
 const CHG=[
+ {v:"2026.12.07b",d:"2026-12-07",l:["セレクト・チェックボックス・入力欄を、デジタル庁デザインシステムの部品(公式のコード)の見た目にした(テスト版だけ)。白い箱に濃い文字、チェックボックスは少し大きく"]},
  {v:"2026.12.07a",d:"2026-12-07",l:["デザインの試し(現行・案1・案2、案1の背景)を、ホームだけでなく全部のページと対戦画面にも当てるようにした(テスト版だけ)。各ページの上でも切り替えられる。カード図鑑の本と対戦の盤面の絵はそのまま"]},
  {v:"2026.12.05j",d:"2026-12-05",l:["案1の背景色を選べるようにした(テスト版だけ)。案1を選ぶと出る「案1の背景」で、今の紺・墨色の紺・グレー・白を切り替えられる"]},
  {v:"2026.12.05i",d:"2026-12-05",l:["ホームのデザインを試せるようにした(テスト版だけ)。ホームの上の「デザインの試し」で、現行・案1・案2を切り替えられる。案1は明るめの紺に白の大きな「CPU対戦」、案2は黒に近い地に青の指し色と格子のメニュー"]},
@@ -5393,5 +5814,20 @@ if(typeof document!=="undefined"){
   const r=_r.apply(this,arguments);
   try{const o=document.querySelector("#app.th-h.thopt .sidec .opts");if(o&&!o.querySelector(".opth"))o.insertAdjacentHTML("afterbegin",'<div class="opth"><span>設定</span><button data-thopt class="optx" title="設定を閉じる">✕ 閉じる</button></div>')}catch(e){}return r}}
 
+/* デジタル庁の部品を入力欄に当てる(2026-12-07)
+   画面に出たセレクト・チェックボックス・入力欄に、部品(vendor/dads/components/)の名前を付ける。
+   描き直し(render)のたびに中身が作り直されるので、ページに足された部分を見張って付ける */
+if(typeof document!=="undefined"&&typeof MutationObserver!=="undefined"){
+ const TX=/^(text|search|number|password|url|email|tel)$/;
+ const dd=e=>{if(e.dataset.ddp)return;e.dataset.ddp="1";const t=e.tagName;
+  if(t==="SELECT"){e.classList.add("dads-select__select");if(!e.hasAttribute("data-size"))e.setAttribute("data-size","sm")}
+  else if(t==="TEXTAREA")e.classList.add("dads-textarea__textarea");
+  else if(e.type==="checkbox")e.classList.add("dads-checkbox__input");
+  else if(TX.test(e.type)){e.classList.add("dads-input-text__input");if(!e.hasAttribute("data-size"))e.setAttribute("data-size","sm")}};
+ const Q="select,textarea,input";
+ const scan=n=>{if(n.nodeType!==1)return;if(n.matches(Q))dd(n);if(n.firstElementChild)for(const e of n.querySelectorAll(Q))dd(e)};
+ new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes)scan(n)}).observe(document.documentElement,{childList:true,subtree:true});
+ scan(document.body);
+}
 render();
 </script></body></html>
