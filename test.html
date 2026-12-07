@@ -1241,6 +1241,9 @@ body.thm{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
 #app.thm .thsetp{position:absolute;right:0;top:calc(100% + 6px);z-index:30;width:min(360px,90vw);display:flex;flex-direction:column;gap:10px;padding:14px;background:#323539;border:2px solid #b9c4d0;border-radius:12px;box-shadow:0 16px 40px rgba(0,0,0,.45);font-size:13px}
 #app.thm .thsetp .hero-opt{display:flex;flex-direction:column;align-items:flex-start;gap:10px;opacity:1;font-size:13px}
 #app.thm .thsetp p{margin:0;opacity:.85;line-height:1.6}
+#app.thm .hero-top:has(.thsetp){z-index:3}
+#app.thm .thsetp .opth{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:-2px 0 0;font-size:16px;font-weight:900;color:#e6ecf3}
+#app.thm .thsetp .opth .optx{min-height:36px;padding:0 12px;font-size:14px;border:2px solid #b9c4d0;border-radius:8px;background:#1b2b3d;color:#e6ecf3;cursor:pointer}
 /* CPU対戦:始めるボタンを大きく、細かい設定はたたむ */
 #app.thm .thstart{display:flex;align-items:flex-end;justify-content:center;gap:16px;flex-wrap:wrap;margin:14px 0 6px}
 #app.thm .thstart>*{flex:none}
@@ -4317,8 +4320,9 @@ TUT.push({t:"便利な機能",d:"ルール早見・攻撃力の内訳・効果�
 
 
 // ===== 第3回の追加(2026-11-20):バージョン表示・効果の順番・ターン終了の確認・キー操作・ログ・管理機能 =====
-const APP_VER="2026.12.07d";
+const APP_VER="2026.12.07e";
 const CHG=[
+ {v:"2026.12.07e",d:"2026-12-07",l:["メニュー画面の設定に「✕ 閉じる」ボタンを追加(対戦中の設定と同じ形)"]},
  {v:"2026.12.07d",d:"2026-12-07",l:["デザインの試し:切り替えボタンを、どのページでもヘッダーのすぐ下に置くようにした。案1・案2を選ぶと、ホーム以外のページにも Juice の案の作り(ページの頭の見出しとカード、枠の形、見出しの置き方)が付く。対戦画面は欄の形と「ターン終了」ボタンが変わる(テスト版だけ)"]},
  {v:"2026.12.07c",d:"2026-12-07",l:["チュートリアルの左の欄(カードの説明)を、ふつうの対戦と同じ広さにした。文字が大きく、読みやすくなった(PC)"]},
  {v:"2026.12.07b",d:"2026-12-07",l:["セレクト・チェックボックス・入力欄を、デジタル庁デザインシステムの部品(公式のコード)の見た目にした(テスト版だけ)。白い箱に濃い文字、チェックボックスは少し大きく"]},
@@ -5342,7 +5346,7 @@ UI.thSet=false;
  const top=AP.querySelector(".hero-top"),opt=AP.querySelector(".hero-opt"),sl=AP.querySelector("p.stline");if(!top||!opt)return r;
  const ver=sl&&sl.querySelector(".ver7");const w=document.createElement("div");w.className="thtop";if(ver)w.appendChild(ver);
  const g=document.createElement("button");g.className="thgear";g.dataset.thset="";g.title="設定";g.setAttribute("aria-label","設定");g.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>';w.appendChild(g);top.appendChild(w);
- if(UI.thSet){const p=document.createElement("div");p.className="thsetp";p.appendChild(opt);const t=sl&&sl.querySelector("span");if(t){const q=document.createElement("p");q.textContent=t.textContent;p.appendChild(q)}top.appendChild(p)}
+ if(UI.thSet){const p=document.createElement("div");p.className="thsetp";p.insertAdjacentHTML("beforeend",'<div class="opth"><span>設定</span><button data-thset class="optx" title="設定を閉じる">✕ 閉じる</button></div>');p.appendChild(opt);const t=sl&&sl.querySelector("span");if(t){const q=document.createElement("p");q.textContent=t.textContent;p.appendChild(q)}top.appendChild(p)}
  if(sl&&ST.msg)sl.classList.add("thmsg");
  const dm=AP.querySelector("details.thmore");if(dm)dm.addEventListener("toggle",()=>{UI.thMore=dm.open});
 }catch(e){}return r}}
