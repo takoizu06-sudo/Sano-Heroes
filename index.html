@@ -2713,8 +2713,9 @@ TUT.push({t:"便利な機能",d:"ルール早見・攻撃力の内訳・効果�
 
 
 // ===== 第3回の追加(2026-11-20):バージョン表示・効果の順番・ターン終了の確認・キー操作・ログ・管理機能 =====
-const APP_VER="2026.12.04.2";
+const APP_VER="2026.12.08";
 const CHG=[
+ {v:"2026.12.08",d:"2026-12-08",l:["スマホの対戦画面:カードを長押しすると、画面の真ん中にカードと詳細を大きく出すようにした。カード以外の場所をタッチすると閉じる(上に案内を出す)"]},
  {v:"2026.12.04.2",d:"2026-12-04",l:["フレンド対戦・観戦で受け取るデータの確かめ方を強めた(ログは文字のまま表示)","「不具合を報告」の機能をなくした(対戦画面のボタン・管理タブの一覧・チュートリアルの説明)"]},
  {v:"2026.12.04",d:"2026-12-04",l:["盤面のカードのまわりに出していた、攻撃力・HPの増減のアイコン(攻+20・HP−10 など)と「今だけ」のアイコンを出さないようにした(増減はカードの数字の色と、カードの詳細の「攻撃力・HPの内訳」で見られる)"]},
  {v:"2026.12.03.2",d:"2026-12-03",l:["「ライフを失うとき自分で選ぶ」を試合の途中で切り替えても、その試合からすぐ効くようにした","スタンバイフェイズのスイッチを、ヒーローのドラッグ&ドロップでもできるようにした(前衛を後衛の枠へ、または後衛を前衛の枠へ)"]},
@@ -3335,6 +3336,34 @@ function pzHintSel(a){const[fi,...x]=a,n=RECF[fi];if(n==="addPower"||n==="play"|
   if(UI.pz.hint&&!A&&!G.over&&P.sol[0]){const s=pzHintSel(P.sol[0]);if(s)AP.querySelectorAll(s).forEach(e=>e.classList.add("pzhl"))}
   if(UI.pz.fail&&!G.over)AP.insertAdjacentHTML("beforeend",`<div class="pzov"><div><div class="big ng">このターンでは勝てませんでした</div><div class="bt"><button class="p" data-pz="retry">やり直す</button><button data-pz="hint">ヒント</button><button data-pz="ans">答えを見る</button><button data-pz="list">問題の一覧へ</button></div></div></div>`);
   if(A){const g0=pzBuild(P.sp,P.sol,Math.max(0,A.k-1));AP.insertAdjacentHTML("beforeend",`<div class="pzans"><span>答え ${A.k} / ${P.sol.length}手:${A.k?esc(pzActTxt(P.sol[A.k-1],g0)):"最初の盤面"}</span><button data-pz="a0">最初</button><button data-pz="ab">前へ</button><button class="p" data-pz="af">次へ</button><button data-pz="ax">閉じる</button></div>`)}}}catch(e){}return r}}
+
+// スマホの対戦画面:カードを長押しすると、詳細を画面の真ん中に大きく出す。カード以外の場所をタッチすると閉じる(2026-12-08)
+if(typeof document!=="undefined"){
+ document.head.insertAdjacentHTML("beforeend",`<style>
+.thzoom{position:fixed;inset:0;z-index:90;background:rgba(14,14,15,.85);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;box-sizing:border-box}
+.thzoom .zhint{flex:none;font-size:14px;font-weight:700;color:#fff;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:6px 16px;margin-bottom:10px;text-align:center}
+.thzoom .zt{width:min(520px,94vw);max-height:calc(100vh - 90px);max-height:calc(100dvh - 90px);overflow:auto;box-sizing:border-box;background:linear-gradient(170deg,var(--dp1),var(--dp2));color:var(--dpfg);border-radius:14px;padding:14px;font-size:15px}
+.thzoom .zt .dimgw{float:left;width:42%;margin:0 12px 6px 0}.thzoom .zt .dcard{display:block}
+.thzoom .zb{clear:both;margin-top:12px}.thzoom .zb button{min-height:44px;padding:0 24px}
+#app.lay-sp .handz .zl2 .lph{margin-left:8px;font-size:11px;font-weight:400;opacity:.7}
+</style>`);
+ window.thZoom=function(n){if(!CB[n])return;let z=document.querySelector(".thzoom");if(z)z.remove();
+  const sv=UI.det;UI.det={n,pi:null,s:null};let body="";try{body=detBody()}catch(e){}UI.det=sv;
+  let t=false;try{t=matchMedia("(pointer:coarse)").matches}catch(e){}
+  z=document.createElement("div");z.className="thzoom";z.setAttribute("role","dialog");
+  z.innerHTML=`<div class="zhint">カード以外の場所を${t?"タッチ":"クリック"}すると閉じます</div><div class="zt">${body}<div class="zb"><button data-thzx>閉じる</button></div></div>`;document.body.appendChild(z)};
+ const SEL="#app.lay-sp .game [data-n]";let lt=null,lx=0,ly=0,fired=false;
+ document.addEventListener("pointerdown",e=>{clearTimeout(lt);fired=false;if(e.pointerType==="mouse"||!G)return;const c=e.target&&e.target.closest&&e.target.closest(SEL);if(!c||c.closest(".cpan"))return;
+  lx=e.clientX;ly=e.clientY;lt=setTimeout(()=>{fired=true;thZoom(+c.dataset.n)},450)},true);
+ const cancel=()=>clearTimeout(lt);document.addEventListener("pointerup",cancel,true);document.addEventListener("pointercancel",cancel,true);
+ document.addEventListener("pointermove",e=>{if(Math.hypot(e.clientX-lx,e.clientY-ly)>10)cancel()},true);
+ document.addEventListener("contextmenu",e=>{const c=e.target&&e.target.closest&&e.target.closest(SEL);if(c&&!c.closest(".cpan"))e.preventDefault()},true);
+ // 長押しのあとに指を離したときの click で選ばない。拡大の中(カード)を押しても閉じず、外と「閉じる」で閉じる
+ window.addEventListener("click",e=>{if(fired){fired=false;e.preventDefault();e.stopPropagation();return}
+  const z=e.target&&e.target.closest&&e.target.closest(".thzoom");if(!z)return;e.stopPropagation();if(e.target.closest(".zt")&&!e.target.closest("[data-thzx]"))return;e.preventDefault();z.remove()},true);
+ document.addEventListener("keydown",e=>{if(e.key==="Escape"){const z=document.querySelector(".thzoom");if(z)z.remove()}});
+ // 手札の見出しに「長押しで拡大」
+ const R=render;render=function(){const r=R.apply(this,arguments);try{const zl=document.querySelector("#app.lay-sp .handz .zl2");if(zl&&!zl.querySelector(".lph"))zl.insertAdjacentHTML("beforeend",`<span class="lph">長押しで拡大</span>`)}catch(e){}return r}}
 
 render();
 </script></body></html>

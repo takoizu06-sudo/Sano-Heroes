@@ -1412,6 +1412,10 @@ body:has(#app.spg){padding-bottom:0 !important}
 /* デッキ構築:カードの詳細(スマホでカードを押したとき)・閉じる前の確認 */
 body.thm .thzoom{position:fixed;inset:0;z-index:90;background:rgba(14,14,15,.85);display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box;color:#e6ecf3}
 body.thm .thzoom .zt{width:min(520px,94vw);max-height:88vh;overflow:auto;background:#1b1d1f;border:3px solid #b9c4d0;border-radius:10px;padding:14px;font-size:15px}
+/* 拡大したカード:上に「カード以外の場所をタッチすると閉じます」(2026-12-08) */
+.thzoom:not(.bdz){flex-direction:column}
+.thzoom .zhint{flex:none;font-size:14px;font-weight:700;color:#fff;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:6px 16px;margin-bottom:10px;text-align:center}
+body.th-h .thzoom:not(.bdz) .zt,body.thm .thzoom:not(.bdz) .zt{max-height:calc(100vh - 90px);max-height:calc(100dvh - 90px)}
 .bdzb{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center;position:sticky;bottom:-14px;background:#111c29;padding:10px 0 12px;border-top:1px solid rgba(205,215,226,.3)}
 .bdzb button{min-height:44px;padding:0 16px}
 .bdzb .mut{flex-basis:100%;font-size:13px}
@@ -4352,8 +4356,9 @@ TUT.push({t:"便利な機能",d:"ルール早見・攻撃力の内訳・効果�
 
 
 // ===== 第3回の追加(2026-11-20):バージョン表示・効果の順番・ターン終了の確認・キー操作・ログ・管理機能 =====
-const APP_VER="2026.12.07h";
+const APP_VER="2026.12.08a";
 const CHG=[
+ {v:"2026.12.08a",d:"2026-12-08",l:["スマホの対戦画面:カードを長押し(または「詳細」)したときの拡大で、カードの上を押しても閉じないようにした。カード以外の場所をタッチすると閉じる(上に案内を出す)"]},
  {v:"2026.12.07h",d:"2026-12-07",l:["デザインの切り替えの見出しを「デザイン案」にした。選んでいる案はボタンが塗りつぶされて「✓」が付き、下に「選択中:〜」と出る(テスト版だけ)"]},
  {v:"2026.12.07g",d:"2026-12-07",l:["メニュー画面の設定で、選ぶ欄(セレクト)が灰色で読みにくかったのを、対戦中の設定と同じ白い箱にした","案1の「白」:スマホのデッキ編集で、上の帯の「←」とデッキ名、下の帯の枚数が見えなかったのを直した","案1・案2:「自分のデッキ」などの見出しの横の数と「新規作成」ボタンが大きくなりすぎていたのを直した","フレンド対戦(スマホ):「デッキを変える」の欄が狭く、デッキ名が切れていたのを、横いっぱいにした"]},
  {v:"2026.12.07f",d:"2026-12-07",l:["チュートリアル:章の始めに、手札に無いカード(りんくう賑わいの使者)が引いたように飛んできたり、第4章で画面の真ん中に出たまま消えなかったりした不具合を直した"]},
@@ -5271,9 +5276,11 @@ UI.thLog=false;
 {const F=fxFlush;fxFlush=function(){const q=FXQ.slice();const r=F.apply(this,arguments);try{if(UI.th&&G&&fxDur(1))q.forEach(o=>{if(o.k==="in"){const el=fxEl(o);if(el){el.classList.remove("ring-in");void el.offsetWidth;el.classList.add("ring-in")}}})}catch(e){}return r}}
 function thZoom(n){const d=CB[n];if(!d)return;const u=imgUrl(n);let z=document.querySelector(".thzoom");if(z)z.remove();
  const sv=UI.det;UI.det={n,pi:null,s:null};let body="";try{body=detBody()}catch(e){}UI.det=sv;
- z=document.createElement("div");z.className="thzoom";z.setAttribute("role","dialog");z.innerHTML=`<div class="zt">${body}<div style="margin-top:12px"><button data-thzx style="min-height:44px;padding:0 24px">閉じる</button></div></div>`;document.body.appendChild(z)}
+ z=document.createElement("div");z.className="thzoom";z.setAttribute("role","dialog");z.innerHTML=`<div class="zhint">${zHint()}</div><div class="zt">${body}<div style="margin-top:12px"><button data-thzx style="min-height:44px;padding:0 24px">閉じる</button></div></div>`;document.body.appendChild(z)}
+// 拡大したカードの上の案内(指で使う画面は「タッチ」、マウスは「クリック」)
+function zHint(){let t=false;try{t=matchMedia("(pointer:coarse)").matches}catch(e){}return`カード以外の場所を${t?"タッチ":"クリック"}すると閉じます`}
 if(typeof document!=="undefined"){
- document.addEventListener("click",e=>{const z=e.target&&e.target.closest&&e.target.closest(".thzoom");if(z){e.preventDefault();e.stopPropagation();z.remove();return}
+ document.addEventListener("click",e=>{const z=e.target&&e.target.closest&&e.target.closest(".thzoom");if(z){e.stopPropagation();if(e.target.closest(".zt")&&!e.target.closest("[data-thzx]"))return;e.preventDefault();z.remove();return}
   const b=e.target&&e.target.closest&&e.target.closest("[data-thlog]");if(b){e.preventDefault();e.stopPropagation();UI.thLog=!UI.thLog;render()}},true);
  document.addEventListener("contextmenu",e=>{if(!UI.th||!G)return;const t=e.target&&e.target.closest&&e.target.closest("#app.th-h .game [data-n]");if(!t||t.closest(".cpan"))return;e.preventDefault();thZoom(+t.dataset.n)});
  document.addEventListener("keydown",e=>{if(e.key==="Escape"){const z=document.querySelector(".thzoom");if(z)z.remove()}})}
