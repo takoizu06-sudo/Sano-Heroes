@@ -2129,6 +2129,31 @@ html body #app.thm .wrap.zkw .mainc .sksw .skseg.skseg.skseg button.on{backgroun
 html body #app.thm .wrap .mainc .sknow{margin:6px 0 0 !important;font-size:14px !important;line-height:1.6 !important;font-family:inherit !important;color:var(--dd-mut)}html body #app.thm .wrap .mainc .sknow b{color:var(--dd-fg);font-size:inherit !important;font-family:inherit !important}
 html body #app.thm .wrap.zkw .mainc .sknow{color:#5a4a32}html body #app.thm .wrap.zkw .mainc .sknow b{color:#3d3222}
 </style>
+<style id="dsz-css">
+/* ===== デッキの枚数と、デッキを大きく見る(2026-12-08) ===== */
+.dt-sz{align-self:flex-start;font-size:11px;font-weight:700;line-height:1.5;padding:1px 8px;border-radius:4px;background:var(--dd-pri,var(--fg,#fff));color:var(--dd-prifg,var(--panel,#0f1a2b))}
+.dszl select{margin-left:4px}
+.dszn{display:flex;flex-wrap:wrap;align-items:flex-end;gap:6px 12px;margin:6px 0 10px}.dszn .mut{font-size:12.5px}
+.dszr{display:inline-block;padding:6px 12px;border:1px solid var(--dd-ln2,var(--pbd,#8d9bb0));border-radius:6px}
+html.dkv-on,html.dkv-on body{overflow:hidden}
+.dkv{position:fixed;inset:0;z-index:9000;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:16px}
+.dkv-p{width:min(1180px,100%);max-height:100%;overflow:auto;background:var(--dd-bg,var(--panel,#0f1a2b));color:var(--dd-fg,var(--fg,#fff));border:1px solid var(--dd-ln,var(--pbd,#33445e));border-radius:12px;padding:16px 18px;font-family:var(--dd-font,inherit);box-shadow:var(--elevation-4,0 8px 24px rgba(0,0,0,.4))}
+.dkv-h{display:flex;align-items:center;gap:12px;justify-content:space-between;margin-bottom:12px}
+.dkv-t{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px;min-width:0}.dkv-t b{font-size:20px;line-height:1.4;word-break:keep-all;overflow-wrap:anywhere}.dkv-t span{font-size:13px;font-weight:700;padding:1px 8px;border-radius:4px;background:var(--dd-pri,var(--fg,#fff));color:var(--dd-prifg,var(--panel,#0f1a2b))}
+.dkv .dkv-x{flex:none;min-height:40px;padding:6px 14px;border-radius:6px;border:1px solid var(--dd-ln2,var(--pbd,#8d9bb0));background:transparent;color:inherit;font:inherit;font-weight:700;cursor:pointer}
+.dkv .dkv-x:hover{text-decoration:underline}
+.dkv .dkv-x:focus-visible{outline:4px solid #000;outline-offset:0;box-shadow:0 0 0 2px var(--color-primitive-yellow-300,#ffd43d)}
+.dkv-s{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;padding:12px;border-radius:8px;background:var(--dd-sf,var(--card,#18273d));margin-bottom:14px}
+.dkv-pj{display:flex;align-items:center;gap:10px;min-width:0}.dkv-pj img{width:56px;border-radius:4px}.dkv-pj div{display:flex;flex-direction:column;gap:2px}.dkv-pj small{font-size:12px;color:var(--dd-mut,var(--mut,#c9d3e2))}.dkv-pj b{font-size:15px}.dkv-pj span{font-size:12.5px;color:var(--dd-mut,var(--mut,#c9d3e2))}
+.dkv-n{display:flex;gap:18px;margin:0}.dkv-n div{display:flex;flex-direction:column}.dkv-n dt{font-size:12px;color:var(--dd-mut,var(--mut,#c9d3e2))}.dkv-n dd{margin:0;font-size:18px;font-weight:700}.dkv-n .ng dd{color:var(--color-primitive-red-400,#ff7171)}
+.dkv-cv{display:flex;align-items:flex-end;gap:4px;height:64px;position:relative;padding-bottom:16px}.dkv-cv div{width:22px;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;font-size:11px}.dkv-cv b{font-size:11px;line-height:1.2}.dkv-cv i{display:block;width:14px;min-height:0;background:var(--dd-acc,var(--mut,#8d9bb0));border-radius:2px 2px 0 0}.dkv-cv span{position:absolute;bottom:0;font-size:11px;color:var(--dd-mut,var(--mut,#c9d3e2));transform:translateY(0)}.dkv-cv div{position:relative}.dkv-cv div span{bottom:-16px}.dkv-cv>small{position:absolute;left:0;bottom:-2px;display:none}
+.dkv-at{display:flex;flex-wrap:wrap;gap:8px;font-size:13px}.dkv-at span{display:flex;align-items:center;gap:4px}
+.dkv-g{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:8px}
+.dkv-c{position:relative;aspect-ratio:63/88;border-radius:6px;overflow:hidden;background:var(--dd-sf,var(--card,#18273d))}
+.dkv-c img{display:block;width:100%;height:100%;object-fit:cover}
+.dkv-nm{display:flex;align-items:center;justify-content:center;height:100%;padding:6px;text-align:center;font-size:12px}
+@media (max-width:600px){.dkv{padding:0;align-items:stretch}.dkv-p{border-radius:0;padding:12px}.dkv-g{grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:5px}.dkv-t b{font-size:17px}.dkv-s{gap:10px 16px;padding:10px}.dkv-n{gap:14px}.dkv-n dd{font-size:16px}}
+</style>
 </head><body><div id="app"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script>
@@ -2777,13 +2802,13 @@ function resolveDeck(i){const v=UI.sel[i];
  if(!d)return{err:"デッキが見つかりません"};const e=validate(d.pj,d.cards);if(e.length)return{err:e[0]};return{pj:d.pj,cards:[...d.cards]}}
 function deckOptions(sel){
  let o=`<optgroup label="おすすめデッキ(初めての方へ)">`+RECD.map((r,k)=>`<option value="rec:${k}" ${sel==="rec:"+k?"selected":""}>おすすめ:${esc(r.name)}</option>`).join("")+`</optgroup><optgroup label="自動作成(プロジェクトを選ぶ)">`+PJ.map(c=>`<option value="auto:${c.n}" ${sel==="auto:"+c.n?"selected":""}>自動:${esc(c.name)}(${c.a})</option>`).join("")+`</optgroup>`;
- if(ST.mine.length)o+=`<optgroup label="自分のデッキ">`+ST.mine.map(d=>{const ok=!validate(d.pj,d.cards).length;return`<option value="mine:${d.id}" ${sel==="mine:"+d.id?"selected":""} ${ok?"":"disabled"}>${esc(d.name)}${ok?"":"(未完成)"}</option>`}).join("")+`</optgroup>`;
- const pv=ST.pubs.filter(d=>!validate(d.pj,d.cards).length);
+ if(ST.mine.length)o+=`<optgroup label="自分のデッキ">`+ST.mine.map(d=>{const ok=!validate(d.pj,d.cards,dszOf(d)).length;return`<option value="mine:${d.id}" ${sel==="mine:"+d.id?"selected":""} ${ok?"":"disabled"}>${esc(d.name)}${ok?`(${dszOf(d)}枚)`:"(未完成)"}</option>`}).join("")+`</optgroup>`;
+ const pv=ST.pubs.filter(d=>!validate(d.pj,d.cards,dszOf(d)).length);
  if(pv.length)o+=`<optgroup label="公開デッキ">`+pv.map(d=>`<option value="pub:${esc(d.owner)}:${d.id}" ${sel===`pub:${d.owner}:${d.id}`?"selected":""}>${esc(d.name)}/${esc(who(d.owner))}</option>`).join("")+`</optgroup>`;
  return o+`<option value="code" ${sel==="code"?"selected":""}>デッキコードを貼り付ける</option>`}
 function deckSummary(i){const r=resolveDeck(i);if(r.err)return`<span class="badtx">${esc(r.err)}</span>`;
- if(!r.cards)return`「${esc(CB[r.pj].name)}」の属性のカードから自動で20枚作ります`;
- const h=r.cards.filter(n=>CB[n].t==="HERO").length;return`プロジェクト「${esc(CB[r.pj].name)}」/ ヒーロー${h}枚・アイテム${20-h}枚`}
+ if(!r.cards)return`「${esc(CB[r.pj].name)}」の属性のカードから自動で${dszRule(i)}枚作ります`;
+ const h=r.cards.filter(n=>CB[n].t==="HERO").length;return`プロジェクト「${esc(CB[r.pj].name)}」/ ヒーロー${h}枚・アイテム${r.cards.length-h}枚`}
 function tutBanner(){if(tutDone().length||UI.tb)return"";return`<div class="tutban"><img src="${GUIDE}" alt=""><div><b>はじめての方へ</b><br>チュートリアルで、実際に操作しながら遊び方を覚えられるよ。</div><button class="p" data-act="tstart" data-ch="0">チュートリアルを始める</button><button data-act="tbclose">閉じる</button></div>`}
 function playHTML(){const card=i=>{const r=resolveDeck(i),pj=r.pj,c=pj&&CB[pj],u=pj&&imgUrl(pj);
  return`<div class="pcard p${i+1}"><div class="pc-hd" ${u?`style="--pimg:url('${u}')"`:""}><span class="pc-tag">PLAYER ${i+1}</span><b>プレイヤー${i+1}</b>${c?`<span class="pc-pj">${c.a!=="-"?bdg(c.a):""}${esc(c.name)}</span>`:""}</div>
@@ -2795,7 +2820,7 @@ function playHTML(){const card=i=>{const r=resolveDeck(i),pj=r.pj,c=pj&&CB[pj],u
 function sel_(act,cur,opts){return`<select data-act="${act}">`+opts.map(([v,l])=>`<option value="${v}" ${String(cur)===String(v)?"selected":""}>${l}</option>`).join("")+`</select>`}
 function buildHTML(){const E=UI.ed;
  let h=recHTML()+`<div class="side"><div class="sec-h"><b>自分のデッキ</b><span class="cnt">${ST.mine.length} / ${MAXD}</span><button class="p" data-act="new">＋ 新規作成</button></div>
- ${ST.mine.length?`<div class="dgrid">${ST.mine.map(d=>{const e=validate(d.pj,d.cards),u=imgUrl(d.pj);return`<button class="dtile ${E&&E.id===d.id?"on":""}" data-act="edit" data-id="${d.id}" ${u?`style="--pimg:url('${u}')"`:""}><span class="dt-nm">${esc(d.name)}</span><span class="dt-sub">${CB[d.pj].a!=="-"?bdg(CB[d.pj].a):""}${esc(CB[d.pj].name)}</span><span class="dt-b"><i class="${e.length?"ng":"ok"}">${e.length?"未完成":"完成"}</i><i>${d.cards.length}/${R.deck}枚</i><i>${d.pub?"公開":"非公開"}</i></span></button>`}).join("")}</div>`:'<div class="mut">まだ保存したデッキはありません。「新規作成」から作ってみましょう</div>'}
+ ${ST.mine.length?`<div class="dgrid">${ST.mine.map(d=>{const e=validate(d.pj,d.cards,dszOf(d)),u=imgUrl(d.pj);return`<button class="dtile ${E&&E.id===d.id?"on":""}" data-act="edit" data-id="${d.id}" ${u?`style="--pimg:url('${u}')"`:""}><span class="dt-nm">${esc(d.name)}</span><span class="dt-sub">${CB[d.pj].a!=="-"?bdg(CB[d.pj].a):""}${esc(CB[d.pj].name)}</span><span class="dt-b"><i class="${e.length?"ng":"ok"}">${e.length?"未完成":"完成"}</i><i>${d.cards.length}/${dszOf(d)}枚</i><i>${d.pub?"公開":"非公開"}</i></span><span class="dt-sz">${dszOf(d)}枚対戦専用</span></button>`}).join("")}</div>`:'<div class="mut">まだ保存したデッキはありません。「新規作成」から作ってみましょう</div>'}
  <div class="row ai imp"><textarea id="icode" data-act="icode" rows="1" placeholder="デッキコード(SH1-…)を貼り付け">${esc(UI.code)}</textarea><button data-act="import">コードから読み込む</button></div>${UI.code.trim()?impPrev(UI.code):`<div class="mut impv">デッキコードのほか、共有リンクや「カード一覧つき」で受け取った文をそのまま貼り付けても読み込めます</div>`}</div>
  <div class="side"><b>公開デッキ</b>${ST.mode==="local"?'<div class="mut">この外部版では、ほかの人の公開デッキは見られません(デッキコードで受け取れます)</div>':""}
  ${ST.pubs.map((d,k)=>`<div class="row ai"><span class="nm">${esc(d.name)}</span><span class="mut">${esc(who(d.owner))}・${esc(CB[d.pj].name)}</span><button data-act="copy" data-k="${k}">コピーして編集</button></div>`).join("")||(ST.mode==="local"?"":'<div class="mut">公開デッキはまだありません</div>')}</div>`;
@@ -2917,8 +2942,8 @@ function renderMenu(AP){AP.className=UI.th?"thm":"";/* 最後に付く印と同�
   case"import":{const d=fromCode(UI.code);if(!d){UI.msg="デッキコードが正しくありません";break}if(ST.mine.length>=MAXD){full();break}UI.ed={id:rid(),name:shareName(UI.code)||"読み込んだデッキ",pj:d.pj,cards:d.cards,pub:false,isNew:true};UI.code="";UI.codeOut="";UI.msg="読み込みました。保存すると自分のデッキに追加されます";break}
   case"add":if(E&&E.cards.length<DMAX)E.cards.push(+t.dataset.n);break;
   case"rem":if(E){const i=E.cards.lastIndexOf(+t.dataset.n);if(i>=0)E.cards.splice(i,1)}break;
-  case"save":{if(!E)break;const errs=validate(E.pj,E.cards);let note="";if(E.pub&&errs.length){E.pub=false;note="未完成のデッキは公開できないため、非公開で保存します。"}
-   const d={id:E.id,name:(E.name.trim()||"無題").slice(0,30),pj:E.pj,cards:[...E.cards],pub:E.pub,upd:Date.now()};
+  case"save":{if(!E)break;const errs=validate(E.pj,E.cards,dszOf(E));let note="";if(E.pub&&errs.length){E.pub=false;note="未完成のデッキは公開できないため、非公開で保存します。"}
+   const d={id:E.id,name:(E.name.trim()||"無題").slice(0,30),pj:E.pj,cards:[...E.cards],pub:E.pub,upd:Date.now(),sz:dszOf(E)};
    const has=ST.mine.some(x=>x.id===d.id);if(!has&&ST.mine.length>=MAXD){full();break}
    E.isNew=false;persist(has?ST.mine.map(x=>x.id===d.id?d:x):[...ST.mine,d],note);break}
   case"del":if(!E)break;if(!UI.delArm){UI.delArm=true;break}UI.delArm=false;persist(ST.mine.filter(x=>x.id!==E.id),"デッキを削除しました。");UI.ed=null;break;
@@ -2930,7 +2955,7 @@ function renderMenu(AP){AP.className=UI.th?"thm":"";/* 最後に付く印と同�
   case"use":if(E){UI.tab="play";UI.sel[0]="code";UI.pc[0]=toCode(E);UI.msg=""}break;
   case"close":UI.ed=null;UI.msg="";break;
   case"go":{const r0=resolveDeck(0),r1=resolveDeck(1);if(r0.err||r1.err){UI.msg=[r0.err&&"プレイヤー1:"+r0.err,r1.err&&"プレイヤー2:"+r1.err].filter(Boolean).join(" / ");break}
-   UI.msg="";cfg={p0:r0.pj,p1:r1.pj,d0:r0.cards,d1:r1.cards,first:UI.first==="r"?(Math.random()<0.5?0:1):UI.first,fr:UI.first==="r",fdraw:UI.fdraw,ctl:[...UI.ctl],spd:UI.spd,ls:UI.ctl.map(c=>c==="human"&&!!UI.lifeSel)};newGame();try{[0,1].forEach(i=>{if(UI.ctl[i]!=="human")return;const P=G.p[i],l=[P.pj];["deck","hand","life","disc"].forEach(z=>(P[z]||[]).forEach(x=>l.push(typeof x==="number"?x:x&&x.c)));markUsed(l.filter(x=>typeof x==="number"))})}catch(e){}return}}
+   UI.msg="";cfg={dsz:dszRule(0),p0:r0.pj,p1:r1.pj,d0:r0.cards,d1:r1.cards,first:UI.first==="r"?(Math.random()<0.5?0:1):UI.first,fr:UI.first==="r",fdraw:UI.fdraw,ctl:[...UI.ctl],spd:UI.spd,ls:UI.ctl.map(c=>c==="human"&&!!UI.lifeSel)};newGame();try{[0,1].forEach(i=>{if(UI.ctl[i]!=="human")return;const P=G.p[i],l=[P.pj];["deck","hand","life","disc"].forEach(z=>(P[z]||[]).forEach(x=>l.push(typeof x==="number"?x:x&&x.c)));markUsed(l.filter(x=>typeof x==="number"))})}catch(e){}return}}
   render()}}
 
 const IMGB={"33":"b22ec05be964d7f402658773b3e46149","83":"b490f2a5b46efd73f5ce8c6bc13b7246","112":"fb18b08119c2c65a521aa683d475430d","1":"cdea6d835264f9e9f4cbb7eef9a08626","2":"a54b304e08b441145e0251cde653f839","3":"6a458966a6dad200ec4bcf9bbd15504a","4":"051bef1900cdf874dadcebeabee45d30","5":"1d20ae72c6d568d645e13c1bf63f2b41","6":"d9f05bf6ee1d9ef5244ab721039046a1","7":"1b827b130511b07e0b936323fa33053a","8":"4dd714a21d42f024263ae78aa1f0ddc3","9":"61d8fe6e6f204754adce3a3c87d64c7f","10":"a9e7ed1bb34b815a7e108bfdb0fa10f8","11":"e07e0b774af2e59acf2f4501995e033d","12":"a50e3df9dcfee2ef4807d72cf901641f","13":"7b33bcbfa30aa6496987a87939290494","14":"7130d3c25920d8664ec037373dd8bdc4","15":"c4854817a022886e9c3e4500dea99d0d","16":"b662f0345bbe0244b96a2d64895a53a6","17":"3eb5b07fa12fd8574d987073be168675","18":"eefaed618c6ab5f148523a5a42c32c77","19":"8c4205f18066fe2bf0b43a6861063f33","20":"fbdc814e3b7060171b511b4886e6d64e","21":"f08deb57475e3bb5bce4d092c53134fe","22":"3358fa3c709851dc26edfbae44ced2e7","23":"d3d3f0048df889ffbf9686b0bd42856f","24":"729c869137b4fe43b9f241206a02256b","25":"65e3cee6272663b004276e58fc2eef7f","26":"2de21c543a16a8be4e3369438a08117f","27":"86ea9a3096989081b298056cb97a5f58","28":"a4f8488db55c45ffbb5166e5c5084ced","29":"47ae5780115ca10f5b25378f5c79157e","30":"d857876c83bc5fb4f212e225d1b65e27","31":"179c8fcebb39a5b693f116f960c8b707","32":"7d9c9a6718b7523681baedf54f569408","34":"e79a2b4a37fa12c1b3349f5c79adeb4d","35":"9ccfd4cebe96371db5738a00eb9628f2","36":"d6edf6677cd20db2cd86a019f60e70ae","37":"1719ea72720622fa9c379c7e13453a16","38":"e55f67d87a353e83a7c16e564aed8efb","39":"6dc6b2a1125f9d3e5f88e034ad2ad12b","40":"55240baef6ff102b0a8ba40583423b40","41":"14ed9340d0e0dcc7df660bc7c9de6932","42":"1ed05824e8e0104eda691f460ec4b520","43":"c2683ea7947336a3a8edf709d848cb87","44":"380abe545ae35f6afd1d4bce0b31f521","45":"14154a246417127d4663138a84620587","46":"41b7907f8f12f64c5a750167581291f9","47":"7894ff83dc8df572b4423657281b2713","48":"110dfc9b33719cca481a156429fc9baf","49":"0ffb423f8271378db9901dd3a10ea810","50":"c4334bd83ed5f517c2a2b333cdd514ab","51":"6a27d63305d87ef7948602a50935a200","52":"e91ddd121353ce3bf5501f6cf5af8aef","53":"9dd553883147d4bde3dbd4ddb6393077","54":"e563ea16459ae091f17e4368915ab7fc","55":"5f9ac57dbf6cdf524f2559d03bc579d0","56":"4c89d51a7535f866fb22e932c0e07704","57":"14611ae21d432180d6c7bafed9810ae6","58":"9c3b917a6ec91c888c0ec15e65d513a8","59":"b6dbe73e288f214ee9390f0c9a2af56c","60":"fc116f448421b1fb70409270806d035e","61":"911bcfd625e8100ea11080e5e144f804","62":"8acca89f706856e6101f17aede2dd5e3","63":"175956964e4fdd61ba859847584b8735","64":"2904e05970723d68747e50fc4955f705","65":"651e783b3d02ebe68e9d097ff9db5c68","66":"e787db8631d35b7133bc7260e5382c9a","67":"037a273a4c8df50c969a66533e8d2600","68":"20e37a5d8a29edb68ffca649e2820594","69":"b63106f6a1d89733b4a5ec92f1853484","70":"a152f494d6250bce58b5f7a41407b6c3","71":"c70357d2d1a1a35f621054416371c20b","72":"bfea0b294ae8bc0c41ee84ec780e5625","73":"d63a654257a9bfdf55378c4901d5b44d","74":"4d33a71bc951db49f44e6c8bb303ceab","75":"7e5008f533de9fd940dac1f91b73d70e","76":"715b646760e097e7c44893927e0f1488","77":"50481c403a1b2d54c8f4ae27dc08d515","78":"0f52bdbf16b3b6090c357df3142838e4","79":"97f738aa8ccaa1b563e1db6f7185a27e","80":"e44129555a5eeafff0df0c7b470e6393","81":"bda4352fdf9145f7799b47d097218655","82":"8e60f0672a02c265e3398bd7cbb622f0","84":"18cdfe9974d89f34c5f58ac49e03731d","85":"da1ac7d9c5da29825cc96053e6298e4e","86":"08865151b181ebd9cfe9b3bd7832768c","87":"efcc059491418515022c944edfc6132e","88":"110e90f194eec0dc55174c1331ef5a52","89":"fadc313393fd48a1c5ee9a8f70e9235c","90":"11a9f152a072e16b63ae85e61505a355","91":"1ff6b41ea8aaa760c25e24c9538e9fe0","92":"92facbdee487c25dd9a093104cf6fae1","93":"b3c80c02a1a02c98494627949ca4cfdf","94":"1f8cca9c846eda6bc9e946eb9c1051f2","95":"35f6d2c7dc1ec6f0333c2d7ebfb75427","96":"5b74d6e8a1db026c64084bb0a68f5bdd","97":"671804600114413ca602a07db582d60e","98":"1100553af02c4928782b883e7ffce7e5","99":"1ece17c197593cde3427f95c53695b24","100":"ca865cc2945d9d7b80f2c01ec7326f7b","101":"561b20e98f304d770ae8da48f2d1cf9e","102":"e98ec64f2b0c72ed7f8fcb298c71b20b","103":"5741477eec05050350fb01df03ae0107","104":"0e07a21361cb6fafebb91a6bc3e1616f","105":"a3bd066852ca037e09b424c9f8fa7741","106":"d74978ada5be847e0fa8b2d101f468fe","107":"a2bb8e5d2cd70e79943ece82bb1982d0","108":"dbf4e0c4c9d3e3b71ff46d7b708b0785","109":"2c987e5a0d40eb851076642b04bd70cc","110":"6142c7853ea7866713ddf3253ba4fe99","111":"5588c65af8dadc59a58045b9d2346711","113":"f8f4809e9e686533ccac1bcc4744207e"};
@@ -3403,7 +3428,7 @@ let BG=null,BCFG=null;
 function btAct(a){const B=UI.bt,g=n=>document.querySelector(`select[data-act="${n}"]`);
  if(a==="btgo"){if(B.run)return;B.l0=g("bt-l0").value;B.l1=g("bt-l1").value;B.n=+g("bt-n").value;B.fdraw=+g("bt-fd").value;
   const r0=resolveDeck(0),r1=resolveDeck(1);if(r0.err||r1.err){UI.msg=[r0.err&&"プレイヤー1:"+r0.err,r1.err&&"プレイヤー2:"+r1.err].filter(Boolean).join(" / ");render();return}
-  BCFG={p0:r0.pj,p1:r1.pj,d0:r0.cards,d1:r1.cards};Object.assign(B,{run:true,done:0,res:[],err:0,errMsg:"",t0:Date.now(),t1:0,r0:B.l0,r1:B.l1,p0n:CB[r0.pj].name,p1n:CB[r1.pj].name});BG=null;render();if(!btGoW())setTimeout(btTick,0)}
+  BCFG={dsz:dszRule(0),p0:r0.pj,p1:r1.pj,d0:r0.cards,d1:r1.cards};Object.assign(B,{run:true,done:0,res:[],err:0,errMsg:"",t0:Date.now(),t1:0,r0:B.l0,r1:B.l1,p0n:CB[r0.pj].name,p1n:CB[r1.pj].name});BG=null;render();if(!btGoW())setTimeout(btTick,0)}
  else if(a==="btstop"){btStopW();B.run=false;B.t1=Date.now();render()}}
 function btStep(){const q=G.pend[0];AISEED=(Math.random()*1e9)|0;AIPI=q?owner(q):G.a;
  if(q){const pi=owner(q);AIL[G.ctl[pi]].pend(q,pi);return}
@@ -3484,7 +3509,7 @@ function stHTML(){const L=["weak","normal","strong","champ"],any=L.some(k=>ST.st
 // ===== 8. ルール早見 =====
 function rulesHTML(){const S=(t,l)=>`<div class="rlsec"><h4>${t}</h4><ul>${l.map(x=>`<li>${x}</li>`).join("")}</ul></div>`;
  return`<div class="ov edov"><div class="edbox rlbox"><div class="edh"><b>ルール早見</b><button data-ed="rulesx">閉じる</button></div><div class="rlg">
- ${S("ゲームの準備",["デッキはプロジェクト1枚と、ヒーロー・アイテムあわせて20枚。同じ名前のカードは2枚まで。「市長」のカード(No.33・83・112)は合わせて1枚まで","ヒーローはプロジェクトと同じ属性(と全属性)だけ。アイテムは属性に関係なく入れられる","山札からプロジェクトのライフの枚数をライフに置き、手札を4枚引く"])}
+ ${S("ゲームの準備",["デッキはプロジェクト1枚と、ヒーロー・アイテムあわせて20枚(「対戦の枚数」で25〜40枚の対戦にもできる)。同じ名前のカードは2枚まで。「市長」のカード(No.33・83・112)は合わせて1枚まで","ヒーローはプロジェクトと同じ属性(と全属性)だけ。アイテムは属性に関係なく入れられる","山札からプロジェクトのライフの枚数をライフに置き、手札を4枚引く"])}
  ${S("ターンの流れ",["<b>スタンバイ</b>:山札から1枚引く(標準ルールでは先攻の1ターン目も引く。対戦の準備で変更可)。パワーをすべて縦に戻す。前衛と後衛を1回だけ入れ替えられる(スイッチ)","<b>メイン</b>:手札1枚をパワーに置く(1ターン1枚まで)。ヒーローを出す・アイテムを使う・攻撃する。順番は自由","<b>エンド</b>:ヒーローが受けたダメージと、そのターンだけの効果がなくなる"])}
  ${S("パワーとコスト",["縦向きのパワーが未使用。コストの数だけ横向きにして支払う","パワーにはどのカードでも置ける。置いたカードは手札に戻らない"])}
  ${S("攻撃",["ヒーローは1ターンに1回、相手のヒーローを攻撃できる(前衛・後衛どちらも)","相手の前衛がいないときは、相手のプロジェクトを攻撃できる","攻撃力ぶんのダメージを与え、HP以上のダメージを受けたヒーローは退場する"])}
@@ -4360,8 +4385,9 @@ TUT.push({t:"便利な機能",d:"ルール早見・攻撃力の内訳・効果�
 
 
 // ===== 第3回の追加(2026-11-20):バージョン表示・効果の順番・ターン終了の確認・キー操作・ログ・管理機能 =====
-const APP_VER="2026.12.08d";
+const APP_VER="2026.12.08e";
 const CHG=[
+ {v:"2026.12.08e",d:"2026-12-08",l:["デッキ構築:「デッキの枚数」で20〜40枚(5枚刻み)のデッキを作れるようにした。保存したデッキには「〇枚対戦専用」と出る。前からあるデッキは20枚のデッキとして扱う","CPU対戦・フレンド対戦:「対戦の枚数」(20〜40枚、ふだんは20枚)を選べるようにした。枚数の合わないデッキを選ぶとエラーが出る。フレンド対戦では部屋を作った人が決め、入った人にも伝わる","デッキ構築とおすすめデッキに「デッキを大きく見る」を足した。デッキの全部のカードを一度に並べ、枚数とコストごとの枚数も出す"]},
  {v:"2026.12.08d",d:"2026-12-08",l:["スマホの対戦画面:カードを長押し(または「詳細」)したときの拡大で、カードの上を押しても閉じないようにした。カード以外の場所をタッチすると閉じる(上に案内を出す)"]},
  {v:"2026.12.08c",d:"2026-12-08",l:["チュートリアルで、注目させる場所の黄色い枠が、手札の端や盤面の端で切れていたのを直した(枠を内側に描くようにした)","PCのチュートリアル:説明を右上に固定せず、光っている場所の近くに矢印つきの吹き出しで出すようにした(光っている場所や置き先には重ねない)。右の欄は普段の対戦と同じ幅に戻した","手札や盤面で選んだカード・マウスを乗せたカードの青い枠が、端で切れていたのを直した(枠を内側に描くようにした)"]},
  {v:"2026.12.08b",d:"2026-12-08",l:["CPU対戦の「先攻」に「ランダム」を足して、はじめから選んだ状態にした(再戦のたびに決め直す。フレンド対戦は今までどおり「ランダム」がはじめの選択)"]},
@@ -5637,7 +5663,7 @@ if(typeof document!=="undefined"){let pt="mouse",mx=-1,my=-1,iv=null;const SRC="
 // スマホ(ホバーがない画面・幅の狭い画面)か
 const bdTouch=()=>typeof matchMedia==="function"&&(matchMedia("(hover: none)").matches||matchMedia("(max-width: 760px)").matches);
 // 保存していない変更があるか(保存済みのデッキと比べる。新しいデッキはカードを入れたら変更あり)
-const edSig=d=>JSON.stringify([(String(d.name||"").trim()||"無題").slice(0,30),d.pj,[...d.cards].sort((a,b)=>a-b),!!d.pub]);
+const edSig=d=>JSON.stringify([(String(d.name||"").trim()||"無題").slice(0,30),d.pj,[...d.cards].sort((a,b)=>a-b),!!d.pub,dszOf(d)]);
 function edDirty(){const E=UI.ed;if(!E)return false;const s=ST.mine.find(x=>x.id===E.id);if(!s)return E.cards.length>0||String(E.name||"").trim()!=="新しいデッキ";return edSig(E)!==edSig(s)}
 // 重なった「閉じる」は消して、上の「← デッキの一覧へ」にまとめる
 {const F=buildHTML;buildHTML=function(){let h=F.apply(this,arguments);if(UI.th&&UI.ed&&UI.tab==="build"){h=h.replace('<button data-act="close">閉じる</button>',"");h=h.split("「閉じる」で変更を破棄できます").join("「← デッキの一覧へ」で変更を破棄できます");if(bdTouch())h=h.replace("カードの絵を押すと1枚入ります。","カードの絵を押すと効果が出ます。「+」で1枚入ります。").replace("左のカードの絵を押して入れましょう","カードの「+」で入れましょう")}return h}}
@@ -5989,5 +6015,92 @@ if(typeof document!=="undefined"){const s=document.createElement("style");s.text
 #app .game .tutb.tutpop[data-side=t]::after{display:block;bottom:-10px;left:calc(var(--tpa) - 8px);border-top:0;border-left:0}
 #app .game .tutb.tutpop[data-side=b]::after{display:block;top:-10px;left:calc(var(--tpa) - 8px);border-bottom:0;border-right:0}`;document.head.appendChild(s)}
 
+/* ===== デッキの枚数(〇枚構築・〇枚対戦)と、デッキを大きく見る(2026-12-08) =====
+   ・デッキごとに枚数 sz(20〜40の5枚刻み)を持つ。前からあるデッキ(sz なし)は20枚として扱う
+   ・CPU対戦は UI.dsz、フレンド対戦は NET.dsz(部屋を作った人が決め、入った人へ送る {t:"rule"})が対戦の枚数
+   ・試合中のルールは R.deck(試合開始時の R は G.init.R に残り、リプレイ・フレンド対戦でも同じ値になる)
+   ・試合をしていないときの R.deck は、編集中のデッキの枚数(編集していなければ20)に合わせる */
+const DSZS=[20,25,30,35,40],dszOk=n=>DSZS.includes(+n),dszOf=d=>d&&dszOk(d.sz)?+d.sz:20,dszLen=c=>c&&dszOk(c.length)?c.length:20;
+const withDZ=(n,f)=>{const o=R.deck;R.deck=n;try{return f()}finally{R.deck=o}};
+UI.dsz=20;NET.dsz=20;NET.dszH=0;
+// 選んでいるデッキの枚数(自動作成は決まっていないので null)
+function selDeck(i){const v=String(UI.sel[i]||"");
+ if(v.startsWith("mine:"))return ST.mine.find(x=>x.id===v.slice(5))||null;
+ if(v.startsWith("pub:")){const r=v.slice(4),k=r.lastIndexOf(":");return ST.pubs.find(x=>x.owner===r.slice(0,k)&&x.id===r.slice(k+1))||null}
+ if(v.startsWith("rec:")){const r=RECD[+v.slice(4)]||RECD[0],d=r&&fromCode(r.code);return d?{...d,sz:20}:null}
+ if(v==="code"){const d=fromCode(UI.pc[i]);return d?{...d,sz:dszLen(d.cards)}:null}return null}
+function selSz(i){const d=selDeck(i);return d?dszOf(d):null}
+// 対戦の枚数。フレンド対戦で部屋に入る前・部屋を作った人から枚数が届く前は、選んだデッキの枚数で確かめる(部屋を作った人も確かめる)
+function dszRule(i){if(i===2){if(NET._pj||(NET.role==="guest"&&!NET.dszH))return selSz(2)||(dszOk(NET.dsz)?+NET.dsz:20);return dszOk(NET.dsz)?+NET.dsz:20}return dszOk(UI.dsz)?+UI.dsz:20}
+function syncDZ(){if(G)return;const E=UI.ed;if(E&&!dszOk(E.sz))E.sz=dszLen(E.cards);R.deck=UI.tab==="build"&&E?dszOf(E):20}
+{const F=cleanDeck;cleanDeck=function(d){const r=F.apply(this,arguments);if(r)r.sz=dszOf(d);return r}}
+{const F=validate;validate=function(pj,cards,sz){return dszOk(sz)?withDZ(+sz,()=>F(pj,cards)):F(pj,cards)}}
+{const F=render;render=function(){try{syncDZ()}catch(e){}return F.apply(this,arguments)}}
+{const F=fillRandom;fillRandom=function(E){return withDZ(dszOf(E),()=>F.apply(this,arguments))}}
+// 対戦に使うデッキを確かめる:対戦の枚数で数え、「〇枚対戦専用」のデッキはその枚数の対戦でだけ使える
+{const F=resolveDeck;resolveDeck=function(i){const n=dszRule(i),r=withDZ(n,()=>F(i)),d=selDeck(i),v=String(UI.sel[i]||""),pj=d&&CB[d.pj]?d.pj:undefined;
+ if((v.startsWith("mine:")||v.startsWith("pub:"))&&d&&dszOf(d)!==n)return{pj,err:`このデッキは${dszOf(d)}枚対戦専用です(いまは${n}枚対戦)`};
+ if(r.err&&/^デッキは\d+枚ちょうど/.test(r.err)){const m=r.err.match(/現在(\d+)枚/);return{pj,err:`このデッキは${m?m[1]:"?"}枚です。${n}枚対戦では使えません`}}
+ return r}}
+// CPU対戦・AI同士の連続対戦:cfg.dsz の枚数で始める(自動作成のデッキもこの枚数で作る)。リプレイは G.init.R の値を使う
+{const F=newGame;newGame=function(){if(!REPLAYING&&cfg&&dszOk(cfg.dsz))R.deck=+cfg.dsz;return F.apply(this,arguments)}}
+// フレンド対戦:部屋を作った人の枚数で始める(G.init.R に入って相手・観戦にも届く)
+{const F=netDeckOk;netDeckOk=function(d){return withDZ(dszRule(2),()=>F.apply(this,arguments))}}
+{const F=netStart;netStart=function(){if(NET.role==="host"&&NET.op&&!netDeckOk(NET.op)){NET.op=null;return netMsg(`相手のデッキが${dszRule(2)}枚対戦に合っていません(相手が選び直すまで対戦を始められません)`)}
+ if(!NET.keepR)NET.keepR={...R,deck:20};R.deck=dszRule(2);return F.apply(this,arguments)}}
+{const F=netJoin;netJoin=function(){NET.dszH=0;NET._pj=1;try{return F.apply(this,arguments)}finally{NET._pj=0}}}
+{const F=netRecv;netRecv=function(m){
+ if(m&&m.t==="rule"){if(NET.role==="guest"&&dszOk(m.dsz)){NET.dsz=+m.dsz;NET.dszH=1;netDeckChanged();if(!G)render()}return}
+ if(m&&m.t==="hello"&&NET.role==="host"&&m.v===APP_VER)try{netSend({t:"rule",dsz:dszRule(2)})}catch(e){}
+ const r=F.apply(this,arguments);
+ if(m&&(m.t==="hello"||m.t==="deck")&&NET.role==="host"&&!NET.op&&/相手のデッキ/.test(NET.msg||"")){NET.msg=`相手のデッキが使えません(${dszRule(2)}枚対戦に合っていないか、未完成です。相手が直すまで対戦を始められません)`;render()}
+ if(m&&m.t==="err"&&m.code!=="ver"&&NET.role==="guest"&&NET.dszH){const d=resolveDeck(2);if(d.err){NET.msg="使うデッキ:"+d.err+"(直すまで対戦を始められません)";render()}}
+ return r}}
+function dszSel(attr,cur,suf,dis){return`<select ${attr} ${dis?"disabled":""}>${DSZS.map(n=>`<option value="${n}" ${+cur===n?"selected":""}>${n}枚${suf}</option>`).join("")}</select>`}
+// デッキ構築:「〇枚構築」と「デッキを大きく見る」
+{const F=buildHTML;buildHTML=function(){let h=F.apply(this,arguments);const E=UI.ed;if(UI.tab!=="build"||!E)return h;try{
+ const s=`<label class="dszl">デッキの枚数 ${dszSel("data-dszb",dszOf(E),"構築")}</label>`;
+ h=h.replace(/<label[^>]*><input type="checkbox" data-act="pub"/,m=>s+m);
+ h=h.replace('<div class="dp-btn">','<div class="dp-btn"><button data-dkv="ed" '+(E.cards.length?"":"disabled")+'>デッキを大きく見る</button>');
+ }catch(e){}return h}}
+// おすすめデッキにも「大きく見る」
+{const F=recHTML;recHTML=function(){let h=F.apply(this,arguments);try{h=h.replace(/<button data-act="reccopy" data-k="(\d+)">/g,(m,k)=>`<button data-dkv="rec:${k}">大きく見る</button>`+m)}catch(e){}return h}}
+// CPU対戦:「〇枚対戦」
+{const F=playHTML;playHTML=function(){let h=F.apply(this,arguments);try{const x=`<label class="fld dszp"><span>対戦の枚数</span>${dszSel("data-dszp",dszRule(0),"対戦")}</label>`;
+ h=h.includes('<div class="thstart">')?h.replace('<div class="thstart">','<div class="thstart">'+x):h.replace('<div class="startbar">','<div class="startbar">'+x)}catch(e){}return h}}
+// フレンド対戦:部屋を作った人が決める。入った人には決まった枚数を出す
+{const F=netHTML;netHTML=function(){let h=F.apply(this,arguments);try{const S=NET.st,host=NET.role==="host";let x="";
+ if(S==="idle"||(host&&S!=="play"&&S!=="lost"))x=`<div class="dszn"><label class="fld"><span>対戦の枚数${S==="idle"?"(部屋を作るとき)":""}</span>${dszSel("data-netdsz",NET.dsz,"対戦",G&&G.net&&!G.over)}</label>${S==="idle"?'<span class="mut">部屋に入るときは、部屋を作った人の決めた枚数になります</span>':""}</div>`;
+ else if(!host&&NET.dszH)x=`<div class="dszn"><span class="dszr">この部屋は <b>${dszRule(2)}枚対戦</b> です</span></div>`;
+ if(x)h=h.replace(/(友だちとインターネットで対戦します[^<]*<\/p>)/,"$1"+x)}catch(e){}return h}}
+if(typeof document!=="undefined"){
+ document.addEventListener("change",e=>{const t=e.target;if(!t||!t.matches)return;
+  if(t.matches("select[data-dszb]")){if(UI.ed){UI.ed.sz=+t.value;UI.msg=""}}
+  else if(t.matches("select[data-dszp]"))UI.dsz=+t.value;
+  else if(t.matches("select[data-netdsz]")){if(G&&G.net&&!G.over)return;NET.dsz=+t.value;
+   if(NET.role==="host"&&NET.conn){try{netSend({t:"rule",dsz:NET.dsz})}catch(x){}if(NET.op&&!netDeckOk(NET.op)){NET.op=null;NET.msg=`相手のデッキが${NET.dsz}枚対戦に合っていません(相手が選び直すまで対戦を始められません)`}}}
+  else return;e.stopPropagation();render()},true);
+ document.addEventListener("click",e=>{const b=e.target&&e.target.closest&&e.target.closest("[data-dkv]");if(!b)return;e.preventDefault();e.stopPropagation();const v=b.dataset.dkv;
+  if(v==="ed"&&UI.ed)dkvOpen({pj:UI.ed.pj,cards:UI.ed.cards,sz:dszOf(UI.ed)},UI.ed.name||"無題",b);
+  else if(v.startsWith("rec:")){const r=RECD[+v.slice(4)],d=r&&fromCode(r.code);if(d)dkvOpen({...d,sz:20},r.name,b)}},true);
+ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&document.querySelector(".dkv"))dkvClose()},true)}
+// デッキを大きく見る:全部のカードを一度に並べる(コストの小さい順)。上にプロジェクトと枚数のまとめ
+let DKVB=null;
+function dkvClose(){const o=document.querySelector(".dkv");if(o)o.remove();document.documentElement.classList.remove("dkv-on");if(DKVB&&DKVB.isConnected)try{DKVB.focus()}catch(e){}DKVB=null}
+function dkvOpen(d,name,btn){dkvClose();DKVB=btn||null;const P=CB[d.pj];if(!P)return;
+ const cs=[...d.cards].filter(n=>CB[n]).sort((a,b)=>(CB[a].cost||0)-(CB[b].cost||0)||(CB[a].t==="ITEM")-(CB[b].t==="ITEM")||a-b);
+ const hn=cs.filter(n=>CB[n].t==="HERO").length,cv=[0,1,2,3,4,5,6].map(k=>cs.filter(n=>Math.min(6,CB[n].cost||0)===k).length),mx=Math.max(1,...cv);
+ const at={};cs.forEach(n=>{const c=CB[n];if(c.t==="HERO")at[c.a]=(at[c.a]||0)+1});
+ const card=n=>{const c=CB[n],u=imgUrl(n);return`<li class="dkv-c" title="${esc(c.name)}">${u?`<img src="${u}" alt="${esc(c.name)}" loading="lazy">`:`<span class="dkv-nm">${esc(c.name)}</span>`}</li>`};
+ const pu=imgUrl(d.pj),ok=cs.length===d.sz;
+ const o=document.createElement("div");o.className="dkv";o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");o.setAttribute("aria-label","デッキ「"+name+"」の一覧");
+ o.innerHTML=`<div class="dkv-p"><div class="dkv-h"><div class="dkv-t"><b>${esc(name)}</b><span>${d.sz}枚対戦専用</span></div><button class="dkv-x" aria-label="閉じる">✕ 閉じる</button></div>
+ <div class="dkv-s"><div class="dkv-pj">${pu?`<img src="${pu}" alt="">`:""}<div><small>プロジェクト</small><b>${esc(P.name)}</b><span>${P.a.split("・").map(bdg).join("")} ライフ${P.life}・HP${P.hp}</span></div></div>
+ <dl class="dkv-n"><div><dt>ヒーロー</dt><dd>${hn}枚</dd></div><div><dt>アイテム</dt><dd>${cs.length-hn}枚</dd></div><div class="${ok?"ok":"ng"}"><dt>合計</dt><dd>${cs.length} / ${d.sz}枚</dd></div></dl>
+ <div class="dkv-cv" aria-label="コストごとの枚数">${cv.map((v,k)=>`<div><b>${v||""}</b><i style="height:${(v/mx*100).toFixed(0)}%"></i><span>${k===6?"6+":k}</span></div>`).join("")}<small>コスト</small></div>
+ ${Object.keys(at).length?`<div class="dkv-at">${Object.keys(at).map(a=>`<span>${bdg(a)}${at[a]}</span>`).join("")}</div>`:""}</div>
+ <ul class="dkv-g">${cs.map(card).join("")||'<li class="mut">カードがまだ入っていません</li>'}</ul></div>`;
+ o.addEventListener("click",e=>{if(e.target===o||e.target.closest(".dkv-x"))dkvClose()});
+ document.body.appendChild(o);document.documentElement.classList.add("dkv-on");try{o.querySelector(".dkv-x").focus()}catch(e){}}
 render();
 </script></body></html>
