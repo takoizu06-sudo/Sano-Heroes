@@ -1003,7 +1003,7 @@ function enter(pi,s,h,eff){const f=s==="f",op=1-pi,n=h.c;
  if(n===26&&f&&hs(op).length)Q({k:"tgt",pi,tz:"oppAll",then:"bounce",msg:"コンダクター:相手ヒーロー1体を手札に戻す"})}
 function place(pi,c,s,eff){const h=mkH(c);if(s==="f")G.p[pi].f=h;else G.p[pi].b[s]=h;
  {const v=G.T[pi].f58;if(v!=null){h.fa=v;log(`財務管理監トシちゃんの効果で、${nm(c)}の元々の攻撃力も${v}になった`)}}
-log(`P${pi+1}が${nm(c)}を${s==="f"?"前衛":"後衛"+(s+1)}に登場`);fx({k:"in",pi,s});enter(pi,s,h,eff)}
+log(`P${pi+1}が${nm(c)}を${s==="f"?"前衛":"後衛"+(s?"右":"左")}に登場`);fx({k:"in",pi,s});enter(pi,s,h,eff)}
 const AUTO={tmpend:q=>{const p=G.p[q.pi];p.deck.push(...p.tmp);p.tmp=[];shuffle(p.deck);log("残りの札を山札に戻してシャッフル")},life:q=>lifeEvt(q.pi),m42:q=>{const op=1-q.att.pi,h=hh(q.att.pi,q.att.s);if(!h||h.id!==q.att.id)return;const nx=hs(op).find(x=>!q.done.includes(x.h.id));if(!nx){log("まちゴンの全体攻撃が終了");return}q.done.push(nx.h.id);G.pend.splice(0,0,{k:"strike",att:q.att,tg:nx.s,nr:1});G.pend.push(q)},draw:q=>draw(q.pi),topdisc:q=>{const p=G.p[q.pi];if(p.deck.length){const c=p.deck.shift();p.disc.push(c);log(`P${q.pi+1}の山札の上${nm(c)}を捨てた`)}},strike:q=>strike(q)};
 const cands=q=>{const o=1-q.pi;switch(q.tz){case"oppBack":return hs(o).filter(x=>x.s!=="f").map(x=>[o,x.s]);case"all":return[0,1].flatMap(i=>hs(i).map(x=>[i,x.s]));case"ownAny":return hs(q.pi).map(x=>[q.pi,x.s]);case"own活":return hs(q.pi).filter(x=>x.s!==q.ex&&am(ao(x.h),"活")).map(x=>[q.pi,x.s]);default:return hs(o).map(x=>[o,x.s])}};
 // c を渡すと、そのカードを置けない場所も除く(No.61は効果で登場させるときも前衛のみ:第14条3)
@@ -1105,7 +1105,7 @@ function s9(s){snap();Q({k:"tgt",pi:G.a,tz:"oppBack",then:"swap",s9:s,msg:"ガ�
 function toMain(m){snap();G.ph="main";if(m)log(NETIN?`${lab(G.a)}がメインフェイズへ進んだ`:String(m));render()}
 function surrender(w){snap();win(w,"降参");render()}
 function setAsb(v){G.asb=!!v;if(v&&G.ph==="standby"&&G.ctl[G.a]==="human"&&!G.pend.length){snap();G.ph="main";log("スタンバイを自動でスキップ")}render()}
-function sw(k){snap();const p=G.p[G.a];[p.f,p.b[k]]=[p.b[k],p.f];G.sw=true;log(`P${G.a+1}がスイッチ(前衛と後衛${k+1})`);render()}
+function sw(k){snap();const p=G.p[G.a];[p.f,p.b[k]]=[p.b[k],p.f];G.sw=true;log(`P${G.a+1}がスイッチ(前衛と後衛${k?"右":"左"})`);render()}
 // スタンバイ中に、メインでしかできない行動(パワーを置く・登場・アイテム・攻撃・起動効果)をしたら、その前に自動でメインフェイズへ進む(以後スイッチはできない)
 function stbW(F,skip){return function(){if(!G||G.ph!=="standby"||G.pend.length||(skip&&skip.apply(this,arguments)))return F.apply(this,arguments);
  const h0=hist.length;G.ph="main";log(`P${G.a+1}のメインフェイズ`);try{return F.apply(this,arguments)}finally{if(hist.length>h0){try{const o=JSON.parse(hist[h0]);o.ph="standby";if(o.log&&o.log.length)o.log.pop();hist[h0]=JSON.stringify(o)}catch(e){}}}}}
@@ -1115,11 +1115,11 @@ function promptHTML(q){
  if(q.k==="y52")return`<b>${lab(q.pi)}</b> ライフを失います。道路守護神ヒロを捨てて、失うライフを1枚減らしますか? <button class="p" data-y52="1">捨てる</button><button data-y52="0">捨てない</button>`;
  if(q.k==="tgt")return`<b>P${q.pi+1}</b> ${q.msg}(盤面で対象を選択)`+(q.opt?`<button data-skip>使わない</button>`:"");
  if(q.k==="attr")return`<b>P${q.pi+1}</b> ${q.msg} `+["活","光","絆","緑","守"].map(a=>`<button data-at="${a}">${a}</button>`).join("")+(q.opt?`<button data-skip>変更しない</button>`:"");
- if(q.k==="slot")return`<b>P${q.pi+1}</b> ${q.msg} `+fs(q.pi,q.only,q.c).map(s=>`<button data-sl="${s}">${s==="f"?"前衛":"後衛"+(s+1)}</button>`).join("");
+ if(q.k==="slot")return`<b>P${q.pi+1}</b> ${q.msg} `+fs(q.pi,q.only,q.c).map(s=>`<button data-sl="${s}">${s==="f"?"前衛":"後衛"+(s?"右":"左")}</button>`).join("");
  if(q.k==="pickpw")return`<b>P${q.pi+1}</b> ${q.msg} `+G.p[q.ow].pw.map((x,i)=>`<button data-pp="${i}">パワー${i+1}(${x.u?"横":"縦"})</button>`).join("")+(q.opt?`<button data-skip>使わない</button>`:"");
  if(q.k==="pick")return`<b>P${q.pi+1}</b> ${q.msg} `+plist(q).map(([c,i])=>`<button data-pc="${i}">${nm(c)}</button>`).join("")+(q.opt?`<button data-skip>使わない</button>`:"");
  if(q.k==="yn")return`<b>P${q.pi+1}</b> ${q.msg}:パワー1を支払い攻撃力+30しますか? <button class="p" data-yes>はい</button><button data-skip>いいえ</button>`;
- if(q.k==="play22"){const p=G.p[q.pi];return`<b>P${q.pi+1}</b> いまに~を手札からコストなしで登場させますか? `+["f",0,1].filter(s=>!hh(q.pi,s)).map(s=>`<button data-p22="${s}">${s==="f"?"前衛":"後衛"+(s+1)}</button>`).join("")+`<button data-skip>出さない</button>`}
+ if(q.k==="play22"){const p=G.p[q.pi];return`<b>P${q.pi+1}</b> いまに~を手札からコストなしで登場させますか? `+["f",0,1].filter(s=>!hh(q.pi,s)).map(s=>`<button data-p22="${s}">${s==="f"?"前衛":"後衛"+(s?"右":"左")}</button>`).join("")+`<button data-skip>出さない</button>`}
  if(q.k==="redir")return`<b>P${q.who+1}</b> 攻撃対象を変更できます: `+q.opts.map((o,k)=>`<button data-rd="${k}">${nm(hh(q.who,o.s).c)}に変更(${o.why})</button>`).join("")+`<button data-rd="-1">変更しない</button>`;return""}
 function render(){if(SIM||BATCH)return;const AP=$("#app");
  if(!G)return renderMenu(AP);
@@ -1132,12 +1132,12 @@ function render(){if(SIM||BATCH)return;const AP=$("#app");
  let bar="";
  if(G.net&&G.net.spec)bar=G.over?"観戦中:試合が終わりました":`観戦中:${lab(ctl)}が${q?"選んでいます"+qWait(q):"操作しています"}…`;else if(G.net&&isAI(ctl))bar=q?`${lab(ctl)}が選んでいます${qWait(q)}…`:`${lab(ctl)}の操作を待っています…`;else if(isAI(ctl))bar=q?`${lab(ctl)}が選んでいます${qWait(q)}…`:`${lab(ctl)}が考えています…`;
  else if(q)bar=qBar(q);
- else if(G.ph==="standby"&&!sel)bar=`スタンバイ:`+(G.sw?"スイッチ済み":[...Array(R.back).keys()].map(k=>`<button data-sw="${k}">前衛⇔後衛${k+1}</button>`).join(""))+`<span class="mut" style="font-size:12px">手札を使う・パワーを置く・攻撃するとメインフェイズに進みます</span><button class="p" id="end">ターン終了</button>`;
+ else if(G.ph==="standby"&&!sel)bar=`スタンバイ:`+(G.sw?"スイッチ済み":[...Array(R.back).keys()].map(k=>`<button data-sw="${k}">前衛⇔後衛${k?"右":"左"}</button>`).join(""))+`<span class="mut" style="font-size:12px">手札を使う・パワーを置く・攻撃するとメインフェイズに進みます</span><button class="p" id="end">ターン終了</button>`;
  else{bar=`メイン:`;
   if(selH){const c=CB[selH];
    if(c.t==="ITEM"){const blk=hs(1-G.a).some(x=>x.s==="f"&&x.h.c===24);bar+=`<b>${c.name}</b>(コスト${c.cost}) `+`<button data-use ${free(me)<c.cost||blk||!canUse(selH)?"disabled":""}>${blk?"使用不可(相手のアイテム禁止)":"使用"}</button><button data-pw ${G.added?"disabled":""}>パワーに置く</button>`}
    else{const cost=costOf(G.a,selH),ok=free(me)>=cost;bar+=`<b>${c.name}</b>(コスト${cost}) <button data-pw ${G.added?"disabled":""}>パワーに置く</button>`;
-    [["f","前衛"],[0,"後衛1"],[1,"後衛2"]].forEach(([s,l])=>bar+=`<button data-pl="${s}" ${(!ok||hh(G.a,s)||(selH===61&&s!=="f"))?"disabled":""}>${l}に登場</button>`)}}
+    [["f","前衛"],[0,"後衛左"],[1,"後衛右"]].forEach(([s,l])=>bar+=`<button data-pl="${s}" ${(!ok||hh(G.a,s)||(selH===61&&s!=="f"))?"disabled":""}>${l}に登場</button>`)}}
   else if(sel){const h=hh(G.a,sel.s);bar+=h.at?(m42ok(G.a,sel.s)?`続けて攻撃する相手のヒーローを選んでください(まだ攻撃していないヒーローのみ) `:`2回目の攻撃:相手の前衛を選んでください `):h.c===42&&sel.s==="f"?`攻撃対象を選んでください(ヒーローを攻撃すると、まだ攻撃していない相手のヒーローに続けて攻撃できます) `:`攻撃対象を相手の盤面から選んでください `;if(h.c===70&&sel.s==="f"&&!h.u70&&me.life.length)bar+=`<button data-u70>ライフ1枚を捨てて攻撃力+80</button>`;if(h.c===9&&sel.s==="f"&&!h.u9&&G.p[1-G.a].f&&hs(1-G.a).some(x=>x.s!=="f"))bar+=`<button data-s9>相手の前衛を後衛と入れ替える</button>`}
   else bar+=`手札のカードか自分のヒーローを選んでください`;
   bar+=`<button class="p ${!q&&!anyAct(G.a)?"endpulse":""}" id="end">${UI.endArm?"まだ行動できます。もう一度押すと終了":"ターン終了"}</button>`}
@@ -1519,7 +1519,7 @@ const TUT=[
  {s:"「前衛に登場」を押してね。",allow:'[data-pl="f"]',done:()=>G.p[0].f&&G.p[0].f.c===8},
  {s:"前衛にパーク大佐が出たね!パワーが2枚、横向き(使用済み)になったのがわかるかな?",hl:".mat.own .zone.pwz"},
  {s:"残りのパワーは1枚。コスト1の「みず職人」を後衛に出してみよう。手札からクリックしてね。",allow:hand(25),done:()=>selH(25)},
- {s:"「後衛1に登場」を押してね。",allow:'[data-pl="0"]',done:()=>G.p[0].b[0]&&G.p[0].b[0].c===25},
+ {s:"「後衛左に登場」を押してね。",allow:'[data-pl="0"]',done:()=>G.p[0].b[0]&&G.p[0].b[0].c===25},
  {s:"ばっちり!パワーが足りないヒーローは出せないから、「守り神たっくん」(コスト3)は今は出せないんだ。手札でクリックしても、登場のボタンが押せないよ。"},
  {s:"ヒーローの出し方を覚えたね!次は、いよいよ攻撃だよ。",end:1}]},
 {t:"攻撃する",d:"攻撃力とHPのしくみと、ターンの終わりにダメージが回復することを覚えよう",
@@ -1563,7 +1563,7 @@ const TUT=[
  {s:"カードには、それぞれ「効果」があるよ。効果は左の詳細欄で読めるんだ。後衛の「チェンリー」にマウスを乗せてみてね。",hl:own(0)},
  {s:"チェンリーは「後衛にいる間、前衛の攻撃力+20」の効果を持っているよ。だから、ゆたかの攻撃力は80+20で100になっているんだ。",hl:own("f")},
  {s:"次は「登場したとき」に発動する効果だよ。手札の「TAXレジェンド ふーしゅん」をクリックしてね。",allow:hand(12),done:()=>selH(12)},
- {s:"「後衛2に登場」を押してね。",allow:'[data-pl="1"]',done:()=>G.pend[0]&&G.pend[0].k==="tgt"},
+ {s:"「後衛右に登場」を押してね。",allow:'[data-pl="1"]',done:()=>G.pend[0]&&G.pend[0].k==="tgt"},
  {s:"ふーしゅんの効果は「相手のヒーロー1体に、自分の場のヒーローの数×20ダメージ」だよ。きみの場には3体いるから60ダメージ!相手の前衛「りんくう賑わいの使者」をクリックしてね。",allow:opp("f"),done:()=>!G.p[1].f&&!G.pend.length},
  {s:"効果で前衛を倒したよ!効果で倒しても、前衛ならライフは減るんだ。",hl:".mat.opp .zone.life"},
  {s:"最後は「割り込む効果」だよ。相手の後衛の「のりザエモン」は、味方が攻撃されたとき、攻撃の対象を自分に変えられるんだ。ゆたかをクリックしてね。",allow:own("f"),done:()=>selS("f")},
@@ -1575,7 +1575,7 @@ const TUT=[
  setup:()=>tset({p0:{f:5,b:[16,null],pw:1,hand:[37,34],ph:"standby"},p1:{f:41,b:[null,25]},ph:"standby"}),
  steps:[
  {s:"ターンのはじめは「スタンバイフェイズ」だよ。手札を使ったり攻撃したりする前なら、1回だけ、前衛と後衛を入れ替える「スイッチ」ができるんだ。",hl:".actb"},
- {s:"前衛の「牛丼つゆだくオジサン」(HP60)より、HPが高い「守り神たっくん」(HP100)を前衛に出そう。「前衛⇔後衛1」を押してね。",allow:'[data-sw="0"]',done:()=>G.p[0].f&&G.p[0].f.c===16},
+ {s:"前衛の「牛丼つゆだくオジサン」(HP60)より、HPが高い「守り神たっくん」(HP100)を前衛に出そう。「前衛⇔後衛左」を押してね。",allow:'[data-sw="0"]',done:()=>G.p[0].f&&G.p[0].f.c===16},
   {s:"入れ替わったね!手札を使ったり攻撃したりすると、自動でメインフェイズに進むよ。手札の「キックスビール」はアイテムだよ。アイテムは使うと効果が出て、捨て札に行くんだ。クリックしてね。",allow:hand(37),done:()=>selH(37)},
  {s:"「使用」を押してね。コストは1だから、パワーを1枚使うよ。",allow:"[data-use]",done:()=>!G.p[1].f&&!G.pend.length},
  {s:"相手の前衛に50ダメージ!りんくう賑わいの使者(HP40)を倒したよ。",hl:".mat.opp .zone.life"},
@@ -1719,7 +1719,7 @@ if(typeof window!=="undefined"&&window.addEventListener)window.addEventListener(
 if(typeof window!=="undefined"){deckFromHash();initStore();zoomInit();let rt=null,lastM=layMode();window.addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(()=>{const m=layMode();if(G&&m!==lastM){lastM=m;render()}},150)})}
 
 // ===== 攻撃力・HPの内訳 =====
-const ZN={hand:"手札",f:"前衛",b0:"後衛1",b1:"後衛2",pwv:"パワー(縦)",pwh:"パワー(横)",disc:"捨て札",life:"ライフ",deck:"山札の上"};
+const ZN={hand:"手札",f:"前衛",b0:"後衛左",b1:"後衛右",pwv:"パワー(縦)",pwh:"パワー(横)",disc:"捨て札",life:"ライフ",deck:"山札の上"};
 function brk(pi,s){const h=hh(pi,s);if(!h)return null;const c=CB[h.c],T=G.T[pi],A=[],P=[];
  AR=[];aura(pi,s,h);const ar=AR;AR=null;
  // 攻撃力
@@ -2713,10 +2713,9 @@ TUT.push({t:"便利な機能",d:"ルール早見・攻撃力の内訳・効果�
 
 
 // ===== 第3回の追加(2026-11-20):バージョン表示・効果の順番・ターン終了の確認・キー操作・ログ・管理機能 =====
-const APP_VER="2026.12.08";
+const APP_VER="2026.12.04.2";
 const CHG=[
- {v:"2026.12.08",d:"2026-12-08",l:["スマホの対戦画面:カードを長押しすると、画面の真ん中にカードと詳細を大きく出すようにした。カード以外の場所をタッチすると閉じる(上に案内を出す)"]},
- {v:"2026.12.04.2",d:"2026-12-04",l:["フレンド対戦・観戦で受け取るデータの確かめ方を強めた(ログは文字のまま表示)","「不具合を報告」の機能をなくした(対戦画面のボタン・管理タブの一覧・チュートリアルの説明)"]},
+ {v:"2026.12.04.2",d:"2026-12-04",l:["スマホの対戦画面:カードを長押しすると、画面の真ん中にカードと詳細を大きく出すようにした。カード以外の場所をタッチすると閉じる(上に案内を出す)","フレンド対戦・観戦で受け取るデータの確かめ方を強めた(ログは文字のまま表示)","「不具合を報告」の機能をなくした(対戦画面のボタン・管理タブの一覧・チュートリアルの説明)"]},
  {v:"2026.12.04",d:"2026-12-04",l:["盤面のカードのまわりに出していた、攻撃力・HPの増減のアイコン(攻+20・HP−10 など)と「今だけ」のアイコンを出さないようにした(増減はカードの数字の色と、カードの詳細の「攻撃力・HPの内訳」で見られる)"]},
  {v:"2026.12.03.2",d:"2026-12-03",l:["「ライフを失うとき自分で選ぶ」を試合の途中で切り替えても、その試合からすぐ効くようにした","スタンバイフェイズのスイッチを、ヒーローのドラッグ&ドロップでもできるようにした(前衛を後衛の枠へ、または後衛を前衛の枠へ)"]},
  {v:"2026.12.03",d:"2026-12-03",l:["ターン終了は1回押すだけで終わるようにした(まだ行動できるときの確認をなくした)","スタンバイフェイズ:手札を使う・パワーを置く・攻撃する前ならスイッチができ、それらをすると自動でメインフェイズに進むようにした(スタンバイの自動スキップの設定はなくした)"]},
@@ -2945,7 +2944,7 @@ function cpCard(c,at,note,face){const d=CB[c];if(face===false||!d)return`<button
  const u=imgUrl(c),st=d.t==="HERO"?`<span>コスト${d.cost}</span><span>攻${d.atk}</span><span>HP${[17,49].includes(d.n)?"10+":d.hp}</span>`:d.t==="ITEM"?`<span>アイテム</span><span>コスト${d.cost}</span>`:`<span>プロジェクト</span>`;
  const tx=(d.k?d.k+":":"")+(d.x||"");
  return`<button class="cpc cpk" ${at} data-n="${c}" title="${esc(d.name)}"><span class="cpi" ${u?`style="background-image:url('${u}')"`:""}>${u?"":bdg(d.a)}</span><b>${esc(d.name)}</b><small class="cps">${st}</small>${note?`<i class="cpn">${note}</i>`:""}<em class="cpx">${esc(tx)}</em></button>`}
-const slotNm=s=>s==="f"?"前衛":"後衛"+(s+1);
+const slotNm=s=>s==="f"?"前衛":"後衛"+(s?"右":"左");
 function panHTML(q){const n=srcOf(q),d=n!=null?CB[n]:null,u=d&&imgUrl(n);let body="",ft="",msg=q.msg||"",cls="";
  const skipB=l=>`<button class="cpk" data-skip>${l}</button>`;
  if(q.k==="pick"&&q.then==="discOpp"){const ok=new Map(plist(q).map(([c,i])=>[i,c])),H=G.p[q.ow].hand;msg=`相手の手札(${H.length}枚)を確認しました。捨てるアイテムを1枚選んでください`;
@@ -3315,7 +3314,7 @@ if(typeof document!=="undefined")document.addEventListener("click",e=>{const b=e
 // 答えを k 手目まで進めて見せる(盤面はリプレイと同じく操作できない)
 function pzShow(){const P=PUZ[UI.pz.i],A=UI.pz.ans;try{G=pzBuild(P.sp,P.sol,A.k)}catch(e){UI.pz.ans=null;return}G.replay=true;G.pzAns=true;hist=[];sel=null;render()}
 // 手の説明(答えの再生・ヒント用)
-function pzActTxt(a,g){const[fi,...x]=a,n=RECF[fi],c=i=>CB[g.p[0].hand[i]]?CB[g.p[0].hand[i]].name:"カード",sl=s=>s==="f"?"前衛":s==="p"?"プロジェクト":"後衛"+(s+1),hn=(pi,s)=>{const h=s==="p"?null:(s==="f"?g.p[pi].f:g.p[pi].b[s]);return h?CB[h.c].name:sl(s)};
+function pzActTxt(a,g){const[fi,...x]=a,n=RECF[fi],c=i=>CB[g.p[0].hand[i]]?CB[g.p[0].hand[i]].name:"カード",sl=s=>s==="f"?"前衛":s==="p"?"プロジェクト":"後衛"+(s?"右":"左"),hn=(pi,s)=>{const h=s==="p"?null:(s==="f"?g.p[pi].f:g.p[pi].b[s]);return h?CB[h.c].name:sl(s)};
  if(n==="addPower")return`「${c(x[0])}」をパワーに置く`;if(n==="play")return`「${c(x[0])}」を${sl(x[1])}に登場させる`;if(n==="useItem")return`「${c(x[0])}」を使う`;
  if(n==="attack")return`「${hn(x[0],x[1])}」で${x[2]==="p"?"相手のプロジェクト":"「"+hn(1-x[0],x[2])+"」"}を攻撃`;if(n==="pTgt")return`効果の対象に「${hn(x[0],x[1])}」を選ぶ`;
  if(n==="pPick"){const q=g.pend[0];const z=q&&g.p[q.ow]&&g.p[q.ow][q.z];return`「${z&&CB[z[x[0]]]?CB[z[x[0]]].name:"カード"}」を選ぶ`}if(n==="pSlot")return`${sl(x[0])}を選ぶ`;if(n==="pAttr")return`属性「${x[0]}」を選ぶ`;
