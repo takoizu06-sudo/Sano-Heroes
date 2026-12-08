@@ -555,6 +555,9 @@ textarea{width:100%;min-width:220px}
 .lay-sp .opts{flex-direction:row;flex-wrap:wrap}
 #end.endpulse{animation:endp 1.3s ease-in-out infinite}@keyframes endp{50%{box-shadow:0 0 0 6px rgba(31,95,191,.25)}}@media (prefers-reduced-motion:reduce){#end.endpulse{animation:none}}
 [draggable="true"]{cursor:grab}
+#app .mat .slot.empty.plc{outline:3px solid #f5c542;outline-offset:2px;cursor:pointer;background:rgba(245,197,66,.16);color:#fff;animation:plcpulse 1.2s ease-in-out infinite}
+@keyframes plcpulse{0%,100%{box-shadow:0 0 0 0 rgba(245,197,66,0),0 0 8px 2px rgba(245,197,66,.45)}50%{box-shadow:0 0 0 4px rgba(245,197,66,.35),0 0 18px 6px rgba(245,197,66,.75)}}
+@media (prefers-reduced-motion:reduce){#app .mat .slot.empty.plc{animation:none;box-shadow:0 0 14px 4px rgba(245,197,66,.6)}}
 .drag-hand .mat.own .slot.empty,.drag-hand .mat.own .zone.pwz{outline:2px dashed var(--selc);outline-offset:2px}
 .drag-hero .mat.opp .slot[data-n],.drag-hero .mat.opp .slot.pj{outline:2px dashed var(--tgc);outline-offset:2px}
 .ohand{display:inline-flex;align-items:center}.ohand i{display:inline-block;width:16px;height:22px;margin-left:-6px;border-radius:2px;border:1px solid rgba(255,255,255,.7);background:var(--back) center/cover no-repeat,#2f4562;filter:var(--backf);box-shadow:0 1px 2px rgba(0,0,0,.35)}.ohand i:first-child{margin-left:0}
@@ -2619,6 +2622,11 @@ const costOf=(pi,c)=>{let k=c===32&&G.p[pi].life.length<G.p[1-pi].life.length?3:
 const canUse=c=>{const p=G.p[G.a];if(c===88)return hs(G.a).length>0&&p.hand.some(x=>CB[x].t==="HERO"&&(CB[x].cost===4||CB[x].cost===5));if(c===110)return p.life.length<G.p[1-G.a].life.length&&hs(G.a).length>0;if(c===112)return["f",0,1].some(s=>!hh(G.a,s))&&p.disc.some(x=>CB[x].t==="HERO"&&CB[x].cost<=5);if(c===111)return p.b.includes(null)&&p.hand.some(x=>CB[x].t==="HERO"&&CB[x].cost<=4);return true};
 function pay(p,n){p.pw.forEach(x=>{if(n>0&&!x.u){x.u=true;n--}})}
 function addPower(i){snap();const p=G.p[G.a],c=p.hand.splice(i,1)[0];p.pw.push({c,u:false});G.addN=(G.addN||0)+1;G.added=G.addN>=(R.pwN||1);fx({k:"pw",pi:G.a});log(`P${G.a+1}が手札1枚をパワーに置いた`);sel=null;render()}
+// 2026-12-08:手札のヒーローを選んでいるとき、出せる空いた枠(前衛・後衛)を光らせ、そこをクリック・タッチしても出せるようにする
+// plWhy はボタンの「〜に登場」と同じ条件で、出せない理由を返す(出せるときは "")
+function plWhy(s){if(!G||!sel||sel.k!=="hand")return"出すカードを選んでください";const c=G.p[G.a].hand[sel.i];if(!CB[c]||CB[c].t!=="HERO")return"ヒーローではありません";
+ const cost=costOf(G.a,c),fr=free(G.p[G.a]);return fr<cost?`パワー不足 ${fr}/${cost}`:hh(G.a,s)?"ヒーローがいます":(c===61&&s!=="f")?"前衛にだけ出せます":""}
+function plOk(s){return!!(G&&!G.tut&&!G.over&&!G.replay&&!(G.net&&G.net.spec)&&!isAI(G.a)&&!G.pend.length&&sel&&sel.k==="hand"&&!hh(G.a,s)&&!plWhy(s))}
 function play(i,s){snap();const p=G.p[G.a],c=p.hand[i];pay(p,costOf(G.a,c));p.hand.splice(i,1);place(G.a,c,s);run();sel=null;render()}
 function itemEffect(pi,c){const p=G.p[pi],op=1-pi;let tp=false;
  if(c===34)G.T[pi].f+=30;else if(c===35)G.T[pi].b+=20;
@@ -2667,7 +2675,7 @@ function render(){if(SIM||BATCH)return;const AP=$("#app");
  const vw=G.tut?0:G.net&&G.net.spec?(UI.spv|0):isAI(0)&&isAI(1)?0:isAI(1)?0:isAI(0)?1:G.a,me=G.p[G.a],q=G.pend[0],ctl=q?owner(q):G.a,main=(G.ph==="main"||G.ph==="standby")&&!q,selH=sel&&sel.k==="hand"?me.hand[sel.i]:null;
  const cs=q&&q.k==="tgt"?cands(q).map(x=>x.join()):qSlots(q);
  const side=pi=>{const act=pi===G.a,tg=sel&&sel.k==="hero"&&!act&&main,sec=tg&&hh(G.a,sel.s).at,
-  cl=s=>(act&&sel&&sel.k==="hero"&&sel.s===s&&!q?"sel":"")+((tg&&hh(pi,s)&&(!sec||s==="f"))||cs.includes(pi+","+s)?" tg":"");
+  cl=s=>(act&&sel&&sel.k==="hero"&&sel.s===s&&!q?"sel":"")+((tg&&hh(pi,s)&&(!sec||s==="f"))||cs.includes(pi+","+s)?" tg":"")+(act&&main&&plOk(s)?" plc":"");
   return matHTML(pi,pi!==vw,cl,tg&&!sec&&!noPj(G.a)&&(!G.p[pi].f||(sel.s==="f"&&hh(G.a,"f").c===64)))};
  let bar="";
  if(G.replay&&!G.tut)bar=G.pzAns?"答えを表示しています(下の帯で1手ずつ進めます)":"リプレイを再生しています(下の帯で1手ずつ進めます)";else if(G.over&&!G.tut)bar=G.net&&G.net.spec?"観戦中:試合が終わりました":"試合が終わりました";
@@ -2712,6 +2720,7 @@ function render(){if(SIM||BATCH)return;const AP=$("#app");
   if(!main)return;
   if(d.h!==undefined){const i=+d.h;sel=sel&&sel.k==="hand"&&sel.i===i?null:{k:"hand",i};return render()}
   if(d.s!==undefined){const pi=+d.pi,s=d.s==="f"||d.s==="p"?d.s:+d.s;
+   if(pi===G.a&&s!=="p"&&!hh(pi,s)&&sel&&sel.k==="hand"&&CB[me.hand[sel.i]]&&CB[me.hand[sel.i]].t==="HERO"){const w=plWhy(s);if(w)return note(w);return play(sel.i,s)}
    if(pi===G.a){const h=hh(pi,s);if(canAtk(pi,s))sel=sel&&sel.k==="hero"&&sel.s===s?null:{k:"hero",s};else if(h)note("このヒーローは攻撃済みです");return render()}
    if(sel&&sel.k==="hero"){const op=G.p[pi];const H=hh(G.a,sel.s);if(m42ok(G.a,sel.s)){if(s==="p"||!hh(pi,s)||H.m42.includes(hh(pi,s).id))return note("まちゴンは、まだ攻撃していない相手のヒーローにだけ続けて攻撃できます");return attack(G.a,sel.s,s)}if(H.at&&s!=="f")return note("2回目の攻撃は相手の前衛にのみ行えます");
     if(s==="p"){if(noPj(G.a))return note("共生クロスロードの効果で、プロジェクトには攻撃できません");if(op.f&&!(sel.s==="f"&&hh(G.a,"f").c===64))return note("相手の前衛がいるため、プロジェクトには攻撃できません");return attack(G.a,sel.s,"p")}
@@ -4352,8 +4361,9 @@ TUT.push({t:"便利な機能",d:"ルール早見・攻撃力の内訳・効果�
 
 
 // ===== 第3回の追加(2026-11-20):バージョン表示・効果の順番・ターン終了の確認・キー操作・ログ・管理機能 =====
-const APP_VER="2026.12.07h";
+const APP_VER="2026.12.08a";
 const CHG=[
+ {v:"2026.12.08a",d:"2026-12-08",l:["手札のヒーローを選ぶと、出せる空いた枠(前衛・後衛左・後衛右)が光り、その枠をクリック・タッチしても出せるようにした(今までのボタンとドラッグもそのまま使える)"]},
  {v:"2026.12.07h",d:"2026-12-07",l:["デザインの切り替えの見出しを「デザイン案」にした。選んでいる案はボタンが塗りつぶされて「✓」が付き、下に「選択中:〜」と出る(テスト版だけ)"]},
  {v:"2026.12.07g",d:"2026-12-07",l:["メニュー画面の設定で、選ぶ欄(セレクト)が灰色で読みにくかったのを、対戦中の設定と同じ白い箱にした","案1の「白」:スマホのデッキ編集で、上の帯の「←」とデッキ名、下の帯の枚数が見えなかったのを直した","案1・案2:「自分のデッキ」などの見出しの横の数と「新規作成」ボタンが大きくなりすぎていたのを直した","フレンド対戦(スマホ):「デッキを変える」の欄が狭く、デッキ名が切れていたのを、横いっぱいにした"]},
  {v:"2026.12.07f",d:"2026-12-07",l:["チュートリアル:章の始めに、手札に無いカード(りんくう賑わいの使者)が引いたように飛んできたり、第4章で画面の真ん中に出たまま消えなかったりした不具合を直した"]},
