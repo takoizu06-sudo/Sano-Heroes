@@ -2137,7 +2137,7 @@ html body #app.thm .wrap.zkw .mainc .sknow{color:#5a4a32}html body #app.thm .wra
 .dszr{display:inline-block;padding:6px 12px;border:1px solid var(--dd-ln2,var(--pbd,#8d9bb0));border-radius:6px}
 html.dkv-on,html.dkv-on body{overflow:hidden}
 .dkv{position:fixed;inset:0;z-index:9000;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:16px}
-.dkv-p{width:min(1180px,100%);max-height:100%;overflow:auto;background:var(--dd-bg,var(--panel,#0f1a2b));color:var(--dd-fg,var(--fg,#fff));border:1px solid var(--dd-ln,var(--pbd,#33445e));border-radius:12px;padding:16px 18px;font-family:var(--dd-font,inherit);box-shadow:var(--elevation-4,0 8px 24px rgba(0,0,0,.4))}
+.dkv-p{width:min(1400px,100%);max-height:100%;overflow:auto;background:var(--dd-bg,var(--panel,#0f1a2b));color:var(--dd-fg,var(--fg,#fff));border:1px solid var(--dd-ln,var(--pbd,#33445e));border-radius:12px;padding:16px 18px;font-family:var(--dd-font,inherit);box-shadow:var(--elevation-4,0 8px 24px rgba(0,0,0,.4))}
 .dkv-h{display:flex;align-items:center;gap:12px;justify-content:space-between;margin-bottom:12px}
 .dkv-t{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px;min-width:0}.dkv-t b{font-size:20px;line-height:1.4;word-break:keep-all;overflow-wrap:anywhere}.dkv-t span{font-size:13px;font-weight:700;padding:1px 8px;border-radius:4px;background:var(--dd-pri,var(--fg,#fff));color:var(--dd-prifg,var(--panel,#0f1a2b))}
 .dkv .dkv-x{flex:none;min-height:40px;padding:6px 14px;border-radius:6px;border:1px solid var(--dd-ln2,var(--pbd,#8d9bb0));background:transparent;color:inherit;font:inherit;font-weight:700;cursor:pointer}
@@ -2148,11 +2148,11 @@ html.dkv-on,html.dkv-on body{overflow:hidden}
 .dkv-n{display:flex;gap:18px;margin:0}.dkv-n div{display:flex;flex-direction:column}.dkv-n dt{font-size:12px;color:var(--dd-mut,var(--mut,#c9d3e2))}.dkv-n dd{margin:0;font-size:18px;font-weight:700}.dkv-n .ng dd{color:var(--color-primitive-red-400,#ff7171)}
 .dkv-cv{display:flex;align-items:flex-end;gap:4px;height:64px;position:relative;padding-bottom:16px}.dkv-cv div{width:22px;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;font-size:11px}.dkv-cv b{font-size:11px;line-height:1.2}.dkv-cv i{display:block;width:14px;min-height:0;background:var(--dd-acc,var(--mut,#8d9bb0));border-radius:2px 2px 0 0}.dkv-cv span{position:absolute;bottom:0;font-size:11px;color:var(--dd-mut,var(--mut,#c9d3e2));transform:translateY(0)}.dkv-cv div{position:relative}.dkv-cv div span{bottom:-16px}.dkv-cv>small{position:absolute;left:0;bottom:-2px;display:none}
 .dkv-at{display:flex;flex-wrap:wrap;gap:8px;font-size:13px}.dkv-at span{display:flex;align-items:center;gap:4px}
-.dkv-g{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:8px}
+.dkv-g{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
 .dkv-c{position:relative;aspect-ratio:63/88;border-radius:6px;overflow:hidden;background:var(--dd-sf,var(--card,#18273d))}
 .dkv-c img{display:block;width:100%;height:100%;object-fit:cover}
 .dkv-nm{display:flex;align-items:center;justify-content:center;height:100%;padding:6px;text-align:center;font-size:12px}
-@media (max-width:600px){.dkv{padding:0;align-items:stretch}.dkv-p{border-radius:0;padding:12px}.dkv-g{grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:5px}.dkv-t b{font-size:17px}.dkv-s{gap:10px 16px;padding:10px}.dkv-n{gap:14px}.dkv-n dd{font-size:16px}}
+@media (max-width:600px){.dkv{padding:0;align-items:stretch}.dkv-p{border-radius:0;padding:12px}.dkv-g{grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:6px}.dkv-t b{font-size:17px}.dkv-s{gap:10px 16px;padding:10px}.dkv-n{gap:14px}.dkv-n dd{font-size:16px}}
 </style>
 </head><body><div id="app"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
@@ -4385,8 +4385,9 @@ TUT.push({t:"便利な機能",d:"ルール早見・攻撃力の内訳・効果�
 
 
 // ===== 第3回の追加(2026-11-20):バージョン表示・効果の順番・ターン終了の確認・キー操作・ログ・管理機能 =====
-const APP_VER="2026.12.08e";
+const APP_VER="2026.12.08f";
 const CHG=[
+ {v:"2026.12.08f",d:"2026-12-08",l:["「デッキを大きく見る」のカードを大きくした(PCは1列8枚ほど、スマホは1列4枚。入りきらない分は下へスクロール)"]},
  {v:"2026.12.08e",d:"2026-12-08",l:["デッキ構築:「デッキの枚数」で20〜40枚(5枚刻み)のデッキを作れるようにした。保存したデッキには「〇枚対戦専用」と出る。前からあるデッキは20枚のデッキとして扱う","CPU対戦・フレンド対戦:「対戦の枚数」(20〜40枚、ふだんは20枚)を選べるようにした。枚数の合わないデッキを選ぶとエラーが出る。フレンド対戦では部屋を作った人が決め、入った人にも伝わる","デッキ構築とおすすめデッキに「デッキを大きく見る」を足した。デッキの全部のカードを一度に並べ、枚数とコストごとの枚数も出す"]},
  {v:"2026.12.08d",d:"2026-12-08",l:["スマホの対戦画面:カードを長押し(または「詳細」)したときの拡大で、カードの上を押しても閉じないようにした。カード以外の場所をタッチすると閉じる(上に案内を出す)"]},
  {v:"2026.12.08c",d:"2026-12-08",l:["チュートリアルで、注目させる場所の黄色い枠が、手札の端や盤面の端で切れていたのを直した(枠を内側に描くようにした)","PCのチュートリアル:説明を右上に固定せず、光っている場所の近くに矢印つきの吹き出しで出すようにした(光っている場所や置き先には重ねない)。右の欄は普段の対戦と同じ幅に戻した","手札や盤面で選んだカード・マウスを乗せたカードの青い枠が、端で切れていたのを直した(枠を内側に描くようにした)"]},
