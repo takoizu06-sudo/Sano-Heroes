@@ -1957,10 +1957,10 @@ html:has(body.thm),body.thm{background:var(--dd-bg) !important;background-image:
 /* ===== デザインの試し(2026-12-05i):ホームだけ、Juice の案をもとにした2つのデザインに切り替えられる(テスト版だけ) ===== */
 .sksw{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:10px 0 0;font-size:13px;color:#c8ccd2}
 .sksw span{margin-right:4px}html body #app.thm .wrap .mainc .sksw button{min-height:32px !important;padding:4px 14px !important;border-radius:999px !important;border:1px solid rgba(255,255,255,.35) !important;background:transparent !important;color:inherit !important;font:inherit !important;cursor:pointer !important}html body #app.thm .wrap .mainc .sksw button.on{background:#fff !important;color:#1b2a40 !important;border-color:#fff !important;font-weight:700 !important}
-.sk1 *,.sk2 *{box-sizing:border-box}
+.sk1.thx *,.sk2.thx *{box-sizing:border-box}
 #app .sk1.thx,#app .sk2.thx{display:block;margin-top:0}
-.sk1 button,.sk2 button{font:inherit;cursor:pointer}
-.sk1 img,.sk2 img{display:block;max-width:100%}
+.sk1.thx button,.sk2.thx button{font:inherit;cursor:pointer}
+.sk1.thx img,.sk2.thx img{display:block;max-width:100%}
 
 /* ---- 案1:2回目の案3をもとに。明るめの紺、白とグレーを指し色に ---- */
 html body.sk1.thm,html:has(body.sk1){background:#22416b !important;background-image:none !important}
@@ -1991,6 +1991,19 @@ html body.sk1 #app.thm .thbnav{background:#1c3659 !important;border-top-color:rg
  .sk1-menu{grid-template-columns:1fr}html body #app.thm .wrap .mainc .sk1-tile{min-height:150px !important;padding:18px 120px 18px 18px !important}html body #app.thm .wrap .mainc .sk1-tile img{width:96px !important;right:14px !important}
 }
 
+/* ---- 案3(2026-12-09):案2のホームに案1の一文と大きな「CPU対戦 →」。ほかのページは現行の作りで色だけ案2 ---- */
+html body.sk3 .sk2-band{background:#13284a}
+html body.sk3 .sk2-hero{padding-top:18px}
+.sk3-lead{margin:6px auto 0;font-size:17px;line-height:1.7;color:#d6dbe3;font-weight:700}
+.sk3-cta{align-items:stretch}
+html body #app.thm .wrap .mainc .sk3-go{display:flex;align-items:center;justify-content:space-between;gap:28px;min-width:320px;min-height:72px !important;padding:12px 26px !important;border:0 !important;border-radius:4px !important;background:#1a6dff !important;color:#fff !important;text-align:left;box-shadow:0 10px 24px rgba(26,109,255,.28) !important}
+html body #app.thm .wrap .mainc .sk3-go span{display:flex;flex-direction:column;gap:2px}
+html body #app.thm .wrap .mainc .sk3-go small{font-size:13px;font-weight:700;opacity:.9}
+html body #app.thm .wrap .mainc .sk3-go b{font-size:26px;font-weight:900;letter-spacing:.04em;line-height:1.2}
+html body #app.thm .wrap .mainc .sk3-go i{font-style:normal;font-size:28px;font-weight:900}
+html body #app.thm .wrap .mainc .sk3-go:hover{background:#3b84ff !important}
+html body #app.thm .wrap .mainc .sk3-cta .sk2-sec{min-height:72px !important}
+@media (max-width:760px){html body.sk3 .sk2-logo{width:72% !important;margin:0 auto}html body.sk3 .sk2-band{height:170px;margin-top:12px}html body.sk3 .sk2-band img{width:96px}.sk3-lead{font-size:15px;padding:0 6px}html body #app.thm .wrap .mainc .sk3-go{min-width:0;width:100% !important}html body #app.thm .wrap .mainc .sk3-cta .sk2-sec{min-height:52px !important}}
 /* ---- 案2:2回目の案2をもとに。黒に近い地、青の指し色、格子のメニュー ---- */
 html body.sk2.thm,html:has(body.sk2){background:#121314 !important;background-image:none !important}
 html body.sk2 #app.thm header.hero{background:#0b0c0d !important;border-bottom:1px solid #2a2c2f !important}
@@ -4385,8 +4398,9 @@ TUT.push({t:"便利な機能",d:"ルール早見・攻撃力の内訳・効果�
 
 
 // ===== 第3回の追加(2026-11-20):バージョン表示・効果の順番・ターン終了の確認・キー操作・ログ・管理機能 =====
-const APP_VER="2026.12.08f";
+const APP_VER="2026.12.09a";
 const CHG=[
+ {v:"2026.12.09a",d:"2026-12-09",l:["デザイン案に「案3」を追加した(テスト版だけ)。ホームは案2の中央のロゴとカードの帯(帯の青を暗く)に、案1の一文と大きな「CPU対戦 →」を合わせた。ほかのページは現行の作りのまま、色だけ案2(黒に近い地と青)。対戦画面も案2の色","案1・案2・案3のホームで、上の版の表示が大きくなり2段になっていたのを直した"]},
  {v:"2026.12.08f",d:"2026-12-08",l:["「デッキを大きく見る」のカードを大きくした(PCは1列8枚ほど、スマホは1列4枚。入りきらない分は下へスクロール)"]},
  {v:"2026.12.08e",d:"2026-12-08",l:["デッキ構築:「デッキの枚数」で20〜40枚(5枚刻み)のデッキを作れるようにした。保存したデッキには「〇枚対戦専用」と出る。前からあるデッキは20枚のデッキとして扱う","CPU対戦・フレンド対戦:「対戦の枚数」(20〜40枚、ふだんは20枚)を選べるようにした。枚数の合わないデッキを選ぶとエラーが出る。フレンド対戦では部屋を作った人が決め、入った人にも伝わる","デッキ構築とおすすめデッキに「デッキを大きく見る」を足した。デッキの全部のカードを一度に並べ、枚数とコストごとの枚数も出す"]},
  {v:"2026.12.08d",d:"2026-12-08",l:["スマホの対戦画面:カードを長押し(または「詳細」)したときの拡大で、カードの上を押しても閉じないようにした。カード以外の場所をタッチすると閉じる(上に案内を出す)"]},
@@ -5365,7 +5379,7 @@ if(typeof document!=="undefined"){
  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&document.querySelector(".thx-wel"))welDone(false)});
 }
 /* 全部のページに案1・案2の色を当てる(2026-12-07a)。html の印で切り替える */
-function skRoot(){try{const c=document.documentElement.classList;c.toggle("ska1",UI.skin===1);c.toggle("ska2",UI.skin===2);for(const k of[1,2,3])c.toggle("skb"+k,UI.skin===1&&UI.sk1bg===k)}catch(e){}}
+function skRoot(){try{const c=document.documentElement.classList;c.toggle("ska1",UI.skin===1);c.toggle("ska2",UI.skin===2||UI.skin===3);c.toggle("ska3",UI.skin===3);for(const k of[1,2,3])c.toggle("skb"+k,UI.skin===1&&UI.sk1bg===k)}catch(e){}}
 if(typeof document!=="undefined")skRoot();
 {const F=renderMenu;renderMenu=function(AP){thTabs();const r=F.apply(this,arguments);try{AP.classList.toggle("thm",!!UI.th);AP.classList.toggle("thhomep",!!UI.th&&!(UI.tab==="build"&&UI.ed));document.body.classList.toggle("thm",!!UI.th);document.body.classList.remove("th-h")}catch(e){}return r}}
 {const F=buildHTML;buildHTML=function(){if(UI.th&&UI.tab==="home")return thHome();let h=F.apply(this,arguments);const E=UI.ed;
@@ -5434,10 +5448,10 @@ if(typeof document!=="undefined"){document.addEventListener("click",e=>{if(G||!U
 /* デザインの試し(2026-12-05i):ホームを、Juice の案をもとにした2つのデザイン(案1・案2)と切り替えられる。テスト版だけ。0=現行 1=案1 2=案2。選んだものはブラウザに保存 */
 /* 案1の背景(2026-12-05j)。0=今の紺 1=墨色の紺 2=グレー 3=白。ブラウザに保存 */
 UI.sk1bg=(()=>{try{const v=+localStorage.getItem("sano_sk1bg");return v>=1&&v<=3?v:0}catch(e){return 0}})();
-UI.skin=(()=>{try{const v=localStorage.getItem("sano_skin");return v==="1"?1:v==="2"?2:0}catch(e){return 0}})();
+UI.skin=(()=>{try{const v=localStorage.getItem("sano_skin");return v==="1"?1:v==="2"?2:v==="3"?3:0}catch(e){return 0}})();
 function skSw(){/* 2026-12-07h:見出しを「デザイン案」に。選んでいる案は塗りつぶしと「✓」で示し、横に「選択中:〜」も出す */
  const seg=(lab,arr,cur,key)=>`<div class="sksw${key==="sk1bg"?" sub":""}" role="group" aria-label="${lab}"><span>${lab}</span><span class="skseg">${arr.map((t,i)=>`<button data-${key}="${i}" class="${cur===i?"on":""}" aria-pressed="${cur===i}">${cur===i?"✓ ":""}${t}</button>`).join("")}</span></div>`;
- const N=["現行","案1","案2"],B=["今の紺","墨色の紺","グレー","白"];
+ const N=["現行","案1","案2","案3"],B=["今の紺","墨色の紺","グレー","白"];
  return seg("デザイン案",N,UI.skin,"skin")+(UI.skin===1?seg("案1の背景",B,UI.sk1bg,"sk1bg"):"")+`<p class="sknow">選択中:<b>${N[UI.skin]}${UI.skin===1?`(背景:${B[UI.sk1bg]})`:""}</b></p>`}
 const SKI={tut:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4z"/><path d="M20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z"/></svg>',
  build:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/></svg>',
@@ -5486,7 +5500,13 @@ function sk2Home(){const I=skInfo(),band=[31,105,29,33,104,56,41].filter(n=>CB[n
  <div class="sk2-art" style="${bg?`background-image:url('${bg}')`:""}">${skImg(41)}</div></section>
  <section class="sk2-rec"><h2>おすすめデッキ</h2><div class="sk2-rl">${I.rec.map(x=>`<button class="sk2-rd" data-threcd="${x.k}">${x.pj?skImg(x.pj):""}<span><b>${esc(x.name)}</b><small>${esc(x.lv)}</small></span></button>`).join("")}</div></section>
  ${thWel(I.td)}</div>`}
-{const F=thHome;thHome=function(){const h=UI.skin===1?sk1Home():UI.skin===2?sk2Home():F.apply(this,arguments);return h}}
+{const F=thHome;thHome=function(){const h=UI.skin===1?sk1Home():UI.skin===2?sk2Home():UI.skin===3?sk3Home():F.apply(this,arguments);return h}}
+/* 案3(2026-12-09):ホームは案2の中央ロゴとカードの帯(帯の青を暗く)に、案1の一文と大きな「CPU対戦 →」を合わせる。
+   ほかのページは現行の詰まった作りのまま、色だけ案2(黒に近い地と青)。対戦画面も案2の色 */
+function sk3Home(){let h=sk2Home();
+ h=h.replace('<div class="sk2-band"','<p class="sk3-lead">泉佐野の地元トレーディングカードゲームを、<wbr>ブラウザで無料で遊べます。</p><div class="sk2-band"');
+ h=h.replace(/<div class="sk2-cta">[\s\S]*?<\/section>/,'<div class="sk2-cta sk3-cta"><button class="sk3-go" data-act="tab" data-v="play"><span><small>好きなデッキでAIと勝負</small><b>CPU対戦</b></span><i aria-hidden="true">→</i></button><button class="sk2-sec" data-act="tab" data-v="net">フレンド対戦(部屋コード)</button></div></section>');
+ return h}
 /* デザインの試し(2026-12-07d):切り替えボタンはどのページでもヘッダーのすぐ下に置く。
    ホーム以外のページにも、Juice の案の作りを当てる。案1=左に大きい見出しと説明・右にカードの扇(ページの頭)、角の丸い影つきの枠。
    案2=中央に見出し・青い帯にカードを並べたページの頭、角ばった平らな枠で、見出しを左の列に置く */
@@ -5502,9 +5522,9 @@ function skPage(AP){const m=AP.querySelector(".wrap .mainc");if(!m)return;const 
  m.classList.toggle("skp1",!!UI.th&&UI.skin===1);m.classList.toggle("skp2",!!UI.th&&UI.skin===2);
  if(!UI.th||!hd)return;
  m.querySelectorAll(".sksw").forEach(e=>e.remove());m.querySelectorAll(":scope>.skbar,:scope>.skph1,:scope>.skph2").forEach(e=>e.remove());
- let h=`<div class="skbar">${skSw()}</div>`;if(UI.skin&&!(UI.tab==="build"&&UI.ed))h+=skHead(UI.tab);
+ let h=`<div class="skbar">${skSw()}</div>`;if((UI.skin===1||UI.skin===2)&&!(UI.tab==="build"&&UI.ed))h+=skHead(UI.tab);
  hd.insertAdjacentHTML("afterend",h)}
-{const F=renderMenu;renderMenu=function(AP){const r=F.apply(this,arguments);try{const on=!!UI.th&&UI.tab==="home";document.body.classList.toggle("sk1",on&&UI.skin===1);document.body.classList.toggle("sk2",on&&UI.skin===2);for(const k of[1,2,3])document.body.classList.toggle("b"+k,on&&UI.skin===1&&UI.sk1bg===k);skRoot();skPage(AP)}catch(e){}return r}}
+{const F=renderMenu;renderMenu=function(AP){const r=F.apply(this,arguments);try{const on=!!UI.th&&UI.tab==="home";document.body.classList.toggle("sk1",on&&UI.skin===1);document.body.classList.toggle("sk2",on&&(UI.skin===2||UI.skin===3));document.body.classList.toggle("sk3",on&&UI.skin===3);for(const k of[1,2,3])document.body.classList.toggle("b"+k,on&&UI.skin===1&&UI.sk1bg===k);skRoot();skPage(AP)}catch(e){}return r}}
 if(typeof document!=="undefined")document.addEventListener("click",e=>{const b=e.target&&e.target.closest&&e.target.closest("[data-sk1bg]");if(!b)return;e.preventDefault();e.stopPropagation();UI.sk1bg=+b.dataset.sk1bg||0;try{localStorage.setItem("sano_sk1bg",String(UI.sk1bg))}catch(x){}render()},true);
 if(typeof document!=="undefined")document.addEventListener("click",e=>{const b=e.target&&e.target.closest&&e.target.closest("[data-skin]");if(!b)return;e.preventDefault();e.stopPropagation();UI.skin=+b.dataset.skin||0;try{localStorage.setItem("sano_skin",String(UI.skin))}catch(x){}render()},true);
 
