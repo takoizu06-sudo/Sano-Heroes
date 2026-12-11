@@ -4412,8 +4412,9 @@ TUT.push({t:"便利な機能",d:"ルール早見・攻撃力の内訳・効果�
 
 
 // ===== 第3回の追加(2026-11-20):バージョン表示・効果の順番・ターン終了の確認・キー操作・ログ・管理機能 =====
-const APP_VER="2026.12.09c";
+const APP_VER="2026.12.11a";
 const CHG=[
+ {v:"2026.12.11a",d:"2026-12-11",l:["フレンド対戦に特殊ルール「エクストリームカードバトル」を追加した(テスト版だけ)。部屋を作った人が選ぶ。お互いにパック(14〜20個、既定15)を開け、当たったカードだけで3分でデッキを組んで対戦する。デッキに入れたカードは次の試合から使えず、先に2勝した人の勝ち"]},
  {v:"2026.12.09c",d:"2026-12-09",l:["ロゴの「〜まちのヒーロー達との出会い〜」の文字が、暗い背景でつぶれて読めなかったので、文字のまわりに白いふちを付けた"]},
  {v:"2026.12.09b",d:"2026-12-09",l:["デザイン案の名前を「現行・案1・案2・案3」から「案1・案2・案3・案4」に変えた","背景の色(墨色の紺・グレー・白)を、どのデザイン案でも選べるようにした。選んだ背景は案ごとに覚える"]},
  {v:"2026.12.09a",d:"2026-12-09",l:["デザイン案に「案3」を追加した(テスト版だけ)。ホームは案2の中央のロゴとカードの帯(帯の青を暗く)に、案1の一文と大きな「CPU対戦 →」を合わせた。ほかのページは現行の作りのまま、色だけ案2(黒に近い地と青)。対戦画面も案2の色","案1・案2・案3のホームで、上の版の表示が大きくなり2段になっていたのを直した"]},
@@ -6141,5 +6142,167 @@ function dkvOpen(d,name,btn){dkvClose();DKVB=btn||null;const P=CB[d.pj];if(!P)re
  <ul class="dkv-g">${cs.map(card).join("")||'<li class="mut">カードがまだ入っていません</li>'}</ul></div>`;
  o.addEventListener("click",e=>{if(e.target===o||e.target.closest(".dkv-x"))dkvClose()});
  document.body.appendChild(o);document.documentElement.classList.add("dkv-on");try{o.querySelector(".dkv-x").focus()}catch(e){}}
+// ===== エクストリームカードバトル(フレンド対戦の特殊ルール、2026-12-11) =====
+// 部屋を作った人が審判:2人分のパックを作って持ち、入った人には本人の分だけ送る。
+// 第1弾のプロジェクト3種類+パック(5枚入り×既定15、14〜20)+市長1枚(3種類からランダム)。3分でデッキを組み、
+// デッキに入れたカード(プロジェクトを含む)は次の試合から使えない。2勝で勝ち。1試合目の先攻はランダム、2試合目からは負けた人が先攻。
+// 20枚に足りない・時間切れは、手持ちの残りから自動で入れ、それでも足りなければAIの評価(val)の低いカードを入れる
+const EXT=180000,EXLOST=300000,EXMAY=[33,83,112];
+NET.exOn=false;NET.exPacks=15;NET.exm=null;UI.exv=null;UI.exb=null;UI.exOp=null;
+const exR=n=>Math.floor(Math.random()*n);
+function exPj1(){return C.filter(c=>c.t==="PROJECT"&&c.s===1).map(c=>c.n)}
+function exGen(packs){const P=C.filter(c=>!(c.t==="PROJECT"&&c.s===1)&&!isMayor(c.n)),W=P.map(c=>c.t==="PROJECT"?.5:1),T=W.reduce((a,x)=>a+x,0);
+ const one=()=>{let r=Math.random()*T;for(let i=0;i<P.length;i++){r-=W[i];if(r<0)return P[i].n}return P[P.length-1].n};
+ const ps=[];for(let i=0;i<packs;i++){const p=[];for(let k=0;k<5;k++)p.push(one());ps.push(p)}return{packs:ps,mayor:EXMAY[exR(3)]}}
+// 持っているカードの枚数(使ったカードを引いた残り)。プロジェクトも含む
+function exHave(pk,used){const m={};const add=n=>m[n]=(m[n]||0)+1;exPj1().forEach(add);pk.packs.forEach(p=>p.forEach(add));add(pk.mayor);(used||[]).forEach(n=>{if(m[n])m[n]--});return m}
+// AIの評価(val:攻撃力+HP/2+コスト×10、アイテムは45+コスト×5)の低い順に、プロジェクトで使えるカード
+function exWeak(pj){return C.filter(c=>c.t!=="PROJECT"&&!isMayor(c.n)&&legal(pj,c)).sort((a,b)=>val(a.n)-val(b.n)||a.n-b.n).map(c=>c.n)}
+const exCp=()=>R.copies||2,exMy=()=>R.mayor||1;
+function exCanAdd(cards,pj,n){const c=CB[n];if(!c||c.t==="PROJECT"||!legal(pj,c)||cards.length>=20)return false;
+ const k=cards.filter(x=>CB[x].name===c.name).length;if(k>=exCp())return false;if(isMayor(n)&&cards.filter(isMayor).length>=exMy())return false;return true}
+// 足りない分を埋める:手持ちの残り(ランダム)→弱いカード(下から25%、足りなければ40%まで広げる)
+function exAuto(pk,used,pj,cards){cards=cards.slice();const fill=[],have=exHave(pk,used);cards.forEach(n=>{if(have[n])have[n]--});
+ const left=[];Object.entries(have).forEach(([n,k])=>{if(CB[+n].t!=="PROJECT")for(let i=0;i<k;i++)left.push(+n)});
+ while(cards.length<20&&left.length){const n=left.splice(exR(left.length),1)[0];if(exCanAdd(cards,pj,n))cards.push(n)}
+ const w=exWeak(pj),mx=Math.ceil(w.length*.4);let lim=Math.ceil(w.length*.25);
+ while(cards.length<20){const cand=w.slice(0,lim).filter(n=>exCanAdd(cards,pj,n));if(!cand.length){if(lim>=mx)break;lim++;continue}const n=cand[exR(cand.length)];cards.push(n);fill.push(n)}
+ return{cards,fill}}
+// 届いたデッキが手持ちとルールに合っているか(審判の確認)
+function exCheck(pk,used,d){try{if(!d||typeof d!=="object")return"デッキがありません";const have=exHave(pk,used),pj=+d.pj;
+ if(!CB[pj]||CB[pj].t!=="PROJECT"||!(have[pj]>0))return"そのプロジェクトは使えません";
+ if(!Array.isArray(d.cards)||d.cards.length!==20)return"20枚ではありません";const cs=d.cards.map(Number),fill=Array.isArray(d.fill)?d.fill.map(Number):[];
+ const w=exWeak(pj),wk=new Set(w.slice(0,Math.ceil(w.length*.4)));const rest=cs.slice();
+ for(const f of fill){const i=rest.indexOf(f);if(i<0||!wk.has(f))return"足したカードが正しくありません";rest.splice(i,1)}
+ const h={...have};for(const n of rest){if(!(h[n]>0))return"持っていないカードが入っています";h[n]--}
+ const out=[];for(const n of cs){if(!exCanAdd(out,pj,n))return"ルールに合わないカードが入っています";out.push(n)}return""}catch(e){return"デッキを確かめられませんでした"}}
+// --- 部屋を作った人(審判) ---
+function exView(pi){const x=NET.exm;return{gid:x.gid,me:pi,packs:x.packs,pk:x.pk[pi],used:x.used[pi].slice(),wins:x.wins.slice(),round:x.round,in:[!!x.decks[0],!!x.decks[1]],lastN:x.rec,gameN:x.gameN,winner:x.winner,why:x.why||""}}
+function exPush(){if(NET.role!=="host"||!NET.exm)return;UI.exv=exView(0);netSend({t:"exv",v:exView(1)})}
+function exBegin(){if(NET.role!=="host"||!NET.conn)return netMsg("相手が入室してから始めてください");
+ const n=Math.max(14,Math.min(20,+NET.exPacks||15));NET.exm={gid:String(Date.now())+exR(1e6),packs:n,pk:[exGen(n),exGen(n)],used:[[],[]],wins:[0,0],round:1,decks:[null,null],gameN:0,rec:0,loser:-1,winner:-1};
+ G=null;hist=[];sel=null;UI.exb=null;UI.exOp=null;UI.tab="net";NET.msg="";exPush();render()}
+function exGotDeck(pi,d){const x=NET.exm;if(!x||x.winner>=0||x.decks[pi])return;const e=exCheck(x.pk[pi],x.used[pi],d);
+ if(e){if(pi===1)netSend({t:"exerr",m:"デッキを受け付けられませんでした:"+e});else NET.msg=e;exPush();render();return}
+ x.decks[pi]={pj:+d.pj,cards:d.cards.map(Number),fill:(d.fill||[]).map(Number)};exPush();if(x.decks[0]&&x.decks[1])exStartGame();else render()}
+function exStartGame(){const x=NET.exm,d=x.decks,first=x.round===1||x.loser<0?(Math.random()<.5?0:1):x.loser;
+ if(!NET.keepR)NET.keepR={...R,deck:20};R.deck=20;
+ const init={n:++NET.n,seed:(Math.random()*4294967296)>>>0,p0:d[0].pj,p1:d[1].pj,d0:d[0].cards,d1:d[1].cards,first,fdraw:UI.fdraw,ls:[!!UI.lifeSel,!!NET.opLs],R:{...R}};
+ x.gameN=init.n;netBegin(init,0);netSend({t:"start",init:netPubInit(G.init)});netPushView(true);exPush();render()}
+// 試合が終わったら勝ちを数え、使ったカードを記録する
+function exRecord(){const x=NET.exm;if(NET.role!=="host"||!x||!G||!G.net||G.net.spec||!G.over||G.net.n!==x.gameN||x.rec===G.net.n)return;
+ x.rec=G.net.n;const w=G.over.w;if(w===0||w===1){x.wins[w]++;x.loser=1-w;
+  [0,1].forEach(i=>{const d=x.decks[i];if(!d)return;const f=d.fill.slice();x.used[i].push(d.pj,...d.cards.filter(n=>{const k=f.indexOf(n);if(k>=0){f.splice(k,1);return false}return true}))});
+  if(x.wins[w]>=2){x.winner=w;x.why=`${x.wins[w]}勝で先に2勝`}else{x.round++;x.decks=[null,null]}}
+ exPush()}
+// --- 両方:自分のデッキを組む ---
+function exHaveNow(){const v=UI.exv;return exHave(v.pk,v.used)}
+function exB(){const v=UI.exv;if(!v)return null;let b=UI.exb;if(!b||b.gid!==v.gid||b.round!==v.round){const have=exHaveNow();const pj=[...exPj1(),...Object.keys(have).map(Number).filter(n=>CB[n].t==="PROJECT"&&!exPj1().includes(n))].find(n=>have[n]>0);
+  b=UI.exb={gid:v.gid,round:v.round,pj,cards:[],deadline:0,sent:false}}if(!UI.exOp||UI.exOp.gid!==v.gid)UI.exOp={gid:v.gid,o:{}};return b}
+function exSubmit(){const v=UI.exv,b=exB();if(!v||!b||b.sent||v.in[v.me]||v.winner>=0)return;let cards=b.cards.slice(),fill=[];
+ if(cards.length<20){const r=exAuto(v.pk,v.used,b.pj,cards);cards=r.cards;fill=r.fill}
+ if(cards.length<20){NET.msg="20枚にできませんでした(プロジェクトを変えてください)";render();return}
+ b.cards=cards;b.fill=fill;b.sent=true;const d={pj:b.pj,cards,fill};if(NET.role==="host")exGotDeck(0,d);else{netSend({t:"exdeck",gid:v.gid,r:v.round,deck:d});render()}}
+function exCard(n,cls,extra){const u=imgUrl(n),c=CB[n];return`<div class="exc ${cls||""}">${u?`<img src="${u}" alt="${esc(c.name)}" loading="lazy">`:`<span>${esc(c.name)}</span>`}${extra||""}</div>`}
+function exHead(v){const me=v.me,op=1-me;return`<div class="exh"><div><small>エクストリームカードバトル</small><b>${v.winner>=0?"結果":"第"+v.round+"試合"}</b></div>
+ <div class="exsc"><span>あなた</span><b>${v.wins[me]}</b><i>-</i><b>${v.wins[op]}</b><span>相手</span></div>
+ ${v.winner<0?`<div class="exst">${v.in[op]?"相手:デッキ完成":"相手:デッキを組んでいます"}</div>`:""}</div>`}
+function exHTML(){const v=UI.exv,b=exB(),me=v.me;let body="";
+ if(v.winner>=0){const win=v.winner===me;body=`<div class="exfin ${win?"win":"lose"}"><b>${win?"あなたの勝ち!":"相手の勝ち"}</b><p>${esc(v.why||"")}</p><button class="p" data-ex="quit">部屋に戻る</button></div>`}
+ else if(v.round===1&&!b.deadline&&!b.sent&&!v.in[me]){const op=UI.exOp.o,n=v.pk.packs.length,k=Object.keys(op).length;
+  body=`<p class="mut">あなたのパックは ${n} 個(1パック5枚)。市長カードは1枚必ずもらえます。全部開けたら、3分でデッキを組みます。</p>
+  <div class="exmay"><small>市長カード(必ずもらえる)</small>${exCard(v.pk.mayor,"big")}<div class="expj"><small>はじめから持っているプロジェクト</small><div>${exPj1().map(n=>exCard(n,"pj")).join("")}</div></div></div>
+  <div class="exbar"><button data-ex="openall" ${k>=n?"disabled":""}>全部開ける</button><span>${k} / ${n} パック開けた</span>${k>=n?`<button class="p exgo" data-ex="build">デッキを組む(3分)</button>`:""}</div>
+  <div class="expacks">${v.pk.packs.map((p,i)=>op[i]?`<div class="expk on"><small>パック${i+1}</small><div>${p.map(n=>exCard(n,CB[n].t==="PROJECT"?"pj":"")).join("")}</div></div>`:`<button class="expk" data-ex="open" data-i="${i}"><small>パック${i+1}</small><b>開ける</b></button>`).join("")}</div>`}
+ else if(b.sent||v.in[me]){body=`<div class="exwait"><b>デッキを送りました。${v.in[1-me]?"まもなく対戦が始まります…":"相手を待っています…"}</b><div class="exdk">${exCard(b.pj,"pj")}${b.cards.map(n=>exCard(n,b.fill&&b.fill.includes(n)?"fill":"")).join("")}</div>${b.fill&&b.fill.length?`<p class="mut">金の枠:足りない分としてAIが入れた弱いカード(${b.fill.length}枚)</p>`:""}</div>`}
+ else{if(!b.deadline)b.deadline=Date.now()+EXT;const have=exHaveNow(),inD={};b.cards.forEach(n=>inD[n]=(inD[n]||0)+1);
+  const pjs=Object.keys(have).map(Number).filter(n=>CB[n].t==="PROJECT"&&have[n]>0).sort((a,c)=>a-c);
+  const list=Object.keys(have).map(Number).filter(n=>CB[n].t!=="PROJECT"&&have[n]>0).sort((a,c)=>(legal(b.pj,CB[c])-legal(b.pj,CB[a]))||(CB[a].cost-CB[c].cost)||a-c);
+  const rem=Math.max(0,b.deadline-Date.now());
+  body=`<div class="exbar"><span class="extm" id="exTimer">残り ${Math.floor(rem/60000)}:${String(Math.floor(rem/1000)%60).padStart(2,"0")}</span><span>デッキ <b>${b.cards.length}</b> / 20</span>
+   <button data-ex="auto" ${b.cards.length>=20?"disabled":""}>残りを自動で入れる</button><button data-ex="clr" ${b.cards.length?"":"disabled"}>デッキを空にする</button><button class="p exgo" data-ex="done">完成${b.cards.length<20?"(足りない分は自動で入れる)":""}</button></div>
+  <p class="mut">デッキに入れたカード(プロジェクトを含む)は、次の試合から使えません。時間切れのときは、足りない分を手持ちの残りから自動で入れ、それでも足りなければAIが選んだ弱いカードを入れます。</p>
+  <div class="exsec"><b>プロジェクト</b><div class="exrow">${pjs.map(n=>`<button class="expb ${b.pj===n?"on":""}" data-ex="pj" data-n="${n}">${exCard(n,"pj")}</button>`).join("")}</div></div>
+  <div class="exsec"><b>手持ちのカード(押すとデッキに入る)</b><div class="exgrid">${list.map(n=>{const k=have[n]-(inD[n]||0),ok=k>0&&exCanAdd(b.cards,b.pj,n),lg=legal(b.pj,CB[n]);
+   return`<div class="exct ${lg?"":"ng"} ${inD[n]?"in":""}"><button data-ex="add" data-n="${n}" ${ok?"":"disabled"} title="${esc(CB[n].name)}">${exCard(n,"","<i>×"+have[n]+"</i>")}</button>${inD[n]?`<button class="exm" data-ex="rem" data-n="${n}">− デッキに${inD[n]}枚</button>`:`<span class="exn">${lg?"":"このプロジェクトでは使えない"}</span>`}</div>`}).join("")}</div></div>`}
+ return`<div class="side exp">${exHead(v)}${NET.msg?`<div class="bar">${esc(NET.msg)}</div>`:""}${body}</div>`}
+// 時間を数える(3分で自動で完成)
+if(typeof setInterval!=="undefined"&&typeof document!=="undefined")setInterval(()=>{try{const v=UI.exv,b=UI.exb;if(!v||!b||!b.deadline||b.sent||v.in[v.me]||v.winner>=0||G)return;
+ const rem=b.deadline-Date.now(),el=document.getElementById("exTimer");if(rem<=0){exSubmit();return}if(el){el.textContent=`残り ${Math.floor(rem/60000)}:${String(Math.floor(rem/1000)%60).padStart(2,"0")}`;el.classList.toggle("low",rem<30000)}}catch(e){}},500);
+if(typeof document!=="undefined")document.addEventListener("click",e=>{const t=e.target&&e.target.closest&&e.target.closest("[data-ex]");if(!t)return;e.preventDefault();e.stopPropagation();const a=t.dataset.ex,v=UI.exv,b=v&&exB();
+ if(a==="begin")return exBegin();
+ if(a==="quit"){UI.exv=null;UI.exb=null;NET.exm=null;NET.msg="";if(G&&G.over)G=null;render();return}
+ if(a==="next"){G=null;hist=[];sel=null;UI.rsHide=false;UI.view=null;UI.tab="net";if(NET.role==="guest"&&v&&v.lastN!==v.gameN)netSend({t:"exneed"});render();return}
+ if(!v||!b)return;NET.msg="";
+ if(a==="open"){UI.exOp.o[+t.dataset.i]=1}else if(a==="openall"){v.pk.packs.forEach((p,i)=>UI.exOp.o[i]=1)}
+ else if(a==="build"){b.deadline=Date.now()+EXT}
+ else if(b.sent)return;
+ else if(a==="pj"){b.pj=+t.dataset.n;const keep=[];b.cards.forEach(n=>{if(exCanAdd(keep,b.pj,n))keep.push(n)});b.cards=keep}
+ else if(a==="add"){const n=+t.dataset.n,have=exHaveNow();if((have[n]||0)>b.cards.filter(x=>x===n).length&&exCanAdd(b.cards,b.pj,n))b.cards.push(n)}
+ else if(a==="rem"){const i=b.cards.lastIndexOf(+t.dataset.n);if(i>=0)b.cards.splice(i,1)}
+ else if(a==="clr")b.cards=[];
+ else if(a==="auto"){const r=exAuto(v.pk,v.used,b.pj,b.cards);b.cards=r.cards.slice(0,r.cards.length-r.fill.length)}
+ else if(a==="done")return exSubmit();
+ render()},true);
+if(typeof document!=="undefined")document.addEventListener("change",e=>{const t=e.target;if(!t||!t.matches)return;
+ if(t.matches("input[data-exon]")){NET.exOn=t.checked;e.stopPropagation();render()}else if(t.matches("select[data-expk]")){NET.exPacks=+t.value;e.stopPropagation();render()}},true);
+// 受信
+{const F=netRecv;netRecv=function(m){if(m&&typeof m==="object"){
+ if(m.t==="exv"&&NET.role==="guest"){const v=m.v;if(!v||typeof v!=="object"||!v.pk||!Array.isArray(v.pk.packs)||!Array.isArray(v.used)||!Array.isArray(v.wins))return;
+  const fresh=!UI.exv||UI.exv.gid!==v.gid;UI.exv=v;v.me=1;if(fresh){UI.exb=null;UI.exOp=null;NET.msg="";if(!G||G.over){G=null;UI.tab="net"}}render();return}
+ if(m.t==="exdeck"&&NET.role==="host"){const x=NET.exm;if(x&&m.gid===x.gid&&m.r===x.round)exGotDeck(1,m.deck);return}
+ if(m.t==="exneed"&&NET.role==="host"){exPush();return}
+ if(m.t==="exerr"&&NET.role==="guest"){if(UI.exb)UI.exb.sent=false;NET.msg=String(m.m||"デッキを受け付けられませんでした").slice(0,200);render();return}
+ if(m.t==="view"&&NET.role==="guest"&&UI.exv&&!G&&m.n<=UI.exv.lastN)return}
+ const r=F.apply(this,arguments);
+ if(m&&m.t==="hello"&&NET.role==="host"&&NET.exm)exPush();
+ return r}}
+// 戻らないとき:5分たったら残っている人の勝ち
+function exLostTick(){const v=UI.exv;if(!v||v.winner>=0){NET.exLost=0;return}const gone=!NET.conn;if(!gone){NET.exLost=0;return}
+ if(!NET.exLost)NET.exLost=Date.now();if(Date.now()-NET.exLost<EXLOST)return;
+ v.winner=v.me;v.why="相手が5分以上戻らなかったため";if(NET.exm){NET.exm.winner=0;NET.exm.why=v.why}if(G&&G.net&&!G.over){G.over={w:G.net.me,why:"相手が戻らなかったため"};G.saved=true}render()}
+{const F=netBeat;netBeat=function(){try{exLostTick()}catch(e){}return F.apply(this,arguments)}}
+// 画面
+{const _r=render;render=function(){try{exRecord()}catch(e){}const r=_r.apply(this,arguments);try{if(typeof document!=="undefined")document.body.classList.toggle("exon",!!UI.exv)}catch(e){}return r}}
+{const F=resHTML;resHTML=function(){let h=F.apply(this,arguments);try{const v=UI.exv;if(!v||!G||!G.net||G.net.spec)return h;
+ const me=G.net.me,done=v.lastN===G.net.n,fin=done&&v.winner>=0;
+ const box=`<div class="exres"><small>エクストリームカードバトル 第${done&&!fin?v.round-1:v.round}試合</small><b>あなた ${v.wins[me]} - ${v.wins[1-me]} 相手</b>${done?"":'<span class="mut">集計しています…</span>'}</div>`;
+ const bt=`<button class="p" data-ex="next">${fin?"最終結果を見る":"次のデッキを組む(3分)"}</button>`;
+ h=h.replace(/<button class="p" data-net="again"[^>]*>[^<]*<\/button>/,bt).replace('<div class="rsbt">',box+'<div class="rsbt">')}catch(e){}return h}}
+{const F=netHTML;netHTML=function(){if(UI.exv&&!G&&NET.role!=="spec")return exHTML();let h=F.apply(this,arguments);try{
+ if(NET.role==="host"&&(NET.st==="wait"||NET.st==="ready"||(NET.st==="play"&&(!G||G.over)))&&!UI.exv){
+  const opt=`<div class="exopt"><label><input type="checkbox" data-exon ${NET.exOn?"checked":""}> エクストリームカードバトル(特殊ルール)</label>${NET.exOn?`<label class="fld"><span>パックの数</span><select data-expk>${[14,15,16,17,18,19,20].map(n=>`<option value="${n}" ${+NET.exPacks===n?"selected":""}>${n}パック(${n*5+1}枚)</option>`).join("")}</select></label><p class="mut">お互いにパックを開けて、当たったカードだけで3分でデッキを組みます。デッキに入れたカードは次の試合から使えず、先に2勝した人の勝ちです。</p>`:""}</div>`;
+  if(NET.exOn)h=h.replace(/<button([^>]*?)data-net="start"([^>]*)>[^<]*<\/button>/,(m,a,c)=>`<button${a.replace(/disabled/g,"")}data-ex="begin"${c.replace(/disabled/g,"")} ${NET.conn?"":"disabled"}>エクストリームを始める</button>`);
+  const i=h.search(/<div class="netrow">[^]*?data-(?:net="start"|ex="begin")/);if(i>=0)h=h.slice(0,i)+opt+h.slice(i)}}catch(e){}return h}}
+if(typeof document!=="undefined"){const st=document.createElement("style");st.textContent=`
+body.exon [data-net="again"]{display:none!important}
+.exp{display:flex;flex-direction:column;gap:14px}
+.exh{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.exh small{display:block;font-size:12px;font-weight:800;letter-spacing:.12em;opacity:.8}.exh>div>b{font-size:22px}
+.exsc{display:flex;align-items:center;gap:8px;margin-left:auto}.exsc b{font-size:28px}.exsc span{font-size:13px;opacity:.85}
+.exst{font-size:13px;padding:4px 10px;border-radius:999px;border:1px solid currentColor;opacity:.85}
+.exbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.exbar .exgo{margin-left:auto;min-height:46px}
+.extm{font-size:24px;font-weight:900;font-variant-numeric:tabular-nums}.extm.low{color:#ff6b5e}
+.exmay{display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap}.exmay>small,.expj small{display:block;font-size:12px;font-weight:800;margin-bottom:4px}
+.expj>div{display:flex;gap:8px}
+.exc{position:relative;width:86px;flex:none}.exc img{width:100%;display:block;border-radius:6px}.exc.big{width:120px}.exc.pj{width:120px}
+.exc i{position:absolute;right:-4px;top:-6px;font-style:normal;font-weight:900;font-size:12px;padding:1px 6px;border-radius:999px;background:#f5c542;color:#111}
+.exc.fill img{outline:3px solid #f5c542;outline-offset:1px}
+.expacks{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.expk{display:flex;flex-direction:column;gap:6px;padding:8px;border-radius:10px;border:1px solid rgba(160,170,185,.4);min-height:90px;align-items:flex-start}
+.expk>div{display:flex;gap:4px}.expk .exc{width:44px}.expk.on .exc{width:46px}
+button.expk{align-items:center;justify-content:center;font-size:15px}button.expk b{font-size:18px}
+.exsec>b{display:block;margin-bottom:6px}.exrow{display:flex;gap:8px;flex-wrap:wrap}
+.expb{padding:4px!important;border-radius:8px!important}.expb.on{outline:3px solid #4fc3ff;outline-offset:2px}
+.exgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px}
+.exct{display:flex;flex-direction:column;align-items:center;gap:4px}.exct>button{padding:2px!important;border:0!important;background:none!important}
+.exct>button:disabled{opacity:.4}.exct.ng{opacity:.45}.exct.in .exc img{outline:3px solid #4fc3ff;outline-offset:1px}
+.exct .exm{font-size:11px;padding:2px 6px!important;min-height:0}.exn{font-size:10.5px;opacity:.8;text-align:center}
+.exwait{display:flex;flex-direction:column;gap:10px}.exdk{display:flex;flex-wrap:wrap;gap:6px}.exdk .exc{width:62px}.exdk .exc.pj{width:110px}
+.exfin{display:flex;flex-direction:column;align-items:center;gap:10px;padding:24px 0}.exfin b{font-size:34px}.exfin.win b{color:#f5c542}
+.exopt{display:flex;flex-direction:column;gap:6px;margin:10px 0;padding:10px 12px;border-radius:10px;border:1px dashed rgba(160,170,185,.5)}
+.exres{display:flex;flex-direction:column;align-items:center;gap:2px;margin:8px 0}.exres small{font-size:12px;font-weight:800;opacity:.8}.exres b{font-size:20px}
+`;document.head.appendChild(st)}
+
 render();
 </script></body></html>
