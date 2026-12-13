@@ -1653,7 +1653,7 @@ function tutClick(t,d){
  const st=tutStep(),pv=TUT[TUTS.ch].steps[TUTS.step-1],okA=st&&st.allow&&t.matches(st.allow),okP=st&&st.allow&&pv&&pv.allow&&t.matches(pv.allow);if(!okA&&!okP){tutNudge();return true}return false}
 function tutMenuHTML(){const done=tutDone();let h="";
  if(TUTS&&TUT[TUTS.ch]&&TUT[TUTS.ch].menu)h+=`<div class="tutwrap">${tutHTML()}</div>`;
- const nx=TUT.findIndex((c,i)=>!done.includes(i));h+=`<div class="side"><div class="tut-top"><img src="${GUIDE}" alt=""><div class="tut-say"><b>チュートリアル</b><div class="mut">ゆるナキン人形といっしょに、実際に操作しながら遊び方を覚えよう。全${TUT.length}章、20分くらいだよ。第1〜6章で、1回対戦できるようになるよ。</div></div><div class="tut-prog"><b>${done.length}<small> / ${TUT.length}</small></b><span>章クリア</span><div class="dp-bar"><i style="width:${(done.length/TUT.length*100).toFixed(0)}%"></i></div></div></div>
+ const nx=TUT.findIndex((c,i)=>!done.includes(i));h+=`<div class="side"><div class="tut-top"><img src="${GUIDE}" alt=""><div class="tut-say"><b>チュートリアル</b><div class="mut">ゆるナキン人形といっしょに、実際に操作しながら遊び方を覚えよう。全${TUT.length}章、20分くらいだよ。第1〜6章で、1回対戦できるようになるよ。説明は「次へ」のほか Enter キーでも進められて、「← 戻る」で前の説明に戻れるよ。</div></div><div class="tut-prog"><b>${done.length}<small> / ${TUT.length}</small></b><span>章クリア</span><div class="dp-bar"><i style="width:${(done.length/TUT.length*100).toFixed(0)}%"></i></div></div></div>
  <div class="tut-list">${TUT.map((c,i)=>`<button class="tut-c ${done.includes(i)?"ok":""} ${i===nx?"next":""}" data-act="tstart" data-ch="${i}"><span class="tut-no">${done.includes(i)?"✓":i+1}</span><span><b>第${i+1}章 ${c.t}</b><small>${c.d}</small></span></button>`).join("")}</div></div>`;
  return h}
 
@@ -2739,8 +2739,9 @@ TUT.push({t:"便利な機能",d:"ルール早見・攻撃力の内訳・効果�
 
 
 // ===== 第3回の追加(2026-11-20):バージョン表示・効果の順番・ターン終了の確認・キー操作・ログ・管理機能 =====
-const APP_VER="2026.12.04.3";
+const APP_VER="2026.12.04.4";
 const CHG=[
+ {v:"2026.12.04.4",d:"2026-12-13",l:["チュートリアル:説明を Enter キーでも進められるようにした。章の最初以外は「← 戻る」で前の説明に戻れる(盤面も戻る)"]},
  {v:"2026.12.04.3",d:"2026-12-09",l:["ロゴの「〜まちのヒーロー達との出会い〜」の文字のまわりに白いふちを付け、暗い背景でも読めるようにした"]},
  {v:"2026.12.04.2",d:"2026-12-04",l:["デッキ構築:「デッキの枚数」で20〜40枚(5枚刻み)のデッキを作れるようにした。保存したデッキには「〇枚対戦専用」と出る。前からあるデッキは20枚のデッキとして扱う","CPU対戦・フレンド対戦:「対戦の枚数」(20〜40枚、ふだんは20枚)を選べるようにした。枚数の合わないデッキを選ぶとエラーが出る。フレンド対戦では部屋を作った人が決め、入った人にも伝わる","デッキ構築とおすすめデッキに「デッキを大きく見る」を足した。デッキの全部のカードを一度に並べ、枚数とコストごとの枚数も出す","「デッキを大きく見る」のカードを大きくした(PCは1列8枚ほど、スマホは1列4枚。入りきらない分は下へスクロール)","スマホの対戦画面:カードを長押しすると、画面の真ん中にカードと詳細を大きく出すようにした。カード以外の場所をタッチすると閉じる(上に案内を出す)","フレンド対戦・観戦で受け取るデータの確かめ方を強めた(ログは文字のまま表示)","「不具合を報告」の機能をなくした(対戦画面のボタン・管理タブの一覧・チュートリアルの説明)","CPU対戦の「先攻」に「ランダム」を足して、はじめから選んだ状態にした"]},
  {v:"2026.12.04",d:"2026-12-04",l:["盤面のカードのまわりに出していた、攻撃力・HPの増減のアイコン(攻+20・HP−10 など)と「今だけ」のアイコンを出さないようにした(増減はカードの数字の色と、カードの詳細の「攻撃力・HPの内訳」で見られる)"]},
@@ -3513,6 +3514,27 @@ function dkvOpen(d,name,btn){dkvClose();DKVB=btn||null;const P=CB[d.pj];if(!P)re
  <ul class="dkv-g">${cs.map(card).join("")||'<li class="mut">カードがまだ入っていません</li>'}</ul></div>`;
  o.addEventListener("click",e=>{if(e.target===o||e.target.closest(".dkv-x"))dkvClose()});
  document.body.appendChild(o);document.documentElement.classList.add("dkv-on");try{o.querySelector(".dkv-x").focus()}catch(e){}}
+// チュートリアル:説明は Enter キーでも「次へ」進める。章の最初以外は「← 戻る」で前の説明に戻れる(盤面もその説明のときに戻す)(2026-12-13)
+function tutSnap(i){if(!TUTS)return;TUTS.snaps=TUTS.snaps||{};TUTS.snaps[i]=G?JSON.stringify(G):null}
+{const F=tutStart;tutStart=function(ch){const r=F.apply(this,arguments);try{if(TUTS&&TUTS.ch===ch){TUTS.snaps={};tutSnap(0)}}catch(e){}return r}}
+{const F=tutGo;tutGo=function(i){try{if(TUTS)tutSnap(i)}catch(e){}return F.apply(this,arguments)}}
+// 戻る先:前の説明のうち、相手が操作する場面と、この画面で飛ばす説明を除いたもの
+function tutBackTo(){if(!TUTS||!TUT[TUTS.ch])return-1;const c=TUT[TUTS.ch],sn=TUTS.snaps||{};
+ for(let j=TUTS.step-1;j>=0;j--){const s=c.steps[j];if(!s||s.auto)continue;if(s.pc&&typeof tutSp==="function"&&tutSp())continue;if(!(j in sn))continue;return j}return-1}
+function tutBack(){const j=tutBackTo();if(j<0)return;const sn=TUTS.snaps[j];if(sn)G=JSON.parse(sn);sel=null;UI.view=null;TUTS.busy=false;TUTS.step=j;
+ Object.keys(TUTS.snaps).forEach(k=>{if(+k>j)delete TUTS.snaps[k]});render()}
+{const F=tutHTML;tutHTML=function(){let h=F.apply(this,arguments);try{const st=tutStep();if(!st)return h;
+ const back=!st.auto&&tutBackTo()>=0?'<button class="tut-back" data-tback>← 戻る</button>':"";
+ const sp=typeof tutSp==="function"&&tutSp(),nx=/data-tnext|data-tch=|data-tbuild/.test(h);
+ h=h.replace('<div class="tut-bt">','<div class="tut-bt">'+back);
+ if(nx&&!sp)h=h.replace(/(<div class="tut-bt">[\s\S]*?)(<\/div><\/div>)$/,'$1<small class="tut-key">Enter キーでも進めます</small>$2')}catch(e){}return h}}
+if(typeof document!=="undefined"){
+ document.addEventListener("click",e=>{const b=e.target&&e.target.closest&&e.target.closest("[data-tback]");if(!b||!TUTS)return;e.preventDefault();e.stopPropagation();tutBack()},true);
+ document.addEventListener("keydown",e=>{if(e.key!=="Enter"||e.isComposing||e.repeat||!TUTS||e.ctrlKey||e.altKey||e.metaKey)return;const ae=document.activeElement;
+  if(ae&&ae!==document.body&&/^(INPUT|TEXTAREA|SELECT|BUTTON|A)$/.test(ae.tagName))return;
+  const b=document.querySelector("#tutb button.p");if(!b||b.disabled)return;e.preventDefault();b.click()});
+ const st=document.createElement("style");st.textContent=".tut-bt .tut-back{order:-1}.tut-key{font-size:11.5px;opacity:.75;margin-left:auto;white-space:nowrap}";document.head.appendChild(st)}
+
 render();
 </script></body></html>
 </body></html>
