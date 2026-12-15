@@ -540,6 +540,14 @@ textarea{width:100%;min-width:220px}
 .tut-hd{display:flex;gap:10px;align-items:center}
 .tutfix{position:fixed;z-index:60;right:16px;bottom:16px;width:min(440px,calc(100vw - 32px))}.tutfix .tutb{box-shadow:0 10px 30px rgba(0,0,0,.45)}
 @media (max-width:700px){.tutfix{left:8px;right:8px;top:max(8px,env(safe-area-inset-top,0px));bottom:auto;width:auto}}
+/* チュートリアルの吹き出しは進む・戻るたびに作り直すので、色の切り替えのアニメーションを止める(ボタンがチカチカしないように) */
+#tutb,#tutb *{transition:none!important}
+/* メニューの画面に出す吹き出し(第10章)を、対戦画面の吹き出しと同じ見た目にそろえる(2026-12-15) */
+#app .tutfix .tutb{font-weight:600}
+#app .tutfix .tutb .tut-bt button{border:3px solid #b9c4d0;border-radius:6px;background:#1b1d1f;color:#e6ecf3;font-weight:800}
+#app .tutfix .tutb .tut-bt button.p{border-color:#4fc3ff;background:#4fc3ff;color:#1b1d1f}
+@media (min-width:701px){#app .tutfix .tutb{background:#1b1d1f;color:#e6ecf3;border:3px solid rgba(205,215,226,.45);border-radius:10px;box-shadow:0 10px 28px rgba(40,25,0,.35)}#app .tutfix .tutb .tut-s b{color:#ffd66b}}
+@media (max-width:700px){#app .tutfix .tutb{padding:10px 12px;box-shadow:0 6px 16px rgba(90,60,0,.18)}#app .tutfix .tutb .tut-s{font-size:14px;line-height:1.7;margin:8px 0 10px}#app .tutfix .tutb .tut-bt button{min-height:38px;padding:6px 16px}#app .tutfix .tutb .tut-hd img{width:36px;height:36px}}
 .tut-win{margin:10px 0 0;padding:10px 12px;border-radius:10px;background:#ffcc33;color:#2a1d00;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.25)}.tut-win b{display:block;font-size:26px;line-height:1.25;letter-spacing:.08em}.tut-win small{display:block;font-size:13px;font-weight:700;margin-top:2px}.tut-hd img{width:56px;height:56px;border-radius:50%;object-fit:cover;border:2px solid #f2b705;background:#fff;flex:none}.tut-hd>div{flex:1;min-width:0}
 .tut-ch{font-weight:800;font-size:13px}.tut-pg{height:5px;background:rgba(0,0,0,.1);border-radius:9px;margin-top:5px;overflow:hidden}.tut-pg i{display:block;height:100%;background:#f2b705}
 .tut-s{margin:8px 0;font-size:14px;line-height:1.7}.tut-bt{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.tut-bt button{background:#fff;color:#3b2a00;border-color:#e3c76d}.tut-bt button.p{background:#d98f00;border-color:#d98f00;color:#fff}
@@ -4418,8 +4426,9 @@ TUT.push({t:"便利な機能",opt:1,d:"ルール早見・攻撃力の内訳・�
 
 
 // ===== 第3回の追加(2026-11-20):バージョン表示・効果の順番・ターン終了の確認・キー操作・ログ・管理機能 =====
-const APP_VER="2026.12.15c";
+const APP_VER="2026.12.15d";
 const CHG=[
+ {v:"2026.12.15d",d:"2026-12-15",l:["チュートリアル第10章:メニューの画面に出る説明の吹き出しを、対戦画面の吹き出しと同じ見た目にそろえた","チュートリアル:進む・戻るたびに、吹き出しのボタンの色がチカチカしていたのを直した"]},
  {v:"2026.12.15c",d:"2026-12-15",l:["チュートリアル第1章を短くした(説明13個→7個)。後衛は第3章、ライフと捨て札は第5章、山札は第9章で、それが初めて出てくる場面で説明する。パワーの説明は第2章と重なっていたのでなくした","チュートリアル第3章:ドラッグ&ドロップのやり方を、実際に動かす説明の中で教えるようにした","チュートリアル第6章の最後に「AI(弱い)と対戦してみる」ボタンを足した(相手をAI:弱いにしてCPU対戦の準備へ)","チュートリアル第10章「便利な機能」は、章の一覧に「読むだけ・とばしてOK」と出し、次にすすめる章から外した"]},
  {v:"2026.12.15b",d:"2026-12-15",l:["チュートリアル第7章:相手が「のりザエモン」の効果を使うところで、自動で進まずに止まり、「次へ」を押すと効果が使われるようにした","チュートリアル第6章(ライフ切れ)・第9章(山札切れの判定):勝ったとき、説明の吹き出しに大きく「きみの勝ち!」と勝った理由を出し、勝ち負けを決めた場所(ライフ・プロジェクト)を黄色で囲むようにした","チュートリアル(スマホ):効果を選ぶパネルが説明の吹き出しに重ならないようにした","チュートリアル第10章:メニューの紹介の前にホームに戻り、ホームとメニューを説明するようにした。各タブの説明では、そのタブのページに移るようにした","チュートリアル第10章:効果音の設定の場所を「右の欄」から「画面の左上」に直した"]},
  {v:"2026.12.15a",d:"2026-12-15",l:["チュートリアル:「戻る」ボタンの左の矢印(←)をなくした","チュートリアル第1章:手札の説明とカードの動かし方の説明で、黄色い囲いを手札の場所全体ではなく、手札のカード1枚ずつに付けるようにした(囲いが大きすぎて、どこを指しているか分かりにくかった)"]},
