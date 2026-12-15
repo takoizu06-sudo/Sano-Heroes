@@ -3099,10 +3099,10 @@ const TUT=[
  {s:"左の「ライフ」は、プロジェクトを守るバリアだよ。前衛のヒーローが倒されたり、プロジェクトが攻撃されたりすると1枚ずつ減って、そのカードは手札に加わるんだ。",hl:".mat.own .zone.life"},
  {s:"下の「パワー」は、カードを使うためのエネルギーだよ。くわしくは次の章で教えるね。",hl:".mat.own .zone.pwz"},
  {s:"右上が「デッキ(山札)」、その下が「捨て札」だよ。捨て札はクリックすると中身を見られるよ。",hl:".mat.own .zone.dk,.mat.own .zone.dc"},
- {s:"いちばん下がきみの「手札」だよ。ここからヒーローを出したり、アイテムを使ったりするんだ。",hl:".handz"},
+ {s:"いちばん下がきみの「手札」だよ。ここからヒーローを出したり、アイテムを使ったりするんだ。",hl:".handz .card"},
  {s:"カードにマウスを乗せると、左の欄にカードの画像と効果が大きく出るよ。わからないカードがあったら、いつでも見てみてね。",sp:"カードを長押しすると、カードの画像と効果が大きく出るよ。わからないカードがあったら、いつでも見てみてね。",hl:".detp"},
  {s:"盤面と手札の間の帯には、そのとき押せるボタンが出るよ。迷ったらここを見てね。",hl:".actb"},
- {s:"カードの動かし方は2通りあるよ。1つめは、カードをクリックして選んでから、帯のボタンを押すやり方。2つめは、カードをマウスでつかんで、置きたい場所まで動かして離すやり方だよ。これを「ドラッグ&ドロップ」というんだ。やりやすいほうを使ってね。第3章で、両方ためしてみよう!",sp:"カードの動かし方は2通りあるよ。1つめは、カードをタップして選んでから、帯のボタンを押すやり方。2つめは、指でカードを置きたい場所まで動かして離すやり方だよ。これを「ドラッグ&ドロップ」というんだ。手札のカードは、上へ引き出すように動かすとつかめるよ(横に動かすと手札のスクロールになるよ)。第3章で、両方ためしてみよう!",hl:".handz"},
+ {s:"カードの動かし方は2通りあるよ。1つめは、カードをクリックして選んでから、帯のボタンを押すやり方。2つめは、カードをマウスでつかんで、置きたい場所まで動かして離すやり方だよ。これを「ドラッグ&ドロップ」というんだ。やりやすいほうを使ってね。第3章で、両方ためしてみよう!",sp:"カードの動かし方は2通りあるよ。1つめは、カードをタップして選んでから、帯のボタンを押すやり方。2つめは、指でカードを置きたい場所まで動かして離すやり方だよ。これを「ドラッグ&ドロップ」というんだ。手札のカードは、上へ引き出すように動かすとつかめるよ(横に動かすと手札のスクロールになるよ)。第3章で、両方ためしてみよう!",hl:".handz .card"},
  {s:"これで盤面の見方はばっちりだね!次の章では、パワーの置き方を覚えよう。",end:1}]},
 {t:"パワーを置く",d:"カードを使うためのパワーを、手札から置いてみよう",
  setup:()=>tset({p0:{hand:[16,25,8,41,34]},p1:{f:15}}),
@@ -3239,7 +3239,7 @@ function tutClick(t,d){
  const st=tutStep(),pv=TUT[TUTS.ch].steps[TUTS.step-1],okA=st&&st.allow&&t.matches(st.allow),okP=st&&st.allow&&pv&&pv.allow&&t.matches(pv.allow);if(!okA&&!okP){tutNudge();return true}return false}
 function tutMenuHTML(){const done=tutDone();let h="";
  if(TUTS&&TUT[TUTS.ch]&&TUT[TUTS.ch].menu)h+=`<div class="tutwrap">${tutHTML()}</div>`;
- const nx=TUT.findIndex((c,i)=>!done.includes(i));h+=`<div class="side"><div class="tut-top"><img src="${GUIDE}" alt=""><div class="tut-say"><b>チュートリアル</b><div class="mut">ゆるナキン人形といっしょに、実際に操作しながら遊び方を覚えよう。全${TUT.length}章、20分くらいだよ。第1〜6章で、1回対戦できるようになるよ。説明は「次へ」のほか Enter キーでも進められて、「← 戻る」で前の説明に戻れるよ。</div></div><div class="tut-prog"><b>${done.length}<small> / ${TUT.length}</small></b><span>章クリア</span><div class="dp-bar"><i style="width:${(done.length/TUT.length*100).toFixed(0)}%"></i></div></div></div>
+ const nx=TUT.findIndex((c,i)=>!done.includes(i));h+=`<div class="side"><div class="tut-top"><img src="${GUIDE}" alt=""><div class="tut-say"><b>チュートリアル</b><div class="mut">ゆるナキン人形といっしょに、実際に操作しながら遊び方を覚えよう。全${TUT.length}章、20分くらいだよ。第1〜6章で、1回対戦できるようになるよ。説明は「次へ」のほか Enter キーでも進められて、「戻る」で前の説明に戻れるよ。</div></div><div class="tut-prog"><b>${done.length}<small> / ${TUT.length}</small></b><span>章クリア</span><div class="dp-bar"><i style="width:${(done.length/TUT.length*100).toFixed(0)}%"></i></div></div></div>
  <div class="tut-list">${TUT.map((c,i)=>`<button class="tut-c ${done.includes(i)?"ok":""} ${i===nx?"next":""}" data-act="tstart" data-ch="${i}"><span class="tut-no">${done.includes(i)?"✓":i+1}</span><span><b>第${i+1}章 ${c.t}</b><small>${c.d}</small></span></button>`).join("")}</div></div>`;
  return h}
 
@@ -4412,8 +4412,9 @@ TUT.push({t:"便利な機能",d:"ルール早見・攻撃力の内訳・効果�
 
 
 // ===== 第3回の追加(2026-11-20):バージョン表示・効果の順番・ターン終了の確認・キー操作・ログ・管理機能 =====
-const APP_VER="2026.12.13b";
+const APP_VER="2026.12.15a";
 const CHG=[
+ {v:"2026.12.15a",d:"2026-12-15",l:["チュートリアル:「戻る」ボタンの左の矢印(←)をなくした","チュートリアル第1章:手札の説明とカードの動かし方の説明で、黄色い囲いを手札の場所全体ではなく、手札のカード1枚ずつに付けるようにした(囲いが大きすぎて、どこを指しているか分かりにくかった)"]},
  {v:"2026.12.13b",d:"2026-12-13",l:["エクストリームカードバトルのデッキ構築:残り時間・枚数・「完成」の帯を画面の上に固定し、いつでも見えるようにした","エクストリームカードバトル:「デッキを見る」で、組んでいるデッキを絵で見られるようにした(そこから抜くこともできる)","エクストリームカードバトル:カードの詳細の見方を対戦画面と同じにした(PCはマウスを乗せると左の欄に詳細・右クリックで拡大、スマホは長押しで拡大)。カードを押すとデッキに入れる"]},
  {v:"2026.12.13a",d:"2026-12-13",l:["エクストリームカードバトル:3分のデッキ構築は、1試合目は2人ともパックを開け終わったとき、2試合目からは2人とも「次のデッキを組む」を押したときに始まるようにした","エクストリームカードバトル:パックとデッキ構築の画面を作り直した。カードを押すと大きく表示して効果を読める(PCは右の欄にも詳細とデッキの中身)。カードごとに「+」「−」、使えないカードは理由を出す。「このプロジェクトで使えるカードだけ」「ヒーロー/アイテム」で絞り込める","エクストリームカードバトル:「完成」のあとも、相手が完成するまでは「キャンセルして組み直す」で組み直せる","エクストリームカードバトル:部屋を作った人がチェックを入れると、2人とも「使うデッキ」がグレーになり、入った人にもエクストリームカードバトルが選ばれたことを知らせる。試合のあとに「相手が対戦画面を閉じました」と出ていたのをなくした","デッキ構築:プロジェクトを属性の限られたものに変えたとき、使えないカードがデッキに残っていたのを直した(外して、何枚外したかを出す)。使えない属性のカードは入れられないようにした","フレンド対戦のターン終了も、1回押すだけで終わるようにした(2回押しをやめた)","文字の書体を前と同じ(ヒラギノ角ゴ→Noto Sans JP→メイリオ)に戻した","ドローの演出:引いたカードを盤面の真ん中に少し大きく出し、手札へ入るときに薄くならないようにした","チュートリアル:説明を Enter キーでも進められるようにした。章の最初以外は「← 戻る」で前の説明に戻れる(盤面も戻る)"]},
  {v:"2026.12.11a",d:"2026-12-11",l:["フレンド対戦に特殊ルール「エクストリームカードバトル」を追加した(テスト版だけ)。部屋を作った人が選ぶ。お互いにパック(14〜20個、既定15)を開け、当たったカードだけで3分でデッキを組んで対戦する。デッキに入れたカードは次の試合から使えず、先に2勝した人の勝ち"]},
@@ -6417,7 +6418,7 @@ function tutBackTo(){if(!TUTS||!TUT[TUTS.ch])return-1;const c=TUT[TUTS.ch],sn=TU
 function tutBack(){const j=tutBackTo();if(j<0)return;const sn=TUTS.snaps[j];if(sn)G=JSON.parse(sn);sel=null;UI.view=null;TUTS.busy=false;TUTS.step=j;
  Object.keys(TUTS.snaps).forEach(k=>{if(+k>j)delete TUTS.snaps[k]});render()}
 {const F=tutHTML;tutHTML=function(){let h=F.apply(this,arguments);try{const st=tutStep();if(!st)return h;
- const back=!st.auto&&tutBackTo()>=0?'<button class="tut-back" data-tback>← 戻る</button>':"";
+ const back=!st.auto&&tutBackTo()>=0?'<button class="tut-back" data-tback>戻る</button>':"";
  const sp=typeof tutSp==="function"&&tutSp(),nx=/data-tnext|data-tch=|data-tbuild/.test(h);
  h=h.replace('<div class="tut-bt">','<div class="tut-bt">'+back);
  if(nx&&!sp)h=h.replace(/(<div class="tut-bt">[\s\S]*?)(<\/div><\/div>)$/,'$1<small class="tut-key">Enter キーでも進めます</small>$2')}catch(e){}return h}}
