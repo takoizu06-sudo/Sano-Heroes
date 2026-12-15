@@ -537,14 +537,19 @@ textarea{width:100%;min-width:220px}
 .zv span{display:flex;flex-direction:column;justify-content:center;aspect-ratio:5/7;border:1px solid var(--bd);border-radius:6px;padding:4px;text-align:center}
 .zv i{position:absolute;left:4px;bottom:4px;font-style:normal;font-size:10px;background:rgba(10,12,16,.78);color:#fff;border-radius:4px;padding:0 4px}.zv.used img{filter:grayscale(.5) brightness(.8)}
 .tutb{background:linear-gradient(160deg,#fff8e1,#ffefc4);color:#3b2a00;border:2px solid #f2b705;border-radius:14px;padding:10px 12px;box-shadow:0 6px 16px rgba(90,60,0,.18)}
-.tut-hd{display:flex;gap:10px;align-items:center}.tut-hd img{width:56px;height:56px;border-radius:50%;object-fit:cover;border:2px solid #f2b705;background:#fff;flex:none}.tut-hd>div{flex:1;min-width:0}
+.tut-hd{display:flex;gap:10px;align-items:center}
+.tutfix{position:fixed;z-index:60;right:16px;bottom:16px;width:min(440px,calc(100vw - 32px))}.tutfix .tutb{box-shadow:0 10px 30px rgba(0,0,0,.45)}
+@media (max-width:700px){.tutfix{left:8px;right:8px;top:max(8px,env(safe-area-inset-top,0px));bottom:auto;width:auto}}
+.tut-win{margin:10px 0 0;padding:10px 12px;border-radius:10px;background:#ffcc33;color:#2a1d00;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.25)}.tut-win b{display:block;font-size:26px;line-height:1.25;letter-spacing:.08em}.tut-win small{display:block;font-size:13px;font-weight:700;margin-top:2px}.tut-hd img{width:56px;height:56px;border-radius:50%;object-fit:cover;border:2px solid #f2b705;background:#fff;flex:none}.tut-hd>div{flex:1;min-width:0}
 .tut-ch{font-weight:800;font-size:13px}.tut-pg{height:5px;background:rgba(0,0,0,.1);border-radius:9px;margin-top:5px;overflow:hidden}.tut-pg i{display:block;height:100%;background:#f2b705}
 .tut-s{margin:8px 0;font-size:14px;line-height:1.7}.tut-bt{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.tut-bt button{background:#fff;color:#3b2a00;border-color:#e3c76d}.tut-bt button.p{background:#d98f00;border-color:#d98f00;color:#fff}
 .tut-hint{font-size:12px;font-weight:700;color:#8a5a00}.tut-x{margin-left:auto}
 .tutb.nudge{animation:tnud .4s}@keyframes tnud{0%,100%{transform:none}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 .tut-hl{outline:4px solid #ffcc33!important;outline-offset:-4px;box-shadow:inset 0 0 0 7px rgba(255,204,51,.35);animation:thl 1.2s ease-in-out infinite;position:relative;z-index:2}
 /* 枠は要素の内側に描く(外側だと、横スクロールする手札や盤面の端で切れるため) */@keyframes thl{50%{box-shadow:inset 0 0 0 12px rgba(255,204,51,.15)}}@media (prefers-reduced-motion:reduce){.tut-hl,.tutb.nudge{animation:none}}
-.lay-sp .tutb{position:fixed;left:8px;right:8px;top:max(8px,env(safe-area-inset-top,0px));z-index:30;padding:8px 10px}.lay-sp .tut-s{font-size:13px;margin:6px 0}.lay-sp .tut-hd img{width:40px;height:40px}
+.lay-sp .tutb{position:fixed;left:8px;right:8px;top:max(8px,env(safe-area-inset-top,0px));z-index:31;padding:8px 10px}
+/* スマホのチュートリアル:効果を選ぶパネルが吹き出しに重ならないよう、吹き出しの下までの高さにする */
+#app.tutg.lay-sp .cpan{max-height:calc(100dvh - var(--tutH,0px) - 28px)}.lay-sp .tut-s{font-size:13px;margin:6px 0}.lay-sp .tut-hd img{width:40px;height:40px}
 .tut-top{display:flex;gap:12px;align-items:center;margin-bottom:10px}.tut-top img{width:72px;height:72px;border-radius:50%;object-fit:cover;border:2px solid #f2b705;flex:none}
 .tut-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px}
 .tut-c{display:flex;gap:10px;align-items:flex-start;text-align:left;padding:10px;border-radius:10px}.tut-c small{display:block;color:var(--mut);font-size:12px;margin-top:2px;line-height:1.5}
@@ -3159,7 +3164,7 @@ const TUT=[
  {s:"合計130でHP90を超えたから、相手のライフが1枚減って0になったよ!あふれた40ダメージは、次には持ち越さないんだ。",hl:".mat.opp .zone.life"},
  {s:"ライフが0のプロジェクトが、さらにHP以上のダメージを受けると、そのプレイヤーの負け!「おじサーファーしまっち」(攻撃力140)をクリックしてね。",allow:own(1),done:()=>selS(1)},
  {s:"相手のプロジェクトを攻撃して、とどめを刺そう!",allow:opp("p"),done:()=>!!G.over},
- {s:"やったね、きみの勝ちだよ!これがSANOヒーローズトレカの基本的な勝ち方なんだ。",end:1}]},
+ {s:"やったね、きみの勝ちだよ!これがSANOヒーローズトレカの基本的な勝ち方なんだ。",hl:opp("p")+",.mat.opp .zone.life",end:1}]},
 {t:"カードの効果",d:"後衛の効果、登場したときの効果、割り込む効果を見てみよう",
  setup:()=>tset({p0:{f:21,b:[4,null],pw:2,hand:[12],added:1},p1:{f:41,b:[7,25]}}),
  steps:[
@@ -3171,7 +3176,7 @@ const TUT=[
  {s:"効果で前衛を倒したよ!効果で倒しても、前衛ならライフは減るんだ。",hl:".mat.opp .zone.life"},
  {s:"最後は「割り込む効果」だよ。相手の後衛の「のりザエモン」は、味方が攻撃されたとき、攻撃の対象を自分に変えられるんだ。ゆたかをクリックしてね。",allow:own("f"),done:()=>selS("f")},
  {s:"相手の後衛「みず職人」をクリックして攻撃しよう。",allow:opp(1),done:()=>G.pend[0]&&G.pend[0].k==="redir"},
- {s:"おっと!相手が、のりザエモンの効果を使うみたいだよ…。",auto:()=>pRedir(0),done:()=>!G.pend.length},
+ {s:"おっと!相手が、のりザエモンの効果を使うみたいだよ…。「次へ」を押すと、相手が効果を使うよ。",hl:'[data-rd="0"]',auto:()=>pRedir(0),wait:1,done:()=>!G.pend.length},
  {s:"攻撃が、のりザエモンに向けられたね。相手の番でも、こうして割り込んで発動する効果があるから、相手の場のカードの効果もよく読もうね。",hl:opp(0)},
  {s:"効果のしくみを覚えたね!次は、アイテムとスイッチだよ。",end:1}]},
 {t:"アイテムとスイッチ",d:"前衛と後衛を入れ替えるスイッチと、アイテムの使い方を覚えよう",
@@ -3192,7 +3197,7 @@ const TUT=[
  {s:"山札からカードを引けなくなると、ゲームが終わる「山札切れの判定」になるよ。"},
  {s:"どちらかの山札が0枚になったら、そのターンの終わりに、ライフが多いほうの勝ちになるんだ。いま、きみの山札は0枚。ライフはきみが3枚、相手が2枚だよ。",hl:".mat .zone.dk,.mat .zone.life"},
  {s:"「ターン終了」を押してみよう。",allow:"#end",done:()=>!!G.over},
- {s:"ライフが多いきみの勝ち!ライフが同じ数のときは、最後にカードを引いたプレイヤーの負けになるよ。山札が少なくなってきたら、ライフを守ることを意識しようね。",end:1}]},
+ {hl:".mat .zone.life",s:"ライフが多いきみの勝ち!ライフが同じ数のときは、最後にカードを引いたプレイヤーの負けになるよ。山札が少なくなってきたら、ライフを守ることを意識しようね。",end:1}]},
 {t:"デッキの組み方",d:"自分だけのデッキを組むときの決まりを覚えよう",menu:1,
  steps:[
  {s:"最後は、デッキの組み方だよ。デッキは、プロジェクト1枚と、ヒーローとアイテムをあわせて20枚で作るんだ。"},
@@ -3206,13 +3211,13 @@ function tutStart(ch){if(ch>=TUT.length){TUTS=null;G=null;UI.tab="tut";render();
  if(c.menu){G=null;UI.tab="tut";render();return}
  c.setup();render()}
 function tutGo(i){if(!TUTS)return;TUTS.step=i;const st=tutStep();if(!st)return;if(st.pc&&tutSp())return tutGo(i+1);if(st.end)tutMark(TUTS.ch);
- if(st.auto){const a=st.auto;setTimeout(()=>{if(G&&G.tut&&tutStep()===st){a();render()}},900)}
+ if(st.auto&&!st.wait){const a=st.auto;setTimeout(()=>{if(G&&G.tut&&tutStep()===st){a();render()}},900)}
  render()}
 // スマホ表示のチュートリアルでは吹き出しが画面上部に固定されるので、その高さぶん盤面を下げる(吹き出しの下の場所も押せるように)
-{const R0=render;render=function(){R0.apply(this,arguments);try{const AP=$("#app"),tb=AP&&AP.querySelector(".tutb");AP.style.paddingTop=G&&G.tut&&tb&&AP.classList.contains("lay-sp")?(tb.offsetHeight+16)+"px":"";if(AP)AP.classList.toggle("tutg",!!(G&&G.tut))}catch(e){}}}
+{const R0=render;render=function(){R0.apply(this,arguments);try{const AP=$("#app"),tb=AP&&AP.querySelector(".tutb");AP.style.paddingTop=G&&G.tut&&tb&&AP.classList.contains("lay-sp")?(tb.offsetHeight+16)+"px":"";AP.style.setProperty("--tutH",G&&G.tut&&tb?tb.offsetHeight+"px":"0px");if(AP)AP.classList.toggle("tutg",!!(G&&G.tut))}catch(e){}}}
 function tutHTML(){const c=TUT[TUTS.ch],st=tutStep();if(!st)return"";const n=c.steps.length;
  const btns=st.end?(st.fin?`<button class="p" data-tbuild>デッキ構築を開く</button><button data-tplay>対戦の準備へ</button>`:`<button class="p" data-tch="${TUTS.ch+1}">次の章へ</button>`)+`<button data-texit>章の一覧へ</button>`
-  :(st.allow||st.auto?`<span class="tut-hint">${st.auto?"相手が操作中…":"光っているところを操作してね"}</span>`:`<button class="p" data-tnext>次へ</button>`)+`<button class="tut-x" data-texit>中断</button>`;
+  :(st.allow||st.auto&&!st.wait?`<span class="tut-hint">${st.auto?"相手が操作中…":"光っているところを操作してね"}</span>`:`<button class="p" data-tnext>次へ</button>`)+`<button class="tut-x" data-texit>中断</button>`;
  return`<div class="tutb" id="tutb"><div class="tut-hd"><img src="${GUIDE}" alt="ゆるナキン人形"><div><div class="tut-ch">第${TUTS.ch+1}章 ${c.t}</div><div class="tut-pg"><i style="width:${((TUTS.step+1)/n*100).toFixed(0)}%"></i></div></div></div>
  <div class="tut-s">${tutTx(tutSp()&&st.sp?st.sp:st.s)}</div><div class="tut-bt">${btns}</div></div>`}
 // スマホの画面(タップで操作)か
@@ -3229,7 +3234,8 @@ function tutAfter(){if(!G||!G.tut||!TUTS||typeof document==="undefined")return;c
  if(st.done&&!TUTS.busy&&st.done()){TUTS.busy=true;setTimeout(()=>{TUTS.busy=false;if(tutStep()===st)tutGo(TUTS.step+1)},350)}}
 function tutNudge(){const b=document.getElementById("tutb");if(b){b.classList.remove("nudge");void b.offsetWidth;b.classList.add("nudge")}}
 function tutClick(t,d){
- if(d.tnext!==undefined){tutGo(TUTS.step+1);return true}
+ // wait つきのステップ:「次へ」を押したときに、相手の操作(auto)を行う
+ if(d.tnext!==undefined){const st=tutStep();if(st&&st.auto&&st.wait){if(!TUTS.busy&&!(st.done&&st.done())){st.auto();render()}return true}tutGo(TUTS.step+1);return true}
  if(d.texit!==undefined){TUTS=null;G=null;UI.tab="tut";render();return true}
  if(d.tch!==undefined){tutStart(+d.tch);return true}
  if(d.tbuild!==undefined){TUTS=null;G=null;UI.tab="build";render();return true}
@@ -4401,19 +4407,22 @@ TUT.push({t:"便利な機能",d:"ルール早見・攻撃力の内訳・効果�
  {s:"「ルール早見」を押すと、ルールのまとめがいつでも見られるよ。迷ったら開いてみてね。",hl:'.sysb [data-ed="rules"]'},
  {s:"場のヒーローにマウスを乗せると(スマホではタップすると)、詳細欄に「攻撃力・HPの内訳」が出るよ。ゆたかの攻撃力100は、元々の80に、後衛のチェンリーの+20を足した数字なんだ。",hl:own("f")},
  {s:"ふつうの対戦では、画面の設定欄で「効果音」のオン・オフと音量を変えられるよ。攻撃やダメージのときに、派手な音が鳴るんだ。"},
- {s:"「対戦の準備」タブには、AIとの戦績、終わった試合のリプレイ、AI同士の連続対戦があるよ。デッキの強さを確かめたいときに使ってみてね。"},
- {s:"デッキ構築の「試し引き」では、最初の手札を何度も引き直して、事故の起きやすさを確かめられるよ。"},
- {s:"デッキ構築の「デッキを共有」では、デッキコードやカード一覧をコピーして、友だちに送れるよ。受け取ったコードや文は、「コードから読み込む」に貼り付けてね。"},
- {s:"「フレンド対戦」タブでは、部屋コードを使って、友だちとインターネットで対戦できるよ。部屋コードを教えてもらえば、「観戦する」で2人の対戦を見ることもできるんだ。"},
- {s:"これで紹介はおしまい!次は最後の章、デッキの組み方だよ。",end:1}]});
+ {s:"ここからは、メニューの画面を紹介するね。ここが「ホーム」だよ。大きなボタンから、すぐにCPU対戦やフレンド対戦を始められるんだ。",tab:"home",hl:':not(nav)>[data-act="tab"][data-v="play"],:not(nav)>[data-act="tab"][data-v="net"]'},
+ {s:"画面の上に並んでいるのが「メニュー」だよ。押すと、それぞれのページに移るんだ。CPU対戦・フレンド対戦・デッキ構築・チュートリアル・詰めトレカ・カード図鑑があるよ。",sp:"画面の下に並んでいるのが「メニュー」だよ。押すと、それぞれのページに移るんだ。ホームの下のほうからも、詰めトレカやカード図鑑などに行けるよ。",tab:"home",hl:'nav [data-act="tab"]'},
+ {s:"「対戦の準備」タブには、AIとの戦績、終わった試合のリプレイ、AI同士の連続対戦があるよ。デッキの強さを確かめたいときに使ってみてね。",tab:"play",hl:'nav [data-act="tab"][data-v="play"]'},
+ {s:"デッキ構築の「試し引き」では、最初の手札を何度も引き直して、事故の起きやすさを確かめられるよ。",tab:"build",hl:'nav [data-act="tab"][data-v="build"]'},
+ {s:"デッキ構築の「デッキを共有」では、デッキコードやカード一覧をコピーして、友だちに送れるよ。受け取ったコードや文は、「コードから読み込む」に貼り付けてね。",tab:"build",hl:'nav [data-act="tab"][data-v="build"]'},
+ {s:"「フレンド対戦」タブでは、部屋コードを使って、友だちとインターネットで対戦できるよ。部屋コードを教えてもらえば、「観戦する」で2人の対戦を見ることもできるんだ。",tab:"net",hl:'nav [data-act="tab"][data-v="net"]'},
+ {s:"これで紹介はおしまい!次は最後の章、デッキの組み方だよ。",tab:"net",end:1}]});
 // 「デッキの組み方」(チュートリアルのしめくくり)を最後の章にする。クリア済みの記録(章の番号)も入れ替える
 {const i=TUT.findIndex(c=>c.t==="デッキの組み方");if(i>=0&&i<TUT.length-1){const j=TUT.length-1;TUT.push(TUT.splice(i,1)[0]);
  try{if(typeof localStorage!=="undefined"&&!localStorage.getItem("sano_tut_v2")){const d=tutDone().map(n=>n===i?j:n>i&&n<=j?n-1:n);localStorage.setItem("sano_tut",JSON.stringify(d));localStorage.setItem("sano_tut_v2","1")}}catch(e){}}}
 
 
 // ===== 第3回の追加(2026-11-20):バージョン表示・効果の順番・ターン終了の確認・キー操作・ログ・管理機能 =====
-const APP_VER="2026.12.15a";
+const APP_VER="2026.12.15b";
 const CHG=[
+ {v:"2026.12.15b",d:"2026-12-15",l:["チュートリアル第7章:相手が「のりザエモン」の効果を使うところで、自動で進まずに止まり、「次へ」を押すと効果が使われるようにした","チュートリアル第6章(ライフ切れ)・第9章(山札切れの判定):勝ったとき、説明の吹き出しに大きく「きみの勝ち!」と勝った理由を出し、勝ち負けを決めた場所(ライフ・プロジェクト)を黄色で囲むようにした","チュートリアル(スマホ):効果を選ぶパネルが説明の吹き出しに重ならないようにした","チュートリアル第10章:メニューの紹介の前にホームに戻り、ホームとメニューを説明するようにした。各タブの説明では、そのタブのページに移るようにした","チュートリアル第10章:効果音の設定の場所を「右の欄」から「画面の左上」に直した"]},
  {v:"2026.12.15a",d:"2026-12-15",l:["チュートリアル:「戻る」ボタンの左の矢印(←)をなくした","チュートリアル第1章:手札の説明とカードの動かし方の説明で、黄色い囲いを手札の場所全体ではなく、手札のカード1枚ずつに付けるようにした(囲いが大きすぎて、どこを指しているか分かりにくかった)"]},
  {v:"2026.12.13b",d:"2026-12-13",l:["エクストリームカードバトルのデッキ構築:残り時間・枚数・「完成」の帯を画面の上に固定し、いつでも見えるようにした","エクストリームカードバトル:「デッキを見る」で、組んでいるデッキを絵で見られるようにした(そこから抜くこともできる)","エクストリームカードバトル:カードの詳細の見方を対戦画面と同じにした(PCはマウスを乗せると左の欄に詳細・右クリックで拡大、スマホは長押しで拡大)。カードを押すとデッキに入れる"]},
  {v:"2026.12.13a",d:"2026-12-13",l:["エクストリームカードバトル:3分のデッキ構築は、1試合目は2人ともパックを開け終わったとき、2試合目からは2人とも「次のデッキを組む」を押したときに始まるようにした","エクストリームカードバトル:パックとデッキ構築の画面を作り直した。カードを押すと大きく表示して効果を読める(PCは右の欄にも詳細とデッキの中身)。カードごとに「+」「−」、使えないカードは理由を出す。「このプロジェクトで使えるカードだけ」「ヒーロー/アイテム」で絞り込める","エクストリームカードバトル:「完成」のあとも、相手が完成するまでは「キャンセルして組み直す」で組み直せる","エクストリームカードバトル:部屋を作った人がチェックを入れると、2人とも「使うデッキ」がグレーになり、入った人にもエクストリームカードバトルが選ばれたことを知らせる。試合のあとに「相手が対戦画面を閉じました」と出ていたのをなくした","デッキ構築:プロジェクトを属性の限られたものに変えたとき、使えないカードがデッキに残っていたのを直した(外して、何枚外したかを出す)。使えない属性のカードは入れられないようにした","フレンド対戦のターン終了も、1回押すだけで終わるようにした(2回押しをやめた)","文字の書体を前と同じ(ヒラギノ角ゴ→Noto Sans JP→メイリオ)に戻した","ドローの演出:引いたカードを盤面の真ん中に少し大きく出し、手札へ入るときに薄くならないようにした","チュートリアル:説明を Enter キーでも進められるようにした。章の最初以外は「← 戻る」で前の説明に戻れる(盤面も戻る)"]},
@@ -5361,7 +5370,7 @@ if(typeof document!=="undefined"){
  fix("カードにマウスを乗せると、左の欄にカードの画像と効果が大きく出るよ。わからないカードがあったら、いつでも見てみてね。",o=>sp()?"カードをタップすると、画面の下のほうの詳細欄にカードの画像と効果が大きく出るよ(長押しすると画面の中央に大きく出るよ)。わからないカードがあったら、いつでも見てみてね。":o);
  fix("カードには、それぞれ「効果」があるよ。効果は左の詳細欄で読めるんだ。後衛の「チェンリー」にマウスを乗せてみてね。",o=>sp()?"カードには、それぞれ「効果」があるよ。効果は詳細欄で読めるんだ。後衛の「チェンリー」をタップしてみてね。":o);
  fix("「デッキ構築」タブでは、使えるカードだけを表示して、枚数や制限を自動でチェックしてくれるよ。完成したら保存して、「対戦の準備」で選んでね。",o=>UI.th?"「デッキ構築」タブでは、使えるカードだけを表示して、枚数や制限を自動でチェックしてくれるよ。完成したら保存して、「CPU対戦」で選んでね。":o);
- fix("ふつうの対戦では、画面の設定欄で「効果音」のオン・オフと音量を変えられるよ。攻撃やダメージのときに、派手な音が鳴るんだ。",o=>pcNew()?"ふつうの対戦では、右の欄の「設定」を押すと、「効果音」のオン・オフと音量を変えられるよ。攻撃やダメージのときに、派手な音が鳴るんだ。":o)}
+ fix("ふつうの対戦では、画面の設定欄で「効果音」のオン・オフと音量を変えられるよ。攻撃やダメージのときに、派手な音が鳴るんだ。",o=>pcNew()?"ふつうの対戦では、画面の左上にある「設定」(歯車のボタン)を押すと、「効果音」のオン・オフと音量を変えられるよ。攻撃やダメージのときに、派手な音が鳴るんだ。":o)}
 
 // ===== 新しいデザイン:対戦以外のページ(ホーム・CPU対戦・デッキ構築・フレンド対戦など) =====
 const THHI='<path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/>';
@@ -5391,7 +5400,7 @@ function thHome(){const fan=[31,105,29,33,104,56].filter(n=>CB[n]);const n=fan.l
  ${side}</div>${thWel(td)}</div>`}
 /* 初めての人への案内(2026-12-04h):チュートリアル未着手・対戦の記録なし・リンク(#…)から来ていないときに1回だけ出す。どちらかを押すと二度と出ない */
 try{if(localStorage.getItem("sano_wel"))UI.wel=true}catch(e){}
-function thWel(td){let h="";try{h=location.hash||""}catch(e){}if(td||RPS.length||UI.wel||h)return"";
+function thWel(td){let h="";try{h=location.hash||""}catch(e){}if(td||RPS.length||UI.wel||h||TUTS)return"";
  return`<div class="thx-wel" role="dialog" aria-modal="true" aria-labelledby="thxwelt"><div class="thx-welc"><img src="${GUIDE}" alt=""><small>WELCOME</small><b id="thxwelt">ようこそ、<br>SANOヒーローズトレカへ!</b><p>はじめての方は、まずチュートリアルの第1章「${esc(TUT[0].t)}」から始めてみましょう。実際にカードを動かしながら、遊び方を覚えられます。</p><div class="thx-welb"><button class="thx-gold" data-thwel="go">チュートリアルを始める</button><button class="thx-glass" data-thwel="skip">遊び方は知っている</button></div></div></div>`}
 if(typeof document!=="undefined"){
  const welDone=go=>{UI.wel=true;try{localStorage.setItem("sano_wel","1")}catch(x){}if(go){UI.tab="tut";tutStart(0)}else render()};
@@ -6414,11 +6423,15 @@ function tutSnap(i){if(!TUTS)return;TUTS.snaps=TUTS.snaps||{};TUTS.snaps[i]=G?JS
 {const F=tutGo;tutGo=function(i){try{if(TUTS)tutSnap(i)}catch(e){}return F.apply(this,arguments)}}
 // 戻る先:前の説明のうち、相手が操作する場面と、この画面で飛ばす説明を除いたもの
 function tutBackTo(){if(!TUTS||!TUT[TUTS.ch])return-1;const c=TUT[TUTS.ch],sn=TUTS.snaps||{};
- for(let j=TUTS.step-1;j>=0;j--){const s=c.steps[j];if(!s||s.auto)continue;if(s.pc&&typeof tutSp==="function"&&tutSp())continue;if(!(j in sn))continue;return j}return-1}
+ for(let j=TUTS.step-1;j>=0;j--){const s=c.steps[j];if(!s||s.auto&&!s.wait)continue;if(s.pc&&typeof tutSp==="function"&&tutSp())continue;if(!(j in sn))continue;return j}return-1}
 function tutBack(){const j=tutBackTo();if(j<0)return;const sn=TUTS.snaps[j];if(sn)G=JSON.parse(sn);sel=null;UI.view=null;TUTS.busy=false;TUTS.step=j;
  Object.keys(TUTS.snaps).forEach(k=>{if(+k>j)delete TUTS.snaps[k]});render()}
+// チュートリアル:勝ったときは、吹き出しに大きく「きみの勝ち!」と勝った理由を出す(2026-12-15)
+function tutWinWhy(w){w=String(w||"");const m=w.match(/ライフ(\d+)対(\d+)/);if(m)return`山札切れの判定:ライフが きみ${m[1]}枚・相手${m[2]}枚`;
+ if(w.indexOf("ライフ0")===0)return"ライフが0の相手のプロジェクトを倒した";if(w.indexOf("山札切れ")===0)return"山札切れの判定";return w}
+{const F=tutHTML;tutHTML=function(){let h=F.apply(this,arguments);try{if(G&&G.tut&&G.over&&G.over.w===0)h=h.replace('<div class="tut-s">',`<div class="tut-win" role="status"><b>きみの勝ち!</b><small>${tutWinWhy(G.over.why)}</small></div><div class="tut-s">`)}catch(e){}return h}}
 {const F=tutHTML;tutHTML=function(){let h=F.apply(this,arguments);try{const st=tutStep();if(!st)return h;
- const back=!st.auto&&tutBackTo()>=0?'<button class="tut-back" data-tback>戻る</button>':"";
+ const back=!(st.auto&&!st.wait)&&tutBackTo()>=0?'<button class="tut-back" data-tback>戻る</button>':"";
  const sp=typeof tutSp==="function"&&tutSp(),nx=/data-tnext|data-tch=|data-tbuild/.test(h);
  h=h.replace('<div class="tut-bt">','<div class="tut-bt">'+back);
  if(nx&&!sp)h=h.replace(/(<div class="tut-bt">[\s\S]*?)(<\/div><\/div>)$/,'$1<small class="tut-key">Enter キーでも進めます</small>$2')}catch(e){}return h}}
@@ -6428,6 +6441,16 @@ if(typeof document!=="undefined"){
   if(ae&&ae!==document.body&&/^(INPUT|TEXTAREA|SELECT|BUTTON|A)$/.test(ae.tagName))return;
   const b=document.querySelector("#tutb button.p");if(!b||b.disabled)return;e.preventDefault();b.click()});
  const st=document.createElement("style");st.textContent=".tut-bt .tut-back{order:-1}.tut-key{font-size:11.5px;opacity:.75;margin-left:auto;white-space:nowrap}";document.head.appendChild(st)}
+// チュートリアル:手順に tab があるときは、盤面を閉じてそのメニューのページに移り、説明の吹き出しを画面に重ねて出す(第10章、2026-12-15)
+function tutTabStep(){const st=TUTS&&TUT[TUTS.ch]&&!TUT[TUTS.ch].menu&&tutStep();return st&&st.tab?st:null}
+function tutTabGo(){const st=tutTabStep();if(!st)return;G=null;sel=null;UI.view=null;if(UI.tab!==st.tab){UI.tab=st.tab;try{window.scrollTo(0,0)}catch(e){}}}
+{const F=tutGo;tutGo=function(i){if(TUTS){TUTS.step=i;const st=tutStep();if(st&&st.tab&&!TUT[TUTS.ch].menu){TUTS.step=i;try{tutSnap(i)}catch(e){}if(st.end)tutMark(TUTS.ch);tutTabGo();render();return}}return F.apply(this,arguments)}}
+{const F=tutBack;tutBack=function(){const r=F.apply(this,arguments);if(tutTabStep()){tutTabGo();render()}return r}}
+{const R0=render;render=function(){R0.apply(this,arguments);try{const AP=$("#app");if(!AP)return;const old=AP.querySelector(".tutfix");const st=!G&&tutTabStep();
+  if(!st){if(old)old.remove();if(!G&&!(TUTS&&TUT[TUTS.ch]&&TUT[TUTS.ch].menu))AP.style.paddingTop="";return}
+  if(old)old.remove();const w=document.createElement("div");w.className="tutwrap tutfix";let th=tutHTML();if(UI.th)th=th.split("対戦の準備").join("CPU対戦");w.innerHTML=th;AP.appendChild(w);
+  if(st.hl)document.querySelectorAll(st.hl).forEach(e=>e.classList.add("tut-hl"));
+  const sp=innerWidth<=700;AP.style.paddingTop=sp?(w.offsetHeight+12)+"px":""}catch(e){}}}
 
 render();
 </script></body></html>
