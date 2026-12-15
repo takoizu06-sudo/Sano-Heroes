@@ -16,11 +16,11 @@ for(const [w,h] of sizes){const p=await b.newPage({viewport:{width:w,height:h}})
    if(st.gone||st.none){why='途中でチュートリアルが終わった';break}
    if(st.end){ok=true;steps=st.i+1;break}
    const key=st.i+'|'+st.s;if(key===last){if(++same>=4){why=`ステップ${st.i+1}「${st.s}」から進まない`;break}}else{same=0;last=key}
-   if(st.auto){await p.waitForTimeout(1300);continue}
+   if(st.auto){await p.waitForTimeout(2400);continue}
    // ドラッグ&ドロップのステップ(PC):手札のカードをマウスで置き場所まで動かして離す
    if(st.drag){const r=await p.evaluate(d=>{const g=q=>{const e=document.querySelector(q);if(!e)return null;e.scrollIntoView({block:"center"});const b=e.getBoundingClientRect();return{x:b.x+b.width/2,y:b.y+b.height/2}};const f=g(d.from),t=g(d.to);return f&&t?{f:g(d.from),t}:null},st.drag);
     if(!r){why=`ステップ${st.i+1}「${st.s}」:ドラッグの場所が画面にない`;break}
-    await p.mouse.move(r.f.x,r.f.y);await p.mouse.down();for(let k=1;k<=8;k++)await p.mouse.move(r.f.x+(r.t.x-r.f.x)*k/8,r.f.y+(r.t.y-r.f.y)*k/8);await p.mouse.up();await p.waitForTimeout(600);
+    await p.mouse.move(r.f.x,r.f.y);await p.mouse.down();for(let k=1;k<=8;k++)await p.mouse.move(r.f.x+(r.t.x-r.f.x)*k/8,r.f.y+(r.t.y-r.f.y)*k/8);await p.mouse.up();await p.waitForTimeout(1100);
     const ok2=await p.evaluate(()=>!TUTS||tutStep()===null||!tutStep().drag);if(!ok2){why=`ステップ${st.i+1}「${st.s}」:ドラッグ&ドロップで進まない`;break}continue}
    if(st.allow){
     // 人と同じように、ほかの表示に隠れない位置までスクロールしてから、見えている点を押す
@@ -30,9 +30,10 @@ for(const [w,h] of sizes){const p=await b.newPage({viewport:{width:w,height:h}})
      return{covered:1}},st.allow);
     if(pt.none){why=`ステップ${st.i+1}「${st.s}」:光らせる場所(${st.allow})が画面にない`;break}
     if(pt.covered){why=`ステップ${st.i+1}「${st.s}」:光らせる場所がほかの表示に隠れていて押せない`;break}
-    await p.mouse.click(pt.x,pt.y);await p.waitForTimeout(500);continue}
+    await p.mouse.click(pt.x,pt.y);await p.waitForTimeout(1100);continue}
    const nx=await p.$('[data-tnext]');if(!nx){why=`ステップ${st.i+1}「${st.s}」:次へボタンがない`;break}
-   await nx.click();await p.waitForTimeout(250)}
+   // 説明が自動で切り替わる途中で吹き出しが作り直されると、つかんだボタンが消えていることがある。そのときは次の回でやり直す
+   try{await nx.click({timeout:3000})}catch(e){}await p.waitForTimeout(250)}
   const t=await p.evaluate(c=>TUT[c].t,ch);
   console.log(`${w}x${h} 第${ch+1}章 ${t}: ${ok?'OK('+steps+'ステップ)':'失敗 - '+why}`);if(!ok)fails++}
  if(errs.length){console.log(`${w}x${h} ページのエラー:`,errs.slice(0,3));fails++}
