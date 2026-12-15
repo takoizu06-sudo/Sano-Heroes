@@ -12,7 +12,7 @@ for(const [w,h] of sizes){const p=await b.newPage({viewport:{width:w,height:h}})
   await p.evaluate(c=>{try{localStorage.clear()}catch(e){}tutStart(c)},ch);await p.waitForTimeout(300);
   let ok=false,last='',same=0,steps=0,why='';
   for(let k=0;k<80;k++){
-   const st=await p.evaluate(()=>{if(!TUTS)return{gone:1};const s=tutStep();return s?{i:TUTS.step,end:!!s.end,allow:s.allow||null,auto:!!s.auto,drag:s.drag&&!tutSp()?s.drag:null,s:s.s.slice(0,30)}:{none:1}});
+   const st=await p.evaluate(()=>{if(!TUTS)return{gone:1};const s=tutStep();return s?{i:TUTS.step,end:!!s.end,allow:s.allow||null,auto:!!s.auto&&!s.wait,drag:s.drag&&!tutSp()?s.drag:null,s:s.s.slice(0,30)}:{none:1}});
    if(st.gone||st.none){why='途中でチュートリアルが終わった';break}
    if(st.end){ok=true;steps=st.i+1;break}
    const key=st.i+'|'+st.s;if(key===last){if(++same>=4){why=`ステップ${st.i+1}「${st.s}」から進まない`;break}}else{same=0;last=key}
