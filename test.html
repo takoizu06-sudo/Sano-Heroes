@@ -552,7 +552,7 @@ textarea{width:100%;min-width:220px}
 #app.tutg.lay-sp .cpan{max-height:calc(100dvh - var(--tutH,0px) - 28px)}.lay-sp .tut-s{font-size:13px;margin:6px 0}.lay-sp .tut-hd img{width:40px;height:40px}
 .tut-top{display:flex;gap:12px;align-items:center;margin-bottom:10px}.tut-top img{width:72px;height:72px;border-radius:50%;object-fit:cover;border:2px solid #f2b705;flex:none}
 .tut-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px}
-.tut-c{display:flex;gap:10px;align-items:flex-start;text-align:left;padding:10px;border-radius:10px}.tut-c small{display:block;color:var(--mut);font-size:12px;margin-top:2px;line-height:1.5}
+.tut-c{display:flex;gap:10px;align-items:flex-start;text-align:left;padding:10px;border-radius:10px}.tut-opt{display:inline-block;margin-left:6px;padding:0 6px;border-radius:4px;font-size:11px;font-style:normal;font-weight:700;background:rgba(127,127,127,.18);vertical-align:1px}.tut-c small{display:block;color:var(--mut);font-size:12px;margin-top:2px;line-height:1.5}
 .tut-no{flex:0 0 28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--hi);font-weight:700}.tut-c.ok .tut-no{background:#2e8b57;color:#fff}
 .tutwrap{max-width:560px;margin:0 auto 12px}
 .tutban{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:10px 12px;border-radius:12px;border:2px solid #f2b705;background:#fff8e1;color:#3b2a00;margin-bottom:8px}.tutban img{width:52px;height:52px;border-radius:50%;object-fit:cover}.tutban>div{flex:1;min-width:200px}.tutban button{background:#fff;color:#3b2a00}.tutban button.p{background:#d98f00;border-color:#d98f00;color:#fff}
@@ -3093,22 +3093,16 @@ function tset(sp){cfg={p0:sp.p0.pj||40,p1:sp.p1.pj||40,first:0,ctl:["human","hum
 const own=s=>`.mat.own [data-s="${s}"]`,opp=s=>`.mat.opp [data-s="${s}"]`,hand=n=>`.handz [data-n="${n}"]`;
 const selH=n=>sel&&sel.k==="hand"&&G.p[0].hand[sel.i]===n,selS=s=>sel&&sel.k==="hero"&&sel.s===s;
 const TUT=[
-{t:"盤面の見方",d:"プロジェクト・前衛・後衛・ライフ・パワーなど、盤面の場所を覚えよう",
+{t:"盤面の見方",d:"自分と相手の場、プロジェクトと前衛、手札の見方を覚えよう",
  setup:()=>tset({p0:{f:16,b:[4,null],pw:3,hand:[25,8,34],disc:[41]},p1:{pj:40,f:15,b:[null,41],pw:2,hand:[1,2,3,4]}}),
  steps:[
  {s:"こんにちは!ぼくはゆるナキン人形だよ。これから、SANOヒーローズトレカの遊び方をいっしょに覚えていこうね!"},
  {s:"画面の下半分がきみの場、上半分が相手の場だよ。カードの置き方は、公式のプレイシートと同じなんだ。",hl:".mat.own"},
- {s:"まずは、まん中の下にある「プロジェクト」。きみが守る本拠地だよ。HPと、カードごとの効果を持っていて、相手はここをねらって攻撃してくるんだ。",hl:own("p")},
- {s:"プロジェクトのすぐ上が「前衛」だよ。前衛は、プロジェクトを守れるカードなんだ!前衛にヒーローがいる間は、相手はプロジェクトを攻撃できないよ。前衛がいなくなるとプロジェクトが直接ねらわれちゃうから、前衛はなるべく空けないようにしようね。",hl:own("f")},
- {s:"左右の2か所が「後衛」だよ。後衛のヒーローも攻撃できるし、相手から攻撃されることもあるよ。後衛にいる間だけ働く効果を持つヒーローもいるんだ。",hl:own(0)+","+own(1)},
- {s:"左の「ライフ」は、プロジェクトを守るバリアだよ。前衛のヒーローが倒されたり、プロジェクトが攻撃されたりすると1枚ずつ減って、そのカードは手札に加わるんだ。",hl:".mat.own .zone.life"},
- {s:"下の「パワー」は、カードを使うためのエネルギーだよ。くわしくは次の章で教えるね。",hl:".mat.own .zone.pwz"},
- {s:"右上が「デッキ(山札)」、その下が「捨て札」だよ。捨て札はクリックすると中身を見られるよ。",hl:".mat.own .zone.dk,.mat.own .zone.dc"},
+ {s:"まん中の下にあるのが「プロジェクト」。きみが守る本拠地で、相手はここをねらって攻撃してくるんだ。そのすぐ上が「前衛」だよ。前衛にヒーローがいる間は、相手はプロジェクトを攻撃できないんだ。",hl:own("p")+","+own("f")},
  {s:"いちばん下がきみの「手札」だよ。ここからヒーローを出したり、アイテムを使ったりするんだ。",hl:".handz .card"},
  {s:"カードにマウスを乗せると、左の欄にカードの画像と効果が大きく出るよ。わからないカードがあったら、いつでも見てみてね。",sp:"カードを長押しすると、カードの画像と効果が大きく出るよ。わからないカードがあったら、いつでも見てみてね。",hl:".detp"},
  {s:"盤面と手札の間の帯には、そのとき押せるボタンが出るよ。迷ったらここを見てね。",hl:".actb"},
- {s:"カードの動かし方は2通りあるよ。1つめは、カードをクリックして選んでから、帯のボタンを押すやり方。2つめは、カードをマウスでつかんで、置きたい場所まで動かして離すやり方だよ。これを「ドラッグ&ドロップ」というんだ。やりやすいほうを使ってね。第3章で、両方ためしてみよう!",sp:"カードの動かし方は2通りあるよ。1つめは、カードをタップして選んでから、帯のボタンを押すやり方。2つめは、指でカードを置きたい場所まで動かして離すやり方だよ。これを「ドラッグ&ドロップ」というんだ。手札のカードは、上へ引き出すように動かすとつかめるよ(横に動かすと手札のスクロールになるよ)。第3章で、両方ためしてみよう!",hl:".handz .card"},
- {s:"これで盤面の見方はばっちりだね!次の章では、パワーの置き方を覚えよう。",end:1}]},
+ {s:"これで盤面の見方はばっちりだね!ほかの場所は、使うときに教えるね。次の章では、パワーの置き方を覚えよう。",end:1}]},
 {t:"パワーを置く",d:"カードを使うためのパワーを、手札から置いてみよう",
  setup:()=>tset({p0:{hand:[16,25,8,41,34]},p1:{f:15}}),
  steps:[
@@ -3125,7 +3119,8 @@ const TUT=[
  {s:"「パーク大佐」(コスト2)を出してみよう。手札からクリックしてね。",allow:hand(8),done:()=>selH(8)},
  {s:"「前衛に登場」を押してね。",allow:'[data-pl="f"]',done:()=>G.p[0].f&&G.p[0].f.c===8},
  {s:"前衛にパーク大佐が出たね!パワーが2枚、横向き(使用済み)になったのがわかるかな?",hl:".mat.own .zone.pwz"},
- {s:"残りのパワーは1枚。こんどは、ドラッグ&ドロップで出してみよう!手札の「みず職人」(コスト1)をマウスでつかんで、光っている「後衛左」の枠まで動かして離してね。(クリックして「後衛左に登場」を押しても出せるよ)",sp:"残りのパワーは1枚。こんどは、ドラッグ&ドロップで出してみよう!手札の「みず職人」(コスト1)を指で上へ引き出して、光っている「後衛左」の枠まで動かして離してね。(タップしてから「後衛左に登場」を押しても出せるよ)",
+ {s:"前衛の左右の2か所が「後衛」だよ。後衛のヒーローも攻撃できるし、相手から攻撃されることもあるよ。後衛にいる間だけ働く効果を持つヒーローもいるんだ。",hl:own(0)+","+own(1)},
+ {s:"残りのパワーは1枚。こんどは「ドラッグ&ドロップ」で出してみよう!カードをマウスでつかんだまま、置きたい場所まで動かして離すやり方だよ。手札の「みず職人」(コスト1)を、光っている「後衛左」の枠まで動かしてね。(クリックして「後衛左に登場」を押しても出せるよ。やりやすいほうを使ってね)",sp:"残りのパワーは1枚。こんどは「ドラッグ&ドロップ」で出してみよう!指でカードを上へ引き出して、そのまま置きたい場所まで動かして離すやり方だよ(横に動かすと手札のスクロールになるよ)。手札の「みず職人」(コスト1)を、光っている「後衛左」の枠まで動かしてね。(タップしてから「後衛左に登場」を押しても出せるよ。やりやすいほうを使ってね)",
   drag:{from:hand(25),to:own(0)},hl:hand(25)+","+own(0),allow:hand(25)+',[data-pl="0"]',done:()=>G.p[0].b[0]&&G.p[0].b[0].c===25},
  {s:"ばっちり!パワーが足りないヒーローは出せないから、「守り神たっくん」(コスト3)は今は出せないんだ。手札でクリックしても、登場のボタンが押せないよ。"},
  {s:"ヒーローの出し方を覚えたね!次は、いよいよ攻撃だよ。",end:1}]},
@@ -3144,14 +3139,14 @@ const TUT=[
 {t:"前衛の退場とライフ",d:"前衛が倒されるとライフが減ること、後衛では減らないことを覚えよう",
  setup:()=>tset({p0:{f:21,b:[4,null]},p1:{f:8,b:[null,41]}}),
  steps:[
- {s:"前衛のヒーローが退場すると、その持ち主はライフを1枚失うよ。相手の前衛を倒してみよう!"},
+ {s:"光っているのが「ライフ」だよ。プロジェクトを守るバリアなんだ。前衛のヒーローが退場すると、その持ち主はライフを1枚失って、そのカードは手札に加わるよ。相手の前衛を倒してみよう!",hl:".mat .zone.life"},
  {s:"きみの前衛「ゼロカーボンゆたか」をクリックしてね。後衛のチェンリーの効果で、攻撃力が100になっているよ。",allow:own("f"),done:()=>selS("f")},
  {s:"相手の前衛「パーク大佐」(HP60)をクリックしよう。",allow:opp("f"),done:()=>!G.p[1].f&&!G.pend.length},
  {s:"パーク大佐を倒したよ!相手のライフが5から4に減ったね。失ったライフのカードは、相手の手札に加わるんだ。",hl:".mat.opp .zone.life"},
  {s:"次は後衛の「チェンリー」(攻撃力40)で、相手の後衛「りんくう賑わいの使者」(HP40)を攻撃しよう。まずチェンリーをクリックしてね。",allow:own(0),done:()=>selS(0)},
  {s:"相手の後衛「りんくう賑わいの使者」をクリックしてね。",allow:opp(1),done:()=>!G.p[1].b[1]&&!G.pend.length},
  {s:"倒したね!でも、相手のライフは4のまま。後衛のヒーローが退場しても、ライフは減らないんだ。",hl:".mat.opp .zone.life"},
- {s:"ちなみに「りんくう賑わいの使者」は、退場したときにきみの山札の上を1枚捨てる効果を持っていたよ。捨て札をクリックすると確かめられるよ。",hl:".mat.own .zone.dc"},
+ {s:"ちなみに「りんくう賑わいの使者」は、退場したときにきみの山札の上を1枚捨てる効果を持っていたよ。光っているのが「捨て札」で、使ったカードや捨てたカードが置かれる場所だよ。クリックすると中身を見られるんだ。",hl:".mat.own .zone.dc"},
  {s:"ライフのしくみを覚えたね!次は、勝ち方を覚えよう。",end:1}]},
 {t:"プロジェクト攻撃と勝利",d:"相手のプロジェクトを攻撃して、ゲームに勝ってみよう",
  setup:()=>tset({p0:{f:21,b:[16,67]},p1:{life:1}}),
@@ -3164,7 +3159,7 @@ const TUT=[
  {s:"合計130でHP90を超えたから、相手のライフが1枚減って0になったよ!あふれた40ダメージは、次には持ち越さないんだ。",hl:".mat.opp .zone.life"},
  {s:"ライフが0のプロジェクトが、さらにHP以上のダメージを受けると、そのプレイヤーの負け!「おじサーファーしまっち」(攻撃力140)をクリックしてね。",allow:own(1),done:()=>selS(1)},
  {s:"相手のプロジェクトを攻撃して、とどめを刺そう!",allow:opp("p"),done:()=>!!G.over},
- {s:"やったね、きみの勝ちだよ!これがSANOヒーローズトレカの基本的な勝ち方なんだ。",hl:opp("p")+",.mat.opp .zone.life",end:1}]},
+ {s:"やったね、きみの勝ちだよ!これがSANOヒーローズトレカの基本的な勝ち方なんだ。ここまでで、もう対戦できるよ!「AI(弱い)と対戦してみる」で腕だめしをしてもいいし、次の章でカードの効果を覚えてもいいよ。",hl:opp("p")+",.mat.opp .zone.life",end:1,ai:1}]},
 {t:"カードの効果",d:"後衛の効果、登場したときの効果、割り込む効果を見てみよう",
  setup:()=>tset({p0:{f:21,b:[4,null],pw:2,hand:[12],added:1},p1:{f:41,b:[7,25]}}),
  steps:[
@@ -3194,7 +3189,7 @@ const TUT=[
 {t:"山札切れの判定",d:"山札がなくなったときの勝ち負けの決まり方を覚えよう",
  setup:()=>{tset({p0:{f:21,deck:[],life:3},p1:{f:16,deck:[25],life:2}});G.ld=0;G.ldT=G.t},
  steps:[
- {s:"山札からカードを引けなくなると、ゲームが終わる「山札切れの判定」になるよ。"},
+ {s:"光っているのが「デッキ(山札)」だよ。カードを引くときは、ここから引くんだ。山札からカードを引けなくなると、ゲームが終わる「山札切れの判定」になるよ。",hl:".mat .zone.dk"},
  {s:"どちらかの山札が0枚になったら、そのターンの終わりに、ライフが多いほうの勝ちになるんだ。いま、きみの山札は0枚。ライフはきみが3枚、相手が2枚だよ。",hl:".mat .zone.dk,.mat .zone.life"},
  {s:"「ターン終了」を押してみよう。",allow:"#end",done:()=>!!G.over},
  {hl:".mat .zone.life",s:"ライフが多いきみの勝ち!ライフが同じ数のときは、最後にカードを引いたプレイヤーの負けになるよ。山札が少なくなってきたら、ライフを守ることを意識しようね。",end:1}]},
@@ -3216,7 +3211,7 @@ function tutGo(i){if(!TUTS)return;TUTS.step=i;const st=tutStep();if(!st)return;i
 // スマホ表示のチュートリアルでは吹き出しが画面上部に固定されるので、その高さぶん盤面を下げる(吹き出しの下の場所も押せるように)
 {const R0=render;render=function(){R0.apply(this,arguments);try{const AP=$("#app"),tb=AP&&AP.querySelector(".tutb");AP.style.paddingTop=G&&G.tut&&tb&&AP.classList.contains("lay-sp")?(tb.offsetHeight+16)+"px":"";AP.style.setProperty("--tutH",G&&G.tut&&tb?tb.offsetHeight+"px":"0px");if(AP)AP.classList.toggle("tutg",!!(G&&G.tut))}catch(e){}}}
 function tutHTML(){const c=TUT[TUTS.ch],st=tutStep();if(!st)return"";const n=c.steps.length;
- const btns=st.end?(st.fin?`<button class="p" data-tbuild>デッキ構築を開く</button><button data-tplay>対戦の準備へ</button>`:`<button class="p" data-tch="${TUTS.ch+1}">次の章へ</button>`)+`<button data-texit>章の一覧へ</button>`
+ const btns=st.end?(st.fin?`<button class="p" data-tbuild>デッキ構築を開く</button><button data-tplay>対戦の準備へ</button>`:`<button class="p" data-tch="${TUTS.ch+1}">次の章へ</button>`+(st.ai?`<button data-tplay="weak">AI(弱い)と対戦してみる</button>`:""))+`<button data-texit>章の一覧へ</button>`
   :(st.allow||st.auto&&!st.wait?`<span class="tut-hint">${st.auto?"相手が操作中…":"光っているところを操作してね"}</span>`:`<button class="p" data-tnext>次へ</button>`)+`<button class="tut-x" data-texit>中断</button>`;
  return`<div class="tutb" id="tutb"><div class="tut-hd"><img src="${GUIDE}" alt="ゆるナキン人形"><div><div class="tut-ch">第${TUTS.ch+1}章 ${c.t}</div><div class="tut-pg"><i style="width:${((TUTS.step+1)/n*100).toFixed(0)}%"></i></div></div></div>
  <div class="tut-s">${tutTx(tutSp()&&st.sp?st.sp:st.s)}</div><div class="tut-bt">${btns}</div></div>`}
@@ -3239,14 +3234,17 @@ function tutClick(t,d){
  if(d.texit!==undefined){TUTS=null;G=null;UI.tab="tut";render();return true}
  if(d.tch!==undefined){tutStart(+d.tch);return true}
  if(d.tbuild!==undefined){TUTS=null;G=null;UI.tab="build";render();return true}
- if(d.tplay!==undefined){TUTS=null;G=null;UI.tab="play";render();return true}
+ if(d.tplay!==undefined){TUTS=null;G=null;UI.tab="play";
+  // 第6章の最後の「AI(弱い)と対戦してみる」:相手をAI(弱い)にして、CPU対戦の準備へ
+  if(d.tplay==="weak"){UI.ctl=["human","weak"];UI.msg="相手を「AI:弱い」にしました。デッキを選んで「ゲーム開始」を押してください(はじめは、おすすめデッキがそのまま使えます)";try{window.scrollTo(0,0)}catch(e){}}
+  render();return true}
  if(!G||!G.tut)return false;
  if(t.id==="rs"||t.id==="lay"||t.id==="vclose"||d.view!==undefined)return false;
  const st=tutStep(),pv=TUT[TUTS.ch].steps[TUTS.step-1],okA=st&&st.allow&&t.matches(st.allow),okP=st&&st.allow&&pv&&pv.allow&&t.matches(pv.allow);if(!okA&&!okP){tutNudge();return true}return false}
 function tutMenuHTML(){const done=tutDone();let h="";
  if(TUTS&&TUT[TUTS.ch]&&TUT[TUTS.ch].menu)h+=`<div class="tutwrap">${tutHTML()}</div>`;
- const nx=TUT.findIndex((c,i)=>!done.includes(i));h+=`<div class="side"><div class="tut-top"><img src="${GUIDE}" alt=""><div class="tut-say"><b>チュートリアル</b><div class="mut">ゆるナキン人形といっしょに、実際に操作しながら遊び方を覚えよう。全${TUT.length}章、20分くらいだよ。第1〜6章で、1回対戦できるようになるよ。説明は「次へ」のほか Enter キーでも進められて、「戻る」で前の説明に戻れるよ。</div></div><div class="tut-prog"><b>${done.length}<small> / ${TUT.length}</small></b><span>章クリア</span><div class="dp-bar"><i style="width:${(done.length/TUT.length*100).toFixed(0)}%"></i></div></div></div>
- <div class="tut-list">${TUT.map((c,i)=>`<button class="tut-c ${done.includes(i)?"ok":""} ${i===nx?"next":""}" data-act="tstart" data-ch="${i}"><span class="tut-no">${done.includes(i)?"✓":i+1}</span><span><b>第${i+1}章 ${c.t}</b><small>${c.d}</small></span></button>`).join("")}</div></div>`;
+ let nx=TUT.findIndex((c,i)=>!done.includes(i)&&!c.opt);if(nx<0)nx=TUT.findIndex((c,i)=>!done.includes(i));h+=`<div class="side"><div class="tut-top"><img src="${GUIDE}" alt=""><div class="tut-say"><b>チュートリアル</b><div class="mut">ゆるナキン人形といっしょに、実際に操作しながら遊び方を覚えよう。全${TUT.length}章、20分くらいだよ。第1〜6章で、1回対戦できるようになるよ。説明は「次へ」のほか Enter キーでも進められて、「戻る」で前の説明に戻れるよ。</div></div><div class="tut-prog"><b>${done.length}<small> / ${TUT.length}</small></b><span>章クリア</span><div class="dp-bar"><i style="width:${(done.length/TUT.length*100).toFixed(0)}%"></i></div></div></div>
+ <div class="tut-list">${TUT.map((c,i)=>`<button class="tut-c ${done.includes(i)?"ok":""} ${i===nx?"next":""}" data-act="tstart" data-ch="${i}"><span class="tut-no">${done.includes(i)?"✓":i+1}</span><span><b>第${i+1}章 ${c.t}</b>${c.opt?'<em class="tut-opt">読むだけ・とばしてOK</em>':""}<small>${c.d}</small></span></button>`).join("")}</div></div>`;
  return h}
 
 try{if(localStorage.getItem("sano_tb"))UI.tb=true}catch(e){}
@@ -4400,10 +4398,10 @@ function rpAct(a,t){if(a==="rpgo")return rpStart(+t.dataset.i);if(!UI.rp)return;
 
 
 // ===== 9. チュートリアル:便利な機能の章 =====
-TUT.push({t:"便利な機能",d:"ルール早見・攻撃力の内訳・効果音・リプレイ・デッキの共有・フレンド対戦など、遊ぶときに役立つ機能を紹介するよ",
+TUT.push({t:"便利な機能",opt:1,d:"ルール早見・攻撃力の内訳・効果音・リプレイ・デッキの共有・フレンド対戦など、遊ぶときに役立つ機能を紹介するよ",
  setup:()=>tset({p0:{f:21,b:[4,null],hand:[34]},p1:{f:16}}),
  steps:[
- {s:"次は、遊ぶときに役立つ機能を紹介するね!"},
+ {s:"次は、遊ぶときに役立つ機能を紹介するね!この章は読むだけだから、とばして最後の章「デッキの組み方」に進んでも大丈夫だよ。"},
  {s:"「ルール早見」を押すと、ルールのまとめがいつでも見られるよ。迷ったら開いてみてね。",hl:'.sysb [data-ed="rules"]'},
  {s:"場のヒーローにマウスを乗せると(スマホではタップすると)、詳細欄に「攻撃力・HPの内訳」が出るよ。ゆたかの攻撃力100は、元々の80に、後衛のチェンリーの+20を足した数字なんだ。",hl:own("f")},
  {s:"ふつうの対戦では、画面の設定欄で「効果音」のオン・オフと音量を変えられるよ。攻撃やダメージのときに、派手な音が鳴るんだ。"},
@@ -4420,8 +4418,9 @@ TUT.push({t:"便利な機能",d:"ルール早見・攻撃力の内訳・効果�
 
 
 // ===== 第3回の追加(2026-11-20):バージョン表示・効果の順番・ターン終了の確認・キー操作・ログ・管理機能 =====
-const APP_VER="2026.12.15b";
+const APP_VER="2026.12.15c";
 const CHG=[
+ {v:"2026.12.15c",d:"2026-12-15",l:["チュートリアル第1章を短くした(説明13個→7個)。後衛は第3章、ライフと捨て札は第5章、山札は第9章で、それが初めて出てくる場面で説明する。パワーの説明は第2章と重なっていたのでなくした","チュートリアル第3章:ドラッグ&ドロップのやり方を、実際に動かす説明の中で教えるようにした","チュートリアル第6章の最後に「AI(弱い)と対戦してみる」ボタンを足した(相手をAI:弱いにしてCPU対戦の準備へ)","チュートリアル第10章「便利な機能」は、章の一覧に「読むだけ・とばしてOK」と出し、次にすすめる章から外した"]},
  {v:"2026.12.15b",d:"2026-12-15",l:["チュートリアル第7章:相手が「のりザエモン」の効果を使うところで、自動で進まずに止まり、「次へ」を押すと効果が使われるようにした","チュートリアル第6章(ライフ切れ)・第9章(山札切れの判定):勝ったとき、説明の吹き出しに大きく「きみの勝ち!」と勝った理由を出し、勝ち負けを決めた場所(ライフ・プロジェクト)を黄色で囲むようにした","チュートリアル(スマホ):効果を選ぶパネルが説明の吹き出しに重ならないようにした","チュートリアル第10章:メニューの紹介の前にホームに戻り、ホームとメニューを説明するようにした。各タブの説明では、そのタブのページに移るようにした","チュートリアル第10章:効果音の設定の場所を「右の欄」から「画面の左上」に直した"]},
  {v:"2026.12.15a",d:"2026-12-15",l:["チュートリアル:「戻る」ボタンの左の矢印(←)をなくした","チュートリアル第1章:手札の説明とカードの動かし方の説明で、黄色い囲いを手札の場所全体ではなく、手札のカード1枚ずつに付けるようにした(囲いが大きすぎて、どこを指しているか分かりにくかった)"]},
  {v:"2026.12.13b",d:"2026-12-13",l:["エクストリームカードバトルのデッキ構築:残り時間・枚数・「完成」の帯を画面の上に固定し、いつでも見えるようにした","エクストリームカードバトル:「デッキを見る」で、組んでいるデッキを絵で見られるようにした(そこから抜くこともできる)","エクストリームカードバトル:カードの詳細の見方を対戦画面と同じにした(PCはマウスを乗せると左の欄に詳細・右クリックで拡大、スマホは長押しで拡大)。カードを押すとデッキに入れる"]},
