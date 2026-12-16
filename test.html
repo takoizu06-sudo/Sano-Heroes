@@ -2267,7 +2267,7 @@ const LV={human:"人間",weak:"弱い",normal:"普通",strong:"強い",champ:"�
 const owner=q=>q.k==="redir"?q.who:q.pi;
 const aiCtl=s=>{if(!s||s.over||s.replay)return false;const q=s.pend[0],pi=q?owner(q):s.a;return(s.ctl||[])[pi]&&s.ctl[pi]!=="human"};
 const isAI=pi=>G.ctl[pi]!=="human"||!!(G.net&&pi!==G.net.me);
-const lab=pi=>G&&G.tut?(pi===0?"きみ":"相手"):`プレイヤー${pi+1}`+(G&&G.net?(G.net.spec?"":pi===G.net.me?"(あなた)":"(フレンド)"):isAI(pi)?`(AI・${LV[G.ctl[pi]]})`:"");
+const lab=pi=>G&&G.tut?(pi===0?"きみ":"相手"):G&&G.pz?(pi===0?"あなた":"相手"):`プレイヤー${pi+1}`+(G&&G.net?(G.net.spec?"":pi===G.net.me?"(あなた)":"(フレンド)"):isAI(pi)?`(AI・${LV[G.ctl[pi]]})`:"");
 const m42ok=(pi,s)=>{const h=hh(pi,s);return!!(h&&h.c===42&&s==="f"&&h.at&&h.m42&&h.m42.length&&hs(1-pi).some(x=>!h.m42.includes(x.h.id)))},m42T=pi=>{const h=hh(pi,"f");return hs(1-pi).filter(x=>!h.m42.includes(x.h.id)).map(x=>x.s)},canAtk=(pi,s)=>{const h=hh(pi,s);return!!h&&h.c!==94&&(!h.at||(h.x65&&!h.x65u)||m42ok(pi,s))};
 const slotsFor=(pi,c)=>["f",0,1].filter(s=>!hh(pi,s)&&!(c===61&&s!=="f"));
 const pickR=a=>a[arnd(a.length)];
@@ -2757,7 +2757,7 @@ function render(){if(SIM||BATCH)return;const AP=$("#app");
  const hand=G.net&&G.net.spec?`<span class="mut">観戦中は手札は見えません(${G.p[vw].hand.length}枚)</span>`:G.p[vw].hand.map((c,i)=>{const d=CB[c],u=imgUrl(c),cs=costOf(vw,c),sl=vw===G.a&&sel&&sel.k==="hand"&&sel.i===i?"sel":"",hd=vw===G.a?`data-h="${i}"`:"";
   return u?`<div class="card hc im ${sl}" ${hd} ${vw===G.a&&!G.tut?'draggable="true"':""} data-n="${c}" style="background-image:url('${u}')">${d.t==="HERO"&&cs!==d.cost?`<div class="ov2">コスト${cs}</div>`:""}</div>`:`<div class="card hc ${sl}" ${hd} ${vw===G.a&&!G.tut?'draggable="true"':""} data-n="${c}">${bdg(d.a)}<span class="nm">${d.name}</span><div>${d.t==="ITEM"?`アイテム コスト${d.cost}`:`コスト${cs} HP${d.hp} 攻${d.atk}`}</div></div>`}).join("")||'<span class="mut">手札はありません</span>';
  const lm=layMode();AP.className="lay-"+lm;
- AP.innerHTML=`<div class="game">${detAside()}<section class="boardc ${tgOn(q)?"tgmode":""}">${tgBand(q)}${side(1-vw)}${side(vw)}</section><section class="sidec">${G.tut&&TUTS?tutHTML():`<img class="logos" src="img/d363aafdc9f98979289a56a0723d04ce.jpg" alt="SANOヒーローズトレカ">`}<div class="tinfo"><b>ターン${G.t}</b><span class="mut">${G.ph==="standby"?"スタンバイ":"メイン"}フェイズ</span><button id="lay" title="画面レイアウトの切り替え">表示:${LAYN[UI.lay]}${UI.lay==="auto"?"("+LAYN[lm]+")":""}</button></div>
+ AP.innerHTML=`<div class="game">${detAside()}<section class="boardc ${tgOn(q)?"tgmode":""}">${tgBand(q)}${side(1-vw)}${side(vw)}</section><section class="sidec">${G.tut&&TUTS?tutHTML():`<img class="logos" src="img/d363aafdc9f98979289a56a0723d04ce.jpg" alt="SANOヒーローズトレカ">`}<div class="tinfo"><b>ターン${G.t}</b><span class="mut">${G.ph==="standby"?"スタンバイ":"メイン"}フェイズ</span><button id="lay" title="画面の形の切り替え(押すたびに 自動→PC向け→スマホ向け)">画面の形:${LAYN[UI.lay]}${UI.lay==="auto"?"("+LAYN[lm]+")":""}</button></div>
  ${G.tut?"":optsHTML()}<div class="sysb">${G.tut?"":`<button id="sur" ${isAI(0)&&isAI(1)?"disabled":""}>降参</button>`}<button data-ed="rules">ルール早見</button>${!G.tut&&!G.replay&&ST.admin?`<button data-ed="open">盤面エディタ</button>`+(G.tr?`<button class="p" data-ed="x7trx">記録を終えてテストに保存(${G.tr.acts.length}手)</button><button data-ed="x7trc">記録をやめる</button>`:G.over?"":`<button data-ed="x7trs">テストを記録</button>`):""}<button id="rs">メニューに戻る</button></div></section>${viewHTML(vw)}<div class="bar actb">${bar}${G.tut?"":`<button id="undo" ${hist.length&&!(isAI(0)&&isAI(1))&&!G.net&&!G.over&&!G.replay?"":"disabled"}>取り消し</button>`}</div><div class="handz ${vw===G.a?"on":""}"><div class="zl2">${lab(vw)}の手札</div><div class="row">${hand}</div></div></div>
  ${G.over&&!G.tut?resHTML():""}${qPanel(q)}${rpBarHTML()}${UI.edOpen&&ST.admin?edHTML():""}`;
  AP.onclick=e=>{const t=e.target.closest("[data-h],[data-s],[data-sw],[data-pw],[data-pl],[data-use],[data-s9],[data-pc],[data-lf],[data-y52],[data-at],[data-sl],[data-pp],[data-u70],[data-skip],[data-yes],[data-p22],[data-rd],[data-od],[data-view],[data-tnext],[data-texit],[data-tch],[data-tbuild],[data-tplay],[data-pan],[data-undo],#vclose,#tomain,#end,#undo,#sur,#rs,#rs2,#lay");if(!t)return;
@@ -2905,7 +2905,7 @@ function zkCell(c,U){const u=imgUrl(c.n);return`<button class="zkc ${c.t==="PROJ
  <span class="zkimg">${u?`<img src="${u}" alt="" loading="lazy">`:`<span class="zkph">${c.a!=="-"?bdg(c.a):""}<b>${esc(c.name)}</b><i>${TYN[c.t]}</i></span>`}</span>
  <span class="zkcap"><small>${zkNo(c.n)}${isMayor(c.n)?'<em class="zkmy">市長</em>':""}${U.has(c.n)?'<em class="zkst">使用済</em>':""}</small><span>${esc(c.name)}</span></span></button>`}
 function zukanHTML(){const F=UI.zk,U=usedSet(),l=zkList(),tot=C.length,got=C.filter(c=>U.has(c.n)).length;
- let h=`<div class="zk"><div class="zkhead"><div class="zkttl"><span class="zkkick">SANO HEROES ENCYCLOPEDIA</span><h2>カード図鑑</h2><p>全${tot}枚のカードの絵・効果・裁定をまとめた図鑑です。カードを押すと、くわしいページが開きます。</p></div>
+ let h=`<div class="zk"><div class="zkhead"><div class="zkttl"><h2>カード図鑑</h2><p>全${tot}枚のカードの絵・効果・裁定をまとめた図鑑です。カードを押すと、くわしいページが開きます。</p></div>
  <div class="zkprog"><div class="zkpl"><span>使用したカード</span><b>${got}<small> / ${tot}</small></b></div><div class="zkbar"><i style="width:${(got/tot*100).toFixed(1)}%"></i></div><p>対戦で使ったデッキや、保存したデッキに入れたカードに「使用済」の印が付きます</p></div></div>
  <div class="zkf row ai">${sel_("z-set",F.set,[["","全弾"],[1,"第1弾"],[2,"第2弾"],[3,"第3弾"]])}${sel_("z-type",F.type,[["","全種別"],["PROJECT","プロジェクト"],["HERO","ヒーロー"],["ITEM","アイテム"]])}${sel_("z-attr",F.attr,[["","すべての属性"],...["活","光","絆","緑","守"].map(a=>[a,a]),["全属性","全"]])}${sel_("z-cost",F.cost,[["","全コスト"],...[0,1,2,3,4,5,6].map(c=>[c,"コスト"+c])])}${sel_("z-use",F.use,[["","使用済み・未使用"],["u","使用済みのみ"],["n","未使用のみ"]])}
  <label>並び順 ${sel_("z-sort",F.sort,[["no","No.順"],["cost","コストが低い順"],["atk","攻撃力が高い順"],["hp","HPが高い順"]])}</label><input id="zq" data-act="z-q" placeholder="名前・効果・ワザ・フレーバーで検索" value="${esc(F.q)}">${F.set||F.type||F.attr||F.cost!==""||F.use||F.q?'<button data-act="zreset">条件をクリア</button>':""}<span class="mut">${l.length}枚</span></div>`;
@@ -3137,7 +3137,7 @@ const TUT=[
  steps:[
  {s:"ヒーローは1ターンに1回、相手のヒーローを攻撃できるよ。攻撃の強さが「攻撃力」、どれだけ耐えられるかが「HP」だよ。"},
  {s:"きみの前衛「ゼロカーボンゆたか」(攻撃力80)をクリックして、攻撃するヒーローに選んでね。",allow:own("f"),done:()=>selS("f")},
- {s:"赤い点線が、攻撃できる相手だよ。相手の前衛「守り神たっくん」をクリックしよう。",allow:opp("f"),done:()=>G.p[1].f&&G.p[1].f.d>0},
+ {s:"赤い枠が付いたカードが、攻撃できる相手だよ。相手の前衛「守り神たっくん」をクリックしよう。",allow:opp("f"),done:()=>G.p[1].f&&G.p[1].f.d>0},
  {s:"80ダメージ!たっくんのHPは100だから、残りは20だね。HPが0にならなければ退場しないよ。",hl:opp("f")},
  {s:"攻撃も、ドラッグ&ドロップでできるよ。自分のヒーローをつかんで、攻撃したい相手のヒーローの上で離すんだ。対戦のときに使ってみてね。",sp:"攻撃も、ドラッグ&ドロップでできるよ。自分のヒーローを指で動かして、攻撃したい相手のヒーローの上で離すんだ。対戦のときに使ってみてね。",hl:own("f")+","+opp("f")},
  {s:"「ターン終了」を押してみてね。",allow:"#end",done:()=>G.a===1},
@@ -3224,8 +3224,10 @@ function tutHTML(){const c=TUT[TUTS.ch],st=tutStep();if(!st)return"";const n=c.s
  const btns=st.end?(st.fin?`<button class="p" data-tbuild>デッキ構築を開く</button><button data-tplay>対戦の準備へ</button>`:`<button class="p" data-tch="${TUTS.ch+1}">次の章へ</button>`+(st.ai?`<button data-tplay="weak">AI(弱い)と対戦してみる</button>`:""))+`<button data-texit>章の一覧へ</button>`
   :(st.allow||st.auto&&!st.wait?`<span class="tut-hint">${st.auto?"相手が操作中…":"光っているところを操作してね"}</span>`:`<button class="p" data-tnext>次へ</button>`)+`<button class="tut-x" data-texit>中断</button>`;
  return`<div class="tutb" id="tutb"><div class="tut-hd"><img src="${GUIDE}" alt="ゆるナキン人形"><div><div class="tut-ch">第${TUTS.ch+1}章 ${c.t}</div><div class="tut-pg"><i style="width:${((TUTS.step+1)/n*100).toFixed(0)}%"></i></div></div></div>
- <div class="tut-s">${tutTx(tutSp()&&st.sp?st.sp:st.s)}</div><div class="tut-bt">${btns}</div></div>`}
+ <div class="tut-s">${tutTx(tutSpW(tutSp()&&st.sp?st.sp:st.s))}</div><div class="tut-bt">${btns}</div></div>`}
 // スマホの画面(タップで操作)か
+// スマホでは説明の「クリック」を「タップ」と言い換える(2026-12-16c。「右クリック」はそのまま)
+function tutSpW(t){return tutSp()?String(t).replace(/(^|[^右])クリック/g,"$1タップ"):t}
 function tutSp(){try{return typeof document!=="undefined"&&layMode()==="sp"}catch(e){return false}}
 // いまのステップでドラッグ&ドロップを使えるか(PC・スマホとも)
 function tutDrag(){const st=G&&G.tut&&tutStep();return!!(st&&st.drag)}
@@ -3299,9 +3301,11 @@ function doDrop(d,t){const q=s=>document.querySelector(s);if(t.z==="sw"){sel=nul
  if(d.k==="hand"){sel={k:"hand",i:d.i};render();const b=t.z==="pw"?q("[data-pw]"):t.z==="use"?q("[data-use]"):q(`[data-pl="${t.s}"]`);if(b&&!b.disabled)b.click()}
  else{sel={k:"hero",s:d.s};render();const el=q(`.mat.opp [data-s="${t.s}"]`);if(el)el.click()}}
 
-const LAYN={auto:"自動",pc:"PC",sp:"スマホ"};
+const LAYN={auto:"自動",pc:"PC向け",sp:"スマホ向け"};
 try{const v=localStorage.getItem("sano_lay");if(LAYN[v])UI.lay=v}catch(e){}
-const layMode=()=>UI.lay!=="auto"?UI.lay:(typeof window!=="undefined"&&window.innerWidth<820?"sp":"pc");
+// スマホを横向きにしたとき(指で操作する画面で、高さが500未満)も、スマホ用の画面にする(2026-12-16c。PC用の画面では手札が場に重なり、ボタンが画面の外に出ていた)
+const phoneLand=()=>{try{return typeof window!=="undefined"&&window.innerWidth>=820&&window.innerHeight<500&&matchMedia("(pointer:coarse)").matches}catch(e){return false}};
+const layMode=()=>UI.lay!=="auto"?UI.lay:(typeof window!=="undefined"&&(window.innerWidth<820||phoneLand())?"sp":"pc");
 // ===== おすすめデッキ(初めての方へ) =====
 // AI同士の研究(プロジェクト doc「デッキ研究」)で強かったデッキを、プロジェクトごとに1つずつ。key は説明に出す主なカード
 const RECD=[
@@ -4428,8 +4432,9 @@ TUT.push({t:"便利な機能",opt:1,d:"ルール早見・攻撃力の内訳・�
 
 
 // ===== 第3回の追加(2026-11-20):バージョン表示・効果の順番・ターン終了の確認・キー操作・ログ・管理機能 =====
-const APP_VER="2026.12.16b";
+const APP_VER="2026.12.16c";
 const CHG=[
+ {v:"2026.12.16c",d:"2026-12-16",l:["スマホを横向きにしたときも、対戦画面をスマホ用の画面にした(手札が場に重なり、ボタンが画面の外に出ていた)。縦向きのほうが大きく見えることを上に案内する(✕で閉じられる)","チュートリアル:スマホでは説明の「クリック」を「タップ」と言うようにした。「赤い点線」の説明を「赤い枠」に直した","チュートリアル(PC):左上に「表示:自動」「前のデザインに戻す」が出ていたのをなくした","カード図鑑:英語の見出しをなくした","スマホの試合結果:ボタンを2列にそろえ、うしろの画面が透けないようにした","スマホ・タブレットの対戦画面:画面の下が空いているときは、手札のカードを大きくする","デッキ構築(PC):入れたカードの「−」ボタンが透けて見えにくかったのを直した","対戦画面(PC):相手の名前に背景を付け、盤面と重なっても読めるようにした。チュートリアルの「あいて」「相手」の二重表記をなくした","詰めトレカ:相手を「プレイヤー2(AI・普通)」ではなく「相手」と表示する","スマホ:カード図鑑の上のバージョン表示が2行に折り返していたのを直した","対戦の設定:「表示:自動(PC)」を「画面の形:自動(PC向け)」、「前のデザインに戻す」を「対戦画面を前の見た目にする」に言い換えた"]},
  {v:"2026.12.16b",d:"2026-12-16",l:["チュートリアル:クリックするよう案内している相手のカードで、黄色の案内枠に隠れて「攻撃できる相手」の赤い枠(効果で選ぶときは水色の枠)が見えなかったので、黄色の枠をカードの内側に、赤(水色)の枠を外側に描いて両方見えるようにした"]},
  {v:"2026.12.16a",d:"2026-12-16",l:["対戦画面(PC):手札のカードが画面の下で切れて文字が読めなかったので、はじめから手札を全部見せるようにした(設定の「手札の見せ方」の最初の選択を「いつも全部見せる」に変え、扇の両端のカードが切れないよう少し上げた)。前の見せ方は設定の「マウスを乗せると全部が上がる」で選べる"]},
  {v:"2026.12.15e",d:"2026-12-15",l:["画面を描き直すたびに「ルール早見」「メニューに戻る」などのボタンの色がチカチカしていたのを直した(描き直した直後は色の切り替えのアニメーションを止める)","チュートリアル:説明が自動で切り替わるのを遅くした(相手が操作するまで0.9秒→2秒、きみが操作してから次の説明まで0.35秒→0.9秒)"]},
@@ -5339,14 +5344,14 @@ if(typeof document!=="undefined"){
 UI.th=(()=>{try{return localStorage.getItem("sano_th")!=="0"}catch(e){return true}})();UI.thOpt=false;
 {const F=matHTML;matHTML=function(pi,opp){let h=F.apply(this,arguments);
  if(UI.th&&opp){const n=G.p[pi].hand.length,fan=[...Array(Math.min(n,8)).keys()].map(k=>`<i style="left:${k*14}px;transform:rotate(${(k-(Math.min(n,8)-1)/2)*6}deg)"></i>`).join("");
-  h=h.replace('<div class="matw">',`<div class="thoh"><div><small>あいて</small>${esc(lab(pi))}<br><span style="font-size:12px;opacity:.85">手札 ${n}枚</span></div><div class="f" style="width:${Math.min(n,8)*14+40}px">${fan}</div></div><div class="matw">`)}
+  h=h.replace('<div class="matw">',`<div class="thoh"><div>${lab(pi)==="相手"?"":"<small>あいて</small>"}${esc(lab(pi))}<br><span style="font-size:12px;opacity:.85">手札 ${n}枚</span></div><div class="f" style="width:${Math.min(n,8)*14+40}px">${fan}</div></div><div class="matw">`)}
  return h}}
 {const F=resHTML;resHTML=function(){let h=F.apply(this,arguments);if(UI.th)h=h.replace('>WIN<','>勝利<').replace('>LOSE<','>敗北<');return h}}
 {const _r=render;render=function(){const r=_r.apply(this,arguments);try{
  const AP=document.getElementById("app");if(!AP)return r;const on=!!(UI.th&&G);
  AP.classList.toggle("th-h",on);AP.classList.toggle("thopt",on&&UI.thOpt);document.body.classList.toggle("th-h",on);
  if(!G)return r;
- const ti=AP.querySelector(".tinfo");if(ti&&!ti.querySelector("[data-thb]"))ti.insertAdjacentHTML("beforeend",`<button data-thb title="対戦画面のデザインの切り替え(試験中)">${UI.th?"前のデザインに戻す":"新しいデザインにする"}</button>${UI.th&&!G.tut?`<button data-thopt>${UI.thOpt?"設定を閉じる":"設定"}</button>`:""}`);
+ const ti=AP.querySelector(".tinfo");if(ti&&!ti.querySelector("[data-thb]"))ti.insertAdjacentHTML("beforeend",`<button data-thb title="対戦画面のデザインの切り替え(試験中)">${UI.th?"対戦画面を前の見た目にする":"対戦画面を新しい見た目にする"}</button>${UI.th&&!G.tut?`<button data-thopt>${UI.thOpt?"設定を閉じる":"設定"}</button>`:""}`);
  if(on&&AP.classList.contains("lay-pc")){const en=AP.querySelector(".actb #end"),ti2=AP.querySelector(".sidec .tinfo");if(en&&ti2)ti2.after(en)}
  if(on){AP.querySelectorAll(".boardc .thoh").forEach(x=>AP.appendChild(x));const bc=AP.querySelector(".boardc");if(bc&&!bc.querySelector(".thplane")){const ps=[...bc.querySelectorAll(":scope>.pside")];if(ps.length){const pl=document.createElement("div");pl.className="thplane";ps[0].before(pl);ps.forEach(x=>pl.appendChild(x))}}}
  }catch(e){}return r}}
@@ -5462,7 +5467,7 @@ try{if(UI.th&&UI.tab==="play"&&!G&&!/deck=|#net|#pz/.test(location.hash||""))UI.
  if(ti&&!AP.querySelector(".thbar")){const bar=document.createElement("div");bar.className="thbar";
   const op=ti.querySelector("[data-thopt]");if(op){op.classList.add("gear");op.title=op.textContent;op.setAttribute("aria-label",op.textContent);op.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>';bar.appendChild(op)}
   {const b=ti.querySelector("[data-thlog]");if(b)bar.appendChild(b)}
-  {const os=AP.querySelector(".sidec .opts");const to=(!G.tut&&os)?os:bar;const w=document.createElement("div");w.className="thsw";["#lay","[data-thb]"].forEach(q=>{const b=ti.querySelector(q);if(b)w.appendChild(b)});if(to===os)os.prepend(w);else bar.appendChild(w)}
+  {const os=AP.querySelector(".sidec .opts");const w=document.createElement("div");w.className="thsw";["#lay","[data-thb]"].forEach(q=>{const b=ti.querySelector(q);if(b)w.appendChild(b)});if(!G.tut&&os)os.prepend(w);else if(!G.tut)bar.appendChild(w)}/* チュートリアルでは「表示:自動」「前のデザインに戻す」を出さない(2026-12-16c。左上がふつうの対戦とそろわず、設定の中身がむき出しになっていた) */
   {const os=AP.querySelector(".sidec .opts"),sb=AP.querySelector(".sidec .sysb");if(os&&sb&&!G.tut){const w=document.createElement("div");w.className="thsw";[...sb.querySelectorAll("button")].slice(0,-1).forEach(b=>w.appendChild(b));if(w.children.length)os.appendChild(w)}}
   gm.prepend(bar);
   const tb=ti.querySelector("b"),ph=ti.querySelector("span.mut");const n=tb?tb.textContent.replace(/[^0-9]/g,""):"";
@@ -6471,4 +6476,30 @@ render();
 // 描き直しの直後は transition を止める(ボタンのチカチカ対策、2026-12-15)。描き直しで #app の class が付け直され、途中の明るい色から本来の色へアニメーションしていた
 {const R0=render;let raf=0;render=function(){const AP=typeof document!=="undefined"&&document.getElementById("app");if(AP)AP.classList.add("norx");const r=R0.apply(this,arguments);
  try{if(AP)AP.classList.add("norx");if(AP&&typeof requestAnimationFrame==="function"){cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{raf=requestAnimationFrame(()=>{AP.classList.remove("norx");raf=0})})}}catch(e){}return r}}
+
+// スマホを横向きで対戦しているときの案内(2026-12-16c)。縦向きのほうが盤面が大きく見えることを伝える。✕で閉じると、ページを開き直すまで出さない
+if(typeof document!=="undefined"){const st=document.createElement("style");st.textContent=`.landhint{position:fixed;top:6px;left:50%;transform:translateX(-50%);z-index:80;display:flex;align-items:center;gap:8px;max-width:calc(100vw - 16px);padding:6px 8px 6px 12px;border-radius:10px;background:var(--dp,#121a26);color:var(--dpfg,#eef3fa);font-size:13px;box-shadow:0 2px 10px rgba(0,0,0,.4)}.landhint button{font-size:12px;padding:3px 8px}`;document.head.appendChild(st);
+ const R0=render;render=function(){const r=R0.apply(this,arguments);try{const AP=document.getElementById("app");if(!AP)return r;const old=document.querySelector(".landhint");const on=!!G&&UI.lay==="auto"&&phoneLand()&&!UI.landX;
+  if(!on){if(old)old.remove()}else if(!old)document.body.insertAdjacentHTML("beforeend",`<div class="landhint" role="status">スマホを縦向きにすると、盤面が大きく表示されます<button data-landx aria-label="閉じる">✕</button></div>`)}catch(e){}return r};
+ document.addEventListener("click",e=>{const b=e.target&&e.target.closest&&e.target.closest("[data-landx]");if(!b)return;e.preventDefault();e.stopPropagation();UI.landX=true;const h=document.querySelector(".landhint");if(h)h.remove()},true)}
+
+/* 点検の修正(2026-12-16c) */
+if(typeof document!=="undefined"){const st=document.createElement("style");st.textContent=`
+#app.lay-sp .rsov{z-index:65;background:rgba(4,10,22,.94)}
+#app.lay-sp .rsbt{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}
+#app.lay-sp .rsbt>button{width:100%;margin:0;padding:6px 8px}
+#app.lay-sp .rsbt>button.p:first-child,#app.lay-sp .rsbt>button:last-child:nth-child(odd){grid-column:1/-1}
+body.thm #app.thm .bl .pc.in .row button[data-act="rem"]{background:#323539 !important;border:2px solid #b9c4d0 !important;color:#e6ecf3 !important;box-shadow:0 1px 4px rgba(0,0,0,.45) !important}
+#app.th-h.lay-pc .thoh{background:rgba(27,29,31,.88);padding:4px 10px;border-radius:10px}
+.thtop .ver7{white-space:nowrap}.thtop .thgear{flex:none}.zkw .thtop .env7{font-size:inherit}
+#app.spg.sphb .handz .card.hc{flex:0 0 var(--sphw);width:var(--sphw)}#app.spg.sphb .handz .card.hc.im{height:calc(var(--sphw)*1.4)}
+`;document.head.appendChild(st);
+ // スマホの対戦画面:画面の下に空きがあるときは、手札のカードをその分だけ大きくする(タブレット・縦に長いスマホで下が空いていた)
+ const spHand=()=>{const AP=document.getElementById("app");if(!AP)return;if(!G||!AP.classList.contains("spg")){if(AP.classList.contains("sphb")){AP.classList.remove("sphb");AP.style.removeProperty("--sphw")}return}
+  AP.classList.remove("sphb");const c=AP.querySelector(".handz .card.hc");if(!c)return;const wb=c.offsetWidth,gm=AP.querySelector(".game"),row=c.parentElement;if(!gm||document.scrollingElement.scrollHeight>innerHeight)return;const spare=innerHeight-gm.getBoundingClientRect().bottom-16;if(spare<24)return;
+  // 5枚までは横にスクロールせずに並ぶ大きさまで
+  const w=Math.min(wb+Math.floor((spare-8)/1.4),Math.floor((row.clientWidth-40)/5),130);if(w<wb+4)return;AP.style.setProperty("--sphw",w+"px");AP.classList.add("sphb");
+  if(document.scrollingElement.scrollHeight>innerHeight){AP.classList.remove("sphb")}};
+ const R0=render;render=function(){const r=R0.apply(this,arguments);try{spHand()}catch(e){}return r};
+ let fr=0;window.addEventListener("resize",()=>{cancelAnimationFrame(fr);fr=requestAnimationFrame(()=>{try{spHand()}catch(e){}})})}
 </script></body></html>
