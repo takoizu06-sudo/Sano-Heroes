@@ -6,6 +6,8 @@
 //   data/index.json           版の一覧(前の版との比較に使う)
 //   reports/YYYY-MM-DD.md     その晩の報告
 //   README.md                 最新の要約(その晩の報告と同じ中身)
+//   decks/champions.json      王者モード(balance_run.js --champs)のとき:プロジェクトごとの王者デッキと入れ替えの記録。
+//                             挑戦デッキが王者より、はっきり(片側95%で)勝ち越したら、いちばん良いものを次の王者にする
 const fs=require('fs'),path=require('path'),zlib=require('zlib');
 const A=process.argv.slice(2),opt=(k,d)=>{const i=A.indexOf('--'+k);return i>=0?A[i+1]:d};
 const runDir=path.resolve(opt('run','balance-out')),repo=path.resolve(opt('repo','balance-repo'));
@@ -17,7 +19,8 @@ const M=rd(path.join(runDir,'meta.json'));
 const tonight=fs.readFileSync(path.join(runDir,'games.jsonl'),'utf8').split('\n').filter(Boolean).map(l=>({...JSON.parse(l),n:M.night}));
 const idxF=path.join(repo,'data/index.json'),idx=fs.existsSync(idxF)?rd(idxF):[];
 // 版の名前は APP_VER。同じ APP_VER でもカードデータが違えば別の版として数え直す
-let key=M.ver;{const e=idx.find(x=>x.key===key);if(e&&e.hash!==M.hash)key=M.ver+'-'+M.hash}
+// 王者モードの試合は、前の方式(ランダムなデッキ)の試合と混ぜないよう別に数える
+let key=M.ver+(M.mode==='champ'?'-champ':'');{const e=idx.find(x=>x.key===key);if(e&&e.hash!==M.hash)key=key+'-'+M.hash}
 const dir=path.join(repo,'data',key),vmF=path.join(dir,'meta.json');
 const VM=fs.existsSync(vmF)?rd(vmF):{ver:M.ver,hash:M.hash,nights:[],decks:{}};
 const old=readGz(path.join(dir,'games.jsonl.gz'));
@@ -63,6 +66,26 @@ const MINN=30; // これより少ない試合数は「まだ分からない」
 const judge=(w,n)=>{if(n<MINN)return'まだ分からない';const[a,b]=wil(w,n);if(a>0.55)return'強い';if(b<0.45)return'弱い';if(w/n>0.55||w/n<0.45)return'まだ分からない(幅が広い)';return''};
 
 const S=stats(all),SP=keep.length?stats(keep):null;
+
+// ===== 2b. 王者の入れ替え(王者モード。今晩の試合だけで比べる) =====
+let CU=null;
+if(M.mode==='champ'){
+ const cf=path.join(repo,'decks/champions.json'),CF=fs.existsSync(cf)?rd(cf):{};CF.pj=CF.pj||{};CF.history=CF.history||[];
+ const tn={};for(const g of tonight){if(g.w!==0&&g.w!==1)continue;for(const i of[0,1]){const x=tn[g.d[i]]||(tn[g.d[i]]={n:0,w:0});x.n++;x.w+=g.w===i?1:0}}
+ const rows=[];
+ for(const p of M.pj){const ds=M.decks.filter(d=>deckOf(d.code).pj===p.n),ch=ds.find(d=>d.src==='champ');if(!ch)continue;
+  const e=CF.pj[p.n]||{code:ch.code,gen:1,since:M.night},seed=!!(e.cands&&e.cands.length),c=tn[ch.code]||{n:0,w:0};
+  const cs=ds.filter(d=>d.src==='chal').map(d=>{const x=tn[d.code]||{n:0,w:0};return{d,x,r:diff(x.w,x.n,c.w,c.n)}});
+  let best=null;
+  // 最初の晩(候補を比べる晩):王者を含めて、勝率がいちばん高いもの
+  if(seed){for(const o of cs)if(o.x.n>=MINN&&o.x.w/o.x.n>(best?best.x.w/best.x.n:(c.n?c.w/c.n:0)))best=o}
+  // ふだん:王者より、はっきり勝ち越したもの(差の片側95%の下限が0より上)の中で、差がいちばん大きいもの
+  else for(const o of cs){if(o.x.n<MINN||c.n<MINN||!o.r)continue;const se=(o.r.hi-o.r.lo)/(2*1.96);if(o.r.d-1.645*se>0&&(!best||o.r.d>best.r.d))best=o}
+  const ne={code:e.code||ch.code,gen:e.gen||1,since:e.since||M.night};
+  if(best){ne.code=best.d.code;ne.gen=(e.gen||1)+1;ne.since=M.night;
+   CF.history.push({night:M.night,ver:M.ver,pj:p.n,pjName:p.name,gen:ne.gen,from:ch.code,to:best.d.code,fromRate:c.n?+(c.w/c.n).toFixed(3):null,toRate:+(best.x.w/best.x.n).toFixed(3),games:best.x.n,how:seed?'候補の比較':'挑戦',name:best.d.name})}
+  CF.pj[p.n]=ne;rows.push({p,ch,c,cs,best,seed,ne,g0:e.gen||1,since0:e.since})}
+ CF.updated=M.night;wr(cf,JSON.stringify(CF,null,1));CU={rows,CF}}
 const prevV=idx.filter(x=>x.key!==key).sort((a,b)=>a.last<b.last?-1:1).pop();
 let SV=null,VV=null;if(prevV){const pd=path.join(repo,'data',prevV.key);SV=stats(readGz(path.join(pd,'games.jsonl.gz')));try{VV=rd(path.join(pd,'meta.json'))}catch(e){}}
 
@@ -73,10 +96,43 @@ const tot=VM.nights.reduce((a,x)=>a+x.sec,0);
 P(`# SANOヒーローズ カードバランスの自動分析`);P('');
 P(`- 版:**${M.ver}**(カードデータ ${M.hash})。この版の結果は ${VM.nights.length} 晩分を積み増し(${VM.nights[0].night}〜${M.night})`);
 P(`- 試合数:**${S.n}**(今晩 ${tonight.length}、勝敗のついた試合 ${S.valid}、エラー・打ち切り ${S.bad})。AI「${M.level==='strong'?'強い':M.level}」同士、今晩 ${M.workers}並列で ${Math.round(M.sec/60)}分(1試合 平均 ${(tonight.reduce((a,g)=>a+g.ms,0)/Math.max(1,tonight.length)/1000).toFixed(2)}秒)`);
-P(`- デッキの集まり(今晩):おすすめ ${M.decks.filter(d=>d.src==='rec').length}・デッキ研究 ${M.decks.filter(d=>d.src==='res').length}・ランダム ${M.decks.filter(d=>d.src==='rand').length}(ランダムは毎晩作り直す)。プロジェクトを均等に選び、その中のデッキを均等に選んで対戦`);
+if(M.mode==='champ')P(`- デッキの集まり(今晩):**王者モード**。プロジェクトごとの王者デッキ ${M.decks.filter(d=>d.src==='champ').length}・挑戦デッキ ${M.decks.filter(d=>d.src==='chal').length}。プロジェクトを均等に選び、その中のデッキを均等に選んで、ほかのプロジェクトの王者と対戦`);
+else P(`- デッキの集まり(今晩):おすすめ ${M.decks.filter(d=>d.src==='rec').length}・デッキ研究 ${M.decks.filter(d=>d.src==='res').length}・ランダム ${M.decks.filter(d=>d.src==='rand').length}(ランダムは毎晩作り直す)。プロジェクトを均等に選び、その中のデッキを均等に選んで対戦`);
 P(`- 数字の横の「〜」は95%の幅(信頼区間)。試合数が ${MINN} 未満、または幅が55%・45%をまたぐものは「まだ分からない」`);
 P(`- **AI同士の結果です。** 人同士の対戦では、AIが上手に使えないカードの評価などが変わることがあります`);P('');
 if(M.errors||M.cut){P(`> ⚠ 今晩、エラー ${M.errors}・打ち切り ${M.cut} がありました${M.errMsgs&&M.errMsgs.length?':'+M.errMsgs.join(' / '):''}`);P('')}
+
+// 王者デッキ
+if(CU){const cnt=code=>{const m={};deckOf(code).cards.forEach(n=>m[n]=(m[n]||0)+1);return m};
+ const cardsTxt=code=>Object.entries(cnt(code)).map(([n,k])=>`${nmC(+n)}${k>1?'×'+k:''}`).join('、');
+ const diffTxt=(a,b)=>{const x=cnt(a),y=cnt(b),o=[],i=[];for(const n in x)for(let j=0;j<x[n]-(y[n]||0);j++)o.push('−'+nmC(+n));for(const n in y)for(let j=0;j<y[n]-(x[n]||0);j++)i.push('+'+nmC(+n));return o.concat(i).join(' ')};
+ P(`## プロジェクトごとの王者デッキ(今晩)`);P('');
+ P('- 王者:そのプロジェクトでいちばん強いと分かっているデッキ。相手はいつも、ほかのプロジェクトの王者');
+ P('- 挑戦デッキ:王者のカードを1〜2枚入れ替えたもの。王者より、はっきり勝ち越したら(差の片側95%の下限が0より上)、次の晩から新しい王者になる');P('');
+ P('| プロジェクト | 王者 | 勝率(ほかの王者と) | 95%の幅 | 試合数 | 判定 | 今晩の入れ替え |');P('|---|---|---|---|---|---|---|');
+ CU.rows.slice().sort((a,b)=>(b.c.n?b.c.w/b.c.n:0)-(a.c.n?a.c.w/a.c.n:0)).forEach(({p,c,best,seed,ne,g0,since0})=>
+  P(`| ${p.name} | 第${g0}代${since0?'('+since0+'〜)':''} | ${rate(c.w,c.n)} | ${ci(c.w,c.n)} | ${c.n} | ${judge(c.w,c.n)} | ${best?(seed?'候補から選び直し':'第'+ne.gen+'代に交代')+'(勝率 '+rate(best.x.w,best.x.n)+')':(seed?'候補の比較で王者のまま':'なし')} |`));
+ P('');P(`### 今晩の挑戦`);P('');P('| プロジェクト | 挑戦デッキ | 勝率 | 試合数 | 王者との差 | 結果 |');P('|---|---|---|---|---|---|');
+ CU.rows.forEach(({p,ch,cs,best})=>cs.forEach(o=>P(`| ${p.name} | ${o.d.src==='chal'&&o.d.name.includes(':')?o.d.name.split(':').slice(1).join(':'):o.d.name} | ${rate(o.x.w,o.x.n)} | ${o.x.n} | ${o.r?dtx(o.r):'-'} | ${best&&best.d.code===o.d.code?'**王者になる**':''} |`)));
+ P('');P(`### 王者同士の相性表(今晩、行のプロジェクトから見た勝率、かっこは試合数)`);P('');
+ const cm={};const chc=new Set(CU.rows.map(r=>r.ch.code));for(const g of tonight){if((g.w!==0&&g.w!==1)||!chc.has(g.d[0])||!chc.has(g.d[1]))continue;for(const i of[0,1]){const k=deckOf(g.d[i]).pj+'>'+deckOf(g.d[1-i]).pj,x=cm[k]||(cm[k]={n:0,w:0});x.n++;x.w+=g.w===i?1:0}}
+ P('| | '+pjs.map(p=>PJN[p]).join(' | ')+' |');P('|---|'+pjs.map(()=>'---').join('|')+'|');
+ pjs.forEach(a=>P(`| **${PJN[a]}** | `+pjs.map(b=>{if(a===b)return'-';const x=cm[a+'>'+b];return x?`${Math.round(x.w/x.n*100)}%(${x.n})`:'-'}).join(' | ')+' |'));
+ P('');P(`### 次の晩の王者デッキの中身`);P('');
+ CU.rows.forEach(({p,ch,best,ne})=>P(`- **${p.name}**(第${ne.gen}代${best?'、今晩交代:'+diffTxt(ch.code,ne.code):''}):${cardsTxt(ne.code)} \`${ne.code}\``));
+ P('');
+ // カードの採用状況
+ const AC=M.allCards||M.cards,use={};CU.rows.forEach(({p,ne})=>Object.entries(cnt(ne.code)).forEach(([n,k])=>(use[n]=use[n]||[]).push(p.name+(k>1?'×'+k:''))));
+ const tried=new Set(M.decks.filter(d=>d.src==='chal').flatMap(d=>deckOf(d.code).cards));
+ P(`## カードの採用状況(次の晩の王者デッキ)`);P('');
+ P('よく使われるカード(王者に入っているプロジェクトの数が多い順):');P('');
+ Object.entries(use).sort((a,b)=>b[1].length-a[1].length||a[0]-b[0]).slice(0,20).forEach(([n,l])=>P(`- ${nmC(+n)}:${l.length}プロジェクト(${l.join('、')})`));
+ const un=AC.filter(c=>!use[c.n]);
+ P('');P(`使われないカード(どの王者にも入っていない ${un.length}枚。「試した」は今晩の挑戦デッキに入れて試したもの):`);P('');
+ P(un.map(c=>`${nmC(c.n)}${tried.has(c.n)?'(試した)':''}`).join('、')||'なし');P('');
+ if(CU.CF.history.length){P(`### 王者の入れ替えの記録(新しい順に10件)`);P('');P('| 晩 | プロジェクト | 代 | 勝率 | 入れ替えたカード |');P('|---|---|---|---|---|');
+  CU.CF.history.slice(-10).reverse().forEach(h=>P(`| ${h.night} | ${h.pjName} | 第${h.gen}代(${h.how}) | ${h.fromRate!=null?pc(h.fromRate)+'% → ':''}${pc(h.toRate)}% | ${diffTxt(h.from,h.to)} |`));P('')}
+}
 
 // 目立つもの
 P(`## 目立つもの`);P('');

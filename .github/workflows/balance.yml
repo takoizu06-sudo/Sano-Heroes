@@ -1,5 +1,6 @@
 # カードバランスの自動分析(計画は非公開リポジトリ sano-heroes-docs の docs/balance-plan.md)
 # 毎晩 2:00(日本時間)に AI「強い」同士の対戦を約2時間回し、結果を非公開リポジトリ sano-heroes-balance に積み増す。
+# デッキはプロジェクトごとの王者デッキ(sano-heroes-balance の decks/champions.json)と挑戦デッキ。勝ち越した挑戦デッキが次の王者になる。
 # 結果はこの公開リポジトリには置かない。Actions の記録も誰でも見られるので、試合数などは出さない(--quiet)。
 #push には Secret の BALANCE_TOKEN(sano-heroes-balance にだけ書き込める鍵)を使う。
 name: カードバランスの自動分析
@@ -40,23 +41,16 @@ jobs:
         with:
           node-version: '22'
 
-      # デッキ研究のデッキ(非公開)。BALANCE_TOKEN が sano-heroes-docs も読めるときだけ使う。読めなければ研究のデッキなしで回す
-      - name: デッキ研究の記録を取ってくる(任意)
-        continue-on-error: true
-        env:
-          BALANCE_TOKEN: ${{ secrets.BALANCE_TOKEN }}
-        run: git clone -q --depth 1 "https://x-access-token:${BALANCE_TOKEN}@github.com/takoizu06-sudo/sano-heroes-docs.git" "$RUNNER_TEMP/docs-repo" > /dev/null 2>&1 || echo "研究のデッキなしで回します"
-
-      # ブラウザは使わない(ページのゲーム処理を node の vm で読み込む)ので、npm install は不要
-      - name: 対戦を回す
-        run: node tools/balance_run.js test.html --quiet --research "$RUNNER_TEMP/docs-repo/docs/deck-research.md" --minutes "${{ github.event.inputs.minutes || '120' }}" --out "$RUNNER_TEMP/balance-out"
-
+      # 結果のリポジトリ(非公開)。王者デッキ decks/champions.json もここにある
       - name: 結果のリポジトリを取ってくる
         env:
           BALANCE_TOKEN: ${{ secrets.BALANCE_TOKEN }}
-        run: |
-          if [ -z "$BALANCE_TOKEN" ]; then echo "::error::Secret BALANCE_TOKEN がありません"; exit 1; fi
-          git clone -q "https://x-access-token:${BALANCE_TOKEN}@github.com/takoizu06-sudo/sano-heroes-balance.git" "$RUNNER_TEMP/balance-repo"
+        run: git clone -q "https://x-access-token:${BALANCE_TOKEN}@github.com/takoizu06-sudo/sano-heroes-balance.git" "$RUNNER_TEMP/balance-repo"
+
+      # ブラウザは使わない(ページのゲーム処理を node の vm で読み込む)ので、npm install は不要
+      # 王者モード:プロジェクトごとの王者デッキと、それを1〜2枚入れ替えた挑戦デッキで対戦する(王者の入れ替えは次の集計で行う)
+      - name: 対戦を回す
+        run: node tools/balance_run.js test.html --quiet --champs "$RUNNER_TEMP/balance-repo/decks/champions.json" --minutes "${{ github.event.inputs.minutes || '120' }}" --out "$RUNNER_TEMP/balance-out"
 
       - name: 集計して報告を作る
         run: node tools/balance_report.js --quiet --run "$RUNNER_TEMP/balance-out" --repo "$RUNNER_TEMP/balance-repo"
