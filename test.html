@@ -2881,7 +2881,7 @@ function buildHTML(){const E=UI.ed;
   <input id="fq" data-act="f-q" placeholder="名前・効果で検索" value="${esc(F.q)}"><label><input type="checkbox" data-act="f-ok" ${F.ok?"checked":""}> 使えるカードのみ</label></div>
   <div class="pool" data-sk="pool">${pool.map(c=>{const k=E.cards.filter(n=>n===c.n).length,lg=legal(E.pj,c),dis=E.cards.length>=DMAX||(cnt[c.name]||0)>=R.copies||!lg||(isMayor(c.n)&&mayor>=R.mayor);
    return`<div class="pc ${lg?"":"no"} ${k?"in":""}" data-n="${c.n}">${imgUrl(c.n)?`<img class="th" src="${imgUrl(c.n)}" alt="" loading="lazy">`:""}<div>${bdg(c.a)}<span class="nm">No.${c.n} ${esc(c.name)}</span></div><div>${c.t==="ITEM"?"アイテム":"ヒーロー"} コスト${c.cost}${c.t==="HERO"?` HP${[17,49].includes(c.n)?"10+":c.hp} 攻${c.atk}`:""}</div><div class="x">${esc(c.x)}</div>
-   <div class="row ai" style="margin:2px 0 0"><button data-act="add" data-n="${c.n}" ${dis?"disabled":""}>+</button><button data-act="rem" data-n="${c.n}" ${k?"":"disabled"}>−</button><span>${k?k+"枚":""}</span></div></div>`}).join("")||'<span class="mut">条件に合うカードがありません</span>'}</div></div>
+   <div class="row ai" style="margin:2px 0 0"><button data-act="add" data-n="${c.n}" ${dis?"disabled":""}>+</button><button data-act="rem" data-n="${c.n}" ${k?"":"disabled"}>−</button><span>${k?k+"枚":""}</span></div></div>`}).join("")||'<span class="mut uxnone">条件に合うカードがありません</span>'}</div></div>
  <div class="dpane"><div class="dp-h"><b>デッキ</b><span class="${E.cards.length>R.deck?"badtx":""}">${E.cards.length}<small> / ${R.deck}枚</small></span></div><div class="dp-bar ${E.cards.length===R.deck?"full":E.cards.length>R.deck?"over":""}"><i style="width:${Math.min(100,E.cards.length/R.deck*100).toFixed(0)}%"></i></div>${E.cards.length>R.deck?`<div class="badtx">${E.cards.length-R.deck}枚多いです。${R.deck}枚ちょうどにすると対戦に使えます</div>`:""}<div class="mut">ヒーロー${hn}・アイテム${E.cards.length-hn}</div>
   ${(()=>{const cv=[0,1,2,3,4,5,6].map(k=>E.cards.filter(n=>CB[n].cost===k).length),mx=Math.max(1,...cv);return`<div class="curve">${cv.map((v,k)=>`<div><b>${v||""}</b><i style="height:${(v/mx*70).toFixed(0)}%"></i>${k}</div>`).join("")}</div><div class="curve-l">コストごとの枚数</div>`})()}
   <div class="dp-btn"><button data-ed="td" ${E.cards.length?"":"disabled"}>試し引き</button><button data-act="fill" ${E.cards.length>=R.deck?"disabled":""}>残りをランダムで埋める</button><button data-act="clr" class="${UI.clrArm?"danger":""}" ${E.cards.length?"":"disabled"}>${UI.clrArm?"もう一度押すと空にします":"デッキを空にする"}</button></div>
@@ -3255,7 +3255,7 @@ function tutClick(t,d){
  const st=tutStep(),pv=TUT[TUTS.ch].steps[TUTS.step-1],okA=st&&st.allow&&t.matches(st.allow),okP=st&&st.allow&&pv&&pv.allow&&t.matches(pv.allow);if(!okA&&!okP){tutNudge();return true}return false}
 function tutMenuHTML(){const done=tutDone();let h="";
  if(TUTS&&TUT[TUTS.ch]&&TUT[TUTS.ch].menu)h+=`<div class="tutwrap">${tutHTML()}</div>`;
- let nx=TUT.findIndex((c,i)=>!done.includes(i)&&!c.opt);if(nx<0)nx=TUT.findIndex((c,i)=>!done.includes(i));h+=`<div class="side"><div class="tut-top"><img src="${GUIDE}" alt=""><div class="tut-say"><b>チュートリアル</b><div class="mut">ゆるナキン人形といっしょに、実際に操作しながら遊び方を覚えよう。全${TUT.length}章、20分くらいだよ。第1〜6章で、1回対戦できるようになるよ。説明は「次へ」のほか Enter キーでも進められて、「戻る」で前の説明に戻れるよ。</div></div><div class="tut-prog"><b>${done.length}<small> / ${TUT.length}</small></b><span>章クリア</span><div class="dp-bar"><i style="width:${(done.length/TUT.length*100).toFixed(0)}%"></i></div></div></div>
+ let nx=TUT.findIndex((c,i)=>!done.includes(i)&&!c.opt);if(nx<0)nx=TUT.findIndex((c,i)=>!done.includes(i));h+=`<div class="side"><div class="tut-top"><img src="${GUIDE}" alt=""><div class="tut-say"><b>チュートリアル</b><div class="mut">ゆるナキン人形といっしょに、実際に操作しながら遊び方を覚えよう。全${TUT.length}章、20分くらいだよ。第1〜6章で、1回対戦できるようになるよ。${uxTouch()?"説明は「次へ」で進めて、「戻る」で前の説明に戻れるよ。":"説明は「次へ」のほか Enter キーでも進められて、「戻る」で前の説明に戻れるよ。"}</div></div><div class="tut-prog"><b>${done.length}<small> / ${TUT.length}</small></b><span>章クリア</span><div class="dp-bar"><i style="width:${(done.length/TUT.length*100).toFixed(0)}%"></i></div></div></div>
  <div class="tut-list">${TUT.map((c,i)=>`<button class="tut-c ${done.includes(i)?"ok":""} ${i===nx?"next":""}" data-act="tstart" data-ch="${i}"><span class="tut-no">${done.includes(i)?"✓":i+1}</span><span><b>第${i+1}章 ${c.t}</b>${c.opt?'<em class="tut-opt">読むだけ・とばしてOK</em>':""}<small>${c.d}</small></span></button>`).join("")}</div></div>`;
  return h}
 
@@ -4432,9 +4432,10 @@ TUT.push({t:"便利な機能",opt:1,d:"ルール早見・攻撃力の内訳・�
 
 
 // ===== 第3回の追加(2026-11-20):バージョン表示・効果の順番・ターン終了の確認・キー操作・ログ・管理機能 =====
-const APP_VER="2026.12.16c";
+const APP_VER="2026.12.16d";
 const CHG=[
- {v:"2026.12.16c",d:"2026-12-16",l:["スマホを横向きにしたときも、対戦画面をスマホ用の画面にした(手札が場に重なり、ボタンが画面の外に出ていた)。縦向きのほうが大きく見えることを上に案内する(✕で閉じられる)","チュートリアル:スマホでは説明の「クリック」を「タップ」と言うようにした。「赤い点線」の説明を「赤い枠」に直した","チュートリアル(PC):左上に「表示:自動」「前のデザインに戻す」が出ていたのをなくした","カード図鑑:英語の見出しをなくした","スマホの試合結果:ボタンを2列にそろえ、うしろの画面が透けないようにした","スマホ・タブレットの対戦画面:画面の下が空いているときは、手札のカードを大きくする","デッキ構築(PC):入れたカードの「−」ボタンが透けて見えにくかったのを直した","対戦画面(PC):相手の名前に背景を付け、盤面と重なっても読めるようにした。チュートリアルの「あいて」「相手」の二重表記をなくした","詰めトレカ:相手を「プレイヤー2(AI・普通)」ではなく「相手」と表示する","スマホ:カード図鑑の上のバージョン表示が2行に折り返していたのを直した","対戦の設定:「表示:自動(PC)」を「画面の形:自動(PC向け)」、「前のデザインに戻す」を「対戦画面を前の見た目にする」に言い換えた"]},
+ {v:"2026.12.16d",d:"2026-12-16",l:["デザイン案の切り替えを1行にたたんだ(「変える」で開く)。各ページの上が本来の中身に戻る","スマホの対戦画面:手札5枚までは横にスクロールしなくても並ぶように。場の英語の小見出し(FRONT・DISCARD など)をやめて日本語を大きく、手札・山札などの数字も大きくした。「ターン終了」が2行にならないように","まだ何もしていないのに「ターン終了」を押したときは、もう一度押すと終了する(誤タップで1ターンを失わないように)","「その他」のメニューに「✕ 閉じる」を付け、外側のタップでも閉じるようにした","ブラウザの「戻る」で前の画面に戻れるように(画面ごとにURLの # が変わる。#/zk/38 のように直接開くこともできる)。対戦中は「戻る」で対戦が終わらない","ホームの上に「遊び方を覚える」(チュートリアル)を出す。チュートリアルは、途中でやめても「続きから」再開できる。スマホでは Enter キーの案内を出さない","CPU対戦:上に「すぐに対戦」と「ゲーム開始」。デッキ・相手・先攻などはたたんだ(「操作」にひとこと説明)","フレンド対戦:部屋コードが正しくないときは、入力欄のすぐ下に出す(画面が上へ飛ばない)","カード図鑑:絞り込みに項目名を付け、たためるように(スマホは初めは閉じる)。スマホは2列","使えないボタンの文字を読みやすく。検索で0件のときの文を真ん中に","ヘッダー:バージョンの上に「更新情報」、歯車に「設定」の文字"]},
+  {v:"2026.12.16c",d:"2026-12-16",l:["スマホを横向きにしたときも、対戦画面をスマホ用の画面にした(手札が場に重なり、ボタンが画面の外に出ていた)。縦向きのほうが大きく見えることを上に案内する(✕で閉じられる)","チュートリアル:スマホでは説明の「クリック」を「タップ」と言うようにした。「赤い点線」の説明を「赤い枠」に直した","チュートリアル(PC):左上に「表示:自動」「前のデザインに戻す」が出ていたのをなくした","カード図鑑:英語の見出しをなくした","スマホの試合結果:ボタンを2列にそろえ、うしろの画面が透けないようにした","スマホ・タブレットの対戦画面:画面の下が空いているときは、手札のカードを大きくする","デッキ構築(PC):入れたカードの「−」ボタンが透けて見えにくかったのを直した","対戦画面(PC):相手の名前に背景を付け、盤面と重なっても読めるようにした。チュートリアルの「あいて」「相手」の二重表記をなくした","詰めトレカ:相手を「プレイヤー2(AI・普通)」ではなく「相手」と表示する","スマホ:カード図鑑の上のバージョン表示が2行に折り返していたのを直した","対戦の設定:「表示:自動(PC)」を「画面の形:自動(PC向け)」、「前のデザインに戻す」を「対戦画面を前の見た目にする」に言い換えた"]},
  {v:"2026.12.16b",d:"2026-12-16",l:["チュートリアル:クリックするよう案内している相手のカードで、黄色の案内枠に隠れて「攻撃できる相手」の赤い枠(効果で選ぶときは水色の枠)が見えなかったので、黄色の枠をカードの内側に、赤(水色)の枠を外側に描いて両方見えるようにした"]},
  {v:"2026.12.16a",d:"2026-12-16",l:["対戦画面(PC):手札のカードが画面の下で切れて文字が読めなかったので、はじめから手札を全部見せるようにした(設定の「手札の見せ方」の最初の選択を「いつも全部見せる」に変え、扇の両端のカードが切れないよう少し上げた)。前の見せ方は設定の「マウスを乗せると全部が上がる」で選べる"]},
  {v:"2026.12.15e",d:"2026-12-15",l:["画面を描き直すたびに「ルール早見」「メニューに戻る」などのボタンの色がチカチカしていたのを直した(描き直した直後は色の切り替えのアニメーションを止める)","チュートリアル:説明が自動で切り替わるのを遅くした(相手が操作するまで0.9秒→2秒、きみが操作してから次の説明まで0.35秒→0.9秒)"]},
@@ -5418,7 +5419,7 @@ function thHome(){const fan=[31,105,29,33,104,56].filter(n=>CB[n]);const n=fan.l
  ${side}</div>${thWel(td)}</div>`}
 /* 初めての人への案内(2026-12-04h):チュートリアル未着手・対戦の記録なし・リンク(#…)から来ていないときに1回だけ出す。どちらかを押すと二度と出ない */
 try{if(localStorage.getItem("sano_wel"))UI.wel=true}catch(e){}
-function thWel(td){let h="";try{h=location.hash||""}catch(e){}if(td||RPS.length||UI.wel||h||TUTS)return"";
+function thWel(td){let h="";try{h=(location.hash||"").replace(/^#\/.*$/,"")}catch(e){}if(td||RPS.length||UI.wel||h||TUTS)return"";
  return`<div class="thx-wel" role="dialog" aria-modal="true" aria-labelledby="thxwelt"><div class="thx-welc"><img src="${GUIDE}" alt=""><small>WELCOME</small><b id="thxwelt">ようこそ、<br>SANOヒーローズトレカへ!</b><p>はじめての方は、まずチュートリアルの第1章「${esc(TUT[0].t)}」から始めてみましょう。実際にカードを動かしながら、遊び方を覚えられます。</p><div class="thx-welb"><button class="thx-gold" data-thwel="go">チュートリアルを始める</button><button class="thx-glass" data-thwel="skip">遊び方は知っている</button></div></div></div>`}
 if(typeof document!=="undefined"){
  const welDone=go=>{UI.wel=true;try{localStorage.setItem("sano_wel","1")}catch(x){}if(go){UI.tab="tut";tutStart(0)}else render()};
@@ -5574,7 +5575,7 @@ function skPage(AP){const m=AP.querySelector(".wrap .mainc");if(!m)return;const 
  m.classList.toggle("skp1",!!UI.th&&UI.skin===1);m.classList.toggle("skp2",!!UI.th&&UI.skin===2);
  if(!UI.th||!hd)return;
  m.querySelectorAll(".sksw").forEach(e=>e.remove());m.querySelectorAll(":scope>.skbar,:scope>.skph1,:scope>.skph2").forEach(e=>e.remove());
- let h=`<div class="skbar">${skSw()}</div>`;if((UI.skin===1||UI.skin===2)&&!(UI.tab==="build"&&UI.ed))h+=skHead(UI.tab);
+ let h=`<details class="skbar skdet"${UI.skOpen?" open":""}><summary><span>デザイン案</span><b>${skNowTx()}</b><i>${UI.skOpen?"閉じる":"変える"}</i></summary>${skSw()}</details>`;if((UI.skin===1||UI.skin===2)&&!(UI.tab==="build"&&UI.ed))h+=skHead(UI.tab);
  hd.insertAdjacentHTML("afterend",h)}
 {const F=renderMenu;renderMenu=function(AP){const r=F.apply(this,arguments);try{const on=!!UI.th&&UI.tab==="home";document.body.classList.toggle("sk1",on&&UI.skin===1);document.body.classList.toggle("sk2",on&&(UI.skin===2||UI.skin===3));document.body.classList.toggle("sk3",on&&UI.skin===3);for(const k of[1,2,3])document.body.classList.toggle("b"+k,on&&skBg()===k);skRoot();skPage(AP)}catch(e){}return r}}
 if(typeof document!=="undefined")document.addEventListener("click",e=>{const b=e.target&&e.target.closest&&e.target.closest("[data-sk1bg]");if(!b)return;e.preventDefault();e.stopPropagation();const v=+b.dataset.sk1bg||0;if(UI.skin===1){UI.sk1bg=v;try{localStorage.setItem("sano_sk1bg",String(v))}catch(x){}}else{UI.skbg[UI.skin]=v;try{localStorage.setItem("sano_skbg",JSON.stringify(UI.skbg))}catch(x){}}render()},true);
@@ -6502,4 +6503,211 @@ body.thm #app.thm .bl .pc.in .row button[data-act="rem"]{background:#323539 !imp
   if(document.scrollingElement.scrollHeight>innerHeight){AP.classList.remove("sphb")}};
  const R0=render;render=function(){const r=R0.apply(this,arguments);try{spHand()}catch(e){}return r};
  let fr=0;window.addEventListener("resize",()=>{cancelAnimationFrame(fr);fr=requestAnimationFrame(()=>{try{spHand()}catch(e){}})})}
+
+// ===== スマホのUI/UXの見直し(2026-12-16d、本人の依頼の10項目)=====
+// 見た目と操作だけ。ルール・RECF・通信には手を入れない
+function uxTouch(){try{return matchMedia("(pointer:coarse)").matches||innerWidth<820}catch(e){return false}}
+function skNowTx(){const N=["案1","案2","案3","案4"],B=[["チャコール","今の紺","黒","黒"][UI.skin]||"標準","墨色の紺","グレー","白"];return N[UI.skin]+"・"+B[skBg()]}
+UI.skOpen=false;UI.uxPd=false;UI.zkF=null;UI.uxErr=null;
+function uxToast(m){try{let t=document.getElementById("uxtoast");if(!t){t=document.createElement("div");t.id="uxtoast";t.setAttribute("role","status");document.body.appendChild(t)}t.textContent=m;t.classList.add("on");clearTimeout(t._tm);t._tm=setTimeout(()=>t.classList.remove("on"),3200)}catch(e){}}
+if(typeof document!=="undefined"){
+ // 1. デザイン案:折りたたみの開け閉めを覚える
+ document.addEventListener("toggle",e=>{const d=e.target;if(!d||!d.classList)return;
+  if(d.classList.contains("skdet")){UI.skOpen=d.open;const i=d.querySelector("summary i");if(i)i.textContent=d.open?"閉じる":"変える"}
+  else if(d.classList.contains("uxpd"))UI.uxPd=d.open;else if(d.classList.contains("uxzkf"))UI.zkF=d.open},true);
+
+ // 3. 何もしていないターン終了は、もう一度押して確定
+ window.addEventListener("click",e=>{const b=e.target&&e.target.closest&&e.target.closest("#end");if(!b||!G||UI.endArm)return;if(!uxNoAct())return;
+  e.preventDefault();e.stopPropagation();UI.endArm=true;UI._uxArm=true;render();clearTimeout(UI._uxArmT);UI._uxArmT=setTimeout(()=>{if(UI.endArm&&UI._uxArm){UI.endArm=false;UI._uxArm=false;if(G)render()}},6000)},true);
+
+ // 4. 「その他」:閉じるボタン・外側のタップで閉じる(再タップは前から閉じる)
+ window.addEventListener("click",e=>{if(G||!UI.th||!UI.thBs)return;const t=e.target&&e.target.closest?e.target:null;if(!t)return;
+  if(t.closest("[data-thbsx]")||(!t.closest(".thbsheet")&&!t.closest(".thbnav"))){e.preventDefault();e.stopPropagation();UI.thBs=false;render()}},true);
+
+ // 8. フレンド対戦:部屋コードが正しくないときは、入力欄のすぐ下に出す(画面は動かさない)
+ window.addEventListener("click",e=>{const b=e.target&&e.target.closest&&e.target.closest('[data-net="join"],[data-net="watch"]');if(!b||G)return;
+  const id=b.dataset.net==="watch"&&document.getElementById("netcodew")?"netcodew":"netcode",i=document.getElementById(id),v=String(i?i.value:"").toUpperCase().replace(/[^A-Z0-9]/g,"");
+  if(v.length===5){UI.uxErr=null;return}
+  e.preventDefault();e.stopPropagation();UI.uxErr={id,m:v.length?`部屋コードは5文字です(いまは${v.length}文字)。英字と数字で入れてください`:"部屋コード(5文字)を入れてください"};render();
+  const j=document.getElementById(id);if(j)j.focus({preventScroll:true})},true);
+ document.addEventListener("input",e=>{if(UI.uxErr&&e.target&&e.target.id===UI.uxErr.id){UI.uxErr=null;const x=document.querySelector(".uxerr");if(x)x.remove();e.target.removeAttribute("aria-invalid")}},true);
+
+ // 6. チュートリアルを途中から再開
+ document.addEventListener("click",e=>{const b=e.target&&e.target.closest&&e.target.closest("[data-uxtres],[data-uxtresx]");if(!b)return;e.preventDefault();e.stopPropagation();
+  if(b.hasAttribute("data-uxtresx")){uxTresDel();render();return}uxTresGo()},true);
+}
+// 3. このターンにまだ何もしていないか(自分で操作する番・手札がある・チュートリアルと詰めトレカ以外)
+function uxNoAct(){try{if(!G||G.over||G.replay||G.tut||G.pz||(G.net&&G.net.spec)||(typeof TUTS!=="undefined"&&TUTS))return false;
+ if(isAI(G.a)||(G.pend&&G.pend[0])||!G.p[G.a].hand.length)return false;return UI._uxK===G.t+":"+G.a&&(G.acts||[]).length<=UI._uxN}catch(e){return false}}
+function uxTurnMark(){if(!G)return;const k=G.t+":"+G.a;if(UI._uxK!==k||UI._uxC!==cfg){UI._uxK=k;UI._uxC=cfg;UI._uxN=(G.acts||[]).length}else if((G.acts||[]).length<UI._uxN)UI._uxN=(G.acts||[]).length}
+
+// 6. チュートリアルの続き:説明が変わるたびに、章・説明の番号と盤面をブラウザに保存する
+const UXT_K="sano_tutres";
+function uxTres(){try{const o=JSON.parse(localStorage.getItem(UXT_K)||"null");return o&&TUT[o.ch]&&o.g?o:null}catch(e){return null}}
+function uxTresDel(){try{localStorage.removeItem(UXT_K)}catch(e){}UI._uxTk=null}
+function uxTresSave(){try{if(!TUTS||!G||!G.tut||TUTS.busy||G.over)return;const st=tutStep();if(!st)return;if(st.end){uxTresDel();return}if(st.auto&&!st.wait)return;
+ const k=TUTS.ch+":"+TUTS.step;if(UI._uxTk===k)return;UI._uxTk=k;localStorage.setItem(UXT_K,JSON.stringify({ch:TUTS.ch,step:TUTS.step,n:TUT[TUTS.ch].steps.length,g:JSON.stringify(G),ts:Date.now()}))}catch(e){}}
+function uxTresGo(){const o=uxTres();if(!o)return;UI.tab="tut";tutStart(o.ch);if(!TUTS||TUTS.ch!==o.ch)return;
+ try{G=JSON.parse(o.g);sel=null;UI.view=null;TUTS.step=o.step;TUTS.busy=false;TUTS.snaps={};TUTS.snaps[o.step]=o.g;UI._uxTk=o.ch+":"+o.step}catch(e){}render();try{window.scrollTo(0,0)}catch(e){}}
+{const F=tutMenuHTML;tutMenuHTML=function(){let h=F.apply(this,arguments);try{const o=!TUTS&&uxTres();if(o){const c=TUT[o.ch];
+ h=`<div class="side uxtres"><div><b>続きから再開できます</b><span>第${o.ch+1}章「${esc(c.t)}」の説明 ${o.step+1} / ${o.n} から</span></div><div class="row ai"><button class="p" data-uxtres>続きから</button><button data-uxtresx>記録を消す</button></div></div>`+h}}catch(e){}return h}}
+
+// 5. ブラウザの「戻る」:画面ごとに URL の # を変える(#/play・#/zk/38 など)。対戦中は #/game
+const UXR=["home","play","net","build","tut","zk","pz","img","admin"];
+function uxRoute(){if(G)return"#/game";let r="#/"+UI.tab;if(UI.tab==="zk"&&UI.zk&&UI.zk.open!=null)r+="/"+UI.zk.open;return r}
+function uxHashOk(){const h=location.hash||"";return!h||h.indexOf("#/")===0}
+function uxSync(){try{if(typeof history==="undefined"||!history.pushState||!uxHashOk())return;const r=uxRoute(),h=location.hash||"";if(h===r)return;
+ if(!h||h==="#/game"&&!G)history.replaceState(null,"",r);else history.pushState(null,"",r)}catch(e){}}
+function uxApply(h,first){const m=String(h||"").match(/^#\/([a-z]+)(?:\/(\d+))?$/);if(!m||UXR.indexOf(m[1])<0)return false;if(m[1]==="admin"&&!ST.admin)return false;
+ UI.tab=m[1];UI.msg="";UI.thBs=false;UI.thSet=false;if(UI.zk){const n=m[1]==="zk"&&m[2]!=null&&CB[+m[2]]?+m[2]:null;if(UI.zk.open!==n){UI.zk.open=n;if(n!=null)UI._zkf=1}}if(!first){UI._top=1;try{window.scrollTo(0,0)}catch(e){}}return true}
+if(typeof window!=="undefined"){
+ window.addEventListener("popstate",()=>{try{const h=location.hash||"";if(!uxHashOk())return;
+  if(G){if(h==="#/game")return;if(!G.over){history.pushState(null,"","#/game");uxToast(G.tut?"チュートリアルをやめるときは「やめる」を押してください":"対戦中です。やめるときは「メニュー」から「メニューに戻る」を押してください");return}G=null;sel=null}
+  if(!uxApply(h||"#/home")){history.replaceState(null,"",uxRoute())}render()}catch(e){}});
+ // URL を直接開いたとき(#/zk/38 など)はその画面から
+ try{if(uxHashOk()&&location.hash&&location.hash!=="#/game")uxApply(location.hash,true)}catch(e){}
+}
+
+// 7. CPU対戦:上に「すぐに対戦」。デッキ・相手・先攻などはたたむ(初めは閉じる)
+function uxPlay(m){const vs=m.querySelector(":scope>.vs"),ts=m.querySelector(":scope>.thstart");if(!vs||!ts)return;
+ const sv=q=>{const s=m.querySelector(q);return s&&s.selectedIndex>=0?s.options[s.selectedIndex].text:""};
+ const d0=sv('.pcard.p1 select[data-act="sel"]'),d1=sv('.pcard.p2 select[data-act="sel"]'),c1=sv('.pcard.p2 select[data-act="ctl"]'),c0=sv('.pcard.p1 select[data-act="ctl"]');
+ const who=c=>/人間/.test(c)?"人間":c.replace(/^AI[::]?/,"AI・");
+ const q=document.createElement("section");q.className="uxq";
+ q.innerHTML=`<div class="uxq-t"><b>すぐに対戦</b><span>${c0&&!/人間/.test(c0)?"プレイヤー1:"+esc(who(c0))+" / ":"あなたのデッキ:"}${esc(d0)}</span><span>相手:${esc(who(c1))}(${esc(d1)})</span></div><button class="p go" data-act="go">ゲーム開始</button>`;
+ const d=document.createElement("details");d.className="uxpd side";if(UI.uxPd||/プレイヤー[12]/.test(UI.msg||""))d.open=true;
+ d.innerHTML=`<summary><b>デッキ・相手・先攻を変える</b><span>変えなくても、上の「ゲーム開始」で始められます</span></summary>`;
+ vs.before(q);q.after(d);d.appendChild(vs);d.appendChild(ts);const mo=m.querySelector(":scope>details.thmore");if(mo)d.appendChild(mo);
+ // 用語にひとこと
+ m.querySelectorAll(".pc-bd .fld>span,.pc-bd label>span").forEach(s=>{if(s.textContent.trim()==="操作"&&!s.querySelector("small"))s.insertAdjacentHTML("beforeend",'<small class="uxhint">人間=自分で操作する/AI=コンピューターが操作する(強さを選べます)</small>')})}
+
+// 9. 図鑑の絞り込み:項目名を付けて、たためるように(スマホは初めは閉じる)
+function uxZk(m){const f=m.querySelector(".zkf");if(!f||f.closest(".uxzkf"))return;
+ const L={"z-set":"弾","z-type":"種別","z-attr":"属性","z-cost":"コスト","z-use":"使用"};
+ f.querySelectorAll("select[data-act]").forEach(s=>{const a=s.dataset.act;if(!L[a]||s.closest("label"))return;const l=document.createElement("label");l.className="uxfl";l.innerHTML=`<span>${L[a]}</span>`;s.before(l);l.appendChild(s)});
+ const sl=f.querySelector('select[data-act="z-sort"]');if(sl){const l=sl.closest("label");if(l)l.classList.add("uxfl")}
+ const on=["z-set","z-type","z-attr","z-cost","z-use"].filter(a=>{const s=f.querySelector(`select[data-act="${a}"]`);return s&&s.selectedIndex>0}).length+(UI.zk&&UI.zk.q?1:0);
+ const n=(f.querySelector(":scope>.mut")||{}).textContent||"";
+ const d=document.createElement("details");d.className="uxzkf";d.open=UI.zkF==null?!uxTouch():UI.zkF;
+ d.innerHTML=`<summary><b>絞り込み・並び順</b><span>${on?`${on}つの条件 / `:""}${esc(n)}</span></summary>`;f.before(d);d.appendChild(f)}
+
+// 10・1・4・7・8・9:メニューのページを描いたあとに手直しする
+{const F=renderMenu;renderMenu=function(AP){const r=F.apply(this,arguments);try{
+ const m=AP.querySelector(".wrap .mainc");
+ // 10. ヘッダー:バージョンは「更新情報」と分かるように、歯車に「設定」の文字
+ AP.querySelectorAll(".thtop .ver7").forEach(b=>{if(!b.querySelector(".uxvl"))b.insertAdjacentHTML("afterbegin",'<span class="uxvl">更新情報</span>')});
+ AP.querySelectorAll(".thtop .thgear").forEach(b=>{if(!b.querySelector(".uxgl"))b.insertAdjacentHTML("beforeend",'<span class="uxgl">設定</span>');b.setAttribute("aria-label","設定")});
+ // 4. 「その他」:見出しと閉じるボタン、うしろを暗くする(押すと閉じる)
+ const sh=AP.querySelector(".thbsheet");if(sh&&!sh.querySelector(".thbsh")){sh.insertAdjacentHTML("afterbegin",'<div class="thbsh"><b>その他のメニュー</b><button data-thbsx>✕ 閉じる</button></div>');sh.setAttribute("role","dialog");sh.setAttribute("aria-label","その他のメニュー");sh.insertAdjacentHTML("beforebegin",'<div class="thbsbg" data-thbsx></div>')}
+ if(m&&UI.th){
+  if(UI.tab==="play")uxPlay(m);
+  if(UI.tab==="zk")uxZk(m);
+  // 8. 入力欄の下のエラー
+  if(UI.tab==="net"&&UI.uxErr){const i=document.getElementById(UI.uxErr.id),row=i&&i.closest(".netrow");if(row){i.setAttribute("aria-invalid","true");row.insertAdjacentHTML("afterend",`<p class="uxerr" role="alert">${esc(UI.uxErr.m)}</p>`)}}
+  // 6. ホーム:「はじめての方へ」を、すぐ見えるように上の方にも出す(チュートリアルを全部終えるまで)
+  if(UI.tab==="home"){const done=tutDone().length;const o=uxTres();
+   if(done<6&&!m.querySelector(".uxfirst")){const hero=m.querySelector(".thx-hero,.sk1-hero,.sk2-hero,section");const nc=Math.max(0,TUT.findIndex((c,i)=>!tutDone().includes(i))),nx=o?`続きから:第${o.ch+1}章`:`第${nc+1}章から`;
+    const h=`<div class="uxfirst"><img src="${GUIDE}" alt=""><div><b>遊び方を覚える</b><span>チュートリアル ${done} / ${TUT.length}章クリア</span></div><button class="p" ${o?"data-uxtres":`data-act="tstart" data-ch="${nc}"`}>${nx}</button></div>`;
+    const sk=m.querySelector(":scope>.skbar");if(sk)sk.insertAdjacentHTML("afterend",h);else if(hero)hero.insertAdjacentHTML("beforebegin",h)}}
+ }
+}catch(e){}return r}}
+
+// 2・3・5・6:描くたびに
+{const R=render;render=function(){const r=R.apply(this,arguments);try{
+ if(G)uxTurnMark();uxTresSave();uxSync();
+ const AP=document.getElementById("app");if(!AP)return r;
+ // 3. 確認の文字
+ if(G&&UI.endArm&&UI._uxArm)AP.querySelectorAll("#end").forEach(b=>{b.innerHTML="<small>まだ何もしていません</small><br>もう一度押すと終了";b.classList.add("armed","uxarm")});
+ if(!UI.endArm)UI._uxArm=false;
+ // 2. スマホの対戦画面:手札5枚までは横にスクロールしないで並ぶ大きさにする
+ if(G&&AP.classList.contains("spg")){const row=AP.querySelector(".handz .row"),cs=row?[...row.querySelectorAll(":scope>.card.hc")]:[];
+  if(row&&cs.length&&cs.length<=5&&row.scrollWidth>row.clientWidth+2){const st=getComputedStyle(row),g=parseFloat(st.columnGap)||8,av=row.clientWidth-(parseFloat(st.paddingLeft)||0)-(parseFloat(st.paddingRight)||0);
+   const w=Math.max(48,Math.floor((av-g*(5-1))/5)-1);AP.style.setProperty("--sphw",w+"px");AP.classList.add("sphb");try{spHandMore(AP.querySelector(".handz"))}catch(e){}}
+  const s=AP.querySelector(".handz .zl2 .sch");if(s&&row&&cs.length>5&&row.scrollWidth>row.clientWidth+4)s.textContent=`(横にスクロールすると、ほかの${cs.length-Math.max(1,Math.floor(row.clientWidth/(cs[0].offsetWidth+6)))}枚も見えます)`}
+}catch(e){}return r}}
+
+if(typeof document!=="undefined"){const st=document.createElement("style");st.id="ux-1216";st.textContent=`
+/* 1. デザイン案:1行にたたむ */
+html body #app.thm .wrap .mainc .skdet{padding:6px 0 2px;margin:0}
+html body #app.thm .wrap .mainc .skdet>summary{display:flex;align-items:center;gap:8px;min-height:40px;padding:4px 12px;border:1px solid rgba(127,127,127,.45);border-radius:10px;cursor:pointer;list-style:none;font-size:14px;line-height:1.4}
+html body #app.thm .wrap .mainc .skdet>summary::-webkit-details-marker{display:none}
+html body #app.thm .wrap .mainc .skdet>summary>span{opacity:.85}
+html body #app.thm .wrap .mainc .skdet>summary>b{flex:1;min-width:0}
+html body #app.thm .wrap .mainc .skdet>summary>i{font-style:normal;font-size:13px;padding:2px 10px;border:1px solid currentColor;border-radius:999px;white-space:nowrap}
+html body #app.thm .wrap .mainc .skdet>summary>i::after{content:" ▾"}html body #app.thm .wrap .mainc .skdet[open]>summary>i::after{content:" ▴"}
+html body #app.thm .wrap .mainc .skdet .sknow{display:none}
+html body #app.thm .wrap .mainc .skdet>summary,html body #app.thm .wrap .mainc .skdet>summary *{font-size:14px !important;font-family:inherit !important;line-height:1.4 !important}
+html body #app.thm .wrap .mainc .skdet>summary>b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body #app.thm .wrap.zkw .mainc .skdet>summary{color:#3d3222 !important;border-color:#b8a888 !important;background:#fffaf0}
+html body #app.thm .wrap.zkw .mainc .skdet>summary *{color:#3d3222 !important;opacity:1 !important}
+.uxzkf>summary b{font-size:16px !important}
+html body #app.thm .wrap .mainc .skdet .sksw{padding:0 2px}
+html body #app.thm .wrap .mainc .sksw .skseg.skseg.skseg button{white-space:nowrap;padding:4px 12px !important}
+/* 10. ヘッダー */
+.thtop .ver7 .env7{margin-left:4px}.thtop .ver7 .uxvl{display:block;font-size:11px;font-weight:700;line-height:1.2;opacity:.9}
+.thtop .ver7{display:inline-block !important;text-align:left;white-space:nowrap;line-height:1.3 !important;height:auto !important;padding-top:3px !important;padding-bottom:3px !important}
+.thtop .thgear{display:inline-flex !important;flex-direction:column;align-items:center;justify-content:center;width:auto !important;min-width:44px;height:auto !important;min-height:44px;padding:3px 6px !important;gap:1px}
+.thtop .thgear .uxgl{font-size:11px;line-height:1.1;font-weight:700}
+/* 4. その他 */
+.thbsbg{position:fixed;inset:0;z-index:25;background:rgba(0,0,0,.45)}
+.thbsheet .thbsh{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 2px 4px;color:#e6ecf3}
+.thbsheet .thbsh b{font-size:15px}
+.thbsheet .thbsh button{min-height:40px;padding:4px 14px;border-radius:999px;border:1px solid rgba(230,236,243,.6);background:transparent;color:#e6ecf3;font:inherit;font-size:14px;cursor:pointer}
+body.bdsp .thbsbg{display:none !important}
+/* 2. スマホの対戦画面:英語の小見出しをやめて日本語を大きく、数字を読みやすく */
+#app.spg .zl br,#app.spg .zl>b,#app.spg .slot.empty br,#app.spg .slot.empty>b{display:none}
+#app.spg .mat .zl{font-size:13px;font-weight:800;white-space:nowrap;letter-spacing:0}
+#app.spg .mat .slot.empty{font-size:14px;font-weight:800}
+#app.spg .phead .ph-st span{font-size:13px !important}
+#app.spg .phead .ph-st span b{font-size:14px !important}
+#app.spg .phead .ph-n b{font-size:15px !important}
+#app.spg .handz .zl2{font-size:13px}
+#app.spg #end{white-space:nowrap}
+#app.spg #end.uxarm{white-space:normal;font-size:15px;line-height:1.3}#end.uxarm small{font-size:12px;font-weight:700}
+html[data-fs="l"] #app.spg .phead .ph-st span{font-size:15px !important}
+html[data-fs="l"] #app.spg .mat .zl,html[data-fs="l"] #app.spg .mat .slot.empty{font-size:16px}
+html[data-fs="l"] #app.spg .bar.actb{font-size:17px}
+#uxtoast{position:fixed;left:50%;bottom:calc(110px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:9999;max-width:calc(100vw - 32px);padding:12px 16px;border-radius:12px;background:#1b1d1f;color:#fff;border:2px solid #f5c542;font-size:15px;line-height:1.5;box-shadow:0 8px 24px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .2s}
+#uxtoast.on{opacity:1}
+/* 7. CPU対戦:すぐに対戦 */
+#app.thm .uxq{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:12px 0;padding:16px;border:2px solid var(--dd-acc,#e6e8eb);border-radius:14px}
+#app.thm .uxq .uxq-t{flex:1 1 220px;display:flex;flex-direction:column;gap:2px;min-width:0}
+#app.thm .uxq .uxq-t b{font-size:18px}
+#app.thm .uxq .uxq-t span{font-size:14px;line-height:1.5;opacity:.9}
+#app.thm .uxq .go{flex:1 1 200px;min-height:56px;font-size:20px;font-weight:800}
+#app.thm details.uxpd{margin:0 0 12px}
+#app.thm details.uxpd>summary{cursor:pointer;display:flex;flex-direction:column;gap:2px;padding:4px 0;list-style:none}
+#app.thm details.uxpd>summary::-webkit-details-marker{display:none}
+#app.thm details.uxpd>summary b{font-size:16px}
+#app.thm details.uxpd>summary b::before{content:"▸ ";}
+#app.thm details.uxpd[open]>summary b::before{content:"▾ "}
+#app.thm details.uxpd>summary span{font-size:13px;opacity:.85}
+#app.thm details.uxpd[open]>summary{margin-bottom:12px}
+#app.thm .uxhint{display:block;font-size:12.5px;font-weight:400;line-height:1.5;opacity:.85;margin-top:2px}
+#app.thm .vs .pc-bd .mut{font-size:13.5px;line-height:1.6}
+/* 6. ホームの「はじめての方へ」・チュートリアルの続き */
+#app.thm .uxfirst{display:flex;align-items:center;gap:10px;margin:10px 0 4px;padding:10px 12px;border:2px solid #f5c542;border-radius:12px}
+#app.thm .uxfirst img{width:44px;height:44px;object-fit:contain;flex:none}
+#app.thm .uxfirst>div{flex:1;min-width:0;display:flex;flex-direction:column}
+#app.thm .uxfirst>div b{font-size:15px}
+#app.thm .uxfirst>div span{font-size:13px;line-height:1.45;opacity:.9}
+#app.thm .uxfirst button{flex:none;min-height:44px;padding:4px 14px;white-space:nowrap}
+#app .uxtres{border:2px solid #f5c542 !important}
+#app .uxtres>div:first-child{display:flex;flex-direction:column;gap:2px;margin-bottom:8px}
+#app .uxtres>div:first-child b{font-size:16px}
+/* 8. 入力欄の下のエラー */
+.uxerr{margin:6px 0 0;padding:8px 10px;border-left:4px solid #ec0000;background:rgba(236,0,0,.12);font-size:14px;line-height:1.5;font-weight:700}
+#netcode[aria-invalid="true"],#netcodew[aria-invalid="true"]{outline:2px solid #ec0000;outline-offset:1px}
+/* 9. デッキ構築・図鑑 */
+#app.thm .wrap .mainc button:disabled{opacity:1 !important;color:var(--dd-mut,#9aa1ad) !important;border-style:dashed !important;background:transparent !important}
+.cgrid>.mut:only-child,.pool>.mut:only-child,.mut.uxnone{grid-column:1/-1;display:block;padding:16px;text-align:center}
+.uxzkf{margin:8px 0}
+.uxzkf>summary{cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;padding:6px 12px;border:1px solid #b8a888;border-radius:10px;list-style:none}
+.uxzkf>summary::-webkit-details-marker{display:none}
+.uxzkf>summary b::before{content:"▸ "}.uxzkf[open]>summary b::before{content:"▾ "}
+.uxzkf>summary span{font-size:13px}
+.uxzkf .uxfl{display:inline-flex;flex-direction:column;gap:2px;font-size:12.5px;font-weight:700}
+.uxzkf .zkf{margin-top:8px}
+@media (max-width:600px){#app .zkg{grid-template-columns:repeat(2,minmax(0,1fr)) !important}}
+`;document.head.appendChild(st)}
 </script></body></html>
