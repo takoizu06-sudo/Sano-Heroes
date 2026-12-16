@@ -3261,7 +3261,7 @@ try{if(localStorage.getItem("sano_tb"))UI.tb=true}catch(e){}
 // ===== クリック削減:自動スキップ・自動選択・ドラッグ&ドロップ・ターン終了の強調 =====
 UI.lifeSel=false;try{UI.lifeSel=localStorage.getItem("sano_lsel")==="1"}catch(e){}
 try{UI.autoSb=false;UI.auto1=localStorage.getItem("sano_auto1")!=="0"}catch(e){UI.autoSb=false;UI.auto1=true}
-function optsHTML(){return`<div class="opts"><label class="thhsel">手札の見せ方(PC・新しい画面)<select data-thhand><option value="c" ${UI.thHand==="c"?"selected":""}>マウスを乗せると全部が上がる</option><option value="a" ${UI.thHand!=="c"?"selected":""}>いつも全部見せる(盤面を少し小さく)</option></select></label><label><input type="checkbox" data-opt="auto1" ${UI.auto1?"checked":""}> 選択肢が1つなら自動で選ぶ</label><label><input type="checkbox" data-opt="lifeSel" ${UI.lifeSel?"checked":""}> ライフを失うとき自分で選ぶ<small>(オフは自動でランダム)</small></label><label><input type="checkbox" data-opt="pv" ${UI.pv?"checked":""}> 攻撃の結果を予告<small>(KO・-40 などの印)</small></label><span class="kbh7" title="キーボード操作">キー操作:E ターン終了・Z 取り消し・M メインへ・1〜9 効果の選択・Esc 選択解除</span>${seHTML()}</div>`}
+function optsHTML(){return`<div class="opts"><label class="thhsel">手札の見せ方(PC・新しい画面)<select data-thhand><option value="a" ${UI.thHand!=="c"?"selected":""}>いつも全部見せる(盤面を少し小さく)</option><option value="c" ${UI.thHand==="c"?"selected":""}>マウスを乗せると全部が上がる</option></select></label><label><input type="checkbox" data-opt="auto1" ${UI.auto1?"checked":""}> 選択肢が1つなら自動で選ぶ</label><label><input type="checkbox" data-opt="lifeSel" ${UI.lifeSel?"checked":""}> ライフを失うとき自分で選ぶ<small>(オフは自動でランダム)</small></label><label><input type="checkbox" data-opt="pv" ${UI.pv?"checked":""}> 攻撃の結果を予告<small>(KO・-40 などの印)</small></label><span class="kbh7" title="キーボード操作">キー操作:E ターン終了・Z 取り消し・M メインへ・1〜9 効果の選択・Esc 選択解除</span>${seHTML()}</div>`}
 function gameOpt(e){const t=e.target;if(!t||!t.dataset||!t.dataset.opt)return;const k=t.dataset.opt;UI[k]=t.checked;
  try{localStorage.setItem(k==="autoSb"?"sano_autosb":k==="cfe"?"sano_cfe":k==="pv"?"sano_pv":k==="lifeSel"?"sano_lsel":"sano_auto1",t.checked?"1":"0")}catch(x){}if(k==="pv"&&G)render();
  if(k==="autoSb"&&G&&!G.tut&&!G.over&&!G.replay)setAsb(t.checked)
@@ -4428,8 +4428,9 @@ TUT.push({t:"便利な機能",opt:1,d:"ルール早見・攻撃力の内訳・�
 
 
 // ===== 第3回の追加(2026-11-20):バージョン表示・効果の順番・ターン終了の確認・キー操作・ログ・管理機能 =====
-const APP_VER="2026.12.15e";
+const APP_VER="2026.12.16a";
 const CHG=[
+ {v:"2026.12.16a",d:"2026-12-16",l:["対戦画面(PC):手札のカードが画面の下で切れて文字が読めなかったので、はじめから手札を全部見せるようにした(設定の「手札の見せ方」の最初の選択を「いつも全部見せる」に変え、扇の両端のカードが切れないよう少し上げた)。前の見せ方は設定の「マウスを乗せると全部が上がる」で選べる"]},
  {v:"2026.12.15e",d:"2026-12-15",l:["画面を描き直すたびに「ルール早見」「メニューに戻る」などのボタンの色がチカチカしていたのを直した(描き直した直後は色の切り替えのアニメーションを止める)","チュートリアル:説明が自動で切り替わるのを遅くした(相手が操作するまで0.9秒→2秒、きみが操作してから次の説明まで0.35秒→0.9秒)"]},
  {v:"2026.12.15d",d:"2026-12-15",l:["チュートリアル第10章:メニューの画面に出る説明の吹き出しを、対戦画面の吹き出しと同じ見た目にそろえた","チュートリアル:進む・戻るたびに、吹き出しのボタンの色がチカチカしていたのを直した"]},
  {v:"2026.12.15c",d:"2026-12-15",l:["チュートリアル第1章を短くした(説明13個→7個)。後衛は第3章、ライフと捨て札は第5章、山札は第9章で、それが初めて出てくる場面で説明する。パワーの説明は第2章と重なっていたのでなくした","チュートリアル第3章:ドラッグ&ドロップのやり方を、実際に動かす説明の中で教えるようにした","チュートリアル第6章の最後に「AI(弱い)と対戦してみる」ボタンを足した(相手をAI:弱いにしてCPU対戦の準備へ)","チュートリアル第10章「便利な機能」は、章の一覧に「読むだけ・とばしてOK」と出し、次にすすめる章から外した"]},
@@ -5967,13 +5968,14 @@ if(BXON){let q=[],on=false;const BXOB=new MutationObserver(ms=>{for(const m of m
  if(zt.scrollHeight-zt.clientHeight>1&&!w.classList.contains("land")){w.style.cssText="float:left;width:42%;max-width:none;margin:0 12px 6px 0";const dc=zt.querySelector(".dcard");if(dc)dc.style.display="block"}};
  const F=thZoom;thZoom=function(n){F(n);const zt=document.querySelector(".thzoom .zt");if(!zt)return;const im=zt.querySelector(".dimg");if(im&&!im.complete)im.addEventListener("load",()=>fit(zt),{once:true});else fit(zt)}}
 // 手札の見せ方(PC・新しい画面):A=いつも全部見せる(盤面を少し小さく)/C=ふだんは名前まで見せ、手札に乗せると全部が上がる。比べるための切り替え
-let THUP=false;UI.thHand="c";try{UI.thHand=localStorage.getItem("sano_hand")==="a"?"a":"c"}catch(e){}
+// 2026-12-16:はじめは「いつも全部見せる」(手札のカードの文字が最初から全部読めるように)。「マウスを乗せると全部が上がる」を選んで保存した人はそのまま
+let THUP=false;UI.thHand="a";try{UI.thHand=localStorage.getItem("sano_hand")==="c"?"c":"a"}catch(e){}
 if(typeof document!=="undefined"){
  const st=document.createElement("style");st.textContent=`
 #app.th-h.lay-pc.thhA{--thH:max(150px,min(calc((100dvh - 16vh - 70px)/2.2),calc((100vw - 260px - 184px - 110px)/2.06)))}
 @media (max-width:1250px){#app.th-h.lay-pc.thhA{--thH:max(150px,min(calc((100dvh - 16vh - 70px)/2.2),calc((100vw - 210px - 150px - 90px)/2.06)))}}
-#app.th-h.lay-pc.thhA .boardc{justify-content:flex-start;padding-bottom:calc(16vh + 6px)}
-#app.th-h.lay-pc.thhA .handz .card.hc:not(:hover):not(.sel){transform:translateY(calc(-4px + var(--hy,0px))) rotate(var(--hr,0deg))}
+#app.th-h.lay-pc.thhA .boardc{justify-content:flex-start;padding-bottom:calc(16vh + 16px)}
+#app.th-h.lay-pc.thhA .handz .card.hc:not(:hover):not(.sel){transform:translateY(calc(-14px + var(--hy,0px)*.3)) rotate(var(--hr,0deg))}
 #app.th-h.lay-pc.thhC .handz .card.hc{transition:transform .2s}
 #app.th-h.lay-pc.thhC .handz .card.hc:not(:hover):not(.sel){transform:translateY(calc(var(--hh)*.2 + var(--hy,0px))) rotate(var(--hr,0deg))}
 #app.th-h.lay-pc.thhC.thhup .handz .card.hc:not(:hover):not(.sel){transform:translateY(calc(-4px + var(--hy,0px))) rotate(var(--hr,0deg))}
