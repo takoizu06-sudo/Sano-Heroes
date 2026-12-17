@@ -1878,8 +1878,8 @@ body.thm #app.thm .wrap:not(.zkw) .mainc{font-size:var(--font-size-16);line-heig
 body.thm #app.thm .wrap:not(.zkw) .mainc :is(h1,h2,h3,h4){font-weight:var(--font-weight-700);line-height:var(--line-height-150);letter-spacing:.02em}
 body.thm:not(.thhm) #app.thm .wrap:not(.zkw) .mainc button{border-radius:var(--border-radius-8) !important;font-weight:var(--font-weight-700) !important}
 body.thm:not(.thhm) #app.thm .wrap:not(.zkw) .mainc :is(button.p,button.go,button[data-act="save"],button[data-act="new"]){min-height:48px;color:var(--dd-prifg) !important}
-body.thm:not(.thhm) #app.thm .wrap:not(.zkw) .mainc :is(button.p,button.go,button[data-act="save"],button[data-act="new"]):not(:disabled):hover{background:var(--dd-pri-h) !important;text-decoration:underline;text-underline-offset:3px}
-body.thm:not(.thhm) #app.thm .wrap:not(.zkw) .mainc button:not(:disabled):hover{text-decoration:underline;text-underline-offset:3px}
+body.thm:not(.thhm) #app.thm .wrap:not(.zkw) .mainc :is(button.p,button.go,button[data-act="save"],button[data-act="new"]):not(:disabled):hover{background:var(--dd-pri-h) !important}
+body.thm:not(.thhm) #app.thm .wrap:not(.zkw) .mainc button:not(:disabled):hover{filter:brightness(1.12);border-color:var(--dd-ln2)}
 body.thm:not(.thhm) #app.thm .wrap:not(.zkw) :is(select,input:not([type=checkbox]):not([type=range]),textarea){border-radius:var(--border-radius-8) !important}
 /* ===== デジタル庁の部品を入力欄に当てる(2026-12-07) =====
    部品の CSS は上の <style id="dads-components">(vendor/dads/components/ を tools/dads_sync.py で埋め込む)。
@@ -1911,15 +1911,15 @@ html:has(body.thm),body.thm{background:var(--dd-bg) !important;background-image:
 #app.thm .wrap .mainc .thx .thx-h::after{background:var(--dd-ln)}
 #app.thm .wrap .mainc .thx :is(.thx-cta button,.thx-tut),#app.thm .wrap .mainc .thx-welb button{border-radius:var(--border-radius-8) !important;transform:none !important;font-weight:var(--font-weight-700) !important}
 #app.thm .wrap .mainc :is(.thx .thx-cta .thx-gold,.thx .thx-tut,.thx-welb .thx-gold){background:var(--dd-pri) !important;color:var(--dd-prifg) !important;border:1px solid var(--dd-pri) !important;box-shadow:none !important}
-#app.thm .wrap .mainc :is(.thx .thx-cta .thx-gold,.thx .thx-tut,.thx-welb .thx-gold):hover{background:var(--dd-pri-h) !important;filter:none !important;text-decoration:underline;text-underline-offset:3px}
+#app.thm .wrap .mainc :is(.thx .thx-cta .thx-gold,.thx .thx-tut,.thx-welb .thx-gold):hover{background:var(--dd-pri-h) !important;filter:none !important}
 #app.thm .wrap .mainc :is(.thx .thx-cta .thx-glass,.thx-welb .thx-glass){background:transparent !important;color:var(--dd-fg) !important;border:1px solid var(--dd-ln2) !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important}
-#app.thm .wrap .mainc :is(.thx .thx-cta .thx-glass,.thx-welb .thx-glass):hover{background:var(--dd-sf3) !important;text-decoration:underline;text-underline-offset:3px}
+#app.thm .wrap .mainc :is(.thx .thx-cta .thx-glass,.thx-welb .thx-glass):hover{background:var(--dd-sf3) !important;border-color:var(--dd-fg) !important}
 #app.thm .wrap .mainc .thx .thx-cta button small{opacity:1;font-weight:400}
 #app.thm .wrap .mainc .thx .thx-tut small{opacity:1;font-weight:400}
 #app.thm .wrap .mainc .thx .thx-tile{border:1px solid var(--dd-ln) !important;border-radius:var(--border-radius-12) !important;box-shadow:none !important;background:var(--dd-sf) !important;transform:none !important}
 #app.thm .wrap .mainc .thx .thx-tile::after{background:linear-gradient(180deg,transparent 30%,var(--dd-bg) 72%)}
 #app.thm .wrap .mainc .thx .thx-tile:hover{border-color:var(--dd-fg) !important}
-#app.thm .wrap .mainc .thx .thx-tile:hover .thx-tx b{text-decoration:underline;text-underline-offset:3px}
+#app.thm .wrap .mainc .thx .thx-tile:hover{border-color:var(--dd-ln2) !important;filter:brightness(1.08)}
 #app.thm .wrap .mainc .thx .thx-tx em,#app.thm .wrap .mainc .thx .thx-sh>span,#app.thm .wrap .mainc .thx .threcd small,#app.thm .wrap .mainc .thx .threc .r small,#app.thm .wrap .mainc .thx .thx-note{color:var(--dd-mut) !important}
 #app.thm .wrap .mainc .thx .thx-bar{background:var(--dd-ln)}#app.thm .wrap .mainc .thx .thx-bar i{background:var(--dd-fg)}
 #app.thm .wrap .mainc .thx .thx-side{background:var(--dd-sf) !important;border:1px solid var(--dd-ln) !important;border-radius:var(--border-radius-12) !important;box-shadow:none !important}
@@ -1983,7 +1983,7 @@ html body.sk1 #app.thm .thbnav{background:#1c3659 !important;border-top-color:rg
 .sk1 .sksw{color:#d5deea}
 .sk1-hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:32px;align-items:center;padding:36px 8px 44px}
 .sk1-logo{width:min(380px,100%);height:auto;border-radius:10px}
-.sk1-copy p{margin:18px 0 22px;font-size:16px;line-height:1.8;color:#d5deea;max-width:30em}html body #app.thm .wrap .mainc .sk1-cpu{display:flex !important;align-items:center !important;justify-content:space-between !important;width:min(440px,100%) !important;min-height:76px !important;padding:12px 22px !important;border:0 !important;border-radius:10px !important;background:#fff !important;color:#16294a !important;text-align:left !important;box-shadow:0 6px 18px rgba(0,0,0,.18) !important}html body #app.thm .wrap .mainc .sk1-cpu small{display:block !important;font-size:12px !important;color:#4a5a73 !important}html body #app.thm .wrap .mainc .sk1-cpu b{display:block !important;font-size:28px !important;line-height:1.25 !important}html body #app.thm .wrap .mainc .sk1-cpu svg{width:28px !important;height:28px !important;flex:none !important}html body #app.thm .wrap .mainc .sk1-cpu:hover b{text-decoration:underline !important}
+.sk1-copy p{margin:18px 0 22px;font-size:16px;line-height:1.8;color:#d5deea;max-width:30em}html body #app.thm .wrap .mainc .sk1-cpu{display:flex !important;align-items:center !important;justify-content:space-between !important;width:min(440px,100%) !important;min-height:76px !important;padding:12px 22px !important;border:0 !important;border-radius:10px !important;background:#fff !important;color:#16294a !important;text-align:left !important;box-shadow:0 6px 18px rgba(0,0,0,.18) !important}html body #app.thm .wrap .mainc .sk1-cpu small{display:block !important;font-size:12px !important;color:#4a5a73 !important}html body #app.thm .wrap .mainc .sk1-cpu b{display:block !important;font-size:28px !important;line-height:1.25 !important}html body #app.thm .wrap .mainc .sk1-cpu svg{width:28px !important;height:28px !important;flex:none !important}html body #app.thm .wrap .mainc .sk1-cpu:hover{filter:brightness(.96);box-shadow:0 10px 24px rgba(0,0,0,.24) !important}
 .sk1-sub{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:12px;width:min(440px,100%)}html body #app.thm .wrap .mainc .sk1-net{display:flex !important;align-items:center !important;gap:8px !important;min-height:48px !important;padding:8px 18px !important;border:1px solid rgba(255,255,255,.55) !important;border-radius:10px !important;background:rgba(255,255,255,.06) !important;color:#fff !important;font-weight:700 !important}html body #app.thm .wrap .mainc .sk1-net svg{width:20px !important;height:20px !important;flex:none !important}html body #app.thm .wrap .mainc .sk1-link{border:0 !important;background:none !important;color:#fff !important;padding:8px 0 !important;font-weight:700 !important;text-decoration:underline !important;text-underline-offset:4px !important}
 .sk1-feat{position:relative;height:340px}
 .sk1-feat img{position:absolute;top:50%;left:50%;width:200px;border-radius:10px;box-shadow:0 10px 28px rgba(0,0,0,.3);border:3px solid #fff}
@@ -2040,7 +2040,7 @@ html body.sk2 #app.thm .thbnav{background:#0b0c0d !important;border-top-color:#2
 .sk2-logo{width:min(420px,90%);height:auto;margin:0 auto;border-radius:10px}
 .sk2-band{position:relative;margin:22px auto 0;height:300px;background:#1c3f78;border-radius:4px;overflow:hidden}
 .sk2-band img{position:absolute;top:50%;width:170px;border-radius:8px;box-shadow:0 8px 20px rgba(0,0,0,.4)}
-.sk2-cta{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:24px}html body #app.thm .wrap .mainc .sk2-pri,html body #app.thm .wrap .mainc .sk2-sec{min-height:56px !important;padding:10px 28px !important;border-radius:2px !important;font-weight:700 !important;font-size:17px !important}html body #app.thm .wrap .mainc .sk2-pri{border:0 !important;background:#1a6dff !important;color:#fff !important}html body #app.thm .wrap .mainc .sk2-sec{border:1px solid #4a4d52 !important;background:#1b1c1e !important;color:#fff !important}html body #app.thm .wrap .mainc .sk2-pri:hover,html body #app.thm .wrap .mainc .sk2-sec:hover{text-decoration:underline !important}
+.sk2-cta{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:24px}html body #app.thm .wrap .mainc .sk2-pri,html body #app.thm .wrap .mainc .sk2-sec{min-height:56px !important;padding:10px 28px !important;border-radius:2px !important;font-weight:700 !important;font-size:17px !important}html body #app.thm .wrap .mainc .sk2-pri{border:0 !important;background:#1a6dff !important;color:#fff !important}html body #app.thm .wrap .mainc .sk2-sec{border:1px solid #4a4d52 !important;background:#1b1c1e !important;color:#fff !important}html body #app.thm .wrap .mainc .sk2-pri:hover,html body #app.thm .wrap .mainc .sk2-sec:hover{filter:brightness(1.12)}html body #app.thm .wrap .mainc .sk2-sec:hover{border-color:rgba(255,255,255,.7) !important}
 .sk2-strip{background:#18191b;margin:0;padding:36px 12px 28px;text-align:center}
 .sk2-cards{display:flex;gap:16px;overflow-x:auto;padding:4px 4px 14px;scroll-snap-type:x mandatory}
 .sk2-cards figure{flex:none;width:150px;margin:0;padding:8px 8px 10px;background:#101112;border:1px solid #2a2c2f;scroll-snap-align:start}
@@ -2097,7 +2097,7 @@ html body #app.thm .wrap .mainc .skbar .sksw{color:var(--dd-mut)}
 .skph1-fan img{position:absolute;top:50%;left:50%;width:120px;border-radius:8px;border:3px solid #fff;box-shadow:0 10px 24px rgba(0,0,0,.3)}
 .skph1-fan img:nth-child(1){transform:translate(-120%,-46%) rotate(-8deg)}.skph1-fan img:nth-child(2){transform:translate(20%,-46%) rotate(8deg)}.skph1-fan img:nth-child(3){transform:translate(-50%,-50%);z-index:2;width:132px}
 html body #app.thm .wrap .mainc.skp1>:is(.side,.tutban,details.thmore,details.thbtd),html body #app.thm .wrap .mainc.skp1 .vs .pcard,html body #app.thm .wrap .mainc.skp1>.thstart{border-radius:16px !important;padding:24px 28px !important;margin:0 0 20px !important;background:var(--dd-sf) !important;border:1px solid rgba(255,255,255,.06) !important;box-shadow:0 12px 24px rgba(0,0,0,.28) !important}
-:root.skb3 html body #app.thm .wrap .mainc.skp1>:is(.side,.tutban,details.thmore,details.thbtd),:root.skb3 html body #app.thm .wrap .mainc.skp1 .vs .pcard,:root.skb3 html body #app.thm .wrap .mainc.skp1>.thstart{border-color:var(--dd-ln) !important;box-shadow:0 8px 20px rgba(22,41,74,.08) !important}
+html.skb3 body #app.thm .wrap .mainc.skp1>:is(.side,.tutban,details.thmore,details.thbtd),html.skb3 body #app.thm .wrap .mainc.skp1 .vs .pcard,html.skb3 body #app.thm .wrap .mainc.skp1>.thstart{border-color:var(--dd-ln) !important;box-shadow:0 8px 20px rgba(22,41,74,.08) !important}
 html body #app.thm .wrap .mainc.skp1 .vs .pcard{padding:0 !important;overflow:hidden}
 html body #app.thm .wrap .mainc.skp1>.side>:is(.sec-h:first-child,b:first-child),html body #app.thm .wrap .mainc.skp1>.side>.sec-h:first-child b{font-size:24px !important;line-height:1.4}
 html body #app.thm .wrap .mainc.skp1>.side>.sec-h:first-child,html body #app.thm .wrap .mainc.skp1>.side>b:first-child{display:block;margin-bottom:12px}html body #app.thm .wrap .mainc.skp1>.side>.sec-h:first-child{display:flex}
@@ -2163,11 +2163,92 @@ html body #app.thm .wrap .mainc .sksw .skseg{display:inline-flex;border:1px soli
 html body #app.thm .wrap .mainc .sksw .skseg.skseg.skseg button{min-height:36px !important;padding:4px 16px !important;border:0 !important;border-radius:0 !important;border-left:1px solid rgba(127,127,127,.45) !important;background:transparent !important;color:inherit !important;font-weight:400 !important;opacity:.8}
 html body #app.thm .wrap .mainc .sksw .skseg.skseg.skseg button:first-child{border-left:0 !important}
 html body #app.thm .wrap .mainc .sksw .skseg.skseg.skseg button.on{background:#fff !important;color:#16294a !important;font-weight:700 !important;opacity:1}
-:root.skb3 html body #app.thm .wrap .mainc .sksw .skseg.skseg.skseg button.on{background:#16294a !important;color:#fff !important}
-html body #app.thm .wrap .mainc.skp2 .sksw .skseg.skseg.skseg button.on,:root.ska2 html body #app.thm .wrap .mainc .sksw .skseg.skseg.skseg button.on{background:#1a6dff !important;color:#fff !important}
+html.skb3 body #app.thm .wrap .mainc .sksw .skseg.skseg.skseg button.on{background:#16294a !important;color:#fff !important}
+html body #app.thm .wrap .mainc.skp2 .sksw .skseg.skseg.skseg button.on,html.ska2 body #app.thm .wrap .mainc .sksw .skseg.skseg.skseg button.on{background:#1a6dff !important;color:#fff !important}
 html body #app.thm .wrap.zkw .mainc .sksw .skseg.skseg.skseg button.on{background:#3d3222 !important;color:#fff !important}
 html body #app.thm .wrap .mainc .sknow{margin:6px 0 0 !important;font-size:14px !important;line-height:1.6 !important;font-family:inherit !important;color:var(--dd-mut)}html body #app.thm .wrap .mainc .sknow b{color:var(--dd-fg);font-size:inherit !important;font-family:inherit !important}
 html body #app.thm .wrap.zkw .mainc .sknow{color:#5a4a32}html body #app.thm .wrap.zkw .mainc .sknow b{color:#3d3222}
+/* ===== テーマの仕上げ(2026-12-17c):4つの案を正式なテーマとして残すための修正。見た目だけ ===== */
+/* テーマの切り替え欄:ホームの白い背景で、文字が白のまま見えなかった → 地の文字色に */
+html body #app.thm .wrap:not(.zkw) .mainc .skdet{color:var(--dd-fg)}
+/* 案3・案4のグレーと墨色の紺:青いボタンの文字が暗い色になっていた → 白に */
+:root.ska2.skbg.skb1,:root.ska2.skbg.skb2{--dd-prifg:#ffffff!important}
+/* 案2:ページの頭を低くして、操作する欄が最初の画面に入るように(PC 約140px・スマホ 約100px) */
+html body #app.thm .wrap .mainc .skph1{gap:16px;padding:12px 8px 14px}
+html body #app.thm .wrap .mainc .skph1 h2{font-size:30px}
+html body #app.thm .wrap .mainc .skph1 p{margin-top:6px;font-size:15px;line-height:1.7}
+html body #app.thm .wrap .mainc .skph1-fan{height:112px}
+html body #app.thm .wrap .mainc .skph1-fan img{width:70px;border-width:2px}html body #app.thm .wrap .mainc .skph1-fan img:nth-child(3){width:78px}
+/* 案3:ページの頭の青い帯を低く(PC 120px・スマホ 90px) */
+html body #app.thm .wrap .mainc .skph2{padding-top:20px}
+html body #app.thm .wrap .mainc .skph2 h2{font-size:34px}
+html body #app.thm .wrap .mainc .skph2 p{margin-top:6px}
+html body #app.thm .wrap .mainc .skph2-band{height:120px;gap:16px;margin:16px 0 20px}
+html body #app.thm .wrap .mainc .skph2-band img{width:70px}html body #app.thm .wrap .mainc .skph2-band img:nth-child(2){width:78px}
+/* 案3:左の見出しの列を 200px → 160px。幅 1000px 以下は1列にして、デッキ構築やCPU対戦の幅を空ける */
+html body #app.thm .wrap .mainc.skp2>.side:is(:has(>.sec-h:first-child),:has(>b:first-child)){grid-template-columns:160px minmax(0,1fr);column-gap:24px}
+@media (max-width:1000px){
+ html body #app.thm .wrap .mainc.skp2>.side:is(:has(>.sec-h:first-child),:has(>b:first-child)){display:block !important}
+ html body #app.thm .wrap .mainc.skp2>.side>:is(.sec-h,b):first-child{margin-bottom:10px}
+}
+@media (max-width:760px){
+ html body #app.thm .wrap .mainc .skph1{grid-template-columns:minmax(0,1fr) 108px;gap:8px;padding:8px 2px 10px;align-items:center}
+ html body #app.thm .wrap .mainc .skph1 h2,html body #app.thm .wrap .mainc .skph2 h2{font-size:24px}
+ html body #app.thm .wrap .mainc .skph1 p,html body #app.thm .wrap .mainc .skph2 p{font-size:13px;line-height:1.6}
+ html body #app.thm .wrap .mainc .skph1-fan{height:84px}
+ html body #app.thm .wrap .mainc .skph1-fan img{width:46px}html body #app.thm .wrap .mainc .skph1-fan img:nth-child(3){width:52px}
+ html body #app.thm .wrap .mainc .skph2{padding-top:12px}
+ html body #app.thm .wrap .mainc .skph2-band{height:90px;gap:10px;margin:12px 0 16px}
+ html body #app.thm .wrap .mainc .skph2-band img{width:50px}html body #app.thm .wrap .mainc .skph2-band img:nth-child(2){width:56px}
+}
+/* 案3・案4:ホームのカード見本を押せるボタンに(押すとカード図鑑の詳細が開く) */
+html body #app.thm .wrap .mainc .sk2-cards .sk2-fig{display:block !important;flex:none !important;width:150px !important;min-height:0 !important;margin:0 !important;padding:8px 8px 10px !important;background:#101112 !important;border:1px solid #2a2c2f !important;border-radius:0 !important;color:#c8ccd2 !important;text-align:center !important;scroll-snap-align:start;cursor:pointer !important;box-shadow:none !important;transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease}
+html body #app.thm .wrap .mainc .sk2-cards .sk2-fig:hover,html body #app.thm .wrap .mainc .sk2-cards .sk2-fig:focus-visible{transform:translateY(-4px);border-color:#8a8f96 !important;box-shadow:0 8px 18px rgba(0,0,0,.35) !important;text-decoration:none !important}
+html body #app.thm .wrap .mainc .sk2-cards .sk2-fc{display:block;margin-top:8px;font-size:12px;line-height:1.4;font-weight:400;color:inherit}
+html body #app.thm .wrap .mainc .sk2-cards{padding-top:8px}
+/* 案3・案4の白:黒い箱と白い文字が残っていた → 案2の白と同じ、白い箱・薄い枠・紺の文字に */
+html.skb3 body.sk2.b3 #app.thm .wrap .mainc .sk2-strip{background:#e8ebf0 !important}
+html.skb3 body.sk2.b3 #app.thm .wrap .mainc .sk2-cards .sk2-fig{background:#fff !important;border-color:#d8dde5 !important;color:#4f5d72 !important}
+html.skb3 body.sk2.b3 #app.thm .wrap .mainc .sk2-cards .sk2-fig:hover,html.skb3 body.sk2.b3 #app.thm .wrap .mainc .sk2-cards .sk2-fig:focus-visible{border-color:#8f9aab !important;box-shadow:0 8px 18px rgba(22,41,74,.14) !important}
+html.skb3 body.sk2.b3 #app.thm .wrap .mainc :is(.sk2-ghost,.sk2-sec,.sk2-recs .r button){background:#fff !important;border:1px solid #b9c2cf !important;color:#16294a !important}
+html.skb3 body.sk2.b3 #app.thm .wrap .mainc :is(.sk2-t:not(.on),.sk2-rd){background:#fff !important;border-color:#d8dde5 !important;color:#16294a !important}
+html.skb3 body.sk2.b3 #app.thm .wrap .mainc :is(.sk2-t:not(.on),.sk2-rd):hover{border-color:#8f9aab !important}
+html.skb3 body.sk2.b3 #app.thm .wrap .mainc :is(.sk2-t:not(.on),.sk2-rd) small,html.skb3 body.sk2.b3 #app.thm .wrap .mainc .sk2-recs .r small{color:#4f5d72 !important}
+html.skb3 body.sk2.b3 #app.thm .wrap .mainc .sk2-recs .r{border-bottom-color:#d8dde5}
+html.skb3 body.sk2.b3 #app.thm .wrap .mainc .sk2-split{border-top-color:#d8dde5}
+html.skb3 body.sk2.b3 #app.thm .wrap .mainc .sk2-t:not(.on) i{color:#6b7585 !important}
+/* 案3・案4のスマホ:メニューの「チュートリアル」が右上の矢印に重なっていた */
+@media (max-width:420px){html body #app.thm .wrap .mainc .sk2-t{padding-right:26px !important}html body #app.thm .wrap .mainc .sk2-t b{font-size:17px !important;letter-spacing:.02em !important}}
+/* 案3・案4の対戦画面:「ターン終了」を金色に(ほかの青いボタンと見分けやすく) */
+html.ska2 body #app.th-h #end{background:#f5c542 !important;color:#1b1d1f !important}
+/* 案4:角の丸みを 8px にそろえる(ホームのボタン・カード・帯と、対戦画面の欄・ボタン) */
+html.ska3 body #app.thm .wrap .mainc :is(.sk3-go,.sk2-sec,.sk2-pri,.sk2-ghost,.sk2-t,.sk2-rd,.sk2-recs .r button,.sk2-cards .sk2-fig){border-radius:8px !important}
+html.ska3 body.sk3 .sk2-band,html.ska3 body.sk3 .sk2-cards .sk2-fig img{border-radius:8px}
+html.ska3 body #app.th-h :is(.detp>*,.sidec .tinfo,.sidec .opts,.thplane,#end,.thbar button,.sidec button){border-radius:8px !important}
+/* ===== 垢抜け修正(2026-12-17c) ===== */
+/* 暗い背景のとき、入力欄・選ぶ欄を真っ白にせず、背景になじむ暗い色に(白の背景とカード図鑑はそのまま) */
+html:not(.skb3) body.thm #app.thm .wrap:not(.zkw) :is(select.dads-select__select,input.dads-input-text__input,textarea.dads-textarea__textarea){background-color:var(--dd-in,#1c1e22) !important;border-color:rgba(255,255,255,.28) !important;color:#eef3fa !important}
+html:not(.skb3) body.thm #app.thm .wrap:not(.zkw) :is(input.dads-input-text__input,textarea.dads-textarea__textarea)::placeholder{color:#9aa6b6 !important}
+html:not(.skb3) body.thm #app.thm .wrap:not(.zkw) select.dads-select__select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24'%3E%3Cpath d='M12 17L3 8L4 7L12 15L20 7L21 8L12 17Z' fill='%23d5deea'/%3E%3C/svg%3E") !important}
+html:not(.skb3) body.thm #app.thm .wrap:not(.zkw) :is(select.dads-select__select,input.dads-input-text__input,textarea.dads-textarea__textarea):hover{border-color:rgba(255,255,255,.55) !important}
+/* カードの絵:太い白い枠をやめ、細い枠と影で立体感を出す */
+html body #app.thm .wrap .mainc .sk1-feat img{border:1px solid rgba(255,255,255,.22) !important;box-shadow:0 14px 30px rgba(0,0,0,.38) !important}
+html body #app.thm .wrap .mainc .sk1-tile img{border:1px solid rgba(255,255,255,.22) !important;box-shadow:0 8px 20px rgba(0,0,0,.32) !important}
+html body #app.thm .wrap .mainc .skph1-fan img{border:1px solid rgba(255,255,255,.22) !important;box-shadow:0 10px 22px rgba(0,0,0,.32) !important}
+html body #app.thm .wrap .mainc .sk2-art img{border:1px solid rgba(255,255,255,.22) !important;box-shadow:0 16px 36px rgba(0,0,0,.55) !important}
+html.skb3 body #app.thm .wrap .mainc :is(.sk1-feat,.sk1-tile,.skph1-fan) img{box-shadow:0 8px 20px rgba(22,41,74,.18) !important}
+/* ロゴ:四角い板に見える角丸をやめ、絵の形に沿った薄い影だけに(背景色や枠は付けない) */
+html body #app.thm .wrap .mainc :is(.sk1-logo,.sk2-logo),#app.thm .wrap .mainc .thx .thx-logo{border-radius:0 !important;background:none !important;border:0 !important;box-shadow:none !important;filter:drop-shadow(0 6px 16px rgba(0,0,0,.35)) !important}
+html.skb3 body #app.thm .wrap .mainc :is(.sk1-logo,.sk2-logo),html.skb3 body #app.thm .wrap .mainc .thx .thx-logo{filter:drop-shadow(0 4px 10px rgba(22,41,74,.16)) !important}
+/* 対戦画面:3px の太い枠を細くし、明るさの差と影で場所を分ける(選択中・攻撃の対象・置ける場所の光る枠はそのまま) */
+html body #app.th-h :is(.actb,.handz,.sidec>*:not(.logos):not(.sysb):not(.pzbox),.detp,.zview,.thph,.sidec .opts,.thzoom .zt,.mat .zone,.mat .zone .cnt,.mat .zone.pwz>.zl){border-width:1.5px !important;border-color:rgba(205,215,226,.35) !important}
+html body #app.th-h .mat .slot:not(.empty){border-width:1.5px !important;border-color:rgba(205,215,226,.35) !important}
+html body #app.th-h .mat .slot.empty{border-width:1.5px !important}
+html body #app.th-h .handz.on{border-color:#fff !important}
+html body #app.th-h #log,html body #app.th-h .detp .lgh7 .lgx{border-width:1.5px !important;border-color:rgba(205,215,226,.35) !important}
+html body #app.th-h.thlog .detp :is(.lgh7,#log){border-right-width:1.5px !important;border-right-color:rgba(205,215,226,.35) !important}
+html body #app.th-h button:not(#end){border-width:1.5px}
+html body #app.th-h :is(.handz,.sidec>*:not(.logos):not(.sysb):not(.pzbox),.detp){box-shadow:0 8px 20px rgba(0,0,0,.28)}
 </style>
 <style id="dsz-css">
 /* ===== デッキの枚数と、デッキを大きく見る(2026-12-08) ===== */
@@ -2181,7 +2262,7 @@ html.dkv-on,html.dkv-on body{overflow:hidden}
 .dkv-h{display:flex;align-items:center;gap:12px;justify-content:space-between;margin-bottom:12px}
 .dkv-t{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px;min-width:0}.dkv-t b{font-size:20px;line-height:1.4;word-break:keep-all;overflow-wrap:anywhere}.dkv-t span{font-size:13px;font-weight:700;padding:1px 8px;border-radius:4px;background:var(--dd-pri,var(--fg,#fff));color:var(--dd-prifg,var(--panel,#0f1a2b))}
 .dkv .dkv-x{flex:none;min-height:40px;padding:6px 14px;border-radius:6px;border:1px solid var(--dd-ln2,var(--pbd,#8d9bb0));background:transparent;color:inherit;font:inherit;font-weight:700;cursor:pointer}
-.dkv .dkv-x:hover{text-decoration:underline}
+.dkv .dkv-x:hover{filter:brightness(1.12);border-color:var(--dd-ln2,rgba(255,255,255,.7))}
 .dkv .dkv-x:focus-visible{outline:4px solid #000;outline-offset:0;box-shadow:0 0 0 2px var(--color-primitive-yellow-300,#ffd43d)}
 .dkv-s{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;padding:12px;border-radius:8px;background:var(--dd-sf,var(--card,#18273d));margin-bottom:14px}
 .dkv-pj{display:flex;align-items:center;gap:10px;min-width:0}.dkv-pj img{width:56px;border-radius:4px}.dkv-pj div{display:flex;flex-direction:column;gap:2px}.dkv-pj small{font-size:12px;color:var(--dd-mut,var(--mut,#c9d3e2))}.dkv-pj b{font-size:15px}.dkv-pj span{font-size:12.5px;color:var(--dd-mut,var(--mut,#c9d3e2))}
@@ -4432,8 +4513,9 @@ TUT.push({t:"便利な機能",opt:1,d:"ルール早見・攻撃力の内訳・�
 
 
 // ===== 第3回の追加(2026-11-20):バージョン表示・効果の順番・ターン終了の確認・キー操作・ログ・管理機能 =====
-const APP_VER="2026.12.17b";
+const APP_VER="2026.12.17c";
 const CHG=[
+ {v:"2026.12.17c",d:"2026-12-17",l:["4つのデザイン案を正式なテーマにした:切り替えの名前を「テーマ」に。白い背景で見えなかった文字や黒い箱を直した","案2・案3:各ページの上の見出しとカードの帯を低くした。案3は幅が狭い画面で見出しを上に置き、中身を広く","案3・案4:ホームのカード見本を押すと、そのカードの図鑑が開くように。対戦画面の「ターン終了」を金色に","案4:角の丸みをそろえた","暗い背景のとき、入力欄と選ぶ欄を暗い色に。ボタンに乗せたときの下線と、押せないボタンの点線をやめた","カードの絵の太い枠、対戦画面の太い枠線を細くし、影で立体感を出した"]},
  {v:"2026.12.17b",d:"2026-12-17",l:["ホームの上の「遊び方を覚える」(チュートリアル)の案内をなくした"]},
   {v:"2026.12.17a",d:"2026-12-17",l:["CPU対戦:「すぐに対戦」をなくし、デッキ・相手・先攻などは前のとおり、たたまずに出す"]},
   {v:"2026.12.16d",d:"2026-12-16",l:["デザイン案の切り替えを1行にたたんだ(「変える」で開く)。各ページの上が本来の中身に戻る","スマホの対戦画面:手札5枚までは横にスクロールしなくても並ぶように。場の英語の小見出し(FRONT・DISCARD など)をやめて日本語を大きく、手札・山札などの数字も大きくした。「ターン終了」が2行にならないように","まだ何もしていないのに「ターン終了」を押したときは、もう一度押すと終了する(誤タップで1ターンを失わないように)","「その他」のメニューに「✕ 閉じる」を付け、外側のタップでも閉じるようにした","ブラウザの「戻る」で前の画面に戻れるように(画面ごとにURLの # が変わる。#/zk/38 のように直接開くこともできる)。対戦中は「戻る」で対戦が終わらない","ホームの上に「遊び方を覚える」(チュートリアル)を出す。チュートリアルは、途中でやめても「続きから」再開できる。スマホでは Enter キーの案内を出さない","CPU対戦:上に「すぐに対戦」と「ゲーム開始」。デッキ・相手・先攻などはたたんだ(「操作」にひとこと説明)","フレンド対戦:部屋コードが正しくないときは、入力欄のすぐ下に出す(画面が上へ飛ばない)","カード図鑑:絞り込みに項目名を付け、たためるように(スマホは初めは閉じる)。スマホは2列","使えないボタンの文字を読みやすく。検索で0件のときの文を真ん中に","ヘッダー:バージョンの上に「更新情報」、歯車に「設定」の文字"]},
@@ -5507,7 +5589,7 @@ UI.skin=(()=>{try{const v=localStorage.getItem("sano_skin");return v==="1"?1:v==
 function skSw(){/* 2026-12-07h:見出しを「デザイン案」に。選んでいる案は塗りつぶしと「✓」で示し、横に「選択中:〜」も出す */
  const seg=(lab,arr,cur,key)=>`<div class="sksw${key==="sk1bg"?" sub":""}" role="group" aria-label="${lab}"><span>${lab}</span><span class="skseg">${arr.map((t,i)=>`<button data-${key}="${i}" class="${cur===i?"on":""}" aria-pressed="${cur===i}">${cur===i?"✓ ":""}${t}</button>`).join("")}</span></div>`;
  const N=["案1","案2","案3","案4"],B=[["チャコール","今の紺","黒","黒"][UI.skin]||"標準","墨色の紺","グレー","白"],bg=skBg();
- return seg("デザイン案",N,UI.skin,"skin")+seg(N[UI.skin]+"の背景",B,bg,"sk1bg")+`<p class="sknow">選択中:<b>${N[UI.skin]}(背景:${B[bg]})</b></p>`}
+ return seg("テーマ",N,UI.skin,"skin")+seg(N[UI.skin]+"の背景",B,bg,"sk1bg")+`<p class="sknow">選択中:<b>${N[UI.skin]}(背景:${B[bg]})</b></p>`}
 const SKI={tut:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4z"/><path d="M20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z"/></svg>',
  build:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/></svg>',
  pz:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M12 8v8M8 12h8"/></svg>',
@@ -5539,7 +5621,7 @@ function sk1Home(){const I=skInfo();
  </div></section>${thWel(I.td)}</div>`}
 function sk2Home(){const I=skInfo(),band=[31,105,29,33,104,56,41].filter(n=>CB[n]);const nb=band.length;
  const bimg=band.map((n,i)=>{const u=imgUrl(n),k=i-(nb-1)/2;return u?`<img src="${u}" alt="" style="left:calc(50% + ${k*13}%);transform:translate(-50%,-50%) rotate(${k*4}deg) translateY(${Math.abs(k)*8}px);z-index:${10-Math.abs(k)}">`:""}).join("");
- const strip=[56,31,105,33,29,104,41,103,67,86].filter(n=>CB[n]&&imgUrl(n)).map(n=>`<figure>${skImg(n)}<figcaption>${esc(CB[n].name)}</figcaption></figure>`).join("");
+ const strip=[56,31,105,33,29,104,41,103,67,86].filter(n=>CB[n]&&imgUrl(n)).map(n=>`<button type="button" class="sk2-fig" data-skzk="${n}" aria-label="${esc(CB[n].name)}をカード図鑑で見る">${skImg(n)}<span class="sk2-fc">${esc(CB[n].name)}</span></button>`).join("");
  const t=(v,b,s,on)=>`<button class="sk2-t${on?" on":""}" data-act="tab" data-v="${v}"><b>${b}</b><small>${s}</small><i>↗</i></button>`;
  const bg=imgUrl(41);
  return`<div class="sk2 thx"><section class="sk2-hero"><img class="sk2-logo" src="${SKLOGO}" alt="SANOヒーローズトレカ">
@@ -5577,10 +5659,12 @@ function skPage(AP){const m=AP.querySelector(".wrap .mainc");if(!m)return;const 
  m.classList.toggle("skp1",!!UI.th&&UI.skin===1);m.classList.toggle("skp2",!!UI.th&&UI.skin===2);
  if(!UI.th||!hd)return;
  m.querySelectorAll(".sksw").forEach(e=>e.remove());m.querySelectorAll(":scope>.skbar,:scope>.skph1,:scope>.skph2").forEach(e=>e.remove());
- let h=`<details class="skbar skdet"${UI.skOpen?" open":""}><summary><span>デザイン案</span><b>${skNowTx()}</b><i>${UI.skOpen?"閉じる":"変える"}</i></summary>${skSw()}</details>`;if((UI.skin===1||UI.skin===2)&&!(UI.tab==="build"&&UI.ed))h+=skHead(UI.tab);
+ let h=`<details class="skbar skdet"${UI.skOpen?" open":""}><summary><span>テーマ</span><b>${skNowTx()}</b><i>${UI.skOpen?"閉じる":"変更"}</i></summary>${skSw()}</details>`;if((UI.skin===1||UI.skin===2)&&!(UI.tab==="build"&&UI.ed))h+=skHead(UI.tab);
  hd.insertAdjacentHTML("afterend",h)}
 {const F=renderMenu;renderMenu=function(AP){const r=F.apply(this,arguments);try{const on=!!UI.th&&UI.tab==="home";document.body.classList.toggle("sk1",on&&UI.skin===1);document.body.classList.toggle("sk2",on&&(UI.skin===2||UI.skin===3));document.body.classList.toggle("sk3",on&&UI.skin===3);for(const k of[1,2,3])document.body.classList.toggle("b"+k,on&&skBg()===k);skRoot();skPage(AP)}catch(e){}return r}}
 if(typeof document!=="undefined")document.addEventListener("click",e=>{const b=e.target&&e.target.closest&&e.target.closest("[data-sk1bg]");if(!b)return;e.preventDefault();e.stopPropagation();const v=+b.dataset.sk1bg||0;if(UI.skin===1){UI.sk1bg=v;try{localStorage.setItem("sano_sk1bg",String(v))}catch(x){}}else{UI.skbg[UI.skin]=v;try{localStorage.setItem("sano_skbg",JSON.stringify(UI.skbg))}catch(x){}}render()},true);
+/* テーマの仕上げ(2026-12-17c):案3・案4のホームのカード見本を押すと、そのカードの図鑑を開く */
+if(typeof document!=="undefined")document.addEventListener("click",e=>{const b=e.target&&e.target.closest&&e.target.closest("[data-skzk]");if(!b)return;const n=+b.dataset.skzk;if(!CB[n])return;e.preventDefault();e.stopPropagation();UI.tab="zk";UI.zk.open=n;UI._zkf=1;UI._top=1;try{window.scrollTo(0,0)}catch(x){}render()},true);
 if(typeof document!=="undefined")document.addEventListener("click",e=>{const b=e.target&&e.target.closest&&e.target.closest("[data-skin]");if(!b)return;e.preventDefault();e.stopPropagation();UI.skin=+b.dataset.skin||0;try{localStorage.setItem("sano_skin",String(UI.skin))}catch(x){}render()},true);
 
 // メニュー(新):スマホの下のタブバー(ホーム・CPU対戦・フレンド・デッキ・その他)
@@ -6515,7 +6599,7 @@ function uxToast(m){try{let t=document.getElementById("uxtoast");if(!t){t=docume
 if(typeof document!=="undefined"){
  // 1. デザイン案:折りたたみの開け閉めを覚える
  document.addEventListener("toggle",e=>{const d=e.target;if(!d||!d.classList)return;
-  if(d.classList.contains("skdet")){UI.skOpen=d.open;const i=d.querySelector("summary i");if(i)i.textContent=d.open?"閉じる":"変える"}
+  if(d.classList.contains("skdet")){UI.skOpen=d.open;const i=d.querySelector("summary i");if(i)i.textContent=d.open?"閉じる":"変更"}
   else if(d.classList.contains("uxpd"))UI.uxPd=d.open;else if(d.classList.contains("uxzkf"))UI.zkF=d.open},true);
 
  // 3. 何もしていないターン終了は、もう一度押して確定
@@ -6682,7 +6766,7 @@ html[data-fs="l"] #app.spg .bar.actb{font-size:17px}
 .uxerr{margin:6px 0 0;padding:8px 10px;border-left:4px solid #ec0000;background:rgba(236,0,0,.12);font-size:14px;line-height:1.5;font-weight:700}
 #netcode[aria-invalid="true"],#netcodew[aria-invalid="true"]{outline:2px solid #ec0000;outline-offset:1px}
 /* 9. デッキ構築・図鑑 */
-#app.thm .wrap .mainc button:disabled{opacity:1 !important;color:var(--dd-mut,#9aa1ad) !important;border-style:dashed !important;background:transparent !important}
+#app.thm .wrap .mainc button:disabled{opacity:.38 !important;cursor:not-allowed}
 .cgrid>.mut:only-child,.pool>.mut:only-child,.mut.uxnone{grid-column:1/-1;display:block;padding:16px;text-align:center}
 .uxzkf{margin:8px 0}
 .uxzkf>summary{cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;padding:6px 12px;border:1px solid #b8a888;border-radius:10px;list-style:none}
