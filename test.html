@@ -4432,9 +4432,10 @@ TUT.push({t:"便利な機能",opt:1,d:"ルール早見・攻撃力の内訳・�
 
 
 // ===== 第3回の追加(2026-11-20):バージョン表示・効果の順番・ターン終了の確認・キー操作・ログ・管理機能 =====
-const APP_VER="2026.12.17a";
+const APP_VER="2026.12.17b";
 const CHG=[
- {v:"2026.12.17a",d:"2026-12-17",l:["CPU対戦:「すぐに対戦」をなくし、デッキ・相手・先攻などは前のとおり、たたまずに出す"]},
+ {v:"2026.12.17b",d:"2026-12-17",l:["ホームの上の「遊び方を覚える」(チュートリアル)の案内をなくした"]},
+  {v:"2026.12.17a",d:"2026-12-17",l:["CPU対戦:「すぐに対戦」をなくし、デッキ・相手・先攻などは前のとおり、たたまずに出す"]},
   {v:"2026.12.16d",d:"2026-12-16",l:["デザイン案の切り替えを1行にたたんだ(「変える」で開く)。各ページの上が本来の中身に戻る","スマホの対戦画面:手札5枚までは横にスクロールしなくても並ぶように。場の英語の小見出し(FRONT・DISCARD など)をやめて日本語を大きく、手札・山札などの数字も大きくした。「ターン終了」が2行にならないように","まだ何もしていないのに「ターン終了」を押したときは、もう一度押すと終了する(誤タップで1ターンを失わないように)","「その他」のメニューに「✕ 閉じる」を付け、外側のタップでも閉じるようにした","ブラウザの「戻る」で前の画面に戻れるように(画面ごとにURLの # が変わる。#/zk/38 のように直接開くこともできる)。対戦中は「戻る」で対戦が終わらない","ホームの上に「遊び方を覚える」(チュートリアル)を出す。チュートリアルは、途中でやめても「続きから」再開できる。スマホでは Enter キーの案内を出さない","CPU対戦:上に「すぐに対戦」と「ゲーム開始」。デッキ・相手・先攻などはたたんだ(「操作」にひとこと説明)","フレンド対戦:部屋コードが正しくないときは、入力欄のすぐ下に出す(画面が上へ飛ばない)","カード図鑑:絞り込みに項目名を付け、たためるように(スマホは初めは閉じる)。スマホは2列","使えないボタンの文字を読みやすく。検索で0件のときの文を真ん中に","ヘッダー:バージョンの上に「更新情報」、歯車に「設定」の文字"]},
   {v:"2026.12.16c",d:"2026-12-16",l:["スマホを横向きにしたときも、対戦画面をスマホ用の画面にした(手札が場に重なり、ボタンが画面の外に出ていた)。縦向きのほうが大きく見えることを上に案内する(✕で閉じられる)","チュートリアル:スマホでは説明の「クリック」を「タップ」と言うようにした。「赤い点線」の説明を「赤い枠」に直した","チュートリアル(PC):左上に「表示:自動」「前のデザインに戻す」が出ていたのをなくした","カード図鑑:英語の見出しをなくした","スマホの試合結果:ボタンを2列にそろえ、うしろの画面が透けないようにした","スマホ・タブレットの対戦画面:画面の下が空いているときは、手札のカードを大きくする","デッキ構築(PC):入れたカードの「−」ボタンが透けて見えにくかったのを直した","対戦画面(PC):相手の名前に背景を付け、盤面と重なっても読めるようにした。チュートリアルの「あいて」「相手」の二重表記をなくした","詰めトレカ:相手を「プレイヤー2(AI・普通)」ではなく「相手」と表示する","スマホ:カード図鑑の上のバージョン表示が2行に折り返していたのを直した","対戦の設定:「表示:自動(PC)」を「画面の形:自動(PC向け)」、「前のデザインに戻す」を「対戦画面を前の見た目にする」に言い換えた"]},
  {v:"2026.12.16b",d:"2026-12-16",l:["チュートリアル:クリックするよう案内している相手のカードで、黄色の案内枠に隠れて「攻撃できる相手」の赤い枠(効果で選ぶときは水色の枠)が見えなかったので、黄色の枠をカードの内側に、赤(水色)の枠を外側に描いて両方見えるようにした"]},
@@ -6597,11 +6598,6 @@ function uxZk(m){const f=m.querySelector(".zkf");if(!f||f.closest(".uxzkf"))retu
   if(UI.tab==="zk")uxZk(m);
   // 8. 入力欄の下のエラー
   if(UI.tab==="net"&&UI.uxErr){const i=document.getElementById(UI.uxErr.id),row=i&&i.closest(".netrow");if(row){i.setAttribute("aria-invalid","true");row.insertAdjacentHTML("afterend",`<p class="uxerr" role="alert">${esc(UI.uxErr.m)}</p>`)}}
-  // 6. ホーム:「はじめての方へ」を、すぐ見えるように上の方にも出す(チュートリアルを全部終えるまで)
-  if(UI.tab==="home"){const done=tutDone().length;const o=uxTres();
-   if(done<6&&!m.querySelector(".uxfirst")){const hero=m.querySelector(".thx-hero,.sk1-hero,.sk2-hero,section");const nc=Math.max(0,TUT.findIndex((c,i)=>!tutDone().includes(i))),nx=o?`続きから:第${o.ch+1}章`:`第${nc+1}章から`;
-    const h=`<div class="uxfirst"><img src="${GUIDE}" alt=""><div><b>遊び方を覚える</b><span>チュートリアル ${done} / ${TUT.length}章クリア</span></div><button class="p" ${o?"data-uxtres":`data-act="tstart" data-ch="${nc}"`}>${nx}</button></div>`;
-    const sk=m.querySelector(":scope>.skbar");if(sk)sk.insertAdjacentHTML("afterend",h);else if(hero)hero.insertAdjacentHTML("beforebegin",h)}}
  }
 }catch(e){}return r}}
 
@@ -6679,12 +6675,6 @@ html[data-fs="l"] #app.spg .bar.actb{font-size:17px}
 #app.thm .uxhint{display:block;font-size:12.5px;font-weight:400;line-height:1.5;opacity:.85;margin-top:2px}
 #app.thm .vs .pc-bd .mut{font-size:13.5px;line-height:1.6}
 /* 6. ホームの「はじめての方へ」・チュートリアルの続き */
-#app.thm .uxfirst{display:flex;align-items:center;gap:10px;margin:10px 0 4px;padding:10px 12px;border:2px solid #f5c542;border-radius:12px}
-#app.thm .uxfirst img{width:44px;height:44px;object-fit:contain;flex:none}
-#app.thm .uxfirst>div{flex:1;min-width:0;display:flex;flex-direction:column}
-#app.thm .uxfirst>div b{font-size:15px}
-#app.thm .uxfirst>div span{font-size:13px;line-height:1.45;opacity:.9}
-#app.thm .uxfirst button{flex:none;min-height:44px;padding:4px 14px;white-space:nowrap}
 #app .uxtres{border:2px solid #f5c542 !important}
 #app .uxtres>div:first-child{display:flex;flex-direction:column;gap:2px;margin-bottom:8px}
 #app .uxtres>div:first-child b{font-size:16px}
